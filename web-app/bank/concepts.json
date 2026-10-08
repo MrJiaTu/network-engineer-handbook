@@ -1,33 +1,2566 @@
-{"meta":{"version":"2.1","note":"费曼概念池 · 语义点+误区。visual 引用 svgs.json。","sources":["03_备考历史记录.md","spec.txt","命令速查卡.md","Day1-Day20 学习笔记"]},"items":[
-{"id":"C-OSPF-NEIGHBOR","point":"P-NET-OSPF","frequency":"高频","conceptType":"非G字典","prompt":"OSPF 邻居状态机 7 个状态按顺序讲一遍,每个状态在做什么?什么情况下会卡在某个状态?","understanding_points":[{"key":"状态顺序 7 个","desc":"Down→Init→2-Way→ExStart→Exchange→Loading→Full","patterns":["7\\s*个状态","Down[\\s\\S]{0,120}Init[\\s\\S]{0,120}2-?Way"]},{"key":"Down/Init 触发","desc":"Down=未收 Hello;Init=收到对端但自己不在对方表","patterns":["没收到.*Hello","Down.*未收","Init.*收到.*对端"]},{"key":"2-Way 选 DR","patterns":["2-?Way.*DR","双向.*选举"]},{"key":"ExStart 主从","patterns":["ExStart.*MASTER","ExStart.*主从"]},{"key":"Exchange 交换 DBD","patterns":["Exchange.*DD","Exchange.*DBD","Exchange.*摘要"]},{"key":"Loading 请求 LSA","patterns":["Loading.*LSR","Loading.*请求"]},{"key":"Full LSDB 同步","patterns":["Full.*LSDB","Full.*邻接"]},{"key":"MTU 卡 ExStart","patterns":["MTU.*ExStart","MTU.*卡"]}],"misconceptions":[{"desc":"把 2-Way 当邻接形成","triggers":["2-?Way就.*邻接","2-?Way就.*Full"],"correction":"2-Way 只是邻居建立;只有 DR/BDR 与其他进 Full"},{"desc":"ExStart/Exchange 顺序颠倒","triggers":["Exchange.*先.*ExStart.*后"],"correction":"先 ExStart 协商主从,再 Exchange 交换 DBD"}],"visual":"ospfStates","model_answer":"Down(未收 Hello)→Init(收对端但自己不在对方表)→2-Way(双向识别,广播选 DR/BDR)→ExStart(MASTER/SLAVE)→Exchange(交换 DD)→Loading(缺 LSA 发 LSR)→Full(LSDB 同步完成邻接)。MTU 不匹配卡 ExStart。","mnemonic":"Down→Init→2-Way 只是认识→ExStart/Exchange/Loading 同步 DB→Full 才是真爱","common_mistakes":["ExStart/Exchange 顺序颠倒","以为 2-Way 就是 Full"]},
-{"id":"C-OSPF-DR","point":"P-NET-OSPF","frequency":"高频","conceptType":"非G字典","prompt":"什么网络类型需要选举 DR/BDR?选举依据?DR 解决什么问题?","understanding_points":[{"key":"适用网络","desc":"广播+NBMA 需要;P2P/P2MP 不","patterns":["广播.*NBMA","Ethernet.*NBMA","多路访问"]},{"key":"优先级 0 弃权","patterns":["优先级.*0.*弃","0.*不参与"]},{"key":"选举依据","desc":"优先级大→同分比 RID 大","patterns":["优先级.*大.*优先","优先级.*Router.?ID","越大越优先"]},{"key":"减少邻接","patterns":["O\\(n","减少邻接","DRother.*只.*DR"]},{"key":"非抢占","patterns":["不抢占","非抢占","non-preempt"]}],"misconceptions":[{"desc":"优先级 0 记最高","triggers":["优先级.*0.*最高"],"correction":"0=弃权;越大越优先;默认 1"},{"desc":"P2P 也选","triggers":["点对点.*选举","P2P.*DR"],"correction":"P2P/P2MP 不选"}],"visual":"drVsNoDR","model_answer":"广播多路访问+NBMA 需选;P2P/P2MP 不选。依据:优先级 0-255(默 1)大者胜,同分比 Router-ID;0=弃权。DRother 只与 DR/BDR 建 Full 把 O(n²)降到 O(n)。非抢占。","mnemonic":"优先级 0 是弃权,越大越优先;广播 NBMA 才选","common_mistakes":["0 记反","忘非抢占"]},
-{"id":"C-OSPF-LSA","point":"P-NET-OSPF","frequency":"高频","conceptType":"非G字典","prompt":"OSPF 5 种主要 LSA 分别由谁产生、作用范围?","understanding_points":[{"key":"Type1 Router 每路由器 区域内","patterns":["Type.?1.*每","Type.?1.*Router"]},{"key":"Type2 Network DR","patterns":["Type.?2.*DR","Type.?2.*Network"]},{"key":"Type3 Summary ABR","patterns":["Type.?3.*ABR","3.*区域间"]},{"key":"Type5 ASBR 外部","patterns":["Type.?5.*ASBR","5.*外部路由"]},{"key":"Type7 NSSA","patterns":["Type.?7.*NSSA"]}],"misconceptions":[{"desc":"Type3/5 混","triggers":["Type.?3.*ASBR","Type.?5.*ABR"],"correction":"5 出 3 转:Type5=ASBR;Type3=ABR"}],"visual":"lsa","model_answer":"Type1 Router 每路由器 区域内;Type2 Network DR;Type3 Summary ABR 区域间;Type4 ASBR-Summary;Type5 AS-External ASBR 整个域;Type7 NSSA,ABR 转 Type5。","mnemonic":"5 出 3 转","common_mistakes":["Type3 与 Type5 混"]},
-{"id":"C-VLAN-TRUNK","point":"P-LAN-VLAN","frequency":"高频","conceptType":"非G字典","prompt":"Access 和 Trunk 处理 VLAN 标签的行为差异?PVID 作用?","understanding_points":[{"key":"Access 单 VLAN","patterns":["Access.*单.*VLAN","Access.*终端","Access.*untag"]},{"key":"Trunk 多 VLAN","patterns":["Trunk.*多.*VLAN","Trunk.*tag"]},{"key":"PVID 默认","patterns":["PVID.*默认","PVID.*无tag"]},{"key":"Trunk 默放 1","patterns":["Trunk.*默认.*1","Trunk.*allow-?pass","Trunk.*认1"]}],"misconceptions":[{"desc":"Trunk 都剥 tag","triggers":["Trunk.*剥离.*所有"],"correction":"出向 PVID 同则剥,其他保留"}],"visual":"vlanTrunk","model_answer":"Access=终端 untagged 单 VLAN;Trunk=交换机间 tagged 多 VLAN。PVID 用于给无 tag 帧归属。华为 Trunk 默认 allow-pass 只 VLAN 1。","mnemonic":"Trunk 认 1 不认 10","common_mistakes":["混 Access/Trunk 出向"]},
-{"id":"C-STP-RSTP","point":"P-LAN-STP","frequency":"高频","conceptType":"非G字典","prompt":"STP/RSTP/MSTP 的核心差异?RSTP 为什么快?","understanding_points":[{"key":"STP 收敛慢","patterns":["STP.*50","Listening.*15","30-50秒"]},{"key":"RSTP P/A 握手","patterns":["P/A.*握手","Proposal.*Agreement","RSTP.*秒级"]},{"key":"边缘端口","patterns":["边缘端口","Edge.*Port","PortFast"]},{"key":"MSTP 多实例","patterns":["MSTP.*多.*实例","MSTP.*负载"]},{"key":"BID 选举","patterns":["BID.*优先级.*MAC"]}],"misconceptions":[{"desc":"MSTP 只改名","triggers":["MSTP.*等同.*RSTP"],"correction":"MSTP 多实例负载分担"}],"model_answer":"STP 靠 50s;RSTP 用 Proposal/Agreement 让 P2P 秒级+Edge Port 直进 Forwarding;MSTP 多实例=多棵树 VLAN 映射负载分担。根桥 BID(优先级+MAC)。","mnemonic":"PA 握手秒收敛,边缘端口不等延","common_mistakes":["忘默认路径开销"]},
-{"id":"C-ACL-RANGE","point":"P-NET-ACL","frequency":"高频","conceptType":"G字典","prompt":"华为 ACL 有哪几类?编号范围?基本/高级部署位置?","understanding_points":[{"key":"基本 2000-2999","patterns":["2000-2999","基本.*2000"]},{"key":"高级 3000-3999","patterns":["3000-3999","高级.*3000"]},{"key":"基本只匹配源","patterns":["基本.*源"]},{"key":"高级多匹配","patterns":["高级.*协议.*源.*目的"]},{"key":"基本靠近目的","patterns":["基本.*靠近.*目的"]},{"key":"高级靠近源","patterns":["高级.*靠近.*源"]}],"misconceptions":[{"desc":"华为 Cisco 混","triggers":["华为.*1-99"],"correction":"华为 2000/3000,Cisco 1-99/100-199"}],"model_answer":"华为 2000-2999 基本(源 IP)、3000-3999 高级(协议+源+目的+端口)。基本靠近目的,高级靠近源。末尾隐含 deny any。","mnemonic":"2 千基本 3 千高","common_mistakes":["编号混","忘隐含 deny"]},
-{"id":"C-NAT-TYPES","point":"P-NET-NAT","frequency":"高频","conceptType":"非G字典","prompt":"静态 NAT、动态 NAT、NAPT 三者的差别?NAT Server 是什么?","understanding_points":[{"key":"静态 1:1 固定","patterns":["静态.*一对一","static.*1:1","固定映射"]},{"key":"动态 池但仍 1:1","patterns":["动态.*地址池"]},{"key":"NAPT 多对一","patterns":["NAPT.*端口","多对一","端口.*复用"]},{"key":"NAT Server 反向","patterns":["NAT.?Server.*外.*内","反向.*映射"]}],"misconceptions":[{"desc":"动态端口复用","triggers":["动态NAT.*端口复用"],"correction":"动态 NAT 仍 1:1"}],"visual":"natTypes","model_answer":"静态=1:1 固定(服务器);动态=池取但仍 1:1;NAPT=多对一端口区分(家宽/出口);NAT Server=反向静态外访内。","mnemonic":"NAPT 多个口,NAT 一个头","common_mistakes":["混 NAT/NAPT"]},
-{"id":"C-SM","point":"P-SEC-SM","frequency":"高频","conceptType":"G字典","prompt":"国密 SM2/SM3/SM4/SM9 分别是什么类型算法?","understanding_points":[{"key":"SM2 非对称","patterns":["SM2.*非对称","SM2.*签名","SM2.*ECDSA"]},{"key":"SM3 摘要","patterns":["SM3.*摘要","SM3.*哈希","SM3.*SHA"]},{"key":"SM4 对称 128","patterns":["SM4.*对称","SM4.*分组","SM4.*AES","SM4.*128"]},{"key":"SM9 标识","patterns":["SM9.*标识"]}],"misconceptions":[{"desc":"SM3 当加密","triggers":["SM3.*对称加密","SM3.*非对称"],"correction":"SM3 是摘要哈希"},{"desc":"SM4 归非对称","triggers":["SM4.*非对称"],"correction":"SM4 对称分组"},{"desc":"SM2 归对称","triggers":["SM2.*对称"],"correction":"SM2 非对称"}],"visual":"guomi","model_answer":"SM2 非对称 ECDSA 等效;SM3 摘要 SHA-256 类似;SM4 对称分组 128 AES 类似;SM9 标识密码。","mnemonic":"2 双 3 散 4 对齐","common_mistakes":["2/3/4 混"]},
-{"id":"C-FW-ZONE","point":"P-SEC-FW","frequency":"高频","conceptType":"G字典","prompt":"华为防火墙 Trust/Untrust/DMZ 默认优先级和流量策略?","understanding_points":[{"key":"Trust=85","patterns":["Trust.*85"]},{"key":"DMZ=50","patterns":["DMZ.*50"]},{"key":"Untrust=5","patterns":["Untrust.*5"]},{"key":"出允许","patterns":["Trust.*Untrust.*允许","出.*允许"]},{"key":"进拒绝","patterns":["Untrust.*Trust.*拒绝","进.*拒绝"]},{"key":"DMZ 拒入","patterns":["DMZ.*拒绝","任何.*DMZ"]}],"misconceptions":[{"desc":"数字记反","triggers":["Untrust.*85","DMZ.*85"],"correction":"Trust 85 大,Untrust 5 小"}],"visual":"fwZone","model_answer":"Trust=85(内),DMZ=50(服务),Untrust=5(外)。Trust→Untrust 允许;Untrust→Trust 拒绝;任何→DMZ 拒绝。","mnemonic":"信 85 敌 5 半信半疑 50","common_mistakes":["数字记反"]},
-{"id":"C-ZERO-TRUST","point":"P-NEW-ZT","frequency":"高频","conceptType":"非G字典","prompt":"零信任架构核心原则?","understanding_points":[{"key":"永不信任","patterns":["永不信任","始终验证","持续验证","never trust"]},{"key":"最小权限","patterns":["最小权限","least privilege"]},{"key":"假设已入侵微隔离","patterns":["假设.*入侵","微隔离"]},{"key":"不默认内网","patterns":["不默认.*内","不管.*内外"]},{"key":"SDP/IAM/MFA","patterns":["SDP","IAM","MFA"]}],"misconceptions":[{"desc":"零信任=VPN","triggers":["零信任.*=.*VPN","零信任就是VPN"],"correction":"零信任是模型可 SDP/IAM/微隔离"}],"model_answer":"三原则:永不信任+始终验证;最小权限按需;假设已入侵微隔离。技术:SDP、IAM、MFA、微隔离。","mnemonic":"永不信任 · 持续验证 · 最小权限","common_mistakes":["当 VPN 替代"]},
-{"id":"C-SDN","point":"P-NEW-SDN","frequency":"高频","conceptType":"非G字典","prompt":"SDN 三层架构、南向/北向协议?","understanding_points":[{"key":"控制转发分离","patterns":["控制.*转发.*分离","控制面.*数据面"]},{"key":"集中控制","patterns":["集中控制"]},{"key":"三层","patterns":["应用.*控制.*转发"]},{"key":"南向 OpenFlow","patterns":["南向.*OpenFlow","OpenFlow.*南向"]},{"key":"北向 REST","patterns":["北向.*REST"]}],"misconceptions":[{"desc":"OpenFlow 北向","triggers":["OpenFlow.*北向","北向.*OpenFlow"],"correction":"OpenFlow 南向"}],"visual":"sdnLayers","model_answer":"SDN=控制面与转发面分离+集中控制。三层:应用/控制/转发。南向 OpenFlow,北向 REST。","mnemonic":"南开 OpenFlow · 北向 REST","common_mistakes":["南北向记反"]},
-{"id":"C-5G","point":"P-NEW-5G","frequency":"高频","conceptType":"G字典","prompt":"5G 三大应用场景和关键技术?","understanding_points":[{"key":"eMBB 大带宽","patterns":["eMBB.*宽带","eMBB.*大带宽"]},{"key":"uRLLC 低时延","patterns":["uRLLC.*时延","uRLLC.*可靠"]},{"key":"mMTC 海量","patterns":["mMTC.*物联","mMTC.*海量"]},{"key":"技术 OFDM/MIMO/切片","patterns":["OFDM","Massive.?MIMO","网络切片"]}],"misconceptions":[{"desc":"场景混","triggers":["eMBB.*时延","uRLLC.*带宽","mMTC.*可靠"],"correction":"eMBB 大 uRLLC 低 mMTC 多"}],"model_answer":"eMBB 大带宽/uRLLC 低时延/mMTC 多连接;OFDM、Massive MIMO、网络切片、毫米波。","mnemonic":"大低多","common_mistakes":["记混"]},
-{"id":"C-WIFI6","point":"P-NEW-WIFI6","frequency":"高频","conceptType":"非G字典","prompt":"Wi-Fi 6 (802.11ax) 相比 Wi-Fi 5 新特性?","understanding_points":[{"key":"OFDMA","patterns":["OFDMA"]},{"key":"上行 MU-MIMO","patterns":["上行.*MU-?MIMO","上下行"]},{"key":"BSS Coloring","patterns":["BSS.*Color","着色"]},{"key":"1024-QAM","patterns":["1024.*QAM"]},{"key":"TWT","patterns":["TWT","目标唤醒"]},{"key":"2.4+5GHz","patterns":["2\\.4.*5"]}],"misconceptions":[{"desc":"Wi-Fi 6 只 5G","triggers":["Wi-?Fi.?6.*仅.*5"],"correction":"2.4+5G"}],"model_answer":"Wi-Fi 6=802.11ax 2.4+5G 9.6Gbps;新增 OFDMA、上行 MU-MIMO、BSS Coloring、1024-QAM、TWT。Wi-Fi 7=be 320MHz+4096QAM+MLO。","mnemonic":"ax=OFDMA+MU-MIMO+BSS Coloring","common_mistakes":["混 6/6E/7"]},
-{"id":"C-SHANNON","point":"P-COMM-SHANNON","frequency":"高频","conceptType":"非G字典","prompt":"奈氏公式和香农公式的区别?","understanding_points":[{"key":"奈氏 2W 无噪声","patterns":["2W","无噪声","log.?2.*M"]},{"key":"香农有噪声","patterns":["Shannon","1\\+S/N","有噪声","S/N"]},{"key":"dB→线性","patterns":["10\\^.*dB","dB.*10","分贝"]}],"misconceptions":[{"desc":"dB 直接代 S/N","triggers":["dB.*代入.*S/N"],"correction":"S/N=10^(dB/10)"}],"model_answer":"奈氏:C=2W·log₂M 无噪;香农:C=W·log₂(1+S/N) 有噪极限;dB 转线性。","mnemonic":"奈氏无噪看 M · 香农有噪看 S/N · dB 转线性","common_mistakes":["dB 直接代"]},
-{"id":"C-MUX","point":"P-COMM-MUX","frequency":"高频","conceptType":"非G字典","prompt":"FDM/TDM/WDM/CDMA/OFDM 原理和典型应用?","understanding_points":[{"key":"FDM 频率","patterns":["FDM.*频率","频分"]},{"key":"TDM 时隙","patterns":["TDM.*时隙","时分"]},{"key":"WDM 波长","patterns":["WDM.*波长","波分"]},{"key":"CDMA 扩频码","patterns":["CDMA.*码","码分"]},{"key":"OFDM 正交子载波","patterns":["OFDM.*正交","正交.*子载波"]}],"model_answer":"FDM 频率段/TDM 时隙/WDM 光纤波长/CDMA 扩频码/OFDM 正交子载波 4G5G WiFi。","mnemonic":"频分频率 时分隙 波分波长 码分码型","common_mistakes":["WDM/FDM 混"]},
-{"id":"C-CRC-HAMMING","point":"P-COMM-ECC","frequency":"高频","conceptType":"非G字典","prompt":"奇偶校验/海明码/CRC 各自能力和原理?","understanding_points":[{"key":"奇偶只查奇数错","patterns":["奇偶.*查.*奇数","Parity"]},{"key":"海明 2^r≥k+r+1","patterns":["2\\^?r.*k","海明.*纠","Hamming"]},{"key":"CRC 只检错","patterns":["CRC.*检错","CRC.*模2","生成多项式"]}],"misconceptions":[{"desc":"CRC 能纠错","triggers":["CRC.*纠正","CRC.*纠错"],"correction":"CRC 只检错靠 ARQ"}],"model_answer":"奇偶查奇数;海明 2^r≥k+r+1 查+纠 1;CRC 模 2 除取余只检错。","mnemonic":"奇偶仅查奇 · 海明查+纠 · CRC 只查","common_mistakes":["CRC 海明混"]},
-{"id":"C-IPV4-CLASS","point":"P-NET-IPV4","frequency":"高频","conceptType":"G字典","prompt":"IPv4 A/B/C/D/E 类范围?私有三段?","understanding_points":[{"key":"A 1-126","patterns":["A.*1-126"]},{"key":"B 128-191","patterns":["B.*128-191"]},{"key":"C 192-223","patterns":["C.*192-223"]},{"key":"D 组播","patterns":["D.*224","组播.*224"]},{"key":"私有 10/172.16-31/192.168","patterns":["10\\.*172\\.16.*192\\.168"]},{"key":"127 环回","patterns":["127.*环回","loopback"]}],"misconceptions":[{"desc":"172 全私有","triggers":["172\\.0\\.0\\.0.*私有"],"correction":"只 172.16-31"}],"model_answer":"A 1-126/8 B 128-191/16 C 192-223/24 D 224-239 组播 E 240+。私有 10/8、172.16-31、192.168/16。127 环回;169.254 APIPA。","mnemonic":"A126 B191 C223 · 私有 10/172.16-31/192.168","common_mistakes":["172 全当私有"]},
-{"id":"C-SUBNET","point":"P-NET-SUBNET","frequency":"高频","conceptType":"非G字典","prompt":"子网划分三步法?步长/网络/广播/可用主机怎么求?","understanding_points":[{"key":"步长=256-掩码尾","patterns":["步长.*256","256.*掩码"]},{"key":"网络是步长倍数","patterns":["倍数","网络.*块.*倍"]},{"key":"广播=下网-1","patterns":["广播.*下.*-.*1","下.*步长.*-1"]},{"key":"主机=2^n-2","patterns":["2\\^?n.*-.*2","主机.*-.*2"]},{"key":"VLSM 从大到小","patterns":["从大到小"]}],"misconceptions":[{"desc":"忘 -2","triggers":["主机.*=.*2\\^?n$","2\\^?n.*台主机"],"correction":"减网络和广播"}],"visual":"subnet3","model_answer":"步长=256-掩码最后非 255 字节;网络=步长倍数;广播=下一网络起点-1;主机=2^n-2。VLSM 从大到小连续分。","mnemonic":"步长 256 减 · 广播 下 -1 · 主机 2^n 减 2","common_mistakes":["忘 -2"]},
-{"id":"C-TCP-HANDSHAKE","point":"P-NET-TCP","frequency":"高频","conceptType":"非G字典","prompt":"TCP 三次握手流程?为什么不能两次?","understanding_points":[{"key":"SYN→SYN+ACK→ACK","patterns":["SYN.*SYN.*ACK","第一.*SYN"]},{"key":"同步 ISN","patterns":["ISN","初始序列号"]},{"key":"两次问题 历史 SYN","patterns":["历史.*SYN","延迟.*SYN","陈旧.*连接"]},{"key":"SYN Flood 半开","patterns":["SYN.?Flood.*半开","SYN.*不.*完成.*第三"]}],"misconceptions":[{"desc":"第二次只 ACK","triggers":["第二次.*ACK.*不.*SYN"],"correction":"SYN=1 ACK=1"}],"visual":"tcp3w","model_answer":"1)C→S SYN(seq=x);2)S→C SYN+ACK;3)C→S ACK。三次同步 ISN+防旧 SYN+确认双向。SYN Flood 只第一步。","mnemonic":"SYN → SYN+ACK → ACK · 第三次防旧连","common_mistakes":["说不清为什么不能两次"]},
-{"id":"C-BGP","point":"P-NET-BGP","frequency":"高频","conceptType":"非G字典","prompt":"eBGP 和 iBGP 差别?AS_PATH/LOCAL_PREF/MED 作用?","understanding_points":[{"key":"eBGP 跨 AS","patterns":["eBGP.*不同.*AS","eBGP.*跨.*AS","iBGP.*同.*AS"]},{"key":"AS_PATH 防环","patterns":["AS.?PATH.*防环"]},{"key":"LOCAL_PREF 出向","patterns":["LOCAL.?PREF.*本AS","Local_Pref.*出"]},{"key":"MED 入向","patterns":["MED.*入向","MED.*对端"]},{"key":"iBGP 全互联或 RR","patterns":["全互联","RR.*反射"]}],"model_answer":"eBGP 跨 AS,iBGP 同 AS 需全互联或 RR。AS_PATH 防环短优;LOCAL_PREF 本 AS 大优决定出向;MED 传给对端影响入向。","mnemonic":"AS_PATH 防环 · LOCAL 选去 · MED 选回","common_mistakes":["混 LOCAL/MED"]},
-{"id":"C-RAID","point":"P-MGMT-RAID","frequency":"高频","conceptType":"非G字典","prompt":"RAID 0/1/5/6/10 原理、最少盘、利用率、容错?","understanding_points":[{"key":"RAID0 100%","patterns":["RAID.?0.*条带","RAID.?0.*100"]},{"key":"RAID1 50%","patterns":["RAID.?1.*镜像","RAID.?1.*50"]},{"key":"RAID5 3 盘","patterns":["RAID.?5.*3","RAID.?5.*奇偶"]},{"key":"RAID6 4 盘","patterns":["RAID.?6.*4","RAID.?6.*双"]},{"key":"RAID10 4 盘","patterns":["RAID.?10.*镜","RAID.?10.*4"]}],"misconceptions":[{"desc":"10=0+1","triggers":["RAID.?10.*0\\+1"],"correction":"10=1+0 先镜后条"}],"model_answer":"0 条带 100% 无冗余;1 镜 50% 2 盘容 1;5 分布奇偶 3 盘容 1;6 双奇偶 4 盘容 2;10 先镜后条 4 盘 50%。","mnemonic":"0 快无保护 · 1 镜半容量 · 5 单盘 3 起 · 6 双盘 · 10=1+0","common_mistakes":["最少盘数记错"]},
-{"id":"C-STORAGE","point":"P-MGMT-STORAGE","frequency":"高频","conceptType":"非G字典","prompt":"DAS/NAS/SAN 三种存储架构的差别?","understanding_points":[{"key":"DAS 直连","patterns":["DAS.*直连","直连"]},{"key":"NAS 文件级","patterns":["NAS.*文件","NFS","SMB"]},{"key":"SAN 块级","patterns":["SAN.*块","FC","iSCSI"]}],"misconceptions":[{"desc":"NAS 适合核心","triggers":["NAS.*核心.*数据"],"correction":"核心用 SAN"}],"model_answer":"DAS 直连一台;NAS 文件级 NFS/SMB 走 IP;SAN 块级 FC 或 iSCSI 高性低延。","mnemonic":"DAS 直连 · NAS 文件 · SAN 块","common_mistakes":["NAS 当核心"]},
-{"id":"C-SNMP","point":"P-MGMT-SNMP","frequency":"高频","conceptType":"非G字典","prompt":"SNMP 版本演进和 FCAPS 模型?","understanding_points":[{"key":"v1 明文","patterns":["v1.*community"]},{"key":"v3 USM","patterns":["v3.*USM","v3.*认证"]},{"key":"UDP 161 162","patterns":["UDP.*161","161.*162"]},{"key":"FCAPS","patterns":["FCAPS"]}],"misconceptions":[{"desc":"SNMP 用 TCP","triggers":["TCP.*161"],"correction":"用 UDP"}],"model_answer":"v1 明文 community;v2c 加 GetBulk;v3 引 USM 认证+加密。UDP 161 轮询,162 Trap。FCAPS=故障/配置/计费/性能/安全。","mnemonic":"v3 加安全 · FCAPS=故配费能安","common_mistakes":["端口记错"]},
-{"id":"C-CRYPTO","point":"P-SEC-CRYPTO","frequency":"高频","conceptType":"非G字典","prompt":"对称加密和非对称加密的差别?","understanding_points":[{"key":"对称同钥快","patterns":["对称.*同.*钥","对称.*快"]},{"key":"非对称公私钥","patterns":["非对称.*公私","公钥.*私钥"]},{"key":"AES/DES","patterns":["AES","DES"]},{"key":"RSA/ECC","patterns":["RSA","ECC","DSA"]},{"key":"数字签名私钥签","patterns":["私钥.*签.*公钥.*验","签名.*私钥"]}],"misconceptions":[{"desc":"公钥签名","triggers":["公钥.*签名"],"correction":"签名用私钥,验签用公钥"}],"model_answer":"对称:同钥快(AES/DES/3DES/SM4);非对称:公私钥慢(RSA/ECC/DSA/SM2)。签名=私钥签公钥验。HTTPS=非对称协商+对称传输。","mnemonic":"对称快加密数据 · 非对称慢做签名换密钥","common_mistakes":["签名当公钥加密"]},
-{"id":"C-PKI","point":"P-SEC-PKI","frequency":"高频","conceptType":"非G字典","prompt":"PKI 体系组成?数字证书包含什么?","understanding_points":[{"key":"CA 签发","patterns":["CA.*签发","证书颁发"]},{"key":"CRL/OCSP","patterns":["CRL","OCSP","吊销"]},{"key":"X.509","patterns":["X\\.?509"]},{"key":"不含私钥","patterns":["不含.*私钥","无私钥"]}],"misconceptions":[{"desc":"证书含私钥","triggers":["证书.*含.*私钥"],"correction":"证书只含公钥"}],"model_answer":"PKI 由 CA/RA/CRL-OCSP/证书库组成。X.509 证书含版本、序列号、签名算法、颁发者、有效期、主体、主体公钥、扩展、CA 数字签名。不含私钥。","mnemonic":"证书 = 公钥 + 身份 + CA 签名","common_mistakes":["以为含私钥"]},
-{"id":"C-OSI","point":"P-ARCH-OSI","frequency":"高频","conceptType":"G字典","prompt":"OSI 七层每层功能、PDU、代表协议?","understanding_points":[{"key":"七层顺序","patterns":["物数网传会表应","7.*层.*顺序"]},{"key":"应用层 HTTP","patterns":["应用层.*HTTP","DNS.*应用"]},{"key":"传输层段 TCP","patterns":["传输层.*段","Segment","TCP.*传输"]},{"key":"网络层包 IP","patterns":["网络层.*包","Packet","IP.*网络"]},{"key":"数据链路帧","patterns":["数据链路.*帧","Frame","VLAN.*链路"]},{"key":"物理比特","patterns":["物理.*比特","Bit"]}],"misconceptions":[{"desc":"ARP 属链路层","triggers":["ARP.*链路层"],"correction":"ARP 归网络层(3)"}],"model_answer":"7 应用 HTTP/DNS;6 表示;5 会话;4 传输 TCP Segment;3 网络 IP/ICMP/ARP Packet;2 数据链路 以太网/VLAN Frame;1 物理 Bit。","mnemonic":"物数网传会表应 · 比特帧包段","common_mistakes":["ARP 层归属"]},
-{"id":"C-IPSEC","point":"P-SEC-IPSEC","frequency":"高频","conceptType":"非G字典","prompt":"IPSec 的 AH/ESP、传输/隧道模式差异?","understanding_points":[{"key":"网络层","patterns":["网络层","IP.*层"]},{"key":"AH 认证","patterns":["AH.*认证","AH.*51"]},{"key":"ESP 加密","patterns":["ESP.*加密","ESP.*50"]},{"key":"传输保原头","patterns":["传输.*原.*IP"]},{"key":"隧道加新头","patterns":["隧道.*新","Tunnel.*新.*IP"]}],"misconceptions":[{"desc":"IPSec 应用层","triggers":["IPSec.*应用层","IPSec.*7层"],"correction":"IPSec 在网络层"}],"model_answer":"IPSec 网络层。AH(51) 认证;ESP(50) 加密。传输保原 IP 头;隧道包新 IP 头。","mnemonic":"传隧道:传输保原头,隧道包新头","common_mistakes":["AH/ESP 混"]},
-{"id":"C-OSPF-TIMER","point":"P-NET-OSPF","frequency":"高频","conceptType":"G字典","prompt":"OSPF Hello/Dead 默认多少?为什么 4 倍?","understanding_points":[{"key":"10/40","patterns":["10.*40","10s.*40s"]},{"key":"4 倍容忍","patterns":["4.*倍","丢.*3.*Hello","容忍"]}],"misconceptions":[{"desc":"5 倍","triggers":["Dead.*5.*倍"],"correction":"4 倍"}],"model_answer":"默认 Hello 10s Dead 40s。4 倍=容忍连续丢 3 个。两端必须一致。","mnemonic":"死是活的 4 倍:10s/40s","common_mistakes":["记错倍数"]},
-{"id":"C-VLAN-ID","point":"P-LAN-VLAN","frequency":"高频","conceptType":"G字典","prompt":"802.1Q VLAN ID 位宽、可用范围、默认 VLAN?","understanding_points":[{"key":"12 位","patterns":["12.*位","0-4095"]},{"key":"可用 1-4094","patterns":["1-4094"]},{"key":"4 字节","patterns":["4.*字节","TPID","TCI"]},{"key":"默认 VLAN 1","patterns":["VLAN.*1","默认.*1"]}],"model_answer":"802.1Q TPID 2B+TCI 2B=4B 插源 MAC 后 EtherType 前。VID 12bit 0-4095,可用 1-4094。默认 PVID=VLAN 1。","mnemonic":"VLAN ID 1-4094 · 标签 4B · 默认 1","common_mistakes":["0 当可用"]},
-{"id":"C-MPLS","point":"P-NET-MPLS","frequency":"高频","conceptType":"非G字典","prompt":"MPLS 工作原理?LSP 是什么?FEC?","understanding_points":[{"key":"入压中查弹出","patterns":["压标签.*弹标签","入边.*压","LER.*压"]},{"key":"32bit 标签","patterns":["32.*标签","标签.*32"]},{"key":"不解析 IP","patterns":["不解析.*IP","LFU"]},{"key":"FEC","patterns":["FEC","转发等价类"]},{"key":"LDP/RSVP-TE","patterns":["LDP","RSVP-?TE"]},{"key":"LSP","patterns":["LSP","标签.*路径"]}],"misconceptions":[{"desc":"MPLS=VPN","triggers":["MPLS.*=.*VPN"],"correction":"MPLS 是转发,VPN 是承载业务"}],"model_answer":"入边 LER 按 FEC 压标签,中间 LSR 按 LFU 交换不查 IP,出边弹标签。32bit 标签。分发 LDP/RSVP-TE/BGP-LU。LSP=标签通路。","mnemonic":"压标签→查标签→弹标签","common_mistakes":["当 VPN","忘 32bit"]},
-{"id":"C-ATTACK","point":"P-SEC-ATTACK","frequency":"高频","conceptType":"非G字典","prompt":"DDoS/SQLi/XSS/CSRF/ARP 欺骗/钓鱼 原理和防护?","understanding_points":[{"key":"DDoS 耗资源","patterns":["DDoS.*带宽","DDoS.*资源","SYN.*Flood","清洗"]},{"key":"SQLi 拼串","patterns":["SQL.*注入","拼.*SQL","参数化"]},{"key":"XSS 塞脚本","patterns":["XSS.*脚本","跨站脚本"]},{"key":"CSRF Token","patterns":["CSRF.*Token","跨站请求伪造"]},{"key":"ARP 欺骗污缓存","patterns":["ARP.*欺骗","ARP.*伪造","缓存"]},{"key":"钓鱼 SPF/DKIM","patterns":["钓鱼","SPF","DKIM","DMARC"]}],"misconceptions":[{"desc":"XSS=CSRF","triggers":["XSS.*=.*CSRF"],"correction":"XSS 塞脚本盗 cookie,CSRF 借已认证伪造请求"}],"model_answer":"DDoS 耗带宽/资源→清洗+CDN;SQLi 拼串→参数化+WAF;XSS 塞 JS→输入过滤输出编码;CSRF 借登录→Token+SameSite;ARP 欺骗污缓存→DAI+IPSG;钓鱼骗点击→SPF/DKIM/DMARC+意识培训。","mnemonic":"SQL 拼串 XSS 塞脚本 CSRF 借登录 DDoS 耗资源 ARP 污缓存 钓鱼骗点击","common_mistakes":["混 XSS/CSRF"]}
-]}
+{
+  "meta": {
+    "version": "2.1",
+    "note": "费曼概念池 · 语义点+误区。visual 引用 svgs.json。",
+    "sources": [
+      "03_备考历史记录.md",
+      "spec.txt",
+      "命令速查卡.md",
+      "Day1-Day20 学习笔记"
+    ]
+  },
+  "items": [
+    {
+      "id": "C-OSPF-NEIGHBOR",
+      "point": "P-NET-OSPF",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "OSPF 邻居状态机 7 个状态按顺序讲一遍,每个状态在做什么?什么情况下会卡在某个状态?",
+      "understanding_points": [
+        {
+          "key": "状态顺序 7 个",
+          "desc": "Down→Init→2-Way→ExStart→Exchange→Loading→Full",
+          "patterns": [
+            "7\\s*个状态",
+            "Down[\\s\\S]{0,120}Init[\\s\\S]{0,120}2-?Way"
+          ]
+        },
+        {
+          "key": "Down/Init 触发",
+          "desc": "Down=未收 Hello;Init=收到对端但自己不在对方表",
+          "patterns": [
+            "没收到.*Hello",
+            "Down.*未收",
+            "Init.*收到.*对端"
+          ]
+        },
+        {
+          "key": "2-Way 选 DR",
+          "patterns": [
+            "2-?Way.*DR",
+            "双向.*选举"
+          ]
+        },
+        {
+          "key": "ExStart 主从",
+          "patterns": [
+            "ExStart.*MASTER",
+            "ExStart.*主从"
+          ]
+        },
+        {
+          "key": "Exchange 交换 DBD",
+          "patterns": [
+            "Exchange.*DD",
+            "Exchange.*DBD",
+            "Exchange.*摘要"
+          ]
+        },
+        {
+          "key": "Loading 请求 LSA",
+          "patterns": [
+            "Loading.*LSR",
+            "Loading.*请求"
+          ]
+        },
+        {
+          "key": "Full LSDB 同步",
+          "patterns": [
+            "Full.*LSDB",
+            "Full.*邻接"
+          ]
+        },
+        {
+          "key": "MTU 卡 ExStart",
+          "patterns": [
+            "MTU.*ExStart",
+            "MTU.*卡"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "把 2-Way 当邻接形成",
+          "triggers": [
+            "2-?Way就.*邻接",
+            "2-?Way就.*Full"
+          ],
+          "correction": "2-Way 只是邻居建立;只有 DR/BDR 与其他进 Full"
+        },
+        {
+          "desc": "ExStart/Exchange 顺序颠倒",
+          "triggers": [
+            "Exchange.*先.*ExStart.*后"
+          ],
+          "correction": "先 ExStart 协商主从,再 Exchange 交换 DBD"
+        }
+      ],
+      "visual": "ospfStates",
+      "model_answer": "Down(未收 Hello)→Init(收对端但自己不在对方表)→2-Way(双向识别,广播选 DR/BDR)→ExStart(MASTER/SLAVE)→Exchange(交换 DD)→Loading(缺 LSA 发 LSR)→Full(LSDB 同步完成邻接)。MTU 不匹配卡 ExStart。",
+      "mnemonic": "Down→Init→2-Way 只是认识→ExStart/Exchange/Loading 同步 DB→Full 才是真爱",
+      "common_mistakes": [
+        "ExStart/Exchange 顺序颠倒",
+        "以为 2-Way 就是 Full"
+      ]
+    },
+    {
+      "id": "C-OSPF-DR",
+      "point": "P-NET-OSPF",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "什么网络类型需要选举 DR/BDR?选举依据?DR 解决什么问题?",
+      "understanding_points": [
+        {
+          "key": "适用网络",
+          "desc": "广播+NBMA 需要;P2P/P2MP 不",
+          "patterns": [
+            "广播.*NBMA",
+            "Ethernet.*NBMA",
+            "多路访问"
+          ]
+        },
+        {
+          "key": "优先级 0 弃权",
+          "patterns": [
+            "优先级.*0.*弃",
+            "0.*不参与"
+          ]
+        },
+        {
+          "key": "选举依据",
+          "desc": "优先级大→同分比 RID 大",
+          "patterns": [
+            "优先级.*大.*优先",
+            "优先级.*Router.?ID",
+            "越大越优先"
+          ]
+        },
+        {
+          "key": "减少邻接",
+          "patterns": [
+            "O\\(n",
+            "减少邻接",
+            "DRother.*只.*DR"
+          ]
+        },
+        {
+          "key": "非抢占",
+          "patterns": [
+            "不抢占",
+            "非抢占",
+            "non-preempt"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "优先级 0 记最高",
+          "triggers": [
+            "优先级.*0.*最高"
+          ],
+          "correction": "0=弃权;越大越优先;默认 1"
+        },
+        {
+          "desc": "P2P 也选",
+          "triggers": [
+            "点对点.*选举",
+            "P2P.*DR"
+          ],
+          "correction": "P2P/P2MP 不选"
+        }
+      ],
+      "visual": "drVsNoDR",
+      "model_answer": "广播多路访问+NBMA 需选;P2P/P2MP 不选。依据:优先级 0-255(默 1)大者胜,同分比 Router-ID;0=弃权。DRother 只与 DR/BDR 建 Full 把 O(n²)降到 O(n)。非抢占。",
+      "mnemonic": "优先级 0 是弃权,越大越优先;广播 NBMA 才选",
+      "common_mistakes": [
+        "0 记反",
+        "忘非抢占"
+      ]
+    },
+    {
+      "id": "C-OSPF-LSA",
+      "point": "P-NET-OSPF",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "OSPF 5 种主要 LSA 分别由谁产生、作用范围?",
+      "understanding_points": [
+        {
+          "key": "Type1 Router 每路由器 区域内",
+          "patterns": [
+            "Type.?1.*每",
+            "Type.?1.*Router"
+          ]
+        },
+        {
+          "key": "Type2 Network DR",
+          "patterns": [
+            "Type.?2.*DR",
+            "Type.?2.*Network"
+          ]
+        },
+        {
+          "key": "Type3 Summary ABR",
+          "patterns": [
+            "Type.?3.*ABR",
+            "3.*区域间"
+          ]
+        },
+        {
+          "key": "Type5 ASBR 外部",
+          "patterns": [
+            "Type.?5.*ASBR",
+            "5.*外部路由"
+          ]
+        },
+        {
+          "key": "Type7 NSSA",
+          "patterns": [
+            "Type.?7.*NSSA"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "Type3/5 混",
+          "triggers": [
+            "Type.?3.*ASBR",
+            "Type.?5.*ABR"
+          ],
+          "correction": "5 出 3 转:Type5=ASBR;Type3=ABR"
+        }
+      ],
+      "visual": "lsa",
+      "model_answer": "Type1 Router 每路由器 区域内;Type2 Network DR;Type3 Summary ABR 区域间;Type4 ASBR-Summary;Type5 AS-External ASBR 整个域;Type7 NSSA,ABR 转 Type5。",
+      "mnemonic": "5 出 3 转",
+      "common_mistakes": [
+        "Type3 与 Type5 混"
+      ]
+    },
+    {
+      "id": "C-VLAN-TRUNK",
+      "point": "P-LAN-VLAN",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "Access 和 Trunk 处理 VLAN 标签的行为差异?PVID 作用?",
+      "understanding_points": [
+        {
+          "key": "Access 单 VLAN",
+          "patterns": [
+            "Access.*单.*VLAN",
+            "Access.*终端",
+            "Access.*untag"
+          ]
+        },
+        {
+          "key": "Trunk 多 VLAN",
+          "patterns": [
+            "Trunk.*多.*VLAN",
+            "Trunk.*tag"
+          ]
+        },
+        {
+          "key": "PVID 默认",
+          "patterns": [
+            "PVID.*默认",
+            "PVID.*无tag"
+          ]
+        },
+        {
+          "key": "Trunk 默放 1",
+          "patterns": [
+            "Trunk.*默认.*1",
+            "Trunk.*allow-?pass",
+            "Trunk.*认1"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "Trunk 都剥 tag",
+          "triggers": [
+            "Trunk.*剥离.*所有"
+          ],
+          "correction": "出向 PVID 同则剥,其他保留"
+        }
+      ],
+      "visual": "vlanTrunk",
+      "model_answer": "Access=终端 untagged 单 VLAN;Trunk=交换机间 tagged 多 VLAN。PVID 用于给无 tag 帧归属。华为 Trunk 默认 allow-pass 只 VLAN 1。",
+      "mnemonic": "Trunk 认 1 不认 10",
+      "common_mistakes": [
+        "混 Access/Trunk 出向"
+      ]
+    },
+    {
+      "id": "C-STP-RSTP",
+      "point": "P-LAN-STP",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "STP/RSTP/MSTP 的核心差异?RSTP 为什么快?",
+      "understanding_points": [
+        {
+          "key": "STP 收敛慢",
+          "patterns": [
+            "STP.*50",
+            "Listening.*15",
+            "30-50秒"
+          ]
+        },
+        {
+          "key": "RSTP P/A 握手",
+          "patterns": [
+            "P/A.*握手",
+            "Proposal.*Agreement",
+            "RSTP.*秒级"
+          ]
+        },
+        {
+          "key": "边缘端口",
+          "patterns": [
+            "边缘端口",
+            "Edge.*Port",
+            "PortFast"
+          ]
+        },
+        {
+          "key": "MSTP 多实例",
+          "patterns": [
+            "MSTP.*多.*实例",
+            "MSTP.*负载"
+          ]
+        },
+        {
+          "key": "BID 选举",
+          "patterns": [
+            "BID.*优先级.*MAC"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "MSTP 只改名",
+          "triggers": [
+            "MSTP.*等同.*RSTP"
+          ],
+          "correction": "MSTP 多实例负载分担"
+        }
+      ],
+      "model_answer": "STP 靠 50s;RSTP 用 Proposal/Agreement 让 P2P 秒级+Edge Port 直进 Forwarding;MSTP 多实例=多棵树 VLAN 映射负载分担。根桥 BID(优先级+MAC)。",
+      "mnemonic": "PA 握手秒收敛,边缘端口不等延",
+      "common_mistakes": [
+        "忘默认路径开销"
+      ]
+    },
+    {
+      "id": "C-ACL-RANGE",
+      "point": "P-NET-ACL",
+      "frequency": "高频",
+      "conceptType": "G字典",
+      "prompt": "华为 ACL 有哪几类?编号范围?基本/高级部署位置?",
+      "understanding_points": [
+        {
+          "key": "基本 2000-2999",
+          "patterns": [
+            "2000-2999",
+            "基本.*2000"
+          ]
+        },
+        {
+          "key": "高级 3000-3999",
+          "patterns": [
+            "3000-3999",
+            "高级.*3000"
+          ]
+        },
+        {
+          "key": "基本只匹配源",
+          "patterns": [
+            "基本.*源"
+          ]
+        },
+        {
+          "key": "高级多匹配",
+          "patterns": [
+            "高级.*协议.*源.*目的"
+          ]
+        },
+        {
+          "key": "基本靠近目的",
+          "patterns": [
+            "基本.*靠近.*目的"
+          ]
+        },
+        {
+          "key": "高级靠近源",
+          "patterns": [
+            "高级.*靠近.*源"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "华为 Cisco 混",
+          "triggers": [
+            "华为.*1-99"
+          ],
+          "correction": "华为 2000/3000,Cisco 1-99/100-199"
+        }
+      ],
+      "model_answer": "华为 2000-2999 基本(源 IP)、3000-3999 高级(协议+源+目的+端口)。基本靠近目的,高级靠近源。末尾隐含 deny any。",
+      "mnemonic": "2 千基本 3 千高",
+      "common_mistakes": [
+        "编号混",
+        "忘隐含 deny"
+      ]
+    },
+    {
+      "id": "C-NAT-TYPES",
+      "point": "P-NET-NAT",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "静态 NAT、动态 NAT、NAPT 三者的差别?NAT Server 是什么?",
+      "understanding_points": [
+        {
+          "key": "静态 1:1 固定",
+          "patterns": [
+            "静态.*一对一",
+            "static.*1:1",
+            "固定映射"
+          ]
+        },
+        {
+          "key": "动态 池但仍 1:1",
+          "patterns": [
+            "动态.*地址池"
+          ]
+        },
+        {
+          "key": "NAPT 多对一",
+          "patterns": [
+            "NAPT.*端口",
+            "多对一",
+            "端口.*复用"
+          ]
+        },
+        {
+          "key": "NAT Server 反向",
+          "patterns": [
+            "NAT.?Server.*外.*内",
+            "反向.*映射"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "动态端口复用",
+          "triggers": [
+            "动态NAT.*端口复用"
+          ],
+          "correction": "动态 NAT 仍 1:1"
+        }
+      ],
+      "visual": "natTypes",
+      "model_answer": "静态=1:1 固定(服务器);动态=池取但仍 1:1;NAPT=多对一端口区分(家宽/出口);NAT Server=反向静态外访内。",
+      "mnemonic": "NAPT 多个口,NAT 一个头",
+      "common_mistakes": [
+        "混 NAT/NAPT"
+      ]
+    },
+    {
+      "id": "C-SM",
+      "point": "P-SEC-SM",
+      "frequency": "高频",
+      "conceptType": "G字典",
+      "prompt": "国密 SM2/SM3/SM4/SM9 分别是什么类型算法?",
+      "understanding_points": [
+        {
+          "key": "SM2 非对称",
+          "patterns": [
+            "SM2.*非对称",
+            "SM2.*签名",
+            "SM2.*ECDSA"
+          ]
+        },
+        {
+          "key": "SM3 摘要",
+          "patterns": [
+            "SM3.*摘要",
+            "SM3.*哈希",
+            "SM3.*SHA"
+          ]
+        },
+        {
+          "key": "SM4 对称 128",
+          "patterns": [
+            "SM4.*对称",
+            "SM4.*分组",
+            "SM4.*AES",
+            "SM4.*128"
+          ]
+        },
+        {
+          "key": "SM9 标识",
+          "patterns": [
+            "SM9.*标识"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "SM3 当加密",
+          "triggers": [
+            "SM3.*对称加密",
+            "SM3.*非对称"
+          ],
+          "correction": "SM3 是摘要哈希"
+        },
+        {
+          "desc": "SM4 归非对称",
+          "triggers": [
+            "SM4.*非对称"
+          ],
+          "correction": "SM4 对称分组"
+        },
+        {
+          "desc": "SM2 归对称",
+          "triggers": [
+            "SM2.*对称"
+          ],
+          "correction": "SM2 非对称"
+        }
+      ],
+      "visual": "guomi",
+      "model_answer": "SM2 非对称 ECDSA 等效;SM3 摘要 SHA-256 类似;SM4 对称分组 128 AES 类似;SM9 标识密码。",
+      "mnemonic": "2 双 3 散 4 对齐",
+      "common_mistakes": [
+        "2/3/4 混"
+      ]
+    },
+    {
+      "id": "C-FW-ZONE",
+      "point": "P-SEC-FW",
+      "frequency": "高频",
+      "conceptType": "G字典",
+      "prompt": "华为防火墙 Trust/Untrust/DMZ 默认优先级和流量策略?",
+      "understanding_points": [
+        {
+          "key": "Trust=85",
+          "patterns": [
+            "Trust.*85"
+          ]
+        },
+        {
+          "key": "DMZ=50",
+          "patterns": [
+            "DMZ.*50"
+          ]
+        },
+        {
+          "key": "Untrust=5",
+          "patterns": [
+            "Untrust.*5"
+          ]
+        },
+        {
+          "key": "出允许",
+          "patterns": [
+            "Trust.*Untrust.*允许",
+            "出.*允许"
+          ]
+        },
+        {
+          "key": "进拒绝",
+          "patterns": [
+            "Untrust.*Trust.*拒绝",
+            "进.*拒绝"
+          ]
+        },
+        {
+          "key": "DMZ 拒入",
+          "patterns": [
+            "DMZ.*拒绝",
+            "任何.*DMZ"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "数字记反",
+          "triggers": [
+            "Untrust.*85",
+            "DMZ.*85"
+          ],
+          "correction": "Trust 85 大,Untrust 5 小"
+        }
+      ],
+      "visual": "fwZone",
+      "model_answer": "Trust=85(内),DMZ=50(服务),Untrust=5(外)。Trust→Untrust 允许;Untrust→Trust 拒绝;任何→DMZ 拒绝。",
+      "mnemonic": "信 85 敌 5 半信半疑 50",
+      "common_mistakes": [
+        "数字记反"
+      ]
+    },
+    {
+      "id": "C-ZERO-TRUST",
+      "point": "P-NEW-ZT",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "零信任架构核心原则?",
+      "understanding_points": [
+        {
+          "key": "永不信任",
+          "patterns": [
+            "永不信任",
+            "始终验证",
+            "持续验证",
+            "never trust"
+          ]
+        },
+        {
+          "key": "最小权限",
+          "patterns": [
+            "最小权限",
+            "least privilege"
+          ]
+        },
+        {
+          "key": "假设已入侵微隔离",
+          "patterns": [
+            "假设.*入侵",
+            "微隔离"
+          ]
+        },
+        {
+          "key": "不默认内网",
+          "patterns": [
+            "不默认.*内",
+            "不管.*内外"
+          ]
+        },
+        {
+          "key": "SDP/IAM/MFA",
+          "patterns": [
+            "SDP",
+            "IAM",
+            "MFA"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "零信任=VPN",
+          "triggers": [
+            "零信任.*=.*VPN",
+            "零信任就是VPN"
+          ],
+          "correction": "零信任是模型可 SDP/IAM/微隔离"
+        }
+      ],
+      "model_answer": "三原则:永不信任+始终验证;最小权限按需;假设已入侵微隔离。技术:SDP、IAM、MFA、微隔离。",
+      "mnemonic": "永不信任 · 持续验证 · 最小权限",
+      "common_mistakes": [
+        "当 VPN 替代"
+      ]
+    },
+    {
+      "id": "C-SDN",
+      "point": "P-NEW-SDN",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "SDN 三层架构、南向/北向协议?",
+      "understanding_points": [
+        {
+          "key": "控制转发分离",
+          "patterns": [
+            "控制.*转发.*分离",
+            "控制面.*数据面"
+          ]
+        },
+        {
+          "key": "集中控制",
+          "patterns": [
+            "集中控制"
+          ]
+        },
+        {
+          "key": "三层",
+          "patterns": [
+            "应用.*控制.*转发"
+          ]
+        },
+        {
+          "key": "南向 OpenFlow",
+          "patterns": [
+            "南向.*OpenFlow",
+            "OpenFlow.*南向"
+          ]
+        },
+        {
+          "key": "北向 REST",
+          "patterns": [
+            "北向.*REST"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "OpenFlow 北向",
+          "triggers": [
+            "OpenFlow.*北向",
+            "北向.*OpenFlow"
+          ],
+          "correction": "OpenFlow 南向"
+        }
+      ],
+      "visual": "sdnLayers",
+      "model_answer": "SDN=控制面与转发面分离+集中控制。三层:应用/控制/转发。南向 OpenFlow,北向 REST。",
+      "mnemonic": "南开 OpenFlow · 北向 REST",
+      "common_mistakes": [
+        "南北向记反"
+      ]
+    },
+    {
+      "id": "C-5G",
+      "point": "P-NEW-5G",
+      "frequency": "高频",
+      "conceptType": "G字典",
+      "prompt": "5G 三大应用场景和关键技术?",
+      "understanding_points": [
+        {
+          "key": "eMBB 大带宽",
+          "patterns": [
+            "eMBB.*宽带",
+            "eMBB.*大带宽"
+          ]
+        },
+        {
+          "key": "uRLLC 低时延",
+          "patterns": [
+            "uRLLC.*时延",
+            "uRLLC.*可靠"
+          ]
+        },
+        {
+          "key": "mMTC 海量",
+          "patterns": [
+            "mMTC.*物联",
+            "mMTC.*海量"
+          ]
+        },
+        {
+          "key": "技术 OFDM/MIMO/切片",
+          "patterns": [
+            "OFDM",
+            "Massive.?MIMO",
+            "网络切片"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "场景混",
+          "triggers": [
+            "eMBB.*时延",
+            "uRLLC.*带宽",
+            "mMTC.*可靠"
+          ],
+          "correction": "eMBB 大 uRLLC 低 mMTC 多"
+        }
+      ],
+      "model_answer": "eMBB 大带宽/uRLLC 低时延/mMTC 多连接;OFDM、Massive MIMO、网络切片、毫米波。",
+      "mnemonic": "大低多",
+      "common_mistakes": [
+        "记混"
+      ]
+    },
+    {
+      "id": "C-WIFI6",
+      "point": "P-NEW-WIFI6",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "Wi-Fi 6 (802.11ax) 相比 Wi-Fi 5 新特性?",
+      "understanding_points": [
+        {
+          "key": "OFDMA",
+          "patterns": [
+            "OFDMA"
+          ]
+        },
+        {
+          "key": "上行 MU-MIMO",
+          "patterns": [
+            "上行.*MU-?MIMO",
+            "上下行"
+          ]
+        },
+        {
+          "key": "BSS Coloring",
+          "patterns": [
+            "BSS.*Color",
+            "着色"
+          ]
+        },
+        {
+          "key": "1024-QAM",
+          "patterns": [
+            "1024.*QAM"
+          ]
+        },
+        {
+          "key": "TWT",
+          "patterns": [
+            "TWT",
+            "目标唤醒"
+          ]
+        },
+        {
+          "key": "2.4+5GHz",
+          "patterns": [
+            "2\\.4.*5"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "Wi-Fi 6 只 5G",
+          "triggers": [
+            "Wi-?Fi.?6.*仅.*5"
+          ],
+          "correction": "2.4+5G"
+        }
+      ],
+      "model_answer": "Wi-Fi 6=802.11ax 2.4+5G 9.6Gbps;新增 OFDMA、上行 MU-MIMO、BSS Coloring、1024-QAM、TWT。Wi-Fi 7=be 320MHz+4096QAM+MLO。",
+      "mnemonic": "ax=OFDMA+MU-MIMO+BSS Coloring",
+      "common_mistakes": [
+        "混 6/6E/7"
+      ]
+    },
+    {
+      "id": "C-SHANNON",
+      "point": "P-COMM-SHANNON",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "奈氏公式和香农公式的区别?",
+      "understanding_points": [
+        {
+          "key": "奈氏 2W 无噪声",
+          "patterns": [
+            "2W",
+            "无噪声",
+            "log.?2.*M"
+          ]
+        },
+        {
+          "key": "香农有噪声",
+          "patterns": [
+            "Shannon",
+            "1\\+S/N",
+            "有噪声",
+            "S/N"
+          ]
+        },
+        {
+          "key": "dB→线性",
+          "patterns": [
+            "10\\^.*dB",
+            "dB.*10",
+            "分贝"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "dB 直接代 S/N",
+          "triggers": [
+            "dB.*代入.*S/N"
+          ],
+          "correction": "S/N=10^(dB/10)"
+        }
+      ],
+      "model_answer": "奈氏:C=2W·log₂M 无噪;香农:C=W·log₂(1+S/N) 有噪极限;dB 转线性。",
+      "mnemonic": "奈氏无噪看 M · 香农有噪看 S/N · dB 转线性",
+      "common_mistakes": [
+        "dB 直接代"
+      ]
+    },
+    {
+      "id": "C-MUX",
+      "point": "P-COMM-MUX",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "FDM/TDM/WDM/CDMA/OFDM 原理和典型应用?",
+      "understanding_points": [
+        {
+          "key": "FDM 频率",
+          "patterns": [
+            "FDM.*频率",
+            "频分"
+          ]
+        },
+        {
+          "key": "TDM 时隙",
+          "patterns": [
+            "TDM.*时隙",
+            "时分"
+          ]
+        },
+        {
+          "key": "WDM 波长",
+          "patterns": [
+            "WDM.*波长",
+            "波分"
+          ]
+        },
+        {
+          "key": "CDMA 扩频码",
+          "patterns": [
+            "CDMA.*码",
+            "码分"
+          ]
+        },
+        {
+          "key": "OFDM 正交子载波",
+          "patterns": [
+            "OFDM.*正交",
+            "正交.*子载波"
+          ]
+        }
+      ],
+      "model_answer": "FDM 频率段/TDM 时隙/WDM 光纤波长/CDMA 扩频码/OFDM 正交子载波 4G5G WiFi。",
+      "mnemonic": "频分频率 时分隙 波分波长 码分码型",
+      "common_mistakes": [
+        "WDM/FDM 混"
+      ]
+    },
+    {
+      "id": "C-CRC-HAMMING",
+      "point": "P-COMM-ECC",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "奇偶校验/海明码/CRC 各自能力和原理?",
+      "understanding_points": [
+        {
+          "key": "奇偶只查奇数错",
+          "patterns": [
+            "奇偶.*查.*奇数",
+            "Parity"
+          ]
+        },
+        {
+          "key": "海明 2^r≥k+r+1",
+          "patterns": [
+            "2\\^?r.*k",
+            "海明.*纠",
+            "Hamming"
+          ]
+        },
+        {
+          "key": "CRC 只检错",
+          "patterns": [
+            "CRC.*检错",
+            "CRC.*模2",
+            "生成多项式"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "CRC 能纠错",
+          "triggers": [
+            "CRC.*纠正",
+            "CRC.*纠错"
+          ],
+          "correction": "CRC 只检错靠 ARQ"
+        }
+      ],
+      "model_answer": "奇偶查奇数;海明 2^r≥k+r+1 查+纠 1;CRC 模 2 除取余只检错。",
+      "mnemonic": "奇偶仅查奇 · 海明查+纠 · CRC 只查",
+      "common_mistakes": [
+        "CRC 海明混"
+      ]
+    },
+    {
+      "id": "C-IPV4-CLASS",
+      "point": "P-NET-IPV4",
+      "frequency": "高频",
+      "conceptType": "G字典",
+      "prompt": "IPv4 A/B/C/D/E 类范围?私有三段?",
+      "understanding_points": [
+        {
+          "key": "A 1-126",
+          "patterns": [
+            "A.*1-126"
+          ]
+        },
+        {
+          "key": "B 128-191",
+          "patterns": [
+            "B.*128-191"
+          ]
+        },
+        {
+          "key": "C 192-223",
+          "patterns": [
+            "C.*192-223"
+          ]
+        },
+        {
+          "key": "D 组播",
+          "patterns": [
+            "D.*224",
+            "组播.*224"
+          ]
+        },
+        {
+          "key": "私有 10/172.16-31/192.168",
+          "patterns": [
+            "10\\.*172\\.16.*192\\.168"
+          ]
+        },
+        {
+          "key": "127 环回",
+          "patterns": [
+            "127.*环回",
+            "loopback"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "172 全私有",
+          "triggers": [
+            "172\\.0\\.0\\.0.*私有"
+          ],
+          "correction": "只 172.16-31"
+        }
+      ],
+      "model_answer": "A 1-126/8 B 128-191/16 C 192-223/24 D 224-239 组播 E 240+。私有 10/8、172.16-31、192.168/16。127 环回;169.254 APIPA。",
+      "mnemonic": "A126 B191 C223 · 私有 10/172.16-31/192.168",
+      "common_mistakes": [
+        "172 全当私有"
+      ]
+    },
+    {
+      "id": "C-SUBNET",
+      "point": "P-NET-SUBNET",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "子网划分三步法?步长/网络/广播/可用主机怎么求?",
+      "understanding_points": [
+        {
+          "key": "步长=256-掩码尾",
+          "patterns": [
+            "步长.*256",
+            "256.*掩码"
+          ]
+        },
+        {
+          "key": "网络是步长倍数",
+          "patterns": [
+            "倍数",
+            "网络.*块.*倍"
+          ]
+        },
+        {
+          "key": "广播=下网-1",
+          "patterns": [
+            "广播.*下.*-.*1",
+            "下.*步长.*-1"
+          ]
+        },
+        {
+          "key": "主机=2^n-2",
+          "patterns": [
+            "2\\^?n.*-.*2",
+            "主机.*-.*2"
+          ]
+        },
+        {
+          "key": "VLSM 从大到小",
+          "patterns": [
+            "从大到小"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "忘 -2",
+          "triggers": [
+            "主机.*=.*2\\^?n$",
+            "2\\^?n.*台主机"
+          ],
+          "correction": "减网络和广播"
+        }
+      ],
+      "visual": "subnet3",
+      "model_answer": "步长=256-掩码最后非 255 字节;网络=步长倍数;广播=下一网络起点-1;主机=2^n-2。VLSM 从大到小连续分。",
+      "mnemonic": "步长 256 减 · 广播 下 -1 · 主机 2^n 减 2",
+      "common_mistakes": [
+        "忘 -2"
+      ]
+    },
+    {
+      "id": "C-TCP-HANDSHAKE",
+      "point": "P-NET-TCP",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "TCP 三次握手流程?为什么不能两次?",
+      "understanding_points": [
+        {
+          "key": "SYN→SYN+ACK→ACK",
+          "patterns": [
+            "SYN.*SYN.*ACK",
+            "第一.*SYN"
+          ]
+        },
+        {
+          "key": "同步 ISN",
+          "patterns": [
+            "ISN",
+            "初始序列号"
+          ]
+        },
+        {
+          "key": "两次问题 历史 SYN",
+          "patterns": [
+            "历史.*SYN",
+            "延迟.*SYN",
+            "陈旧.*连接"
+          ]
+        },
+        {
+          "key": "SYN Flood 半开",
+          "patterns": [
+            "SYN.?Flood.*半开",
+            "SYN.*不.*完成.*第三"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "第二次只 ACK",
+          "triggers": [
+            "第二次.*ACK.*不.*SYN"
+          ],
+          "correction": "SYN=1 ACK=1"
+        }
+      ],
+      "visual": "tcp3w",
+      "model_answer": "1)C→S SYN(seq=x);2)S→C SYN+ACK;3)C→S ACK。三次同步 ISN+防旧 SYN+确认双向。SYN Flood 只第一步。",
+      "mnemonic": "SYN → SYN+ACK → ACK · 第三次防旧连",
+      "common_mistakes": [
+        "说不清为什么不能两次"
+      ]
+    },
+    {
+      "id": "C-BGP",
+      "point": "P-NET-BGP",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "eBGP 和 iBGP 差别?AS_PATH/LOCAL_PREF/MED 作用?",
+      "understanding_points": [
+        {
+          "key": "eBGP 跨 AS",
+          "patterns": [
+            "eBGP.*不同.*AS",
+            "eBGP.*跨.*AS",
+            "iBGP.*同.*AS"
+          ]
+        },
+        {
+          "key": "AS_PATH 防环",
+          "patterns": [
+            "AS.?PATH.*防环"
+          ]
+        },
+        {
+          "key": "LOCAL_PREF 出向",
+          "patterns": [
+            "LOCAL.?PREF.*本AS",
+            "Local_Pref.*出"
+          ]
+        },
+        {
+          "key": "MED 入向",
+          "patterns": [
+            "MED.*入向",
+            "MED.*对端"
+          ]
+        },
+        {
+          "key": "iBGP 全互联或 RR",
+          "patterns": [
+            "全互联",
+            "RR.*反射"
+          ]
+        }
+      ],
+      "model_answer": "eBGP 跨 AS,iBGP 同 AS 需全互联或 RR。AS_PATH 防环短优;LOCAL_PREF 本 AS 大优决定出向;MED 传给对端影响入向。",
+      "mnemonic": "AS_PATH 防环 · LOCAL 选去 · MED 选回",
+      "common_mistakes": [
+        "混 LOCAL/MED"
+      ]
+    },
+    {
+      "id": "C-RAID",
+      "point": "P-MGMT-RAID",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "RAID 0/1/5/6/10 原理、最少盘、利用率、容错?",
+      "understanding_points": [
+        {
+          "key": "RAID0 100%",
+          "patterns": [
+            "RAID.?0.*条带",
+            "RAID.?0.*100"
+          ]
+        },
+        {
+          "key": "RAID1 50%",
+          "patterns": [
+            "RAID.?1.*镜像",
+            "RAID.?1.*50"
+          ]
+        },
+        {
+          "key": "RAID5 3 盘",
+          "patterns": [
+            "RAID.?5.*3",
+            "RAID.?5.*奇偶"
+          ]
+        },
+        {
+          "key": "RAID6 4 盘",
+          "patterns": [
+            "RAID.?6.*4",
+            "RAID.?6.*双"
+          ]
+        },
+        {
+          "key": "RAID10 4 盘",
+          "patterns": [
+            "RAID.?10.*镜",
+            "RAID.?10.*4"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "10=0+1",
+          "triggers": [
+            "RAID.?10.*0\\+1"
+          ],
+          "correction": "10=1+0 先镜后条"
+        }
+      ],
+      "model_answer": "0 条带 100% 无冗余;1 镜 50% 2 盘容 1;5 分布奇偶 3 盘容 1;6 双奇偶 4 盘容 2;10 先镜后条 4 盘 50%。",
+      "mnemonic": "0 快无保护 · 1 镜半容量 · 5 单盘 3 起 · 6 双盘 · 10=1+0",
+      "common_mistakes": [
+        "最少盘数记错"
+      ]
+    },
+    {
+      "id": "C-STORAGE",
+      "point": "P-MGMT-STORAGE",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "DAS/NAS/SAN 三种存储架构的差别?",
+      "understanding_points": [
+        {
+          "key": "DAS 直连",
+          "patterns": [
+            "DAS.*直连",
+            "直连"
+          ]
+        },
+        {
+          "key": "NAS 文件级",
+          "patterns": [
+            "NAS.*文件",
+            "NFS",
+            "SMB"
+          ]
+        },
+        {
+          "key": "SAN 块级",
+          "patterns": [
+            "SAN.*块",
+            "FC",
+            "iSCSI"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "NAS 适合核心",
+          "triggers": [
+            "NAS.*核心.*数据"
+          ],
+          "correction": "核心用 SAN"
+        }
+      ],
+      "model_answer": "DAS 直连一台;NAS 文件级 NFS/SMB 走 IP;SAN 块级 FC 或 iSCSI 高性低延。",
+      "mnemonic": "DAS 直连 · NAS 文件 · SAN 块",
+      "common_mistakes": [
+        "NAS 当核心"
+      ]
+    },
+    {
+      "id": "C-SNMP",
+      "point": "P-MGMT-SNMP",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "SNMP 版本演进和 FCAPS 模型?",
+      "understanding_points": [
+        {
+          "key": "v1 明文",
+          "patterns": [
+            "v1.*community"
+          ]
+        },
+        {
+          "key": "v3 USM",
+          "patterns": [
+            "v3.*USM",
+            "v3.*认证"
+          ]
+        },
+        {
+          "key": "UDP 161 162",
+          "patterns": [
+            "UDP.*161",
+            "161.*162"
+          ]
+        },
+        {
+          "key": "FCAPS",
+          "patterns": [
+            "FCAPS"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "SNMP 用 TCP",
+          "triggers": [
+            "TCP.*161"
+          ],
+          "correction": "用 UDP"
+        }
+      ],
+      "model_answer": "v1 明文 community;v2c 加 GetBulk;v3 引 USM 认证+加密。UDP 161 轮询,162 Trap。FCAPS=故障/配置/计费/性能/安全。",
+      "mnemonic": "v3 加安全 · FCAPS=故配费能安",
+      "common_mistakes": [
+        "端口记错"
+      ]
+    },
+    {
+      "id": "C-CRYPTO",
+      "point": "P-SEC-CRYPTO",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "对称加密和非对称加密的差别?",
+      "understanding_points": [
+        {
+          "key": "对称同钥快",
+          "patterns": [
+            "对称.*同.*钥",
+            "对称.*快"
+          ]
+        },
+        {
+          "key": "非对称公私钥",
+          "patterns": [
+            "非对称.*公私",
+            "公钥.*私钥"
+          ]
+        },
+        {
+          "key": "AES/DES",
+          "patterns": [
+            "AES",
+            "DES"
+          ]
+        },
+        {
+          "key": "RSA/ECC",
+          "patterns": [
+            "RSA",
+            "ECC",
+            "DSA"
+          ]
+        },
+        {
+          "key": "数字签名私钥签",
+          "patterns": [
+            "私钥.*签.*公钥.*验",
+            "签名.*私钥"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "公钥签名",
+          "triggers": [
+            "公钥.*签名"
+          ],
+          "correction": "签名用私钥,验签用公钥"
+        }
+      ],
+      "model_answer": "对称:同钥快(AES/DES/3DES/SM4);非对称:公私钥慢(RSA/ECC/DSA/SM2)。签名=私钥签公钥验。HTTPS=非对称协商+对称传输。",
+      "mnemonic": "对称快加密数据 · 非对称慢做签名换密钥",
+      "common_mistakes": [
+        "签名当公钥加密"
+      ]
+    },
+    {
+      "id": "C-PKI",
+      "point": "P-SEC-PKI",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "PKI 体系组成?数字证书包含什么?",
+      "understanding_points": [
+        {
+          "key": "CA 签发",
+          "patterns": [
+            "CA.*签发",
+            "证书颁发"
+          ]
+        },
+        {
+          "key": "CRL/OCSP",
+          "patterns": [
+            "CRL",
+            "OCSP",
+            "吊销"
+          ]
+        },
+        {
+          "key": "X.509",
+          "patterns": [
+            "X\\.?509"
+          ]
+        },
+        {
+          "key": "不含私钥",
+          "patterns": [
+            "不含.*私钥",
+            "无私钥"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "证书含私钥",
+          "triggers": [
+            "证书.*含.*私钥"
+          ],
+          "correction": "证书只含公钥"
+        }
+      ],
+      "model_answer": "PKI 由 CA/RA/CRL-OCSP/证书库组成。X.509 证书含版本、序列号、签名算法、颁发者、有效期、主体、主体公钥、扩展、CA 数字签名。不含私钥。",
+      "mnemonic": "证书 = 公钥 + 身份 + CA 签名",
+      "common_mistakes": [
+        "以为含私钥"
+      ]
+    },
+    {
+      "id": "C-OSI",
+      "point": "P-ARCH-OSI",
+      "frequency": "高频",
+      "conceptType": "G字典",
+      "prompt": "OSI 七层每层功能、PDU、代表协议?",
+      "understanding_points": [
+        {
+          "key": "七层顺序",
+          "patterns": [
+            "物数网传会表应",
+            "7.*层.*顺序"
+          ]
+        },
+        {
+          "key": "应用层 HTTP",
+          "patterns": [
+            "应用层.*HTTP",
+            "DNS.*应用"
+          ]
+        },
+        {
+          "key": "传输层段 TCP",
+          "patterns": [
+            "传输层.*段",
+            "Segment",
+            "TCP.*传输"
+          ]
+        },
+        {
+          "key": "网络层包 IP",
+          "patterns": [
+            "网络层.*包",
+            "Packet",
+            "IP.*网络"
+          ]
+        },
+        {
+          "key": "数据链路帧",
+          "patterns": [
+            "数据链路.*帧",
+            "Frame",
+            "VLAN.*链路"
+          ]
+        },
+        {
+          "key": "物理比特",
+          "patterns": [
+            "物理.*比特",
+            "Bit"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "ARP 属链路层",
+          "triggers": [
+            "ARP.*链路层"
+          ],
+          "correction": "ARP 归网络层(3)"
+        }
+      ],
+      "model_answer": "7 应用 HTTP/DNS;6 表示;5 会话;4 传输 TCP Segment;3 网络 IP/ICMP/ARP Packet;2 数据链路 以太网/VLAN Frame;1 物理 Bit。",
+      "mnemonic": "物数网传会表应 · 比特帧包段",
+      "common_mistakes": [
+        "ARP 层归属"
+      ]
+    },
+    {
+      "id": "C-IPSEC",
+      "point": "P-SEC-IPSEC",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "IPSec 的 AH/ESP、传输/隧道模式差异?",
+      "understanding_points": [
+        {
+          "key": "网络层",
+          "patterns": [
+            "网络层",
+            "IP.*层"
+          ]
+        },
+        {
+          "key": "AH 认证",
+          "patterns": [
+            "AH.*认证",
+            "AH.*51"
+          ]
+        },
+        {
+          "key": "ESP 加密",
+          "patterns": [
+            "ESP.*加密",
+            "ESP.*50"
+          ]
+        },
+        {
+          "key": "传输保原头",
+          "patterns": [
+            "传输.*原.*IP"
+          ]
+        },
+        {
+          "key": "隧道加新头",
+          "patterns": [
+            "隧道.*新",
+            "Tunnel.*新.*IP"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "IPSec 应用层",
+          "triggers": [
+            "IPSec.*应用层",
+            "IPSec.*7层"
+          ],
+          "correction": "IPSec 在网络层"
+        }
+      ],
+      "model_answer": "IPSec 网络层。AH(51) 认证;ESP(50) 加密。传输保原 IP 头;隧道包新 IP 头。",
+      "mnemonic": "传隧道:传输保原头,隧道包新头",
+      "common_mistakes": [
+        "AH/ESP 混"
+      ]
+    },
+    {
+      "id": "C-OSPF-TIMER",
+      "point": "P-NET-OSPF",
+      "frequency": "高频",
+      "conceptType": "G字典",
+      "prompt": "OSPF Hello/Dead 默认多少?为什么 4 倍?",
+      "understanding_points": [
+        {
+          "key": "10/40",
+          "patterns": [
+            "10.*40",
+            "10s.*40s"
+          ]
+        },
+        {
+          "key": "4 倍容忍",
+          "patterns": [
+            "4.*倍",
+            "丢.*3.*Hello",
+            "容忍"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "5 倍",
+          "triggers": [
+            "Dead.*5.*倍"
+          ],
+          "correction": "4 倍"
+        }
+      ],
+      "model_answer": "默认 Hello 10s Dead 40s。4 倍=容忍连续丢 3 个。两端必须一致。",
+      "mnemonic": "死是活的 4 倍:10s/40s",
+      "common_mistakes": [
+        "记错倍数"
+      ]
+    },
+    {
+      "id": "C-VLAN-ID",
+      "point": "P-LAN-VLAN",
+      "frequency": "高频",
+      "conceptType": "G字典",
+      "prompt": "802.1Q VLAN ID 位宽、可用范围、默认 VLAN?",
+      "understanding_points": [
+        {
+          "key": "12 位",
+          "patterns": [
+            "12.*位",
+            "0-4095"
+          ]
+        },
+        {
+          "key": "可用 1-4094",
+          "patterns": [
+            "1-4094"
+          ]
+        },
+        {
+          "key": "4 字节",
+          "patterns": [
+            "4.*字节",
+            "TPID",
+            "TCI"
+          ]
+        },
+        {
+          "key": "默认 VLAN 1",
+          "patterns": [
+            "VLAN.*1",
+            "默认.*1"
+          ]
+        }
+      ],
+      "model_answer": "802.1Q TPID 2B+TCI 2B=4B 插源 MAC 后 EtherType 前。VID 12bit 0-4095,可用 1-4094。默认 PVID=VLAN 1。",
+      "mnemonic": "VLAN ID 1-4094 · 标签 4B · 默认 1",
+      "common_mistakes": [
+        "0 当可用"
+      ]
+    },
+    {
+      "id": "C-MPLS",
+      "point": "P-NET-MPLS",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "MPLS 工作原理?LSP 是什么?FEC?",
+      "understanding_points": [
+        {
+          "key": "入压中查弹出",
+          "patterns": [
+            "压标签.*弹标签",
+            "入边.*压",
+            "LER.*压"
+          ]
+        },
+        {
+          "key": "32bit 标签",
+          "patterns": [
+            "32.*标签",
+            "标签.*32"
+          ]
+        },
+        {
+          "key": "不解析 IP",
+          "patterns": [
+            "不解析.*IP",
+            "LFU"
+          ]
+        },
+        {
+          "key": "FEC",
+          "patterns": [
+            "FEC",
+            "转发等价类"
+          ]
+        },
+        {
+          "key": "LDP/RSVP-TE",
+          "patterns": [
+            "LDP",
+            "RSVP-?TE"
+          ]
+        },
+        {
+          "key": "LSP",
+          "patterns": [
+            "LSP",
+            "标签.*路径"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "MPLS=VPN",
+          "triggers": [
+            "MPLS.*=.*VPN"
+          ],
+          "correction": "MPLS 是转发,VPN 是承载业务"
+        }
+      ],
+      "model_answer": "入边 LER 按 FEC 压标签,中间 LSR 按 LFU 交换不查 IP,出边弹标签。32bit 标签。分发 LDP/RSVP-TE/BGP-LU。LSP=标签通路。",
+      "mnemonic": "压标签→查标签→弹标签",
+      "common_mistakes": [
+        "当 VPN",
+        "忘 32bit"
+      ]
+    },
+    {
+      "id": "C-ATTACK",
+      "point": "P-SEC-ATTACK",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "DDoS/SQLi/XSS/CSRF/ARP 欺骗/钓鱼 原理和防护?",
+      "understanding_points": [
+        {
+          "key": "DDoS 耗资源",
+          "patterns": [
+            "DDoS.*带宽",
+            "DDoS.*资源",
+            "SYN.*Flood",
+            "清洗"
+          ]
+        },
+        {
+          "key": "SQLi 拼串",
+          "patterns": [
+            "SQL.*注入",
+            "拼.*SQL",
+            "参数化"
+          ]
+        },
+        {
+          "key": "XSS 塞脚本",
+          "patterns": [
+            "XSS.*脚本",
+            "跨站脚本"
+          ]
+        },
+        {
+          "key": "CSRF Token",
+          "patterns": [
+            "CSRF.*Token",
+            "跨站请求伪造"
+          ]
+        },
+        {
+          "key": "ARP 欺骗污缓存",
+          "patterns": [
+            "ARP.*欺骗",
+            "ARP.*伪造",
+            "缓存"
+          ]
+        },
+        {
+          "key": "钓鱼 SPF/DKIM",
+          "patterns": [
+            "钓鱼",
+            "SPF",
+            "DKIM",
+            "DMARC"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "XSS=CSRF",
+          "triggers": [
+            "XSS.*=.*CSRF"
+          ],
+          "correction": "XSS 塞脚本盗 cookie,CSRF 借已认证伪造请求"
+        }
+      ],
+      "model_answer": "DDoS 耗带宽/资源→清洗+CDN;SQLi 拼串→参数化+WAF;XSS 塞 JS→输入过滤输出编码;CSRF 借登录→Token+SameSite;ARP 欺骗污缓存→DAI+IPSG;钓鱼骗点击→SPF/DKIM/DMARC+意识培训。",
+      "mnemonic": "SQL 拼串 XSS 塞脚本 CSRF 借登录 DDoS 耗资源 ARP 污缓存 钓鱼骗点击",
+      "common_mistakes": [
+        "混 XSS/CSRF"
+      ]
+    },
+    {
+      "id": "C-TCP-CC",
+      "point": "P-NET-TCP",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "TCP 慢启动/拥塞避免/快重传/快恢复分别在什么阶段触发？cwnd 怎么变？",
+      "understanding_points": [
+        {
+          "key": "慢启动指数",
+          "desc": "cwnd 从 1 MSS 起，每 RTT 翻倍",
+          "patterns": [
+            "慢启动",
+            "指数",
+            "翻倍"
+          ]
+        },
+        {
+          "key": "阈值切换",
+          "desc": "达 ssthresh 转拥塞避免",
+          "patterns": [
+            "ssthresh",
+            "阈值"
+          ]
+        },
+        {
+          "key": "拥塞避免线性",
+          "desc": "cwnd 每 RTT +1 MSS 线性增",
+          "patterns": [
+            "线性",
+            "+1",
+            "拥塞避免"
+          ]
+        },
+        {
+          "key": "快重传 3 次 dup ACK",
+          "desc": "收到 3 个重复 ACK 立即重传丢的段",
+          "patterns": [
+            "3.*ACK",
+            "重复 ACK",
+            "dup"
+          ]
+        },
+        {
+          "key": "快恢复",
+          "desc": "ssthresh=cwnd/2，cwnd=ssthresh+3 继续线性",
+          "patterns": [
+            "快恢复",
+            "cwnd/2",
+            "ssthresh.*2"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "慢启动是\"慢慢发所以慢\"",
+          "triggers": [
+            "慢启动.*慢",
+            "慢速启动"
+          ],
+          "correction": "慢启动=指数增长，起步小但增长快"
+        }
+      ],
+      "model_answer": "慢启动:cwnd 从 1 起每 RTT 翻倍到 ssthresh；拥塞避免:每 RTT +1 MSS 线性；3 dup ACK 触发快重传+快恢复(ssthresh=cwnd/2,cwnd=ssthresh+3)；超时 RTO 触发 cwnd=1 重新慢启动。",
+      "mnemonic": "慢启动指数→阈值后线性→3 dup 快重传→快恢复",
+      "common_mistakes": [
+        "慢启动理解成慢速发",
+        "忘 3 dup ACK 触发快重传"
+      ]
+    },
+    {
+      "id": "C-UDP-QUIC",
+      "point": "P-NET-UDP",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "UDP 相比 TCP 适合什么场景？QUIC 为什么在 UDP 上重做可靠传输？",
+      "understanding_points": [
+        {
+          "key": "UDP 无连接快",
+          "desc": "建连零开销",
+          "patterns": [
+            "无连接",
+            "开销小",
+            "实时"
+          ]
+        },
+        {
+          "key": "不保证顺序/可靠",
+          "desc": "无重传无排序",
+          "patterns": [
+            "不.*保证",
+            "尽力",
+            "丢包"
+          ]
+        },
+        {
+          "key": "典型场景",
+          "desc": "DNS/DHCP/VoIP/直播/游戏",
+          "patterns": [
+            "DNS",
+            "语音",
+            "直播",
+            "游戏",
+            "组播"
+          ]
+        },
+        {
+          "key": "QUIC 用 UDP 因传输层内核难改",
+          "desc": "内核 TCP 栈更新慢，用户在 UDP 上实现",
+          "patterns": [
+            "内核",
+            "用户态",
+            "更新慢"
+          ]
+        },
+        {
+          "key": "QUIC 0-RTT+多路复用无队头阻塞",
+          "desc": "TLS1.3 集成+stream 独立",
+          "patterns": [
+            "0-RTT",
+            "多路",
+            "队头"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "UDP 就是不可靠不能用于文件传输",
+          "triggers": [
+            "UDP.*不能.*文件",
+            "UDP.*只能实时"
+          ],
+          "correction": "TFTP/QUIC 都在 UDP 上做可靠层"
+        }
+      ],
+      "model_answer": "UDP 无连接+首部 8B+开销小=适合实时/广播/查询类。QUIC 选 UDP 因内核 TCP 栈改动慢，用户态实现拥塞控制/多路复用/0-RTT/无队头阻塞。",
+      "mnemonic": "UDP 快但不可靠 · QUIC 在 UDP 上做可靠+0-RTT+多路复用",
+      "common_mistakes": [
+        "把 UDP 与不可靠等同（TFTP 也可靠）",
+        "忘 QUIC 是 HTTP/3 底层"
+      ]
+    },
+    {
+      "id": "C-ARP-FREE",
+      "point": "P-NET-ARP",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "ARP 工作流程？免费 ARP 用途？怎么防 ARP 欺骗？",
+      "understanding_points": [
+        {
+          "key": "广播请求",
+          "desc": "ARP Req 广播查询目标 IP 的 MAC",
+          "patterns": [
+            "广播.*Req",
+            "广播.*请求"
+          ]
+        },
+        {
+          "key": "单播应答",
+          "desc": "ARP Reply 单播回源",
+          "patterns": [
+            "单播.*Reply",
+            "单播.*应答"
+          ]
+        },
+        {
+          "key": "缓存老化",
+          "desc": "绑定表定期老化 20 min",
+          "patterns": [
+            "老化",
+            "缓存",
+            "TTL"
+          ]
+        },
+        {
+          "key": "免费 ARP 用途",
+          "desc": "发给自己通告/冲突检测",
+          "patterns": [
+            "免费.*ARP",
+            "Gratuitous",
+            "通告",
+            "冲突检测"
+          ]
+        },
+        {
+          "key": "DAI+IPSG 防欺骗",
+          "desc": "借 DHCP Snooping 绑定表验 ARP",
+          "patterns": [
+            "DAI",
+            "IPSG",
+            "Snooping.*绑定"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "ARP 请求单播",
+          "triggers": [
+            "ARP.*Req.*单播"
+          ],
+          "correction": "ARP Req 广播，Reply 单播"
+        }
+      ],
+      "model_answer": "ARP：本机广播\"谁有 IP X.X.X.X\"→持有者单播回 MAC→缓存 20 分钟。免费 ARP 源目 IP 都填自己用于冲突检测/HA 通告。防欺骗：DAI+IPSG+ARP 绑定+端口安全。",
+      "mnemonic": "广播问 · 单播答 · 缓存 20 min · 免费 ARP 通告+检测冲突 · DAI+IPSG 防欺骗",
+      "common_mistakes": [
+        "把 ARP 归到链路层（标准归网络层）",
+        "混淆免费 ARP 与请求"
+      ]
+    },
+    {
+      "id": "C-ICMP-TOOLS",
+      "point": "P-NET-ICMP",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "Ping 和 Traceroute/Tracert 分别用哪种 ICMP 报文？工作原理？",
+      "understanding_points": [
+        {
+          "key": "Ping Type 8/0",
+          "desc": "Echo Req(8) → Echo Reply(0)",
+          "patterns": [
+            "Type.*8",
+            "Echo.*Req",
+            "Echo.*Reply"
+          ]
+        },
+        {
+          "key": "Traceroute 递增 TTL",
+          "desc": "TTL=1 起触发 Type 11 时限超时",
+          "patterns": [
+            "TTL.*递增",
+            "Type.*11",
+            "Time.*Exceeded"
+          ]
+        },
+        {
+          "key": "UDP/ICMP 载荷",
+          "desc": "Linux 用 UDP 33434+，Windows tracert 用 ICMP Echo",
+          "patterns": [
+            "UDP.*33434",
+            "ICMP.*Echo",
+            "载荷"
+          ]
+        },
+        {
+          "key": "达目标返 Type 3/4",
+          "desc": "目标端口不可达触发停止",
+          "patterns": [
+            "Type.*3",
+            "端口不可达",
+            "Code.*3"
+          ]
+        },
+        {
+          "key": "* 星号含义",
+          "desc": "该跳丢/不回 TTL 超时，非全断",
+          "patterns": [
+            "星号",
+            "丢包",
+            "不回"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "Traceroute 用 TCP SYN",
+          "triggers": [
+            "Traceroute.*TCP.*SYN"
+          ],
+          "correction": "默认 UDP 或 ICMP；TCP traceroute 是 -T 选项"
+        }
+      ],
+      "model_answer": "Ping:ICMP Type 8 请求→Type 0 应答，测 RTT+可达。Traceroute(W)/Tracert(L):递增 TTL 探测，中间路由 TTL 归零返 Type 11 Time Exceeded；到目的返 Type 3 Code 3 Port Unreachable。* 表示该跳未响应，非全断。",
+      "mnemonic": "Ping=8/0 · Tracert=TTL 递增拿 11 · 到目标返 3/4 停",
+      "common_mistakes": [
+        "把 Type 3 与 Type 11 混",
+        "忘 Linux 用 UDP"
+      ]
+    },
+    {
+      "id": "C-IPv6-MIG",
+      "point": "P-NET-IPV6",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "IPv6 过渡技术双栈/6to4/Teredo/NAT64 分别在什么场景用？",
+      "understanding_points": [
+        {
+          "key": "双栈",
+          "desc": "v4+v6 并行，逐步替换",
+          "patterns": [
+            "双栈",
+            "dual.?stack",
+            "并行"
+          ]
+        },
+        {
+          "key": "隧道 6to4",
+          "desc": "v6 孤岛跨 v4 主干，2002::/16",
+          "patterns": [
+            "6to4",
+            "2002",
+            "隧道",
+            "孤岛"
+          ]
+        },
+        {
+          "key": "Teredo",
+          "desc": "v6 主机穿 NAT 到 v6 公网",
+          "patterns": [
+            "Teredo",
+            "NAT",
+            "穿透"
+          ]
+        },
+        {
+          "key": "NAT64+DNS64",
+          "desc": "v6 单栈访问 v4 资源",
+          "patterns": [
+            "NAT64",
+            "DNS64",
+            "v6.*访.*v4"
+          ]
+        },
+        {
+          "key": "GRE 手工隧道",
+          "desc": "跨 ISP 稳定互联",
+          "patterns": [
+            "GRE",
+            "手工隧道"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "Teredo 让 v6 访问 v4",
+          "triggers": [
+            "Teredo.*v6.*访问.*v4"
+          ],
+          "correction": "Teredo 是 v6 穿 v4 NAT 到 v6 公网；NAT64 是 v6 访 v4"
+        }
+      ],
+      "model_answer": "双栈=同时跑协议栈，最主流；6to4=自动嵌入 IPv4 的 v6 前缀 2002::/16，v6 孤岛跨 v4 云；Teredo=v6 报文封装在 UDP v4 里穿过 NAT；NAT64+DNS64=让纯 v6 客户端访问 v4 服务器（合成 AAAA 记录）。",
+      "mnemonic": "双栈最理想 · 6to4 岛间 · Teredo 穿 NAT · NAT64 v6 访 v4",
+      "common_mistakes": [
+        "混淆 Teredo 和 6to4",
+        "忘 NAT64 需 DNS64 配合"
+      ]
+    },
+    {
+      "id": "C-ICMPV6-NDP",
+      "point": "P-NET-ICMPV6",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "ICMPv6 相比 ICMPv4 多了什么功能？NDP/MLD/SLAAC 分别做什么？",
+      "understanding_points": [
+        {
+          "key": "合并 ARP",
+          "desc": "NS/NA 取代 ARP",
+          "patterns": [
+            "合并.*ARP",
+            "NS",
+            "NA",
+            "替代.*ARP"
+          ]
+        },
+        {
+          "key": "合并 IGMP=MLD",
+          "desc": "组播监听 130/131/132",
+          "patterns": [
+            "MLD",
+            "组播监听"
+          ]
+        },
+        {
+          "key": "NDP 邻居发现",
+          "desc": "类似 ARP+重定向",
+          "patterns": [
+            "NDP",
+            "邻居发现",
+            "NS.*NA"
+          ]
+        },
+        {
+          "key": "SLAAC 无状态配置",
+          "desc": "RS/RA+前缀+EUI-64/随机",
+          "patterns": [
+            "SLAAC",
+            "RS",
+            "RA",
+            "无状态"
+          ]
+        },
+        {
+          "key": "PMTU 路径 MTU",
+          "desc": "Type 2 Too Big",
+          "patterns": [
+            "Too.*Big",
+            "PMTU",
+            "MTU.*发现"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "ICMPv6 有校验和独立字段",
+          "triggers": [
+            "ICMPv6.*校验.*无"
+          ],
+          "correction": "ICMPv6 也有校验和，且强制"
+        }
+      ],
+      "model_answer": "ICMPv6 承担 ARP(ND/NS=135 NA=136)、IGMP(MLD=130/131/132)、Router 发现(RS=133 RA=134)、重定向(137)、PMTU Too Big(2)、Echo(128/129)。SLAAC 用 RA 里的前缀+客户端算接口 ID（EUI-64 或 RFC7217 隐私）。",
+      "mnemonic": "ICMPv6=ARP+IGMP+PMTU+ND 合体的瑞士军刀",
+      "common_mistakes": [
+        "忘 ICMPv6 强制校验",
+        "RS/RA 编号记错"
+      ]
+    },
+    {
+      "id": "C-MPLS-LDP",
+      "point": "P-NET-MPLS",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "MPLS 标签分发协议 LDP 会话建立过程？标签分配方式？",
+      "understanding_points": [
+        {
+          "key": "LDP 基于 TCP 646",
+          "desc": "会话 TCP 建，UDP 发现",
+          "patterns": [
+            "TCP.*646",
+            "LDP",
+            "UDP.*发现"
+          ]
+        },
+        {
+          "key": "会话建立",
+          "desc": "发现→会话→保活→退出",
+          "patterns": [
+            "发现",
+            "会话",
+            "保活"
+          ]
+        },
+        {
+          "key": "下游自主 DU",
+          "desc": "Downstream Unsolicited 主动分发",
+          "patterns": [
+            "DU",
+            "Downstream.*Unsolicited",
+            "主动分发"
+          ]
+        },
+        {
+          "key": "下游按需 DOD",
+          "desc": "Downstream on Demand 请求才发",
+          "patterns": [
+            "DOD",
+            "on.*Demand"
+          ]
+        },
+        {
+          "key": "标签栈 底层 S=1",
+          "desc": "栈结构最底 S 位 1",
+          "patterns": [
+            "S.*1",
+            "栈底",
+            "栈顶"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "LDP=路由协议",
+          "triggers": [
+            "LDP.*路由协议"
+          ],
+          "correction": "LDP 只分发标签，不计算路径"
+        }
+      ],
+      "model_answer": "LDP 用 UDP 947 发现邻居，TCP 646 建会话。标签分发模式：DU=下游主动分发（华为默认），DOD=按需。标签栈 32bit 每项：Label 20+EXP 3(ToS)+S 1(底=1)+TTL 8。LFIB 转发不解析 IP。",
+      "mnemonic": "LDP 靠 IGP 送达 · DU 主动 DOD 按需 · 标签栈 32bit 底 S=1",
+      "common_mistakes": [
+        "LDP 与 BGP 混",
+        "忘 EXP 用于 QoS"
+      ]
+    },
+    {
+      "id": "C-QOS",
+      "point": "P-NET-QOS",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "IntServ vs DiffServ 差别？RSVP/DSCP/流量 policing/shaping 分别做什么？",
+      "understanding_points": [
+        {
+          "key": "IntServ 每流预留",
+          "desc": "RSVP 逐流",
+          "patterns": [
+            "IntServ",
+            "RSVP",
+            "每流"
+          ]
+        },
+        {
+          "key": "DiffServ 按类",
+          "desc": "DSCP 64 类，边缘分类",
+          "patterns": [
+            "DiffServ",
+            "DSCP",
+            "按类",
+            "PHB"
+          ]
+        },
+        {
+          "key": "RSVP 建立 PATH/RESV",
+          "desc": "上下游协商",
+          "patterns": [
+            "PATH",
+            "RESV",
+            "RSVP"
+          ]
+        },
+        {
+          "key": "Policing 直接丢",
+          "desc": "超速丢弃",
+          "patterns": [
+            "policing",
+            "丢弃",
+            "CIR"
+          ]
+        },
+        {
+          "key": "Shaping 缓冲延迟",
+          "desc": "超速排队不发",
+          "patterns": [
+            "shaping",
+            "缓冲",
+            "队列"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "Policing 就是 Shaping",
+          "triggers": [
+            "Policing.*=.*Shaping"
+          ],
+          "correction": "Policing=丢，Shaping=缓"
+        }
+      ],
+      "model_answer": "IntServ 用 RSVP 每流预留，扩展差。DiffServ 用 DSCP 64 值分类，网络按 PHB 转发。Policing 违反契约直接丢包；Shaping 缓存延迟发送保下游不打尖。RED/WRED 随机早丢替代尾丢。",
+      "mnemonic": "IntServ 精但难扩 · DiffServ 粗但通用 · Policing 丢 Shaping 缓",
+      "common_mistakes": [
+        "忘 DSCP 6 位",
+        "Policing 与 Shaping 混"
+      ]
+    },
+    {
+      "id": "C-APP-PORTS",
+      "point": "P-NET-APP",
+      "frequency": "高频",
+      "conceptType": "G字典",
+      "prompt": "HTTP/HTTPS/DNS/DHCP/FTP/SMTP/POP3/IMAP/Telnet/SSH/SNMP 的端口和传输协议？",
+      "understanding_points": [
+        {
+          "key": "HTTP/HTTPS",
+          "desc": "80/443 TCP",
+          "patterns": [
+            "80",
+            "443",
+            "HTTP"
+          ]
+        },
+        {
+          "key": "DNS 双用",
+          "desc": "UDP 53 查询 TCP 53 传送",
+          "patterns": [
+            "DNS",
+            "53"
+          ]
+        },
+        {
+          "key": "DHCP",
+          "desc": "UDP 67 服务端/68 客户端",
+          "patterns": [
+            "DHCP",
+            "67",
+            "68"
+          ]
+        },
+        {
+          "key": "FTP",
+          "desc": "21 控制/20 主动数据",
+          "patterns": [
+            "FTP",
+            "21",
+            "20"
+          ]
+        },
+        {
+          "key": "邮件",
+          "desc": "SMTP 25/587 POP3 110 IMAP 143",
+          "patterns": [
+            "SMTP",
+            "25",
+            "POP3",
+            "110",
+            "IMAP",
+            "143"
+          ]
+        },
+        {
+          "key": "远管",
+          "desc": "Telnet 23 · SSH 22",
+          "patterns": [
+            "22",
+            "23",
+            "SSH",
+            "Telnet"
+          ]
+        },
+        {
+          "key": "SNMP",
+          "desc": "UDP 161 Get / 162 Trap",
+          "patterns": [
+            "SNMP",
+            "161",
+            "162"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "DNS 只用 UDP",
+          "triggers": [
+            "DNS.*只.*UDP"
+          ],
+          "correction": "区域传送用 TCP，查询用 UDP"
+        }
+      ],
+      "model_answer": "HTTP 80 TCP/HTTPS 443/DNS 53 UDP+TCP/DHCP 67-68/FTP 21+20/TFTP 69/SMTP 25 或 587 提交/POP3 110/IMAP 143/Telnet 23/SSH 22/SNMP 161 Get+162 Trap/Netconf 830。",
+      "mnemonic": "80/443/53/67-8/21-20/25-110-143/22-23/161-2",
+      "common_mistakes": [
+        "记反 POP3/IMAP 端口",
+        "忘 DNS 区域传送 TCP"
+      ]
+    },
+    {
+      "id": "C-FTP-MODES",
+      "point": "P-NET-APP",
+      "frequency": "低频",
+      "conceptType": "非G字典",
+      "prompt": "FTP 主动 vs 被动模式差别？防火墙后如何选？",
+      "understanding_points": [
+        {
+          "key": "主动 PORT",
+          "desc": "服务器 20→客户端高端口",
+          "patterns": [
+            "主动",
+            "PORT",
+            "20.*客户"
+          ]
+        },
+        {
+          "key": "被动 PASV",
+          "desc": "客户端→服务器高端口",
+          "patterns": [
+            "被动",
+            "PASV",
+            "服务器.*高"
+          ]
+        },
+        {
+          "key": "防火墙友好",
+          "desc": "PASV 更适合客户端在 NAT 后",
+          "patterns": [
+            "PASV.*友好",
+            "防火墙.*PASV",
+            "NAT.*PASV"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "主动模式更安全",
+          "triggers": [
+            "主动.*安全"
+          ],
+          "correction": "两种都明文口令，安全看 TLS"
+        }
+      ],
+      "model_answer": "主动=客户端开端口告诉服务器\"来连\"，服务器 20 号口回连；被动=客户端 PASV 让服务器告知高端口，客户端发起数据连接。防火墙后客户端选被动（客户端→服务器方向单一），服务器在防火墙选主动。",
+      "mnemonic": "主动 20→客户，被动客户→服务器 PASV",
+      "common_mistakes": [
+        "模式记反",
+        "忘 FTPS/SFTP 才是加密"
+      ]
+    },
+    {
+      "id": "C-SSH-TELNET",
+      "point": "P-NET-APP",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "Telnet 和 SSH 主要差别？SSH 建立过程？",
+      "understanding_points": [
+        {
+          "key": "明文 vs 加密",
+          "desc": "Telnet 明文口令易嗅探",
+          "patterns": [
+            "明文",
+            "嗅探",
+            "Sniffer"
+          ]
+        },
+        {
+          "key": "SSH 密钥协商",
+          "desc": "非对称交换+对称数据",
+          "patterns": [
+            "密钥",
+            "协商",
+            "对称"
+          ]
+        },
+        {
+          "key": "SSH 端口 22",
+          "desc": "TCP 22",
+          "patterns": [
+            "22",
+            "TCP.*22"
+          ]
+        },
+        {
+          "key": "SSH 三种认证",
+          "desc": "口令/公钥/键盘交互",
+          "patterns": [
+            "口令",
+            "公钥",
+            "键盘"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "SSH 只加密数据不验证主机",
+          "triggers": [
+            "SSH.*不验证主机"
+          ],
+          "correction": "SSH 有主机密钥验证防 MITM"
+        }
+      ],
+      "model_answer": "Telnet 全明文，口令/数据都可嗅探；SSH 用主机密钥认证服务器（防 MITM）→非对称协商对称会话密钥→对称加密数据+完整性校验。支持口令/公钥/键盘交互 3 种认证。端口 22。",
+      "mnemonic": "Telnet=明文=淘汰 · SSH=加密+验证主机=22",
+      "common_mistakes": [
+        "记 SSH 只对称",
+        "忘主机密钥"
+      ]
+    }
+  ]
+}

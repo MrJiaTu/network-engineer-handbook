@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "3.0",
+    "version": "3.1",
     "review_rule": "每题必须有 review 字段：approved=已审可直接刷题使用；pending=待审(不在练习/仿真中出现)；rejected=已驳回",
     "sources": [
       "Day21-第1套真题模拟.md",
@@ -2310,246 +2310,342 @@
     {
       "id": "CASE001",
       "subject": 2,
-      "type": "blank",
+      "type": "cli-blank",
       "point": "P-CASE-VLAN",
       "difficulty": 2,
       "conceptType": "非G字典",
-      "stem": "创建VLAN 10并进入VLAN视图（华为）：\n[SW] （1）\n[SW-vlan10] （2）",
-      "answer": [
-        "vlan 10",
-        "description management-vlan"
-      ],
       "analysis": "vlan batch 10 可批量创建；单条 vlan 10 进入VLAN视图。管理VLAN常配 description 或 name。",
       "source": "命令速查卡-套路1",
       "case": "VLAN配置套路",
-      "review": "approved"
+      "review": "approved",
+      "code": "创建VLAN 10并进入VLAN视图（华为）：\n[SW] （1）\n[SW-vlan10] （2）",
+      "blanks": [
+        {
+          "expected": "vlan 10",
+          "aliases": []
+        },
+        {
+          "expected": "description management-vlan",
+          "aliases": []
+        }
+      ],
+      "prompt": "把配置片段填完整"
     },
     {
       "id": "CASE002",
       "subject": 2,
-      "type": "blank",
+      "type": "cli-blank",
       "point": "P-CASE-VLAN",
       "difficulty": 2,
       "conceptType": "非G字典",
-      "stem": "接口G0/0/1划分到VLAN 10（Access）：\n[SW] interface g0/0/1\n[SW-G0/0/1] （1）\n[SW-G0/0/1] （2）",
-      "answer": [
-        "port link-type access",
-        "port default vlan 10"
-      ],
       "analysis": "Access口两步：设类型→划VLAN。口诀：建VLAN→设类型→划进去。",
       "source": "命令速查卡-套路1",
-      "review": "approved"
+      "review": "approved",
+      "code": "接口G0/0/1划分到VLAN 10（Access）：\n[SW] interface g0/0/1\n[SW-G0/0/1] （1）\n[SW-G0/0/1] （2）",
+      "blanks": [
+        {
+          "expected": "port link-type access",
+          "aliases": []
+        },
+        {
+          "expected": "port default vlan 10",
+          "aliases": []
+        }
+      ],
+      "prompt": "把配置片段填完整"
     },
     {
       "id": "CASE003",
       "subject": 2,
-      "type": "blank",
+      "type": "cli-blank",
       "point": "P-CASE-VLAN",
       "difficulty": 2,
       "conceptType": "非G字典",
-      "stem": "接口G0/0/2配置Trunk放行VLAN 10和20：\n[SW] interface g0/0/2\n[SW-G0/0/2] （1）\n[SW-G0/0/2] （2）",
-      "answer": [
-        "port link-type trunk",
-        "port trunk allow-pass vlan 10 20"
-      ],
       "analysis": "Trunk两步：设类型→放行VLAN。默认VLAN 1自动放行。口诀：Trunk认1不认10。",
       "source": "命令速查卡-套路1",
-      "review": "approved"
+      "review": "approved",
+      "code": "接口G0/0/2配置Trunk放行VLAN 10和20：\n[SW] interface g0/0/2\n[SW-G0/0/2] （1）\n[SW-G0/0/2] （2）",
+      "blanks": [
+        {
+          "expected": "port link-type trunk",
+          "aliases": []
+        },
+        {
+          "expected": "port trunk allow-pass vlan 10 20",
+          "aliases": []
+        }
+      ],
+      "prompt": "把配置片段填完整"
     },
     {
       "id": "CASE004",
       "subject": 2,
-      "type": "blank",
+      "type": "cli-blank",
       "point": "P-CASE-VLAN",
       "difficulty": 3,
       "conceptType": "非G字典",
-      "stem": "三层交换机VLAN间路由：\n[SW] vlan batch 10 20\n[SW] interface （1）\n[SW-Vlanif10] ip address 192.168.10.254 24\n[SW] interface （2）\n[SW-Vlanif20] ip address 192.168.20.254 24",
-      "answer": [
-        "vlanif 10",
-        "vlanif 20"
-      ],
       "analysis": "VLANIF接口=三层子接口，作为VLAN网关。口诀：建VLAN→VLANIF当网关→配IP。",
       "source": "命令速查卡-套路2",
-      "review": "approved"
+      "review": "approved",
+      "code": "三层交换机VLAN间路由：\n[SW] vlan batch 10 20\n[SW] interface （1）\n[SW-Vlanif10] ip address 192.168.10.254 24\n[SW] interface （2）\n[SW-Vlanif20] ip address 192.168.20.254 24",
+      "blanks": [
+        {
+          "expected": "vlanif 10",
+          "aliases": []
+        },
+        {
+          "expected": "vlanif 20",
+          "aliases": []
+        }
+      ],
+      "prompt": "把配置片段填完整"
     },
     {
       "id": "CASE005",
       "subject": 2,
-      "type": "blank",
+      "type": "cli-blank",
       "point": "P-CASE-OSPF",
       "difficulty": 3,
       "conceptType": "非G字典",
-      "stem": "OSPF基础配置宣告两个网段到Area 0：\n[R1] （1）\n[R1-ospf-1] area 0\n[R1-ospf-1-area-0.0.0.0] （2）\n[R1-ospf-1-area-0.0.0.0] （3）",
-      "answer": [
-        "ospf 1",
-        "network 192.168.10.0 0.0.0.255",
-        "network 192.168.20.0 0.0.0.255"
-      ],
       "analysis": "进进程→进区域→宣网段；network参数=网络号+反掩码。",
       "source": "命令速查卡-套路3",
-      "review": "approved"
+      "review": "approved",
+      "code": "OSPF基础配置宣告两个网段到Area 0：\n[R1] （1）\n[R1-ospf-1] area 0\n[R1-ospf-1-area-0.0.0.0] （2）\n[R1-ospf-1-area-0.0.0.0] （3）",
+      "blanks": [
+        {
+          "expected": "ospf 1",
+          "aliases": []
+        },
+        {
+          "expected": "network 192.168.10.0 0.0.0.255",
+          "aliases": []
+        },
+        {
+          "expected": "network 192.168.20.0 0.0.0.255",
+          "aliases": []
+        }
+      ],
+      "prompt": "把配置片段填完整"
     },
     {
       "id": "CASE006",
       "subject": 2,
-      "type": "blank",
+      "type": "param-blank",
       "point": "P-CASE-OSPF",
       "difficulty": 2,
       "conceptType": "G字典",
-      "stem": "OSPF的Hello间隔与Dead间隔默认值分别为（1）秒和（2）秒。",
-      "answer": [
-        "10",
-        "40"
-      ],
       "analysis": "死是活的4倍：10/40。",
       "source": "命令速查卡-G字典",
-      "review": "approved"
+      "review": "approved",
+      "template": "OSPF的Hello间隔与Dead间隔默认值分别为（1）秒和（2）秒。",
+      "blanks": [
+        {
+          "expected": "10",
+          "type": "number"
+        },
+        {
+          "expected": "40",
+          "type": "number"
+        }
+      ]
     },
     {
       "id": "CASE007",
       "subject": 2,
-      "type": "blank",
+      "type": "cli-blank",
       "point": "P-CASE-ACL",
       "difficulty": 3,
       "conceptType": "非G字典",
-      "stem": "高级ACL禁止192.168.20.0/24访问192.168.10.0/24：\n[SW] acl 3000\n[SW-acl-3000] （1）\n[SW-acl-3000] （2）\n[SW] interface vlanif 20\n[SW-Vlanif20] （3）",
-      "answer": [
-        "rule deny ip source 192.168.20.0 0.0.0.255 destination 192.168.10.0 0.0.0.255",
-        "rule permit ip",
-        "traffic-filter inbound acl 3000"
-      ],
       "analysis": "建ACL→deny源到目的→permit放行其他→绑到接口；末尾隐含deny any必须显式permit。",
       "source": "命令速查卡-套路4",
-      "review": "approved"
+      "review": "approved",
+      "code": "高级ACL禁止192.168.20.0/24访问192.168.10.0/24：\n[SW] acl 3000\n[SW-acl-3000] （1）\n[SW-acl-3000] （2）\n[SW] interface vlanif 20\n[SW-Vlanif20] （3）",
+      "blanks": [
+        {
+          "expected": "rule deny ip source 192.168.20.0 0.0.0.255 destination 192.168.10.0 0.0.0.255",
+          "aliases": []
+        },
+        {
+          "expected": "rule permit ip",
+          "aliases": []
+        },
+        {
+          "expected": "traffic-filter inbound acl 3000",
+          "aliases": []
+        }
+      ],
+      "prompt": "把配置片段填完整"
     },
     {
       "id": "CASE008",
       "subject": 2,
-      "type": "blank",
+      "type": "param-blank",
       "point": "P-CASE-ACL",
       "difficulty": 2,
       "conceptType": "G字典",
-      "stem": "华为ACL编号：基本ACL范围（1），高级ACL范围（2）。",
-      "answer": [
-        "2000-2999",
-        "3000-3999"
-      ],
       "analysis": "2千基本3千高。基本ACL仅按源IP过滤，高级按协议+源+目的+端口。",
       "source": "命令速查卡-G字典",
-      "review": "approved"
+      "review": "approved",
+      "template": "华为ACL编号：基本ACL范围（1），高级ACL范围（2）。",
+      "blanks": [
+        {
+          "expected": "2000-2999",
+          "type": "string"
+        },
+        {
+          "expected": "3000-3999",
+          "type": "string"
+        }
+      ]
     },
     {
       "id": "CASE009",
       "subject": 2,
-      "type": "blank",
+      "type": "cli-blank",
       "point": "P-CASE-NAT",
       "difficulty": 3,
       "conceptType": "非G字典",
-      "stem": "NAPT内网192.168.1.0/24通过公网地址池202.100.1.2出外网：\n[R1] acl 2000\n[R1-acl-2000] rule permit source 192.168.1.0 0.0.0.255\n[R1-acl-2000] quit\n[R1] （1）\n[R1] interface g0/0/1\n[R1-G0/0/1] （2）",
-      "answer": [
-        "nat address-group 1 202.100.1.2 202.100.1.2",
-        "nat outbound 2000 address-group 1"
-      ],
       "analysis": "ACL抓内网→建地址池→进外网口→nat outbound；NAPT通过端口区分多用户。口诀：NAPT多个口NAT一个头。",
       "source": "命令速查卡-套路5",
-      "review": "approved"
+      "review": "approved",
+      "code": "NAPT内网192.168.1.0/24通过公网地址池202.100.1.2出外网：\n[R1] acl 2000\n[R1-acl-2000] rule permit source 192.168.1.0 0.0.0.255\n[R1-acl-2000] quit\n[R1] （1）\n[R1] interface g0/0/1\n[R1-G0/0/1] （2）",
+      "blanks": [
+        {
+          "expected": "nat address-group 1 202.100.1.2 202.100.1.2",
+          "aliases": []
+        },
+        {
+          "expected": "nat outbound 2000 address-group 1",
+          "aliases": []
+        }
+      ],
+      "prompt": "把配置片段填完整"
     },
     {
       "id": "CASE010",
       "subject": 2,
-      "type": "blank",
+      "type": "cli-blank",
       "point": "P-CASE-FW",
       "difficulty": 2,
       "conceptType": "非G字典",
-      "stem": "防火墙把G1/0/1加入Trust区域：\n[FW] firewall zone trust\n[FW-zone-trust] （1）",
-      "answer": [
-        "add interface g1/0/1"
-      ],
       "analysis": "进区域→加接口；默认Trust 85，DMZ 50，Untrust 5。口诀：信85敌5半信半疑50。",
       "source": "命令速查卡-套路6a",
-      "review": "approved"
+      "review": "approved",
+      "code": "防火墙把G1/0/1加入Trust区域：\n[FW] firewall zone trust\n[FW-zone-trust] （1）",
+      "blanks": [
+        {
+          "expected": "add interface g1/0/1",
+          "aliases": []
+        }
+      ],
+      "prompt": "把配置片段填完整"
     },
     {
       "id": "CASE011",
       "subject": 2,
-      "type": "blank",
+      "type": "cli-blank",
       "point": "P-CASE-FW",
       "difficulty": 3,
       "conceptType": "非G字典",
-      "stem": "配置untrust→dmz允许HTTP：\n[FW] security-policy\n[FW-policy] rule name untrust_to_dmz\n[FW-policy-rule] （1）\n[FW-policy-rule] （2）\n[FW-policy-rule] service http\n[FW-policy-rule] （3）",
-      "answer": [
-        "source-zone untrust",
-        "destination-zone dmz",
-        "action permit"
-      ],
       "analysis": "命名→源区→目的区→动作(+service)。",
       "source": "命令速查卡-套路6b",
-      "review": "approved"
+      "review": "approved",
+      "code": "配置untrust→dmz允许HTTP：\n[FW] security-policy\n[FW-policy] rule name untrust_to_dmz\n[FW-policy-rule] （1）\n[FW-policy-rule] （2）\n[FW-policy-rule] service http\n[FW-policy-rule] （3）",
+      "blanks": [
+        {
+          "expected": "source-zone untrust",
+          "aliases": []
+        },
+        {
+          "expected": "destination-zone dmz",
+          "aliases": []
+        },
+        {
+          "expected": "action permit",
+          "aliases": []
+        }
+      ],
+      "prompt": "把配置片段填完整"
     },
     {
       "id": "CASE012",
       "subject": 2,
-      "type": "blank",
+      "type": "cli-blank",
       "point": "P-CASE-FW",
       "difficulty": 3,
       "conceptType": "非G字典",
-      "stem": "NAT Server外网202.100.1.1:80映射到内网10.1.1.100:80：\n[FW] （1）",
-      "answer": [
-        "nat server protocol tcp global 202.100.1.1 80 inside 10.1.1.100 80"
-      ],
       "analysis": "nat server + 协议 + global公网IP端口 + inside内网IP端口。",
       "source": "命令速查卡-套路6c",
-      "review": "approved"
+      "review": "approved",
+      "code": "NAT Server外网202.100.1.1:80映射到内网10.1.1.100:80：\n[FW] （1）",
+      "blanks": [
+        {
+          "expected": "nat server protocol tcp global 202.100.1.1 80 inside 10.1.1.100 80",
+          "aliases": []
+        }
+      ],
+      "prompt": "把配置片段填完整"
     },
     {
       "id": "CASE013",
       "subject": 2,
-      "type": "blank",
+      "type": "param-blank",
       "point": "P-CASE-STATIC",
       "difficulty": 1,
       "conceptType": "非G字典",
-      "stem": "静态路由默认指向下一跳10.0.0.1目标网段192.168.100.0/24：\n[R] （1）",
-      "answer": [
-        "ip route-static 192.168.100.0 255.255.255.0 10.0.0.1"
-      ],
       "analysis": "ip route-static 目标网段 掩码 下一跳；默认路由用0.0.0.0 0.0.0.0。",
       "source": "30天冲刺-案例套路2",
-      "review": "approved"
+      "review": "approved",
+      "template": "静态路由默认指向下一跳10.0.0.1目标网段192.168.100.0/24：\n[R] （1）",
+      "blanks": [
+        {
+          "expected": "ip route-static 192.168.100.0 255.255.255.0 10.0.0.1",
+          "type": "string"
+        }
+      ]
     },
     {
       "id": "CASE014",
       "subject": 2,
-      "type": "case",
+      "type": "essay",
       "point": "P-CASE-DESIGN",
       "difficulty": 4,
       "conceptType": "非G字典",
-      "stem": "园区网络建设六阶段：需求分析、（1）、（2）、（3）、（4）和监测及性能优化。",
-      "answer": [
-        "逻辑设计",
-        "物理设计",
-        "设计优化",
-        "实施及测试"
-      ],
       "analysis": "网络工程六阶段：需求→逻辑设计→物理设计→优化→实施测试→监测运维。",
       "source": "Day21-试题一",
-      "review": "approved"
+      "review": "approved",
+      "prompt": "园区网络建设六阶段：需求分析、（1）、（2）、（3）、（4）和监测及性能优化。",
+      "keywordGroups": [
+        [
+          "逻辑设计",
+          "物理设计",
+          "设计优化",
+          "实施及测试"
+        ]
+      ],
+      "minGroups": 3,
+      "score": 5
     },
     {
       "id": "CASE015",
       "subject": 2,
-      "type": "case",
+      "type": "essay",
       "point": "P-CASE-DESIGN",
       "difficulty": 3,
       "conceptType": "非G字典",
-      "stem": "水平布线子系统线缆长度不超过（1）米；建筑群子系统应采用（2）传输介质，可采用（3）以太网标准。",
-      "answer": [
-        "90",
-        "光纤",
-        "10GBase-L"
-      ],
       "analysis": "水平子系统≤90m（不含工作区+设备间跳线总≤100m）；建筑群必须光纤；跨建筑长距选10GBase-L单模。",
       "source": "Day21-试题一",
-      "review": "approved"
+      "review": "approved",
+      "prompt": "水平布线子系统线缆长度不超过（1）米；建筑群子系统应采用（2）传输介质，可采用（3）以太网标准。",
+      "keywordGroups": [
+        [
+          "90",
+          "光纤",
+          "10GBase-L"
+        ]
+      ],
+      "minGroups": 2,
+      "score": 5
     },
     {
       "id": "SC001",
@@ -3136,6 +3232,334 @@
       ],
       "analysis": "Day21 试题一原文改造。四小问覆盖：pool-choice · essay ×2 · pool-choice。",
       "source": "Day21-试题一"
+    },
+    {
+      "id": "CASE-D21-2",
+      "review": "approved",
+      "subject": 2,
+      "type": "case-mother",
+      "point": "P-CASE-ATTACK",
+      "score": 20,
+      "background": "某单位企业网部署 WEB 网站+邮件系统+防火墙+WAF+上网行为管理。网工小李在个人电脑装远程控制软件从外部 telnet 登录管理所有设备，Admin123 作各设备口令。\n\n事件一：员工小王收到\"系统升级通知\"邮件要求点击链接改密码，小王输入旧密码后起疑联系小李，得知邮件系统未升级也未发通知。\n\n事件二：多名员工反馈在知名网站登录页输用户名密码后点击登录无反应，更换终端 DNS 后登录正常，直接输入 IP 也能登录。",
+      "subquestions": [
+        {
+          "n": 1,
+          "type": "essay",
+          "score": 5,
+          "prompt": "分析事件一的攻击类型 + 防护措施（≥3 点）",
+          "keywordGroups": [
+            [
+              "钓鱼",
+              "Phishing",
+              "社会工程"
+            ],
+            [
+              "反垃圾邮件",
+              "反钓鱼",
+              "邮件网关"
+            ],
+            [
+              "SPF",
+              "DKIM",
+              "DMARC"
+            ],
+            [
+              "安全意识",
+              "培训"
+            ],
+            [
+              "防火墙",
+              "IPS",
+              "恶意链接"
+            ]
+          ],
+          "minGroups": 3
+        },
+        {
+          "n": 2,
+          "type": "essay",
+          "score": 5,
+          "prompt": "分析事件二的攻击类型 + 防护措施（≥3 点）",
+          "keywordGroups": [
+            [
+              "DNS 劫持",
+              "DNS 欺骗",
+              "DNS 篡改",
+              "DNS 污染"
+            ],
+            [
+              "DNSSEC",
+              "DNS 安全"
+            ],
+            [
+              "可信 DNS",
+              "固定 DNS"
+            ],
+            [
+              "HTTPS",
+              "加密"
+            ],
+            [
+              "防火墙 DNS 过滤",
+              "DNS 过滤"
+            ],
+            [
+              "防病毒",
+              "终端检测"
+            ]
+          ],
+          "minGroups": 3
+        },
+        {
+          "n": 3,
+          "type": "errfix",
+          "score": 4,
+          "prompt": "小李运维中的不规范行为和安全隐患 ≥2 点 + 整改措施",
+          "code": "1. 从个人电脑远程控制软件直连内网设备\n2. telnet 登录管理\n3. Admin123 作为所有设备口令\n4. 未启 HTTPS/密钥",
+          "errors": [
+            {
+              "loc": "telnet",
+              "reason": "telnet 明文传输口令易嗅探",
+              "fix": "改用 SSH"
+            },
+            {
+              "loc": "Admin123 所有设备相同",
+              "reason": "弱口令 + 一把开所有",
+              "fix": "强口令 + 每设备独立 + 定期更换"
+            },
+            {
+              "loc": "个人电脑远程控制软件",
+              "reason": "外网直连内网绕过审计",
+              "fix": "VPN + 堡垒机统一入口"
+            }
+          ],
+          "minFound": 2
+        },
+        {
+          "n": 4,
+          "type": "design",
+          "score": 6,
+          "prompt": "新增文件服务器 + 数据库服务器，各 2 块 480GB 系统盘 + 10 块 2TB 数据盘，规划 RAID 填空",
+          "requirement": "系统盘：高容错单盘故障不影响 → RAID(a), 可用容量(b)。文件服务器数据盘：支持任意双盘故障且容量最大化 → RAID(c), 容量(d)。数据库：写入效率高且安全 → RAID(e), 容量(f)",
+          "fields": [
+            {
+              "label": "(a) 系统盘 RAID 级别",
+              "expected": "1"
+            },
+            {
+              "label": "(b) 系统盘可用容量",
+              "expected": "480GB"
+            },
+            {
+              "label": "(c) 文件 RAID 级别",
+              "expected": "6"
+            },
+            {
+              "label": "(d) 文件可用容量",
+              "expected": "16TB"
+            },
+            {
+              "label": "(e) 数据库 RAID 级别",
+              "expected": "10"
+            },
+            {
+              "label": "(f) 数据库可用容量",
+              "expected": "10TB"
+            }
+          ]
+        }
+      ],
+      "analysis": "Day21 试题二原文改造：钓鱼+DNS 劫持 双简答 · 运维改错 · RAID 规划设计。",
+      "source": "Day21-试题二"
+    },
+    {
+      "id": "CASE-D21-3",
+      "review": "approved",
+      "subject": 2,
+      "type": "case-mother",
+      "point": "P-CASE-OSPF",
+      "score": 20,
+      "background": "公司总部 R2-R3 之间运行 OSPF；总部与分部之间运行 BGP。所有接口 IP 已配。",
+      "subquestions": [
+        {
+          "n": 1,
+          "type": "cli-blank",
+          "score": 4,
+          "prompt": "R2 (Router-ID 2.2.2.2) 配 OSPF，宣告 R2-R3 网段 10.0.12.0/24 到 Area 0",
+          "code": "[R2] ____\n[R2-ospf-1] area 0\n[R2-ospf-1-area-0.0.0.0] ____\n[R2-ospf-1-area-0.0.0.0] quit\n[R2-ospf-1] quit",
+          "blanks": [
+            {
+              "expected": "ospf 1 router-id 2.2.2.2",
+              "aliases": [
+                "ospf 1",
+                "router-id 2.2.2.2"
+              ]
+            },
+            {
+              "expected": "network 10.0.12.0 0.0.0.255",
+              "aliases": [
+                "network 10.0.12.0 0.0.0.255 area 0"
+              ]
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "type": "cli-blank",
+          "score": 10,
+          "prompt": "R1 配 EBGP 邻居 + 宣告分部网段；R2 把 OSPF 引入 BGP",
+          "code": "[R1] bgp 65008\n[R1-bgp] router-id 1.1.1.1\n[R1-bgp] peer ____ as-number ____\n[R1-bgp] ipv4-family unicast\n[R1-bgp-af-ipv4] network ____ 255.255.255.0\n[R1-bgp-af-ipv4] quit\n[R2-bgp] ipv4-family unicast\n[R2-bgp-af-ipv4] ____ ospf 1",
+          "blanks": [
+            {
+              "expected": "10.0.12.2"
+            },
+            {
+              "expected": "65009"
+            },
+            {
+              "expected": "分部网段地址",
+              "aliases": [
+                "10.0.13.0",
+                "10.0.12.0",
+                "分部网段"
+              ]
+            },
+            {
+              "expected": "import-route",
+              "aliases": [
+                "import-route ospf 1"
+              ]
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "type": "compare",
+          "score": 6,
+          "prompt": "填写 OSPF 路由器类型 + LSA 类型对照表",
+          "rows": [
+            "IR",
+            "ABR",
+            "ASBR",
+            "Backbone"
+          ],
+          "cols": [
+            "定义",
+            "典型 LSA"
+          ],
+          "expected": {
+            "IR": [
+              "所有接口在同一区域",
+              "Type 1/2"
+            ],
+            "ABR": [
+              "连接不同区域",
+              "Type 3/4"
+            ],
+            "ASBR": [
+              "引入外部路由",
+              "Type 5"
+            ],
+            "Backbone": [
+              "至少一接口在 Area 0",
+              "Type 1/2/3"
+            ]
+          }
+        }
+      ],
+      "analysis": "Day21 试题三原文：OSPF 基础配置 · BGP 邻居+引入 · 类型对照表。",
+      "source": "Day21-试题三"
+    },
+    {
+      "id": "CASE-D21-4",
+      "review": "approved",
+      "subject": 2,
+      "type": "case-mother",
+      "point": "P-CASE-AUTH",
+      "score": 15,
+      "background": "新购交换机做初始配置：日期时间+Console AAA 认证+VLAN10 管理 VLAN 172.16.100.1（G0/0/24 管理接口）+Telnet 服务 AAA+管理员 adminxyz/xyz@789##",
+      "subquestions": [
+        {
+          "n": 1,
+          "type": "pool-choice",
+          "score": 5,
+          "prompt": "初始连接与视图选择：用 PC 的 (1) 接口连交换机 (2) 口，仿真软件设 (3)、流控、停止位、数据位；(4) 视图下用 (5) 命令配日期",
+          "pool": {
+            "A": "COM/串口",
+            "B": "Console",
+            "C": "波特率",
+            "D": "用户",
+            "E": "clock datetime",
+            "F": "系统",
+            "G": "ip address",
+            "H": "以太网"
+          },
+          "blanks": [
+            {
+              "label": "(1)",
+              "expected": "A"
+            },
+            {
+              "label": "(2)",
+              "expected": "B"
+            },
+            {
+              "label": "(3)",
+              "expected": "C"
+            },
+            {
+              "label": "(4)",
+              "expected": "D"
+            },
+            {
+              "label": "(5)",
+              "expected": "E"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "type": "cli-blank",
+          "score": 10,
+          "prompt": "补齐配置片段",
+          "code": "[Switch] vlan 10\n[Switch-vlan10] ____\n[Switch-vlan10] quit\n[Switch] interface vlanif 10\n[Switch-Vlanif10] ip address ____ 24\n[Switch-Vlanif10] quit\n[Switch] interface GigabitEthernet 0/0/24\n[Switch-Gi0/0/24] port link-type ____\n[Switch-Gi0/0/24] port default ____\n[Switch] telnet server ____\n[Switch] user-interface ____ 0 4\n[Switch-ui-vty0-4] authentication-mode aaa\n[Switch] aaa\n[Switch-aaa] local-user adminxyz password ____ xyz@789##\n[Switch-aaa] local-user adminxyz privilege level ____\n[Switch-aaa] local-user adminxyz service-type ____",
+          "blanks": [
+            {
+              "expected": "description management-vlan",
+              "aliases": [
+                "name management",
+                "description management"
+              ]
+            },
+            {
+              "expected": "172.16.100.1"
+            },
+            {
+              "expected": "access"
+            },
+            {
+              "expected": "vlan 10"
+            },
+            {
+              "expected": "enable"
+            },
+            {
+              "expected": "vty"
+            },
+            {
+              "expected": "cipher"
+            },
+            {
+              "expected": "15"
+            },
+            {
+              "expected": "telnet"
+            }
+          ]
+        }
+      ],
+      "analysis": "Day21 试题四：Console 备选池 + 华为交换机完整初始配置 cli-blank 9 空。",
+      "source": "Day21-试题四"
     }
   ]
 }
