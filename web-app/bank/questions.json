@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "3.2",
+    "version": "4.0",
     "review_rule": "每题必须有 review 字段：approved=已审可直接刷题使用；pending=待审(不在练习/仿真中出现)；rejected=已驳回",
     "sources": [
       "Day21-第1套真题模拟.md",
@@ -6429,6 +6429,5763 @@
       ],
       "answer": "D",
       "analysis": "华为设备生成主机密钥",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-HW-001",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-HW",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "10⁻⁶=0.000001——下列表述正确的是（）。",
+      "options": [
+        "10⁻⁴",
+        "0.0001",
+        "0.00001",
+        "0.000001"
+      ],
+      "answer": "D",
+      "analysis": "10⁻⁶=0.000001",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-HW-002",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-HW",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "8 位补码 11100000 表示 -32——下列表述正确的是（）。",
+      "options": [
+        "-32",
+        "32",
+        "-33",
+        "0"
+      ],
+      "answer": "A",
+      "analysis": "8 位补码 11100000 表示 -32",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-HW-003",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-HW",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "操作数在指令的地址码字段本身=立即寻址——下列表述正确的是（）。",
+      "options": [
+        "立即寻址",
+        "直接寻址",
+        "间接寻址",
+        "基址寻址"
+      ],
+      "answer": "A",
+      "analysis": "操作数在指令的地址码字段本身=立即寻址",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-HW-004",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-HW",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "程序和数据同存同总线和地址=冯氏——下列表述正确的是（）。",
+      "options": [
+        "冯·诺依曼",
+        "哈佛",
+        "图灵",
+        "布尔"
+      ],
+      "answer": "A",
+      "analysis": "程序和数据同存同总线和地址=冯氏",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-HW-005",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-HW",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "CPU 三件套——下列表述正确的是（）。",
+      "options": [
+        "外置寄存器",
+        "只含 ALU",
+        "CPU 内含 ALU+CU+寄存器",
+        "只含 CU"
+      ],
+      "answer": "C",
+      "analysis": "CPU 三件套",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-HW-006",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-HW",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "经典 4 阶段——下列表述正确的是（）。",
+      "options": [
+        "分析→取指→执行",
+        "取指→执行→分析",
+        "执行→取指→分析",
+        "取指→分析→执行→访存"
+      ],
+      "answer": "D",
+      "analysis": "经典 4 阶段",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-HW-007",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-HW",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "主存找不到页才 Page Fault——下列表述正确的是（）。",
+      "options": [
+        "Cache 命中",
+        "中断",
+        "TLB 命中",
+        "Page Fault"
+      ],
+      "answer": "A",
+      "analysis": "主存找不到页才 Page Fault",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-PIPE-008",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-PIPE",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "瓶颈段决定节拍——下列表述正确的是（）。",
+      "options": [
+        "流水线周期=max 段延迟",
+        "sum",
+        "min",
+        "avg"
+      ],
+      "answer": "A",
+      "analysis": "瓶颈段决定节拍",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-PIPE-009",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-PIPE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "经典流水公式——下列表述正确的是（）。",
+      "options": [
+        "(k+n-1)×Δt",
+        "k×n×Δt",
+        "(k+n)×Δt",
+        "n×Δt"
+      ],
+      "answer": "A",
+      "analysis": "经典流水公式",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-PIPE-010",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-PIPE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "资源冲突=结构冒险——下列表述正确的是（）。",
+      "options": [
+        "控制冒险",
+        "结构冒险",
+        "数据冒险",
+        "存储冒险"
+      ],
+      "answer": "B",
+      "analysis": "资源冲突=结构冒险",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-PIPE-011",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-PIPE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "数据冒险最常见解——下列表述正确的是（）。",
+      "options": [
+        "减小周期",
+        "增加段数",
+        "加速取指",
+        "转发(bypassing)"
+      ],
+      "answer": "D",
+      "analysis": "数据冒险最常见解",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-PIPE-012",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-PIPE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "控制冒险源于分支——下列表述正确的是（）。",
+      "options": [
+        "内存不足",
+        "资源冲突",
+        "数据依赖",
+        "分支预测失败"
+      ],
+      "answer": "D",
+      "analysis": "控制冒险源于分支",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-PIPE-013",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-PIPE",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "多发射=超标量——下列表述正确的是（）。",
+      "options": [
+        "超标量",
+        "VLIW",
+        "超流水",
+        "SIMD"
+      ],
+      "answer": "A",
+      "analysis": "多发射=超标量",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-RAS-014",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-RAS",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "串联乘法——下列表述正确的是（）。",
+      "options": [
+        "0.9",
+        "0.9+0.9",
+        "0.99",
+        "0.9×0.9=0.81"
+      ],
+      "answer": "D",
+      "analysis": "串联乘法",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-RAS-015",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-RAS",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "并联公式——下列表述正确的是（）。",
+      "options": [
+        "1-(1-0.9)(1-0.9)=0.99",
+        "0.9+0.9",
+        "0.9",
+        "0.81"
+      ],
+      "answer": "A",
+      "analysis": "并联公式",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-RAS-016",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-RAS",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "失效率与 MTBF 倒数——下列表述正确的是（）。",
+      "options": [
+        "MTBF=1/λ",
+        "MTBF=λ",
+        "MTBF=1+λ",
+        "MTBF=λ²"
+      ],
+      "answer": "A",
+      "analysis": "失效率与 MTBF 倒数",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-RAS-017",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-RAS",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "3 个 0.99 并联=1-(0.01)³≈1，实际选 0.999——下列表述正确的是（）。",
+      "options": [
+        "0.9",
+        "0.9999",
+        "0.99",
+        "0.999"
+      ],
+      "answer": "D",
+      "analysis": "3 个 0.99 并联=1-(0.01)³≈1，实际选 0.999",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-RAS-018",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-RAS",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "允许 1 台故障需 N+1——下列表述正确的是（）。",
+      "options": [
+        "N+N",
+        "N+1 冗余",
+        "1+1",
+        "无冗余"
+      ],
+      "answer": "B",
+      "analysis": "允许 1 台故障需 N+1",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-RAS-019",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-RAS",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "可用度=MTBF/(MTBF+MTTR)——下列表述正确的是（）。",
+      "options": [
+        "平均修复时间 MTTR 越短可用性越高",
+        "越长",
+        "无关",
+        "只影响性能"
+      ],
+      "answer": "A",
+      "analysis": "可用度=MTBF/(MTBF+MTTR)",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-OS-MEM-020",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-OS-MEM",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "离散分配消除外部碎片——下列表述正确的是（）。",
+      "options": [
+        "分页解决外部碎片",
+        "内部碎片",
+        "都没",
+        "段页都没"
+      ],
+      "answer": "A",
+      "analysis": "离散分配消除外部碎片",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-OS-MEM-021",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-OS-MEM",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "映射方向——下列表述正确的是（）。",
+      "options": [
+        "块→页",
+        "页表存页号→块号",
+        "文件→块",
+        "段→页"
+      ],
+      "answer": "B",
+      "analysis": "映射方向",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-OS-MEM-022",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-OS-MEM",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "TLB=页表 cache——下列表述正确的是（）。",
+      "options": [
+        "快表 TLB 加速地址转换",
+        "替代主存",
+        "压缩",
+        "加密"
+      ],
+      "answer": "A",
+      "analysis": "TLB=页表 cache",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-OS-FILE-023",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-OS-FILE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "文件名在目录项——下列表述正确的是（）。",
+      "options": [
+        "块指针",
+        "时间戳",
+        "权限",
+        "inode 不含文件名"
+      ],
+      "answer": "D",
+      "analysis": "文件名在目录项",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-OS-FILE-024",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-OS-FILE",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "FAT 文件分配表——下列表述正确的是（）。",
+      "options": [
+        "XFS",
+        "NTFS",
+        "Linux ext4",
+        "FAT 表用于 DOS/Windows"
+      ],
+      "answer": "D",
+      "analysis": "FAT 文件分配表",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SE-ARCH-025",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SE-ARCH",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "软工黄金原则——下列表述正确的是（）。",
+      "options": [
+        "等价",
+        "无所谓",
+        "高耦合低内聚",
+        "高内聚低耦合"
+      ],
+      "answer": "D",
+      "analysis": "软工黄金原则",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SE-ARCH-026",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SE-ARCH",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "模块共享内部数据——下列表述正确的是（）。",
+      "options": [
+        "内容耦合最差",
+        "数据耦合",
+        "非直接",
+        "印记"
+      ],
+      "answer": "A",
+      "analysis": "模块共享内部数据",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SE-ARCH-027",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SE-ARCH",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "OOP 三特征——下列表述正确的是（）。",
+      "options": [
+        "抽象",
+        "模块化",
+        "面向对象三大：封装+继承+多态",
+        "重用"
+      ],
+      "answer": "C",
+      "analysis": "OOP 三特征",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SE-ARCH-028",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SE-ARCH",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "OCP——下列表述正确的是（）。",
+      "options": [
+        "只闭",
+        "等价",
+        "开闭原则：扩展开放修改关闭",
+        "只开"
+      ],
+      "answer": "C",
+      "analysis": "OCP",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SE-PM-029",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SE-PM",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "Triple Constraint——下列表述正确的是（）。",
+      "options": [
+        "铁三角：范围/时间/成本",
+        "质量/风险",
+        "沟通",
+        "干系人"
+      ],
+      "answer": "A",
+      "analysis": "Triple Constraint",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-OSI-030",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-OSI",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "自下向上 7 层——下列表述正确的是（）。",
+      "options": [
+        "物数网传会表应",
+        "物链网传会表应",
+        "顺序无关",
+        "数物网传会表应"
+      ],
+      "answer": "A",
+      "analysis": "自下向上 7 层",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-OSI-031",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-OSI",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "二层——下列表述正确的是（）。",
+      "options": [
+        "段",
+        "包",
+        "比特",
+        "数据链路层 PDU=帧"
+      ],
+      "answer": "D",
+      "analysis": "二层",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-OSI-032",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-OSI",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "TCP 层——下列表述正确的是（）。",
+      "options": [
+        "传输层负责端到端可靠",
+        "寻址",
+        "点到点",
+        "路由"
+      ],
+      "answer": "A",
+      "analysis": "TCP 层",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-OSI-033",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-OSI",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "第 6 层——下列表述正确的是（）。",
+      "options": [
+        "会话控制",
+        "表示层做加密/压缩/格式",
+        "MAC 寻址",
+        "路由"
+      ],
+      "answer": "B",
+      "analysis": "第 6 层",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-OSI-034",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-OSI",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "三层——下列表述正确的是（）。",
+      "options": [
+        "Bit",
+        "Segment",
+        "Frame",
+        "网络层 PDU=Packet"
+      ],
+      "answer": "D",
+      "analysis": "三层",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-OSI-035",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-OSI",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "第 5 层——下列表述正确的是（）。",
+      "options": [
+        "比特传输",
+        "路由",
+        "加密",
+        "会话层建立/管理/终止"
+      ],
+      "answer": "D",
+      "analysis": "第 5 层",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-OSI-036",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-OSI",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "第 7 层——下列表述正确的是（）。",
+      "options": [
+        "链路",
+        "物理",
+        "传输",
+        "应用层直接服务用户"
+      ],
+      "answer": "D",
+      "analysis": "第 7 层",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-PERF-037",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-PERF",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "1M=10⁶——下列表述正确的是（）。",
+      "options": [
+        "带宽 100Mbps=10⁸ bps",
+        "10⁷",
+        "10⁶",
+        "10⁹"
+      ],
+      "answer": "A",
+      "analysis": "1M=10⁶",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-PERF-038",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-PERF",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "分类——下列表述正确的是（）。",
+      "options": [
+        "只有传播",
+        "时延四类：传输+传播+处理+排队",
+        "无排队",
+        "只有处理"
+      ],
+      "answer": "B",
+      "analysis": "分类",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-PERF-039",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-PERF",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "8192b/10⁷——下列表述正确的是（）。",
+      "options": [
+        "1KB 报文 10Mbps 传输时延约 0.8ms",
+        "8ms",
+        "80ms",
+        "0.08ms"
+      ],
+      "answer": "A",
+      "analysis": "8192b/10⁷",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-PERF-040",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-PERF",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "实际值——下列表述正确的是（）。",
+      "options": [
+        "时延",
+        "链路速率",
+        "吞吐=单位时间成功传数据",
+        "带宽积"
+      ],
+      "answer": "C",
+      "analysis": "实际值",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-PERF-041",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-PERF",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "pipeline 容量——下列表述正确的是（）。",
+      "options": [
+        "时延带宽积=链路容量 bit",
+        "最大吞吐",
+        "丢包率",
+        "RTT"
+      ],
+      "answer": "A",
+      "analysis": "pipeline 容量",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-MUX-042",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-MUX",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "频分——下列表述正确的是（）。",
+      "options": [
+        "不同波长",
+        "不同码",
+        "不同隙",
+        "FDM 不同频率"
+      ],
+      "answer": "D",
+      "analysis": "频分",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-MUX-043",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-MUX",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "时分——下列表述正确的是（）。",
+      "options": [
+        "TDM 不同隙轮流",
+        "不同频率",
+        "不同波长",
+        "不同码"
+      ],
+      "answer": "A",
+      "analysis": "时分",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-MUX-044",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-MUX",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "光域——下列表述正确的是（）。",
+      "options": [
+        "WDM 光纤波长",
+        "电域频分",
+        "码分",
+        "时分"
+      ],
+      "answer": "A",
+      "analysis": "光域",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-MUX-045",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-MUX",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "码分 3G——下列表述正确的是（）。",
+      "options": [
+        "波长",
+        "频率",
+        "时隙",
+        "CDMA 靠不同扩频码"
+      ],
+      "answer": "D",
+      "analysis": "码分 3G",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-MUX-046",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-MUX",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "4G/5G/Wi-Fi——下列表述正确的是（）。",
+      "options": [
+        "OFDM 多正交子载波",
+        "单一载波",
+        "频分粗粒",
+        "时分细粒"
+      ],
+      "answer": "A",
+      "analysis": "4G/5G/Wi-Fi",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-MUX-047",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-MUX",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "统计时分复用——下列表述正确的是（）。",
+      "options": [
+        "STDM 按需分配时隙",
+        "固定分配",
+        "按频率",
+        "按码"
+      ],
+      "answer": "A",
+      "analysis": "统计时分复用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-ECC-048",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-ECC",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "单 bit——下列表述正确的是（）。",
+      "options": [
+        "无",
+        "任意",
+        "偶数位",
+        "奇偶只查奇数位错"
+      ],
+      "answer": "D",
+      "analysis": "单 bit",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-ECC-049",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-ECC",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "纠错条件——下列表述正确的是（）。",
+      "options": [
+        "海明 2^r≥k+r+1",
+        "r+k=n",
+        "r=k",
+        "2r=k"
+      ],
+      "answer": "A",
+      "analysis": "纠错条件",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-ECC-050",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-ECC",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "ARQ 重传——下列表述正确的是（）。",
+      "options": [
+        "加密",
+        "纠错",
+        "压缩",
+        "CRC 只检错"
+      ],
+      "answer": "D",
+      "analysis": "ARQ 重传",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-ECC-051",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-ECC",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "dmin=3 纠 1——下列表述正确的是（）。",
+      "options": [
+        "海明能纠 1 位",
+        "2 位",
+        "只检",
+        "无"
+      ],
+      "answer": "A",
+      "analysis": "dmin=3 纠 1",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-ECC-052",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-ECC",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "G(x) 阶=校验位——下列表述正确的是（）。",
+      "options": [
+        "帧长",
+        "MTU",
+        "数据长度",
+        "CRC 生成多项式决定校验长"
+      ],
+      "answer": "D",
+      "analysis": "G(x) 阶=校验位",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-SONET-053",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-SONET",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "SONET 基础——下列表述正确的是（）。",
+      "options": [
+        "2488",
+        "622",
+        "155",
+        "OC-1=51.84Mbps"
+      ],
+      "answer": "D",
+      "analysis": "SONET 基础",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-SONET-054",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-SONET",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "STM-1 对应——下列表述正确的是（）。",
+      "options": [
+        "2488",
+        "622",
+        "51.84",
+        "OC-3=155.52"
+      ],
+      "answer": "D",
+      "analysis": "STM-1 对应",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-SONET-055",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-SONET",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "STM-4——下列表述正确的是（）。",
+      "options": [
+        "OC-12=622.08",
+        "10G",
+        "155",
+        "2488"
+      ],
+      "answer": "A",
+      "analysis": "STM-4",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-ETH-056",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-ETH",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "CSMA/CD 拆解——下列表述正确的是（）。",
+      "options": [
+        "循环检测",
+        "冲突避免",
+        "载波放大",
+        "CS 载波侦听 MA 多路 CD 碰撞检测"
+      ],
+      "answer": "D",
+      "analysis": "CSMA/CD 拆解",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-ETH-057",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-ETH",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "冲突窗口——下列表述正确的是（）。",
+      "options": [
+        "最小帧 64B 保证碰撞检测",
+        "减少",
+        "加速",
+        "兼容"
+      ],
+      "answer": "A",
+      "analysis": "冲突窗口",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-ETH-058",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-ETH",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "EtherType——下列表述正确的是（）。",
+      "options": [
+        "以太网 Type=0x0800 IP",
+        "IPv6",
+        "VLAN",
+        "ARP"
+      ],
+      "answer": "A",
+      "analysis": "EtherType",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-ETH-059",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-ETH",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "无碰撞——下列表述正确的是（）。",
+      "options": [
+        "两者都需",
+        "半双工不需要",
+        "全双工不需要 CSMA/CD",
+        "两者都不需"
+      ],
+      "answer": "C",
+      "analysis": "无碰撞",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-ETH-060",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-ETH",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "多数厂商——下列表述正确的是（）。",
+      "options": [
+        "60",
+        "600",
+        "MAC 表老化默认 300s",
+        "30"
+      ],
+      "answer": "C",
+      "analysis": "多数厂商",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-ETH-061",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-ETH",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "6 字节——下列表述正确的是（）。",
+      "options": [
+        "64",
+        "128",
+        "MAC 地址 48bit",
+        "32"
+      ],
+      "answer": "C",
+      "analysis": "6 字节",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-SW-062",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-SW",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "源 MAC+入端口——下列表述正确的是（）。",
+      "options": [
+        "学源转发目的",
+        "学目的",
+        "只看 IP",
+        "只看入"
+      ],
+      "answer": "A",
+      "analysis": "源 MAC+入端口",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-SW-063",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-SW",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "三层未知——下列表述正确的是（）。",
+      "options": [
+        "未知单播泛洪",
+        "丢弃",
+        "送 CPU",
+        "广播到 VLAN 外"
+      ],
+      "answer": "A",
+      "analysis": "三层未知",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-SW-064",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-SW",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "管理面——下列表述正确的是（）。",
+      "options": [
+        "堆叠逻辑合一",
+        "级联合一",
+        "级联无独立",
+        "堆叠各自独立"
+      ],
+      "answer": "A",
+      "analysis": "管理面",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-SW-065",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-SW",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "链路聚合协议——下列表述正确的是（）。",
+      "options": [
+        "Eth-Trunk LACP 802.3ad",
+        "GVRP",
+        "VSTP",
+        "RSTP"
+      ],
+      "answer": "A",
+      "analysis": "链路聚合协议",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-SW-066",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-SW",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "哈希负载——下列表述正确的是（）。",
+      "options": [
+        "load-balance src-dst-ip",
+        "随机",
+        "轮询",
+        "按时间"
+      ],
+      "answer": "A",
+      "analysis": "哈希负载",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-STP-067",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-STP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "Listening+Learning+Forward Delay——下列表述正确的是（）。",
+      "options": [
+        "STP 收敛 30-50s",
+        "5s",
+        "秒级",
+        "10s"
+      ],
+      "answer": "A",
+      "analysis": "Listening+Learning+Forward Delay",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-STP-068",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-STP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "点对点——下列表述正确的是（）。",
+      "options": [
+        "RSTP Proposal/Agreement 秒级",
+        "PVSTP",
+        "STP",
+        "MSTP"
+      ],
+      "answer": "A",
+      "analysis": "点对点",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-STP-069",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-STP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "Edge=PortFast——下列表述正确的是（）。",
+      "options": [
+        "Blocking",
+        "边缘端口直进 Forwarding",
+        "Listening",
+        "Learning"
+      ],
+      "answer": "B",
+      "analysis": "Edge=PortFast",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-STP-070",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-STP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "多 VLAN 分实例——下列表述正确的是（）。",
+      "options": [
+        "快速",
+        "MSTP 多实例负载",
+        "单树",
+        "无环"
+      ],
+      "answer": "B",
+      "analysis": "多 VLAN 分实例",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-STP-071",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-STP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "优先级+MAC——下列表述正确的是（）。",
+      "options": [
+        "MAC 最大",
+        "跳数",
+        "最大",
+        "根桥选举 BID 最小"
+      ],
+      "answer": "D",
+      "analysis": "优先级+MAC",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-VLAN-072",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-VLAN",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "二层的价值——下列表述正确的是（）。",
+      "options": [
+        "加带宽",
+        "加密",
+        "路由",
+        "VLAN 隔离广播域"
+      ],
+      "answer": "D",
+      "analysis": "二层的价值",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-VLAN-073",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-VLAN",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "12bit 去 0/4095——下列表述正确的是（）。",
+      "options": [
+        "1-4095",
+        "0-4094",
+        "0-4095",
+        "VLAN ID 1-4094"
+      ],
+      "answer": "D",
+      "analysis": "12bit 去 0/4095",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-VLAN-074",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-VLAN",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "TPID 2+TCI 2——下列表述正确的是（）。",
+      "options": [
+        "802.1Q 标签 4 字节",
+        "2",
+        "6",
+        "8"
+      ],
+      "answer": "A",
+      "analysis": "TPID 2+TCI 2",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-WIFI-075",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-WIFI",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "a/n/ac/ax/be 频段——下列表述正确的是（）。",
+      "options": [
+        "802.11a 5GHz",
+        "2.4",
+        "6",
+        "900M"
+      ],
+      "answer": "A",
+      "analysis": "a/n/ac/ax/be 频段",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-WIFI-076",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-WIFI",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "兼容 b——下列表述正确的是（）。",
+      "options": [
+        "5G",
+        "1G",
+        "802.11g 2.4G 54M",
+        "6G"
+      ],
+      "answer": "C",
+      "analysis": "兼容 b",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-WIFI-077",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-WIFI",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "Wi-Fi 4——下列表述正确的是（）。",
+      "options": [
+        "6GHz",
+        "802.11n MIMO+2.4/5G",
+        "只 2.4",
+        "只 5G"
+      ],
+      "answer": "B",
+      "analysis": "Wi-Fi 4",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-WIFI-078",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-WIFI",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "Wi-Fi 5——下列表述正确的是（）。",
+      "options": [
+        "2.4",
+        "6",
+        "802.11ac 只 5GHz 6.9G",
+        "1G"
+      ],
+      "answer": "C",
+      "analysis": "Wi-Fi 5",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-WIFI-079",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-WIFI",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "6 覆盖 2.4+5——下列表述正确的是（）。",
+      "options": [
+        "ac",
+        "be",
+        "6E",
+        "802.11ax=Wi-Fi 6 双频 9.6G"
+      ],
+      "answer": "D",
+      "analysis": "6 覆盖 2.4+5",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-WIFI-080",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-WIFI",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "全球开放——下列表述正确的是（）。",
+      "options": [
+        "只 2.4",
+        "只 5G",
+        "取消",
+        "Wi-Fi 6E 增加 6GHz"
+      ],
+      "answer": "D",
+      "analysis": "全球开放",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-CABLING-081",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-CABLING",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "Cat5e 与 Cat5 同频率但串扰低——下列表述正确的是（）。",
+      "options": [
+        "Cat5e 支持 100MHz",
+        "250",
+        "500",
+        "155"
+      ],
+      "answer": "A",
+      "analysis": "Cat5e 与 Cat5 同频率但串扰低",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-CABLING-082",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-CABLING",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "1G 内 55m 可用 10G——下列表述正确的是（）。",
+      "options": [
+        "600",
+        "500",
+        "100",
+        "Cat6 250MHz"
+      ],
+      "answer": "D",
+      "analysis": "1G 内 55m 可用 10G",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-LAN-CABLING-083",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-LAN-CABLING",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "屏蔽——下列表述正确的是（）。",
+      "options": [
+        "250",
+        "600",
+        "Cat6a 500MHz 100m 10G",
+        "100"
+      ],
+      "answer": "C",
+      "analysis": "屏蔽",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-IPV4-084",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-IPV4",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "每跳减 1——下列表述正确的是（）。",
+      "options": [
+        "IP 首部 TTL 防环",
+        "标识协议",
+        "分片",
+        "校验"
+      ],
+      "answer": "A",
+      "analysis": "每跳减 1",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-IPV4-085",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-IPV4",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "254=11111110——下列表述正确的是（）。",
+      "options": [
+        "255.255.254.0=/23",
+        "/25",
+        "/22",
+        "/24"
+      ],
+      "answer": "A",
+      "analysis": "254=11111110",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-IPV4-086",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-IPV4",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "重组三要素——下列表述正确的是（）。",
+      "options": [
+        "IP 分片靠 ID+偏移+标志",
+        "源",
+        "TTL",
+        "协议"
+      ],
+      "answer": "A",
+      "analysis": "重组三要素",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-IPV4-087",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-IPV4",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "首字节 1-126——下列表述正确的是（）。",
+      "options": [
+        "/32",
+        "/24",
+        "/16",
+        "A 类默认 /8"
+      ],
+      "answer": "D",
+      "analysis": "首字节 1-126",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-IPV4-088",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-IPV4",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "DHCP 失败自动——下列表述正确的是（）。",
+      "options": [
+        "169.254/16 APIPA",
+        "私有",
+        "组播",
+        "环回"
+      ],
+      "answer": "A",
+      "analysis": "DHCP 失败自动",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-IPV4-089",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-IPV4",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "本机测试——下列表述正确的是（）。",
+      "options": [
+        "广播",
+        "127.0.0.1 环回",
+        "私有",
+        "组播"
+      ],
+      "answer": "B",
+      "analysis": "本机测试",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-IPV4-090",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-IPV4",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "IGMP+MLD——下列表述正确的是（）。",
+      "options": [
+        "任播",
+        "广播",
+        "单播",
+        "D 类 224-239 组播"
+      ],
+      "answer": "D",
+      "analysis": "IGMP+MLD",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ARP-091",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ARP",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "地址解析——下列表述正确的是（）。",
+      "options": [
+        "MAC→IP",
+        "IP→端口",
+        "域名→IP",
+        "ARP 已知 IP 求 MAC"
+      ],
+      "answer": "D",
+      "analysis": "地址解析",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ARP-092",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ARP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "Req 广播——下列表述正确的是（）。",
+      "options": [
+        "任播",
+        "组播",
+        "单播",
+        "ARP 请求广播"
+      ],
+      "answer": "D",
+      "analysis": "Req 广播",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ARP-093",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ARP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "Reply 单播——下列表述正确的是（）。",
+      "options": [
+        "不回应",
+        "ARP 应答单播",
+        "广播",
+        "组播"
+      ],
+      "answer": "B",
+      "analysis": "Reply 单播",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ARP-094",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ARP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "Gratuitous——下列表述正确的是（）。",
+      "options": [
+        "免费 ARP 通告/冲突检测",
+        "查 MAC",
+        "扫描",
+        "清缓存"
+      ],
+      "answer": "A",
+      "analysis": "Gratuitous",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ARP-095",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ARP",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "借 DHCP Snooping——下列表述正确的是（）。",
+      "options": [
+        "QoS",
+        "ACL",
+        "STP",
+        "DAI+IPSG 防 ARP 欺骗"
+      ],
+      "answer": "D",
+      "analysis": "借 DHCP Snooping",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ARP-096",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ARP",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "Windows 老化——下列表述正确的是（）。",
+      "options": [
+        "1",
+        "2",
+        "60",
+        "ARP 缓存约 20 分钟"
+      ],
+      "answer": "D",
+      "analysis": "Windows 老化",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ARP-097",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ARP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "早期磁盘工作站——下列表述正确的是（）。",
+      "options": [
+        "域名",
+        "IP→MAC",
+        "端口",
+        "RARP 已知 MAC 求 IP"
+      ],
+      "answer": "D",
+      "analysis": "早期磁盘工作站",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ICMP-098",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ICMP",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "Echo Req/Reply——下列表述正确的是（）。",
+      "options": [
+        "ping 用 Type 8/0",
+        "5",
+        "11",
+        "3"
+      ],
+      "answer": "A",
+      "analysis": "Echo Req/Reply",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ICMP-099",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ICMP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "Time Exceeded 逐跳——下列表述正确的是（）。",
+      "options": [
+        "5",
+        "3",
+        "8",
+        "Traceroute 用 Type 11"
+      ],
+      "answer": "D",
+      "analysis": "Time Exceeded 逐跳",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ICMP-100",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ICMP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "封在 IP 里——下列表述正确的是（）。",
+      "options": [
+        "ICMP 协议号 1",
+        "6",
+        "17",
+        "89"
+      ],
+      "answer": "A",
+      "analysis": "封在 IP 里",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ICMP-101",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ICMP",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "UDP 常见——下列表述正确的是（）。",
+      "options": [
+        "网络",
+        "协议",
+        "Type 3 Code 3 端口不可达",
+        "主机"
+      ],
+      "answer": "C",
+      "analysis": "UDP 常见",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ICMP-102",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ICMP",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "Fragment Needed——下列表述正确的是（）。",
+      "options": [
+        "PMTU 靠 Type 3 Code 4",
+        "Type 8",
+        "Type 11",
+        "Type 5"
+      ],
+      "answer": "A",
+      "analysis": "Fragment Needed",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ICMP-103",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ICMP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "无回应区别于 unreachable——下列表述正确的是（）。",
+      "options": [
+        "Type 0",
+        "Type 11",
+        "Type 3",
+        "防火墙静默 drop 无响应"
+      ],
+      "answer": "D",
+      "analysis": "无回应区别于 unreachable",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ICMP-104",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ICMP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "默认差异——下列表述正确的是（）。",
+      "options": [
+        "两者 TCP",
+        "都不",
+        "Linux traceroute UDP",
+        "Windows tracert 用 ICMP"
+      ],
+      "answer": "D",
+      "analysis": "默认差异",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ICMPV6-105",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ICMPV6",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "IPv6 中——下列表述正确的是（）。",
+      "options": [
+        "ICMPv6 Next Header 58",
+        "6",
+        "1",
+        "17"
+      ],
+      "answer": "A",
+      "analysis": "IPv6 中",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ICMPV6-106",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ICMPV6",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "替代 ARP——下列表述正确的是（）。",
+      "options": [
+        "ND NS/NA 类型 135/136",
+        "137",
+        "128/129",
+        "133/134"
+      ],
+      "answer": "A",
+      "analysis": "替代 ARP",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ICMPV6-107",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ICMPV6",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "SLAAC 用——下列表述正确的是（）。",
+      "options": [
+        "140",
+        "128",
+        "135",
+        "RS/RA 133/134"
+      ],
+      "answer": "D",
+      "analysis": "SLAAC 用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ICMPV6-108",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ICMPV6",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "组播监听——下列表述正确的是（）。",
+      "options": [
+        "MLD 130/131/132 类 IGMP",
+        "ARP",
+        "DNS",
+        "DHCP"
+      ],
+      "answer": "A",
+      "analysis": "组播监听",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-IPV6-109",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-IPV6",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "8 组——下列表述正确的是（）。",
+      "options": [
+        "IPv6 地址 128bit",
+        "32",
+        "64",
+        "96"
+      ],
+      "answer": "A",
+      "analysis": "8 组",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-IPV6-110",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-IPV6",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "自动——下列表述正确的是（）。",
+      "options": [
+        "环回",
+        "FE80::/10 链路本地",
+        "全球",
+        "组播"
+      ],
+      "answer": "B",
+      "analysis": "自动",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-IPV6-111",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-IPV6",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "本机——下列表述正确的是（）。",
+      "options": [
+        "::1 环回",
+        "链路本地",
+        "组播",
+        "全球"
+      ],
+      "answer": "A",
+      "analysis": "本机",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-IPV6-112",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-IPV6",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "替代广播——下列表述正确的是（）。",
+      "options": [
+        "FF00::/8 组播",
+        "链路",
+        "任播",
+        "全球"
+      ],
+      "answer": "A",
+      "analysis": "替代广播",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-IPV6-113",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-IPV6",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "可路由——下列表述正确的是（）。",
+      "options": [
+        "环回",
+        "链路",
+        "2000::/3 全球单播",
+        "组播"
+      ],
+      "answer": "C",
+      "analysis": "可路由",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-TCP-114",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-TCP",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "无选项——下列表述正确的是（）。",
+      "options": [
+        "24",
+        "32",
+        "TCP 头最小 20 字节",
+        "12"
+      ],
+      "answer": "C",
+      "analysis": "无选项",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-TCP-115",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-TCP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "1500-20-20——下列表述正确的是（）。",
+      "options": [
+        "536",
+        "以太网 MSS 典型 1460",
+        "1480",
+        "1500"
+      ],
+      "answer": "B",
+      "analysis": "1500-20-20",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-TCP-116",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-TCP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "MSL 双倍——下列表述正确的是（）。",
+      "options": [
+        "TIME_WAIT 等 2MSL",
+        "3",
+        "0",
+        "1"
+      ],
+      "answer": "A",
+      "analysis": "MSL 双倍",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-TCP-117",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-TCP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "接收方通告——下列表述正确的是（）。",
+      "options": [
+        "cwnd",
+        "滑动窗口=rwnd",
+        "MTU",
+        "RTT"
+      ],
+      "answer": "B",
+      "analysis": "接收方通告",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-TCP-118",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-TCP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "发送侧——下列表述正确的是（）。",
+      "options": [
+        "拥塞控制=cwnd",
+        "rwnd",
+        "TTL",
+        "seq"
+      ],
+      "answer": "A",
+      "analysis": "发送侧",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-UDP-119",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-UDP",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "4 字段各 2——下列表述正确的是（）。",
+      "options": [
+        "4",
+        "UDP 首部 8B",
+        "20",
+        "12"
+      ],
+      "answer": "B",
+      "analysis": "4 字段各 2",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-UDP-120",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-UDP",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "数据报——下列表述正确的是（）。",
+      "options": [
+        "重传",
+        "可靠",
+        "有连接",
+        "UDP 无连接"
+      ],
+      "answer": "D",
+      "analysis": "数据报",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-UDP-121",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-UDP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "IPv6 强制——下列表述正确的是（）。",
+      "options": [
+        "UDP 校验和可选(IPv4 可关)",
+        "无",
+        "64B",
+        "必开"
+      ],
+      "answer": "A",
+      "analysis": "IPv6 强制",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-UDP-122",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-UDP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "区域传送 TCP——下列表述正确的是（）。",
+      "options": [
+        "TCP 80",
+        "TCP 53",
+        "DNS 查询 UDP 53",
+        "UDP 80"
+      ],
+      "answer": "C",
+      "analysis": "区域传送 TCP",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-UDP-123",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-UDP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "发现广播——下列表述正确的是（）。",
+      "options": [
+        "UDP 53",
+        "TCP 68",
+        "TCP 67",
+        "DHCP 用 UDP 67/68"
+      ],
+      "answer": "D",
+      "analysis": "发现广播",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-UDP-124",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-UDP",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "HTTP/3——下列表述正确的是（）。",
+      "options": [
+        "SCTP",
+        "IP",
+        "QUIC 传输层 UDP",
+        "TCP"
+      ],
+      "answer": "C",
+      "analysis": "HTTP/3",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-UDP-125",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-UDP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "Get 161 Trap 162——下列表述正确的是（）。",
+      "options": [
+        "UDP 162",
+        "TCP 161",
+        "SNMP 用 UDP 161",
+        "TCP 162"
+      ],
+      "answer": "C",
+      "analysis": "Get 161 Trap 162",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-QOS-126",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-QOS",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "预留资源——下列表述正确的是（）。",
+      "options": [
+        "IntServ 每流 RSVP",
+        "DiffServ",
+        "BestEffort",
+        "FIFO"
+      ],
+      "answer": "A",
+      "analysis": "预留资源",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-QOS-127",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-QOS",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "ToS 前 6——下列表述正确的是（）。",
+      "options": [
+        "DSCP 6 位",
+        "3",
+        "8",
+        "4"
+      ],
+      "answer": "A",
+      "analysis": "ToS 前 6",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-QOS-128",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-QOS",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "低丢低延抖动——下列表述正确的是（）。",
+      "options": [
+        "CS",
+        "BE",
+        "AF",
+        "EF 加速转发 语音"
+      ],
+      "answer": "D",
+      "analysis": "低丢低延抖动",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-QOS-129",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-QOS",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "按类+丢弃优先级——下列表述正确的是（）。",
+      "options": [
+        "EF",
+        "AF41 中优先级",
+        "BE",
+        "CS7"
+      ],
+      "answer": "B",
+      "analysis": "按类+丢弃优先级",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-QOS-130",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-QOS",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "按流权重——下列表述正确的是（）。",
+      "options": [
+        "Weighted Fair Queueing 加权公平",
+        "CQ",
+        "FIFO",
+        "PQ"
+      ],
+      "answer": "A",
+      "analysis": "按流权重",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-MPLS-131",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-MPLS",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "Shim 4B——下列表述正确的是（）。",
+      "options": [
+        "48",
+        "24",
+        "16",
+        "MPLS 标签 32bit"
+      ],
+      "answer": "D",
+      "analysis": "Shim 4B",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-MPLS-132",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-MPLS",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "栈标志——下列表述正确的是（）。",
+      "options": [
+        "标签栈底 S=1",
+        "顶",
+        "任意",
+        "左"
+      ],
+      "answer": "A",
+      "analysis": "栈标志",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-MPLS-133",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-MPLS",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "边缘角色——下列表述正确的是（）。",
+      "options": [
+        "只交换",
+        "LER 入压弹出",
+        "中间",
+        "不"
+      ],
+      "answer": "B",
+      "analysis": "边缘角色",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-MPLS-134",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-MPLS",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "标签分发——下列表述正确的是（）。",
+      "options": [
+        "IP 89",
+        "TCP 179",
+        "UDP 646",
+        "LDP TCP 646"
+      ],
+      "answer": "D",
+      "analysis": "标签分发",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-MPLS-135",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-MPLS",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "TE 常用——下列表述正确的是（）。",
+      "options": [
+        "动态",
+        "广播",
+        "RSVP-TE 显式路径",
+        "静态"
+      ],
+      "answer": "C",
+      "analysis": "TE 常用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-MPLS-136",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-MPLS",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "分组依据——下列表述正确的是（）。",
+      "options": [
+        "包",
+        "帧",
+        "流",
+        "FEC 转发等价类"
+      ],
+      "answer": "D",
+      "analysis": "分组依据",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-MPLS-137",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-MPLS",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "L3VPN——下列表述正确的是（）。",
+      "options": [
+        "MAC",
+        "RT",
+        "RD 8B 区分租户",
+        "Label"
+      ],
+      "answer": "C",
+      "analysis": "L3VPN",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ROUTE-BASIC-138",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ROUTE-BASIC",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "数值小优——下列表述正确的是（）。",
+      "options": [
+        "华为直连优先级 0",
+        "60",
+        "100",
+        "10"
+      ],
+      "answer": "A",
+      "analysis": "数值小优",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ROUTE-BASIC-139",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ROUTE-BASIC",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "华为默认——下列表述正确的是（）。",
+      "options": [
+        "100",
+        "10",
+        "0",
+        "静态 60"
+      ],
+      "answer": "D",
+      "analysis": "华为默认",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ROUTE-BASIC-140",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ROUTE-BASIC",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "华为——下列表述正确的是（）。",
+      "options": [
+        "60",
+        "100",
+        "OSPF 10",
+        "0"
+      ],
+      "answer": "C",
+      "analysis": "华为",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ROUTE-BASIC-141",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ROUTE-BASIC",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "华为——下列表述正确的是（）。",
+      "options": [
+        "RIP 100",
+        "60",
+        "10",
+        "0"
+      ],
+      "answer": "A",
+      "analysis": "华为",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ROUTE-BASIC-142",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ROUTE-BASIC",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "路由查找——下列表述正确的是（）。",
+      "options": [
+        "最长前缀匹配",
+        "按 metric",
+        "随机",
+        "掩码短"
+      ],
+      "answer": "A",
+      "analysis": "路由查找",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ROUTE-BASIC-143",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ROUTE-BASIC",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "多下一跳——下列表述正确的是（）。",
+      "options": [
+        "ECMP 等价负载分担",
+        "备份",
+        "聚合",
+        "主备"
+      ],
+      "answer": "A",
+      "analysis": "多下一跳",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-RIP-144",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-RIP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "16 不可达——下列表述正确的是（）。",
+      "options": [
+        "16",
+        "20",
+        "RIP 度量跳数最大 15",
+        "10"
+      ],
+      "answer": "C",
+      "analysis": "16 不可达",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-RIP-145",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-RIP",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "v2 组播——下列表述正确的是（）。",
+      "options": [
+        "RIPv2 组播 224.0.0.9",
+        "任意",
+        "广播",
+        "单播"
+      ],
+      "answer": "A",
+      "analysis": "v2 组播",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-RIP-146",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-RIP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "传输层——下列表述正确的是（）。",
+      "options": [
+        "RIP UDP 520",
+        "TCP",
+        "ICMP",
+        "OSPF"
+      ],
+      "answer": "A",
+      "analysis": "传输层",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-RIP-147",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-RIP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "回学阻止——下列表述正确的是（）。",
+      "options": [
+        "分割地平防环",
+        "SPF",
+        "Dijkstra",
+        "全互联"
+      ],
+      "answer": "A",
+      "analysis": "回学阻止",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-BGP-148",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-BGP",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "可靠会话——下列表述正确的是（）。",
+      "options": [
+        "ICMP",
+        "IP",
+        "UDP",
+        "BGP TCP 179"
+      ],
+      "answer": "D",
+      "analysis": "可靠会话",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-BGP-149",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-BGP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "异 AS 才 eBGP——下列表述正确的是（）。",
+      "options": [
+        "IP",
+        "MAC",
+        "TTL",
+        "eBGP 判定：AS 号是否相同"
+      ],
+      "answer": "D",
+      "analysis": "异 AS 才 eBGP",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-BGP-150",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-BGP",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "直连——下列表述正确的是（）。",
+      "options": [
+        "64",
+        "16",
+        "255",
+        "eBGP 默认 TTL=1"
+      ],
+      "answer": "D",
+      "analysis": "直连",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-BGP-151",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-BGP",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "可多跳——下列表述正确的是（）。",
+      "options": [
+        "1",
+        "iBGP 默认 TTL=255",
+        "64",
+        "254"
+      ],
+      "answer": "B",
+      "analysis": "可多跳",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-BGP-152",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-BGP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "含己丢——下列表述正确的是（）。",
+      "options": [
+        "AS_PATH 防环",
+        "LOCAL",
+        "NEXT_HOP",
+        "MED"
+      ],
+      "answer": "A",
+      "analysis": "含己丢",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ACL-153",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ACL",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "只匹配源——下列表述正确的是（）。",
+      "options": [
+        "华为基本 ACL 2000-2999",
+        "3000",
+        "4000",
+        "1-99"
+      ],
+      "answer": "A",
+      "analysis": "只匹配源",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ACL-154",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ACL",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "协议+源+目的+端口——下列表述正确的是（）。",
+      "options": [
+        "华为高级 ACL 3000-3999",
+        "100-199",
+        "2000",
+        "4000"
+      ],
+      "answer": "A",
+      "analysis": "协议+源+目的+端口",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ACL-155",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ACL",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "wildcard——下列表述正确的是（）。",
+      "options": [
+        "全忽",
+        "全必",
+        "1 必",
+        "ACL 反掩码 0 必须匹配"
+      ],
+      "answer": "D",
+      "analysis": "wildcard",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ACL-156",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ACL",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "必查——下列表述正确的是（）。",
+      "options": [
+        "末尾隐含 deny any",
+        "permit",
+        "无",
+        "看厂商"
+      ],
+      "answer": "A",
+      "analysis": "必查",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-ACL-157",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-ACL",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "避免误伤——下列表述正确的是（）。",
+      "options": [
+        "随意",
+        "中间",
+        "源",
+        "基本靠近目的部署"
+      ],
+      "answer": "D",
+      "analysis": "避免误伤",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-APP-158",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-APP",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "TCP——下列表述正确的是（）。",
+      "options": [
+        "21",
+        "HTTP 80",
+        "443",
+        "8080"
+      ],
+      "answer": "B",
+      "analysis": "TCP",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-APP-159",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-APP",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "TLS——下列表述正确的是（）。",
+      "options": [
+        "22",
+        "8443",
+        "80",
+        "HTTPS 443"
+      ],
+      "answer": "D",
+      "analysis": "TLS",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-APP-160",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-APP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "查询 UDP+TCP——下列表述正确的是（）。",
+      "options": [
+        "67",
+        "25",
+        "80",
+        "DNS 53"
+      ],
+      "answer": "D",
+      "analysis": "查询 UDP+TCP",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-APP-161",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-APP",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "UDP——下列表述正确的是（）。",
+      "options": [
+        "25",
+        "68/67",
+        "53",
+        "DHCP 67/68 服务端/客户端"
+      ],
+      "answer": "D",
+      "analysis": "UDP",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-APP-162",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-APP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "两端口分工——下列表述正确的是（）。",
+      "options": [
+        "23 Telnet",
+        "FTP 21 控制",
+        "20 数据",
+        "22 SSH"
+      ],
+      "answer": "B",
+      "analysis": "两端口分工",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-APP-163",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-APP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "发信——下列表述正确的是（）。",
+      "options": [
+        "SMTP 25",
+        "110",
+        "587 提交",
+        "143"
+      ],
+      "answer": "A",
+      "analysis": "发信",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-APP-164",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-APP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "收邮件明文——下列表述正确的是（）。",
+      "options": [
+        "995",
+        "25",
+        "143",
+        "POP3 110"
+      ],
+      "answer": "D",
+      "analysis": "收邮件明文",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-CRYPTO-165",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-CRYPTO",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "8 位奇偶——下列表述正确的是（）。",
+      "options": [
+        "192",
+        "128",
+        "64",
+        "DES 密钥 56 位"
+      ],
+      "answer": "D",
+      "analysis": "8 位奇偶",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-CRYPTO-166",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-CRYPTO",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "3 把——下列表述正确的是（）。",
+      "options": [
+        "3DES 密钥 168 位",
+        "112",
+        "56",
+        "192"
+      ],
+      "answer": "A",
+      "analysis": "3 把",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-CRYPTO-167",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-CRYPTO",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "Rijndael——下列表述正确的是（）。",
+      "options": [
+        "512",
+        "AES 密钥 128/192/256",
+        "56",
+        "64"
+      ],
+      "answer": "B",
+      "analysis": "Rijndael",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-CRYPTO-168",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-CRYPTO",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "传统——下列表述正确的是（）。",
+      "options": [
+        "RSA 大整数分解",
+        "格",
+        "椭圆",
+        "离散对数"
+      ],
+      "answer": "A",
+      "analysis": "传统",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-CRYPTO-169",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-CRYPTO",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "移动设备——下列表述正确的是（）。",
+      "options": [
+        "MD5",
+        "DES",
+        "因子分解",
+        "ECC 椭圆曲线"
+      ],
+      "answer": "D",
+      "analysis": "移动设备",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-SM-170",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-SM",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "椭圆曲线——下列表述正确的是（）。",
+      "options": [
+        "摘要",
+        "分组",
+        "对称",
+        "SM2 非对称"
+      ],
+      "answer": "D",
+      "analysis": "椭圆曲线",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-SM-171",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-SM",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "SHA-256 相当——下列表述正确的是（）。",
+      "options": [
+        "对称",
+        "非对称",
+        "流",
+        "SM3 摘要 256"
+      ],
+      "answer": "D",
+      "analysis": "SHA-256 相当",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-SM-172",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-SM",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "替代 DES——下列表述正确的是（）。",
+      "options": [
+        "摘要",
+        "非对称",
+        "流",
+        "SM4 对称分组 128"
+      ],
+      "answer": "D",
+      "analysis": "替代 DES",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-SM-173",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-SM",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "ID-based——下列表述正确的是（）。",
+      "options": [
+        "分组",
+        "流",
+        "SM9 标识密码",
+        "对称"
+      ],
+      "answer": "C",
+      "analysis": "ID-based",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-SM-174",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-SM",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "核心口诀——下列表述正确的是（）。",
+      "options": [
+        "混",
+        "无",
+        "颠倒",
+        "2 双 3 散 4 对称"
+      ],
+      "answer": "D",
+      "analysis": "核心口诀",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-IDS-175",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-IDS",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "应用层——下列表述正确的是（）。",
+      "options": [
+        "病毒",
+        "内部窃密",
+        "DDoS",
+        "WAF 防 SQL 注入/XSS"
+      ],
+      "answer": "D",
+      "analysis": "应用层",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-IDS-176",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-IDS",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "检测式——下列表述正确的是（）。",
+      "options": [
+        "IDS 旁路告警",
+        "串联阻断",
+        "认证",
+        "加密"
+      ],
+      "answer": "A",
+      "analysis": "检测式",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-IDS-177",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-IDS",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "防护式——下列表述正确的是（）。",
+      "options": [
+        "旁路",
+        "路由",
+        "IPS 串联阻断",
+        "仅告警"
+      ],
+      "answer": "C",
+      "analysis": "防护式",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-IDS-178",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-IDS",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "统一入口+录屏——下列表述正确的是（）。",
+      "options": [
+        "加密",
+        "漏扫",
+        "抗 D",
+        "堡垒机运维审计"
+      ],
+      "answer": "D",
+      "analysis": "统一入口+录屏",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-IDS-179",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-IDS",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "APT——下列表述正确的是（）。",
+      "options": [
+        "态势感知大数据关联",
+        "单点检测",
+        "只防火墙",
+        "只 IDS"
+      ],
+      "answer": "A",
+      "analysis": "APT",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-IDS-180",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-IDS",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "CVE——下列表述正确的是（）。",
+      "options": [
+        "只告警",
+        "漏洞扫描主动找洞",
+        "被动",
+        "只阻断"
+      ],
+      "answer": "B",
+      "analysis": "CVE",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-IDS-181",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-IDS",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "多功能——下列表述正确的是（）。",
+      "options": [
+        "只 AV",
+        "只 IDS",
+        "只防",
+        "UTM 集成 FW+IPS+AV+VPN"
+      ],
+      "answer": "D",
+      "analysis": "多功能",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-IPSEC-182",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-IPSEC",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "协议号 50/51——下列表述正确的是（）。",
+      "options": [
+        "IPSec 网络层",
+        "传输",
+        "链路",
+        "应用"
+      ],
+      "answer": "A",
+      "analysis": "协议号 50/51",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-IPSEC-183",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-IPSEC",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "只认证——下列表述正确的是（）。",
+      "options": [
+        "AH 协议号 51",
+        "89",
+        "47",
+        "50"
+      ],
+      "answer": "A",
+      "analysis": "只认证",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-IPSEC-184",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-IPSEC",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "加密+认证——下列表述正确的是（）。",
+      "options": [
+        "ESP 协议号 50",
+        "51",
+        "89",
+        "47"
+      ],
+      "answer": "A",
+      "analysis": "加密+认证",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-IPSEC-185",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-IPSEC",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "主机↔主机——下列表述正确的是（）。",
+      "options": [
+        "传输模式保原 IP",
+        "仅 AH",
+        "加新",
+        "不加"
+      ],
+      "answer": "A",
+      "analysis": "主机↔主机",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-IPSEC-186",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-IPSEC",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "网关↔网关——下列表述正确的是（）。",
+      "options": [
+        "不加",
+        "保原",
+        "仅 ESP",
+        "隧道模式加新 IP 头"
+      ],
+      "answer": "D",
+      "analysis": "网关↔网关",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-IPSEC-187",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-IPSEC",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "客户端浏览器——下列表述正确的是（）。",
+      "options": [
+        "物理",
+        "SSL VPN 应用层",
+        "网络层",
+        "链路"
+      ],
+      "answer": "B",
+      "analysis": "客户端浏览器",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-FW-188",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-FW",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "IP+端口——下列表述正确的是（）。",
+      "options": [
+        "应用",
+        "包过滤 3/4 层",
+        "物",
+        "链路"
+      ],
+      "answer": "B",
+      "analysis": "IP+端口",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-FW-189",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-FW",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "连接表——下列表述正确的是（）。",
+      "options": [
+        "状态检测跟会话",
+        "逐包",
+        "只看头",
+        "无"
+      ],
+      "answer": "A",
+      "analysis": "连接表",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-FW-190",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-FW",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "深度检查——下列表述正确的是（）。",
+      "options": [
+        "应用代理 7 层",
+        "3",
+        "4",
+        "2"
+      ],
+      "answer": "A",
+      "analysis": "深度检查",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-FW-191",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-FW",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "默认区域——下列表述正确的是（）。",
+      "options": [
+        "Low",
+        "Untrust 5",
+        "DMZ 50",
+        "Trust 85"
+      ],
+      "answer": "D",
+      "analysis": "默认区域",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-FW-192",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-FW",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "默认——下列表述正确的是（）。",
+      "options": [
+        "告警",
+        "出 Trust→Untrust 允许",
+        "丢弃",
+        "拒绝"
+      ],
+      "answer": "B",
+      "analysis": "默认",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-FW-193",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-FW",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "默认——下列表述正确的是（）。",
+      "options": [
+        "丢弃",
+        "告警",
+        "允许",
+        "进 Untrust→Trust 拒绝"
+      ],
+      "answer": "D",
+      "analysis": "默认",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-FW-194",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-FW",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "需显式——下列表述正确的是（）。",
+      "options": [
+        "任何→DMZ 默认拒绝",
+        "允许",
+        "转发",
+        "告警"
+      ],
+      "answer": "A",
+      "analysis": "需显式",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-DJPB-195",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-DJPB",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "自主/指导/监督/强制/专控——下列表述正确的是（）。",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "等保 2.0 五级"
+      ],
+      "answer": "D",
+      "analysis": "自主/指导/监督/强制/专控",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-DJPB-196",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-DJPB",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "常见企业级——下列表述正确的是（）。",
+      "options": [
+        "五年",
+        "两年",
+        "半年",
+        "三级每年测评"
+      ],
+      "answer": "D",
+      "analysis": "常见企业级",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-LINUX-197",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-LINUX",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "print working dir——下列表述正确的是（）。",
+      "options": [
+        "whoami",
+        "cd",
+        "ls",
+        "pwd 显示当前目录"
+      ],
+      "answer": "D",
+      "analysis": "print working dir",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-LINUX-198",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-LINUX",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "权限——下列表述正确的是（）。",
+      "options": [
+        "chmod 改权限",
+        "chown",
+        "chgrp",
+        "ln"
+      ],
+      "answer": "A",
+      "analysis": "权限",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-LINUX-199",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-LINUX",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "所有者——下列表述正确的是（）。",
+      "options": [
+        "chmod",
+        "chown 改属主",
+        "useradd",
+        "chgrp"
+      ],
+      "answer": "B",
+      "analysis": "所有者",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-SNMP-200",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-SNMP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "Get 161——下列表述正确的是（）。",
+      "options": [
+        "IP",
+        "ICMP",
+        "TCP",
+        "SNMP 用 UDP"
+      ],
+      "answer": "D",
+      "analysis": "Get 161",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-SNMP-201",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-SNMP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "查询——下列表述正确的是（）。",
+      "options": [
+        "SNMP Get 161",
+        "162",
+        "80",
+        "443"
+      ],
+      "answer": "A",
+      "analysis": "查询",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-SNMP-202",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-SNMP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "告警上报——下列表述正确的是（）。",
+      "options": [
+        "22",
+        "80",
+        "161",
+        "SNMP Trap 162"
+      ],
+      "answer": "D",
+      "analysis": "告警上报",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-SNMP-203",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-SNMP",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "认证+加密——下列表述正确的是（）。",
+      "options": [
+        "v1",
+        "无",
+        "v3 引入 USM",
+        "v2c"
+      ],
+      "answer": "C",
+      "analysis": "认证+加密",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-RAID-204",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-RAID",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "纯条带——下列表述正确的是（）。",
+      "options": [
+        "50%",
+        "RAID0 100% 无冗余",
+        "有校验",
+        "镜像"
+      ],
+      "answer": "B",
+      "analysis": "纯条带",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-RAID-205",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-RAID",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "镜像——下列表述正确的是（）。",
+      "options": [
+        "RAID1 50%",
+        "n-2/n",
+        "100%",
+        "n-1/n"
+      ],
+      "answer": "A",
+      "analysis": "镜像",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-RAID-206",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-RAID",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "奇偶——下列表述正确的是（）。",
+      "options": [
+        "RAID5 3 盘起 (n-1)/n 容 1",
+        "2 盘",
+        "4 盘",
+        "n-2/n"
+      ],
+      "answer": "A",
+      "analysis": "奇偶",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-RAID-207",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-RAID",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "双奇偶——下列表述正确的是（）。",
+      "options": [
+        "5",
+        "6",
+        "RAID6 4 盘起 (n-2)/n 容 2",
+        "n-1/n"
+      ],
+      "answer": "C",
+      "analysis": "双奇偶",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-RAID-208",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-RAID",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "先镜后条——下列表述正确的是（）。",
+      "options": [
+        "0+1",
+        "RAID10=1+0 4 盘 50% 每镜容 1",
+        "6",
+        "5"
+      ],
+      "answer": "B",
+      "analysis": "先镜后条",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-STORAGE-209",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-STORAGE",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "磁盘阵列直连——下列表述正确的是（）。",
+      "options": [
+        "走 FC",
+        "走 IP",
+        "共享",
+        "DAS 直连一台"
+      ],
+      "answer": "D",
+      "analysis": "磁盘阵列直连",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-STORAGE-210",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-STORAGE",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "以太网共享——下列表述正确的是（）。",
+      "options": [
+        "磁带",
+        "裸盘",
+        "块",
+        "NAS 文件级 NFS/SMB"
+      ],
+      "answer": "D",
+      "analysis": "以太网共享",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-STORAGE-211",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-STORAGE",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "FC 或 iSCSI——下列表述正确的是（）。",
+      "options": [
+        "对象",
+        "文件",
+        "SAN 块级",
+        "日志"
+      ],
+      "answer": "C",
+      "analysis": "FC 或 iSCSI",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-STORAGE-212",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-STORAGE",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "IP SAN——下列表述正确的是（）。",
+      "options": [
+        "USB",
+        "SAS",
+        "FC",
+        "iSCSI 走 IP"
+      ],
+      "answer": "D",
+      "analysis": "IP SAN",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-STORAGE-213",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-STORAGE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "专用 fabric——下列表述正确的是（）。",
+      "options": [
+        "便宜",
+        "FC SAN 低延迟高",
+        "慢",
+        "只 IP"
+      ],
+      "answer": "B",
+      "analysis": "专用 fabric",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-PLAN-214",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-PLAN",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "经典——下列表述正确的是（）。",
+      "options": [
+        "网络规划六阶段：需求→逻辑→物理→优化→实施→监测",
+        "四",
+        "三",
+        "五"
+      ],
+      "answer": "A",
+      "analysis": "经典",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-PLAN-215",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-PLAN",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "与客户——下列表述正确的是（）。",
+      "options": [
+        "运维",
+        "选型",
+        "设计",
+        "需求分析关键=沟通"
+      ],
+      "answer": "D",
+      "analysis": "与客户",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-PLAN-216",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-PLAN",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "三层的价值——下列表述正确的是（）。",
+      "options": [
+        "树",
+        "扁平",
+        "层次化设计核心：接入/汇聚/核心",
+        "网状"
+      ],
+      "answer": "C",
+      "analysis": "三层的价值",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-5G-217",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-5G",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "大低多——下列表述正确的是（）。",
+      "options": [
+        "五",
+        "四",
+        "二",
+        "5G 三场景：eMBB/uRLLC/mMTC"
+      ],
+      "answer": "D",
+      "analysis": "大低多",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-5G-218",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-5G",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "4K/VR——下列表述正确的是（）。",
+      "options": [
+        "低时延",
+        "加密",
+        "eMBB 大带宽",
+        "多连"
+      ],
+      "answer": "C",
+      "analysis": "4K/VR",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-5G-219",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-5G",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "自动驾控——下列表述正确的是（）。",
+      "options": [
+        "切片",
+        "uRLLC 低时延高可靠",
+        "大带宽",
+        "海量"
+      ],
+      "answer": "B",
+      "analysis": "自动驾控",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-5G-220",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-5G",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "物联——下列表述正确的是（）。",
+      "options": [
+        "毫米",
+        "大带宽",
+        "低时延",
+        "mMTC 海量机器"
+      ],
+      "answer": "D",
+      "analysis": "物联",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-5G-221",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-5G",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "N+1——下列表述正确的是（）。",
+      "options": [
+        "加速",
+        "虚拟化",
+        "加密",
+        "网络切片=一物网多逻辑"
+      ],
+      "answer": "D",
+      "analysis": "N+1",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-5G-222",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-5G",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "64T64R——下列表述正确的是（）。",
+      "options": [
+        "加速",
+        "MIMO",
+        "Massive MIMO 波束赋形",
+        "多天线"
+      ],
+      "answer": "C",
+      "analysis": "64T64R",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-5G-223",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-5G",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "24GHz+——下列表述正确的是（）。",
+      "options": [
+        "毫米波覆盖小带宽大",
+        "覆盖大",
+        "无衰减",
+        "只室内"
+      ],
+      "answer": "A",
+      "analysis": "24GHz+",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-SDN-224",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-SDN",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "集中控制——下列表述正确的是（）。",
+      "options": [
+        "只软件",
+        "SDN 核心=控制转发分离",
+        "加密",
+        "加速"
+      ],
+      "answer": "B",
+      "analysis": "集中控制",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-SDN-225",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-SDN",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "控制器↔设备——下列表述正确的是（）。",
+      "options": [
+        "SDN 南向 OpenFlow",
+        "北向",
+        "东西向",
+        "无"
+      ],
+      "answer": "A",
+      "analysis": "控制器↔设备",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-SDN-226",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-SDN",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "控制器↔应用——下列表述正确的是（）。",
+      "options": [
+        "南向",
+        "内部",
+        "SDN 北向 REST",
+        "东西"
+      ],
+      "answer": "C",
+      "analysis": "控制器↔应用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-SDN-227",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-SDN",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "典型架构——下列表述正确的是（）。",
+      "options": [
+        "二",
+        "SDN 三层：应用/控制/转发",
+        "四",
+        "五"
+      ],
+      "answer": "B",
+      "analysis": "典型架构",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-SDN-228",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-SDN",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "匹配+动作——下列表述正确的是（）。",
+      "options": [
+        "MAC",
+        "路由表",
+        "OpenFlow 流表",
+        "ARP"
+      ],
+      "answer": "C",
+      "analysis": "匹配+动作",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-SDN-229",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-SDN",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "全局视图——下列表述正确的是（）。",
+      "options": [
+        "SDN 集中式控制",
+        "无控",
+        "分布式",
+        "静态"
+      ],
+      "answer": "A",
+      "analysis": "全局视图",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-NFV-230",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-NFV",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "x86/ARM——下列表述正确的是（）。",
+      "options": [
+        "NFV 用通用硬件",
+        "专用",
+        "FPGA",
+        "ASIC"
+      ],
+      "answer": "A",
+      "analysis": "x86/ARM",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-NFV-231",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-NFV",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "虚拟网元——下列表述正确的是（）。",
+      "options": [
+        "SNF",
+        "CNF",
+        "NFV 元素 VNF",
+        "PNF"
+      ],
+      "answer": "C",
+      "analysis": "虚拟网元",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-NFV-232",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-NFV",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "ETSI——下列表述正确的是（）。",
+      "options": [
+        "BSS",
+        "OSS",
+        "VNF",
+        "NFV 编排 MANO"
+      ],
+      "answer": "D",
+      "analysis": "ETSI",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-NFV-233",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-NFV",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "互补——下列表述正确的是（）。",
+      "options": [
+        "SDN 支持",
+        "相同",
+        "无关",
+        "NFV 与 SDN 关系"
+      ],
+      "answer": "D",
+      "analysis": "互补",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-NFV-234",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-NFV",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "按需——下列表述正确的是（）。",
+      "options": [
+        "降功耗",
+        "加密",
+        "加速",
+        "NFV 优势弹性扩容"
+      ],
+      "answer": "D",
+      "analysis": "按需",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-ZT-235",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-ZT",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "每请求鉴权——下列表述正确的是（）。",
+      "options": [
+        "默认信任内",
+        "零信任：不默认信任",
+        "加速",
+        "外网通"
+      ],
+      "answer": "B",
+      "analysis": "每请求鉴权",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-ZT-236",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-ZT",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "身份+设备+环境——下列表述正确的是（）。",
+      "options": [
+        "定期",
+        "持续验证",
+        "无",
+        "一次"
+      ],
+      "answer": "B",
+      "analysis": "身份+设备+环境",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-ZT-237",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-ZT",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "按需——下列表述正确的是（）。",
+      "options": [
+        "管理员",
+        "最小权限",
+        "默认",
+        "最大"
+      ],
+      "answer": "B",
+      "analysis": "按需",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-ZT-238",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-ZT",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "东西向——下列表述正确的是（）。",
+      "options": [
+        "假设已入侵微隔离",
+        "防外部",
+        "只 VPN",
+        "只加密"
+      ],
+      "answer": "A",
+      "analysis": "东西向",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-ZT-239",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-ZT",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "隐身——下列表述正确的是（）。",
+      "options": [
+        "硬件",
+        "SDP 软件定义边界",
+        "压缩",
+        "加密"
+      ],
+      "answer": "B",
+      "analysis": "隐身",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-ZT-240",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-ZT",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "互补——下列表述正确的是（）。",
+      "options": [
+        "零信任不等于 VPN 替代",
+        "只",
+        "独立",
+        "相同"
+      ],
+      "answer": "A",
+      "analysis": "互补",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-ZT-241",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-ZT",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "三类因素——下列表述正确的是（）。",
+      "options": [
+        "MFA 多因素认证",
+        "口令",
+        "单",
+        "密"
+      ],
+      "answer": "A",
+      "analysis": "三类因素",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-CLOUD-242",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-CLOUD",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "虚机/网络——下列表述正确的是（）。",
+      "options": [
+        "CaaS",
+        "SaaS",
+        "PaaS",
+        "IaaS 基础设施即服务"
+      ],
+      "answer": "D",
+      "analysis": "虚机/网络",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-CLOUD-243",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-CLOUD",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "开发运行——下列表述正确的是（）。",
+      "options": [
+        "IaaS",
+        "FaaS",
+        "PaaS 平台即服务",
+        "SaaS"
+      ],
+      "answer": "C",
+      "analysis": "开发运行",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-CLOUD-244",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-CLOUD",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "用软件——下列表述正确的是（）。",
+      "options": [
+        "CaaS",
+        "SaaS 软件即服务",
+        "PaaS",
+        "IaaS"
+      ],
+      "answer": "B",
+      "analysis": "用软件",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-CLOUD-245",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-CLOUD",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "按业务拆分——下列表述正确的是（）。",
+      "options": [
+        "微服务架构",
+        "只 Web",
+        "单体",
+        "只 DB"
+      ],
+      "answer": "A",
+      "analysis": "按业务拆分",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-DESIGN-246",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-DESIGN",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "经典园区——下列表述正确的是（）。",
+      "options": [
+        "五层",
+        "四层",
+        "二层",
+        "三层结构：接入/汇聚/核心"
+      ],
+      "answer": "D",
+      "analysis": "经典园区",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-DESIGN-247",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-DESIGN",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "尽量快——下列表述正确的是（）。",
+      "options": [
+        "核心层高速转发不策略",
+        "做 ACL",
+        "只接入",
+        "只管理"
+      ],
+      "answer": "A",
+      "analysis": "尽量快",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-DESIGN-248",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-DESIGN",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "中间承上启下——下列表述正确的是（）。",
+      "options": [
+        "汇聚层策略/聚合",
+        "只转发",
+        "只接入",
+        "只管理"
+      ],
+      "answer": "A",
+      "analysis": "中间承上启下",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-DESIGN-249",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-DESIGN",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "PoE 常——下列表述正确的是（）。",
+      "options": [
+        "核心",
+        "接入层终端接入",
+        "只上联",
+        "汇聚"
+      ],
+      "answer": "B",
+      "analysis": "PoE 常",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-DESIGN-250",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-DESIGN",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "顺序——下列表述正确的是（）。",
+      "options": [
+        "需求分析先于设计",
+        "设计先",
+        "无",
+        "并行"
+      ],
+      "answer": "A",
+      "analysis": "顺序",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-MEDIA-251",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-MEDIA",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "不含两端跳线——下列表述正确的是（）。",
+      "options": [
+        "100",
+        "200",
+        "50",
+        "水平布线 ≤90m"
+      ],
+      "answer": "D",
+      "analysis": "不含两端跳线",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-MEDIA-252",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-MEDIA",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "跨楼——下列表述正确的是（）。",
+      "options": [
+        "微波",
+        "建筑群用单模光纤",
+        "多模",
+        "铜"
+      ],
+      "answer": "B",
+      "analysis": "跨楼",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-MEDIA-253",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-MEDIA",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "常——下列表述正确的是（）。",
+      "options": [
+        "550m",
+        "2km",
+        "300m",
+        "10GBase-LR 10km 单模"
+      ],
+      "answer": "D",
+      "analysis": "常",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-MEDIA-254",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-MEDIA",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "机房——下列表述正确的是（）。",
+      "options": [
+        "2km",
+        "10GBase-SR 300m 多模 OM3",
+        "10km",
+        "550m"
+      ],
+      "answer": "B",
+      "analysis": "机房",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-MEDIA-255",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-MEDIA",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "at 为增强版——下列表述正确的是（）。",
+      "options": [
+        "PoE 802.3at 30W",
+        "15.4",
+        "60",
+        "90"
+      ],
+      "answer": "A",
+      "analysis": "at 为增强版",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-MULTI-256",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-MULTI",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "ISP 冗余——下列表述正确的是（）。",
+      "options": [
+        "无",
+        "只备",
+        "单",
+        "多出口 NAT 主备/负载"
+      ],
+      "answer": "D",
+      "analysis": "ISP 冗余",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-MULTI-257",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-MULTI",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "按源/应用——下列表述正确的是（）。",
+      "options": [
+        "静态",
+        "无",
+        "动态",
+        "策略路由 PBR 按条件选路"
+      ],
+      "answer": "D",
+      "analysis": "按源/应用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-MULTI-258",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-MULTI",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "测抖动丢包——下列表述正确的是（）。",
+      "options": [
+        "snmp",
+        "trap",
+        "ping",
+        "NQA 主动探测质量"
+      ],
+      "answer": "D",
+      "analysis": "测抖动丢包",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-MULTI-259",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-MULTI",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "快速故障——下列表述正确的是（）。",
+      "options": [
+        "BFD 毫秒级检测",
+        "秒",
+        "分",
+        "无"
+      ],
+      "answer": "A",
+      "analysis": "快速故障",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-MULTI-260",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-MULTI",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "冗余网关——下列表述正确的是（）。",
+      "options": [
+        "VRRP 虚拟网关主备",
+        "聚合",
+        "负载",
+        "堆叠"
+      ],
+      "answer": "A",
+      "analysis": "冗余网关",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-VLAN-261",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-VLAN",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "进入——下列表述正确的是（）。",
+      "options": [
+        "set",
+        "create",
+        "batch",
+        "[SW] vlan 10 进入 VLAN 视图"
+      ],
+      "answer": "D",
+      "analysis": "进入",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-VLAN-262",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-VLAN",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "华为——下列表述正确的是（）。",
+      "options": [
+        "switchport",
+        "set port",
+        "port access",
+        "port link-type access"
+      ],
+      "answer": "D",
+      "analysis": "华为",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-VLAN-263",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-VLAN",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "华为——下列表述正确的是（）。",
+      "options": [
+        "port access vlan 10",
+        "set vlan",
+        "port default vlan 10",
+        "port vlan 10"
+      ],
+      "answer": "C",
+      "analysis": "华为",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-STATIC-264",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-STATIC",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "华为语法——下列表述正确的是（）。",
+      "options": [
+        "route",
+        "ip route-static 目标 掩码 下一跳",
+        "网关",
+        "default"
+      ],
+      "answer": "B",
+      "analysis": "华为语法",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-STATIC-265",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-STATIC",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "写全 0——下列表述正确的是（）。",
+      "options": [
+        "黑洞",
+        "ip route-static 0.0.0.0 0.0.0.0 下一跳",
+        "备份",
+        "默认"
+      ],
+      "answer": "B",
+      "analysis": "写全 0",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-STATIC-266",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-STATIC",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "华为——下列表述正确的是（）。",
+      "options": [
+        "0",
+        "10",
+        "100",
+        "静态路由优先级默认 60"
+      ],
+      "answer": "D",
+      "analysis": "华为",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-STATIC-267",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-STATIC",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "pri 大=备份——下列表述正确的是（）。",
+      "options": [
+        "浮动静态 pri 大于主",
+        "小于",
+        "相等",
+        "随机"
+      ],
+      "answer": "A",
+      "analysis": "pri 大=备份",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-STATIC-268",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-STATIC",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "需路由——下列表述正确的是（）。",
+      "options": [
+        "直连",
+        "递归路由下一跳非直连",
+        "广播",
+        "本地"
+      ],
+      "answer": "B",
+      "analysis": "需路由",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-STATIC-269",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-STATIC",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "快速——下列表述正确的是（）。",
+      "options": [
+        "BFD 联动静态秒级",
+        "分",
+        "无",
+        "秒"
+      ],
+      "answer": "A",
+      "analysis": "快速",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-STATIC-270",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-STATIC",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "点对点——下列表述正确的是（）。",
+      "options": [
+        "下一跳",
+        "ip route-static 网段 掩码 出接口",
+        "网关",
+        "MAC"
+      ],
+      "answer": "B",
+      "analysis": "点对点",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-OSPF-271",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-OSPF",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "进程+RID——下列表述正确的是（）。",
+      "options": [
+        "router ospf",
+        "ospf 1 router-id 1.1.1.1",
+        "ospf enable",
+        "router-id"
+      ],
+      "answer": "B",
+      "analysis": "进程+RID",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-OSPF-272",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-OSPF",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "进骨干——下列表述正确的是（）。",
+      "options": [
+        "area 0",
+        "area",
+        "area 0.0.0.0",
+        "area backbone"
+      ],
+      "answer": "A",
+      "analysis": "进骨干",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-OSPF-273",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-OSPF",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "宣告——下列表述正确的是（）。",
+      "options": [
+        "network",
+        "network 网段 反掩码 area 0",
+        "area network",
+        "net"
+      ],
+      "answer": "B",
+      "analysis": "宣告",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-OSPF-274",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-OSPF",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "不发包——下列表述正确的是（）。",
+      "options": [
+        "关接口",
+        "silent-interface all 不使能",
+        "静默",
+        "断开"
+      ],
+      "answer": "B",
+      "analysis": "不发包",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-OSPF-275",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-OSPF",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "检查——下列表述正确的是（）。",
+      "options": [
+        "display peer",
+        "display ospf peer 看邻居",
+        "show neighbor",
+        "display route"
+      ],
+      "answer": "B",
+      "analysis": "检查",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-ACL-276",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-ACL",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "华为——下列表述正确的是（）。",
+      "options": [
+        "create acl",
+        "access-list",
+        "acl 3000",
+        "acl number 3000"
+      ],
+      "answer": "D",
+      "analysis": "华为",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-ACL-277",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-ACL",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "高级匹配——下列表述正确的是（）。",
+      "options": [
+        "rule deny",
+        "deny",
+        "rule deny ip source x destination y",
+        "drop"
+      ],
+      "answer": "C",
+      "analysis": "高级匹配",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-ACL-278",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-ACL",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "末尾隐含 deny 前必加——下列表述正确的是（）。",
+      "options": [
+        "rule permit ip 兜底",
+        "permit",
+        "allow",
+        "pass"
+      ],
+      "answer": "A",
+      "analysis": "末尾隐含 deny 前必加",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-ACL-279",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-ACL",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "接口应用——下列表述正确的是（）。",
+      "options": [
+        "traffic-filter inbound/outbound acl",
+        "attach",
+        "bind",
+        "apply"
+      ],
+      "answer": "A",
+      "analysis": "接口应用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-ACL-280",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-ACL",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "wildcard——下列表述正确的是（）。",
+      "options": [
+        "ACL 反掩码 0.0.0.255 相当于 /24",
+        "/25",
+        "/26",
+        "/23"
+      ],
+      "answer": "A",
+      "analysis": "wildcard",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-ACL-281",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-ACL",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "编号+动作——下列表述正确的是（）。",
+      "options": [
+        "rule",
+        "rule 5 permit",
+        "rule permit 5",
+        "permit rule 5"
+      ],
+      "answer": "B",
+      "analysis": "编号+动作",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-NAT-282",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-NAT",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "公网池——下列表述正确的是（）。",
+      "options": [
+        "pool",
+        "address group",
+        "nat group",
+        "nat address-group 1 起 止"
+      ],
+      "answer": "D",
+      "analysis": "公网池",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-NAT-283",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-NAT",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "绑 ACL+池——下列表述正确的是（）。",
+      "options": [
+        "nat bind",
+        "nat out",
+        "nat outbound 2000 address-group 1",
+        "nat use"
+      ],
+      "answer": "C",
+      "analysis": "绑 ACL+池",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-NAT-284",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-NAT",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "用接口 IP——下列表述正确的是（）。",
+      "options": [
+        "Easy IP：nat outbound 2000 无组",
+        "不支持",
+        "需组",
+        "静态"
+      ],
+      "answer": "A",
+      "analysis": "用接口 IP",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-NAT-285",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-NAT",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "服务映射——下列表述正确的是（）。",
+      "options": [
+        "nat port",
+        "nat inside",
+        "nat srv",
+        "nat server protocol tcp global ... inside ..."
+      ],
+      "answer": "D",
+      "analysis": "服务映射",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-NAT-286",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-NAT",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "服务发布——下列表述正确的是（）。",
+      "options": [
+        "nat server 外→内",
+        "内→外",
+        "双向",
+        "无"
+      ],
+      "answer": "A",
+      "analysis": "服务发布",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-NAT-287",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-NAT",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "共享上网——下列表述正确的是（）。",
+      "options": [
+        "无",
+        "外→内",
+        "nat outbound 内→外",
+        "双向"
+      ],
+      "answer": "C",
+      "analysis": "共享上网",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-NAT-288",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-NAT",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "华为——下列表述正确的是（）。",
+      "options": [
+        "display session",
+        "display translation",
+        "show nat",
+        "display nat session 看会话"
+      ],
+      "answer": "D",
+      "analysis": "华为",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-BFD-289",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-BFD",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "华为——下列表述正确的是（）。",
+      "options": [
+        "enable bfd",
+        "bfd start",
+        "bfd",
+        "bfd enable 全局"
+      ],
+      "answer": "D",
+      "analysis": "华为",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-BFD-290",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-BFD",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "联动——下列表述正确的是（）。",
+      "options": [
+        "bfd 绑定静态",
+        "静态",
+        "BGP",
+        "OSPF"
+      ],
+      "answer": "A",
+      "analysis": "联动",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-BFD-291",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-BFD",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "快速——下列表述正确的是（）。",
+      "options": [
+        "BFD 毫秒级检测",
+        "秒",
+        "分",
+        "无"
+      ],
+      "answer": "A",
+      "analysis": "快速",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-BFD-292",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-BFD",
+      "difficulty": "检测时间=tx×multi",
+      "conceptType": 4,
+      "stem": "无——下列表述正确的是（）。",
+      "options": [
+        "min",
+        "BFD 会话 min-tx/min-rx/detect-multiplier",
+        "max",
+        "avg"
+      ],
+      "answer": "B",
+      "analysis": "无",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-BFD-293",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-BFD",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "两种模式——下列表述正确的是（）。",
+      "options": [
+        "BFD 单跳 echo 或异步",
+        "只",
+        "三",
+        "无"
+      ],
+      "answer": "A",
+      "analysis": "两种模式",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-IPV6-294",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-IPV6",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "开接口——下列表述正确的是（）。",
+      "options": [
+        "ipv6 on",
+        "enable ipv6",
+        "ipv6",
+        "ipv6 enable 接口"
+      ],
+      "answer": "D",
+      "analysis": "开接口",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-IPV6-295",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-IPV6",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "EUI-64——下列表述正确的是（）。",
+      "options": [
+        "assign",
+        "set",
+        "address",
+        "ipv6 address 2001::/64 eui-64"
+      ],
+      "answer": "D",
+      "analysis": "EUI-64",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-IPV6-296",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-IPV6",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "FE80——下列表述正确的是（）。",
+      "options": [
+        "ipv6 address auto link-local 自动生成",
+        "手动",
+        "关",
+        "无"
+      ],
+      "answer": "A",
+      "analysis": "FE80",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-IPV6-297",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-IPV6",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "IS-IS 使能 v6——下列表述正确的是（）。",
+      "options": [
+        "enable",
+        "router",
+        "isis ipv6 enable 进程",
+        "ipv6"
+      ],
+      "answer": "C",
+      "analysis": "IS-IS 使能 v6",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-IPV6-298",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-IPV6",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "OSPFv3——下列表述正确的是（）。",
+      "options": [
+        "ospfv3 独立进程",
+        "复用",
+        "共",
+        "关"
+      ],
+      "answer": "A",
+      "analysis": "OSPFv3",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-WLAN-299",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-WLAN",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "集中——下列表述正确的是（）。",
+      "options": [
+        "AC+Fit AP 架构",
+        "直连",
+        "无",
+        "胖"
+      ],
+      "answer": "A",
+      "analysis": "集中",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-WLAN-300",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-WLAN",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "AP↔AC——下列表述正确的是（）。",
+      "options": [
+        "capwap 隧道",
+        "IP",
+        "隧道",
+        "GRE"
+      ],
+      "answer": "A",
+      "analysis": "AP↔AC",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-WLAN-301",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-WLAN",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "区分业务——下列表述正确的是（）。",
+      "options": [
+        "ssid",
+        "WLAN 域 business-ssid",
+        "service",
+        "vlan"
+      ],
+      "answer": "B",
+      "analysis": "区分业务",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-WLAN-302",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-WLAN",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "业务——下列表述正确的是（）。",
+      "options": [
+        "traffic-redirect vlan",
+        "转发",
+        "VLAN",
+        "tag"
+      ],
+      "answer": "A",
+      "analysis": "业务",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-WLAN-303",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-WLAN",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "快速——下列表述正确的是（）。",
+      "options": [
+        "QoS",
+        "STA 漫游：802.11r/k/v",
+        "认证",
+        "加密"
+      ],
+      "answer": "B",
+      "analysis": "快速",
       "source": "generated"
     }
   ]

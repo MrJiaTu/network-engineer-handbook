@@ -2561,6 +2561,1258 @@
         "记 SSH 只对称",
         "忘主机密钥"
       ]
+    },
+    {
+      "id": "C-QOS-MODELS",
+      "point": "P-NET-QOS",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "IntServ/DiffServ 分别怎么做 QoS？各自优缺点？",
+      "understanding_points": [
+        {
+          "key": "IntServ 每流预留",
+          "patterns": [
+            "IntServ",
+            "RSVP",
+            "每流",
+            "逐流"
+          ]
+        },
+        {
+          "key": "DiffServ 按类",
+          "patterns": [
+            "DiffServ",
+            "DSCP",
+            "类",
+            "PHB",
+            "按服务等级"
+          ]
+        },
+        {
+          "key": "RSVP PATH/RESV",
+          "patterns": [
+            "PATH",
+            "RESV",
+            "上下游"
+          ]
+        },
+        {
+          "key": "BestEffort 无保证",
+          "patterns": [
+            "BestEffort",
+            "尽力",
+            "默认"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "IntServ 好扩展",
+          "triggers": [
+            "IntServ.*扩展好",
+            "IntServ.*大网"
+          ],
+          "correction": "IntServ 每流状态多，不可扩"
+        }
+      ],
+      "model_answer": "IntServ=RSVP 每流预留资源，精确但状态爆炸难扩；DiffServ=DSCP 64 类边缘分类核心按 PHB 转发，扩展性好；BestEffort=默认。生产常 DiffServ+CBWFQ。",
+      "mnemonic": "IntServ 精但难扩 · DiffServ 粗但通用",
+      "common_mistakes": [
+        "IntServ 用于大型网（错）",
+        "DiffServ 有绝对保证"
+      ]
+    },
+    {
+      "id": "C-BGP-FSM",
+      "point": "P-NET-BGP",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "BGP 邻居状态机有哪 6 态？每态在做什么？",
+      "understanding_points": [
+        {
+          "key": "Idle",
+          "patterns": "不联系"
+        },
+        {
+          "key": "Active",
+          "patterns": "主动 TCP 尝试"
+        },
+        {
+          "key": "OpenSent",
+          "patterns": "已发 OPEN 等"
+        },
+        {
+          "key": "OpenConfirm",
+          "patterns": "等 Keepalive"
+        },
+        {
+          "key": "Established",
+          "patterns": "邻居建好"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "BGP 用 UDP",
+          "triggers": [
+            "BGP.*UDP"
+          ],
+          "correction": "BGP 是 TCP 179"
+        }
+      ],
+      "model_answer": "6 态：Idle(初始)→Active(主动 TCP 三次握手)→OpenSent(送 OPEN 等)→OpenConfirm(等 Keepalive)→Established(建好，Update 交换路由)；Connect 可选过渡。",
+      "mnemonic": "Idle→Active→OpenSent→OpenConfirm→Established",
+      "common_mistakes": [
+        "与 OSPF 状态混"
+      ]
+    },
+    {
+      "id": "C-RAID-LEVELS",
+      "point": "P-MGMT-RAID",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "RAID 0/1/5/6/10 各自的容量利用率、最少盘数、容错数、典型场景？",
+      "understanding_points": [
+        {
+          "key": "RAID0",
+          "patterns": "100% 无冗余"
+        },
+        {
+          "key": "RAID1",
+          "patterns": "50% 2 盘容 1"
+        },
+        {
+          "key": "RAID5",
+          "patterns": "3 盘 (n-1)/n 容 1"
+        },
+        {
+          "key": "RAID6",
+          "patterns": "4 盘 (n-2)/n 容 2"
+        },
+        {
+          "key": "RAID10",
+          "patterns": "4 盘 50% 每镜组容 1"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "RAID5=0+1 那种",
+          "triggers": [
+            "RAID.?5.*镜"
+          ],
+          "correction": "5 是分布奇偶非镜"
+        }
+      ],
+      "model_answer": "0 条带 100% 无冗余；1 镜 50% 2 盘容 1；5 分布奇偶 3 盘容 1 读快写惩罚；6 双奇偶 4 盘容 2；10 先镜后条 4 盘 50% 每镜组容 1，OLTP 常。",
+      "mnemonic": "0 快无保 · 1 镜半 · 5 单盘 3 起 · 6 双盘 · 10=1+0 写快",
+      "common_mistakes": [
+        "RAID5 写快",
+        "最少盘数记错"
+      ]
+    },
+    {
+      "id": "C-STORAGE-TYPES",
+      "point": "P-MGMT-STORAGE",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "DAS/NAS/SAN/分布式对象 4 种存储架构差别？",
+      "understanding_points": [
+        {
+          "key": "DAS",
+          "patterns": "直连一台"
+        },
+        {
+          "key": "NAS",
+          "patterns": "文件级 NFS/SMB"
+        },
+        {
+          "key": "SAN",
+          "patterns": "块级 FC 或 iSCSI"
+        },
+        {
+          "key": "分布式对象",
+          "patterns": "HTTP API 横向扩"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "SAN 走文件",
+          "triggers": [
+            "SAN.*文件"
+          ],
+          "correction": "SAN 块级；NAS 文件级"
+        }
+      ],
+      "model_answer": "DAS 直连一台服务器不共享；NAS 文件级 NFS/SMB 走 IP；SAN 块级 FC SAN 走光纤/iSCSI 走 IP；分布式对象(S3/Swift) 走 HTTP 横向扩展。",
+      "mnemonic": "DAS 直连 · NAS 文件 · SAN 块 · 对象 HTTP",
+      "common_mistakes": [
+        "NAS 用于核心数据库（选 SAN）"
+      ]
+    },
+    {
+      "id": "C-LINUX-PERM",
+      "point": "P-MGMT-LINUX",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "Linux 权限 755/644 数字怎么算？chmod/chown 常用？",
+      "understanding_points": [
+        {
+          "key": "r=4 w=2 x=1",
+          "patterns": [
+            "r=4",
+            "w=2",
+            "x=1",
+            "4.*2.*1"
+          ]
+        },
+        {
+          "key": "三档",
+          "patterns": "所有者/组/其他"
+        },
+        {
+          "key": "chmod 改权限",
+          "patterns": [
+            "chmod",
+            "改权限"
+          ]
+        },
+        {
+          "key": "chown 改属主",
+          "patterns": [
+            "chown",
+            "属主",
+            "owner"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "755 是 rwxrwxrwx",
+          "triggers": [
+            "755.*rwxrwxrwx"
+          ],
+          "correction": "755=rwxr-xr-x 全 7 才是 rwxrwxrwx"
+        }
+      ],
+      "model_answer": "r=4,w=2,x=1 三档：所有者/组/其他。755=rwx r-x r-x；644=rw- r-- r--；chmod 改权限，chown 改所有者，chgrp 改组。",
+      "mnemonic": "r=4 w=2 x=1 · 三位 所有者/组/其他",
+      "common_mistakes": [
+        "记错 7/5/4 值"
+      ]
+    },
+    {
+      "id": "C-SM-CRYPTO",
+      "point": "P-SEC-SM",
+      "frequency": "高频",
+      "conceptType": "G字典",
+      "prompt": "国密 SM2/3/4/9 定位、密钥/输出长度、和国际对应？",
+      "understanding_points": [
+        {
+          "key": "SM2",
+          "patterns": "非对称 椭圆曲线"
+        },
+        {
+          "key": "SM3",
+          "patterns": "摘要 256bit"
+        },
+        {
+          "key": "SM4",
+          "patterns": "对称分组 128"
+        },
+        {
+          "key": "SM9",
+          "patterns": "标识密码"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "SM3 加密",
+          "triggers": [
+            "SM3.*加密"
+          ],
+          "correction": "SM3 只做摘要"
+        }
+      ],
+      "model_answer": "SM2=非对称(签名/密钥交换/公钥加密，ECDSA 等效)；SM3=摘要 256(SHA-256 相当)；SM4=对称分组 128(AES 相当)；SM9=标识密码。",
+      "mnemonic": "2 双 3 散 4 对称 · 9 标识",
+      "common_mistakes": [
+        "2/3/4 角色混"
+      ]
+    },
+    {
+      "id": "C-IPSEC-MODE",
+      "point": "P-SEC-IPSEC",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "IPSec 传输/隧道模式差别？AH/ESP 分别做什么？",
+      "understanding_points": [
+        {
+          "key": "传输模式保原头",
+          "patterns": [
+            "传输",
+            "保原",
+            "Transport"
+          ]
+        },
+        {
+          "key": "隧道模式包新头",
+          "patterns": [
+            "隧道",
+            "新头",
+            "Tunnel"
+          ]
+        },
+        {
+          "key": "AH 认证不加密",
+          "patterns": [
+            "AH",
+            "认证",
+            "51",
+            "完整"
+          ]
+        },
+        {
+          "key": "ESP 加密+认证",
+          "patterns": [
+            "ESP",
+            "加密",
+            "50"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "IPSec 应用层",
+          "triggers": [
+            "IPSec.*应用"
+          ],
+          "correction": "IPSec 网络层"
+        }
+      ],
+      "model_answer": "传输模式仅处理载荷保留原 IP 头(主机↔主机)；隧道整个原包封新 IP 头(网关↔网关 Site-to-Site)。AH(51) 只认证完整性；ESP(50) 加密+可选认证。",
+      "mnemonic": "传=保原头 主机↔主机 · 隧=包新头 网关↔网关 · AH=认证 ESP=加密",
+      "common_mistakes": [
+        "AH/ESP 混",
+        "模式记反"
+      ]
+    },
+    {
+      "id": "C-IPv6-ADDR",
+      "point": "P-NET-IPV6",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "IPv6 常见前缀类型：链路本地/全球/组播/环回/唯一本地？",
+      "understanding_points": [
+        {
+          "key": "FE80 链路本地",
+          "patterns": [
+            "FE80",
+            "链路本地",
+            "link.?local"
+          ]
+        },
+        {
+          "key": "2000::/3 全球",
+          "patterns": [
+            "2000",
+            "全球",
+            "global"
+          ]
+        },
+        {
+          "key": "FF 组播",
+          "patterns": [
+            "FF",
+            "组播",
+            "multicast"
+          ]
+        },
+        {
+          "key": "::1 环回",
+          "patterns": [
+            "::1",
+            "环回",
+            "loopback"
+          ]
+        },
+        {
+          "key": "FC00::/7 唯一本地",
+          "patterns": [
+            "FC00",
+            "ULA",
+            "唯一本地"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "IPv6 有广播",
+          "triggers": [
+            "IPv6.*广播"
+          ],
+          "correction": "v6 无广播用组播"
+        }
+      ],
+      "model_answer": "FE80::/10=链路本地自动；2000::/3=全球单播路由；FF00::/8=组播；::1=环回；FC00::/7=ULA(私网)；::ffff/96=v4 映射。IPv6 无广播。",
+      "mnemonic": "FE80 链路 · 2000 全球 · FF 组播 · ::1 环回",
+      "common_mistakes": [
+        "组播/单播混"
+      ]
+    },
+    {
+      "id": "C-VXLAN",
+      "point": "P-CASE-GRE",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "VxLAN 原理、VNID 位宽、VTEP 作用？",
+      "understanding_points": [
+        {
+          "key": "MAC in UDP",
+          "patterns": "封装"
+        },
+        {
+          "key": "VNID 24 位",
+          "patterns": "1600 万"
+        },
+        {
+          "key": "VTEP",
+          "patterns": "隧道端点"
+        },
+        {
+          "key": "解决 VLAN 4094 上限",
+          "patterns": "大规模"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "VxLAN 二层设备",
+          "triggers": [
+            "VxLAN.*交换"
+          ],
+          "correction": "VxLAN 是 Overlay 走三层"
+        }
+      ],
+      "model_answer": "VxLAN 把以太帧封装在 UDP(4789) 里穿三层；VTEP 端点做封装解封装；VNID 24bit 支持 1600 万段。替代 VLAN 4094 上限，云多租户跨机房二层扩展。",
+      "mnemonic": "VxLAN=MAC in UDP · 24bit VNI · 16M 租户",
+      "common_mistakes": [
+        "与 NVGRE 混"
+      ]
+    },
+    {
+      "id": "C-5G-TECH",
+      "point": "P-NEW-5G",
+      "frequency": "高频",
+      "conceptType": "G字典",
+      "prompt": "5G 关键技术 OFDM/Massive MIMO/切片/毫米波/SBA？",
+      "understanding_points": [
+        {
+          "key": "OFDM",
+          "patterns": "正交频分抗多径"
+        },
+        {
+          "key": "Massive MIMO",
+          "patterns": "64T 以上波束"
+        },
+        {
+          "key": "网络切片",
+          "patterns": "一物网多逻辑"
+        },
+        {
+          "key": "毫米波",
+          "patterns": "24GHz 大带覆小"
+        },
+        {
+          "key": "SBA",
+          "patterns": "服务化架构"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "5G 只高速",
+          "triggers": [
+            "5G.*只.*速"
+          ],
+          "correction": "还有低时延/海量"
+        }
+      ],
+      "model_answer": "关键技术：OFDM 抗多径；Massive MIMO 波束赋形；网络切片；毫米波高频大带宽小覆盖；小基站密集；SBA 服务化架构 HTTP；NSA 锚定 4G 到 SA。",
+      "mnemonic": "OFDM+MIMO+切片+毫米波+SBA",
+      "common_mistakes": [
+        "场景记混"
+      ]
+    },
+    {
+      "id": "C-WEB-SEC",
+      "point": "P-SEC-ATTACK",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "Web 三大漏洞 SQLi/XSS/CSRF 原理与防御？",
+      "understanding_points": [
+        {
+          "key": "SQLi",
+          "patterns": "拼串改变语义"
+        },
+        {
+          "key": "XSS",
+          "patterns": "注入 JS 偷 cookie"
+        },
+        {
+          "key": "CSRF",
+          "patterns": "借登录伪造请求"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "XSS 就是 CSRF",
+          "triggers": [
+            "XSS.*=.*CSRF"
+          ],
+          "correction": "XSS 塞脚本；CSRF 借已认证"
+        }
+      ],
+      "model_answer": "SQLi 用户输入拼进 SQL 语句；防御参数化+ORM+最小权限。XSS 把 JS 塞进页面执行偷 cookie；防御输入过滤+输出编码+HttpOnly。CSRF 借已登录会话伪造请求；防御 Token+SameSite+Referer。",
+      "mnemonic": "SQL 拼串 · XSS 塞脚本 · CSRF 借登录",
+      "common_mistakes": [
+        "防御记混"
+      ]
+    },
+    {
+      "id": "C-OSPF-AREA",
+      "point": "P-NET-OSPF",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "OSPF 区域类型：骨干/标准/Stub/Totally Stub/NSSA/Totally NSSA？",
+      "understanding_points": [
+        {
+          "key": "Area 0 骨干",
+          "patterns": "中转"
+        },
+        {
+          "key": "Stub 拒 Type5",
+          "patterns": "默认 Type3 进"
+        },
+        {
+          "key": "Totally Stub 连 Type3 也拒",
+          "patterns": "一条默认"
+        },
+        {
+          "key": "NSSA 允许本地 Type7",
+          "patterns": "转 Type5"
+        },
+        {
+          "key": "虚链路穿越非骨干",
+          "patterns": "连骨干"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "Stub 允许外部",
+          "triggers": [
+            "Stub.*外部"
+          ],
+          "correction": "Stub 拒绝 Type5"
+        }
+      ],
+      "model_answer": "Area0 骨干中转不同区域；Stub 拒外部 Type5 由 ABR 下发 Type3 默认；Totally Stub 只一条默认；NSSA 允许本地引入 Type7 由 ABR 转 Type5 出区。",
+      "mnemonic": "骨干 Area0 · Stub 无 5 · Totally 无 3/4 · NSSA 有 7",
+      "common_mistakes": [
+        "Type3 和 Type5 混"
+      ]
+    },
+    {
+      "id": "C-MPLS-V PN",
+      "point": "P-NET-MPLS",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "MPLS L3VPN 原理：RD/RT/PE/CE/P？",
+      "understanding_points": [
+        {
+          "key": "PE",
+          "patterns": "连 CE 跑 MP-BGP"
+        },
+        {
+          "key": "CE",
+          "patterns": "用户侧设备"
+        },
+        {
+          "key": "P",
+          "patterns": "核心只标签"
+        },
+        {
+          "key": "RD",
+          "patterns": "区分相同前缀"
+        },
+        {
+          "key": "RT",
+          "patterns": "控制导入导出"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "RD=路由目标",
+          "triggers": [
+            "RD.*Target"
+          ],
+          "correction": "RD 是 Distinguisher"
+        }
+      ],
+      "model_answer": "CE 用户网；PE 连 CE + MP-BGP；P 只标签。RD 8B 前缀让相同 IPv4 前缀在不同 VRF 唯一；RT 类似 community 控制 import/export。",
+      "mnemonic": "RD 唯一化 · RT 控方向 · PE 跑 MP-BGP",
+      "common_mistakes": [
+        "RD/RT 混"
+      ]
+    },
+    {
+      "id": "C-SSH-HAND",
+      "point": "P-NET-APP",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "SSH 建立过程：版本协商+算法协商+主机认证+用户认证？",
+      "understanding_points": [
+        {
+          "key": "版本协商",
+          "patterns": "明文"
+        },
+        {
+          "key": "算法协商",
+          "patterns": "KEX 密钥交换"
+        },
+        {
+          "key": "服务器主机密钥认证",
+          "patterns": "防 MITM"
+        },
+        {
+          "key": "用户认证",
+          "patterns": "口令/公钥/键盘"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "SSH 无主机认证",
+          "triggers": [
+            "SSH.*无.*主机"
+          ],
+          "correction": "有主机密钥否则 MITM"
+        }
+      ],
+      "model_answer": "SSH 2.0：TCP 22 → 版本串 → 算法协商(KEX/加密/完整性) → Diffie-Hellman 会话密钥 → 服务器签名验证主机密钥 → 用户认证(口令/公钥)。",
+      "mnemonic": "版本→算法→主机→用户 四步",
+      "common_mistakes": [
+        "把 SSH 归对称"
+      ]
+    },
+    {
+      "id": "C-DHCP-PROCESS",
+      "point": "P-NET-APP",
+      "frequency": "中频",
+      "conceptType": "G字典",
+      "prompt": "DHCP 4 步 DORA 流程？租期/续约？",
+      "understanding_points": [
+        {
+          "key": "Discover",
+          "patterns": "广播找服务器"
+        },
+        {
+          "key": "Offer",
+          "patterns": "服务器提供"
+        },
+        {
+          "key": "Request",
+          "patterns": "客户端选一个"
+        },
+        {
+          "key": "ACK",
+          "patterns": "确认"
+        },
+        {
+          "key": "50% 单播续约",
+          "patterns": "T1"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "DHCP 用 TCP",
+          "triggers": [
+            "DHCP.*TCP"
+          ],
+          "correction": "UDP 67/68"
+        }
+      ],
+      "model_answer": "客户端 UDP 68 广播 Discover→服务器 UDP 67 回 Offer→客户端 Request 选→服务器 ACK 绑租期。T1=50% 单播续；T2=87.5% 广播求任意；过期 Rebind。",
+      "mnemonic": "DORA：Discover-Offer-Request-ACK",
+      "common_mistakes": [
+        "端口记反"
+      ]
+    },
+    {
+      "id": "C-DNS-RECORD",
+      "point": "P-NET-APP",
+      "frequency": "中频",
+      "conceptType": "G字典",
+      "prompt": "DNS 常见记录 A/AAAA/CNAME/MX/TXT/NS/PTR/SRV？",
+      "understanding_points": [
+        {
+          "key": "A",
+          "patterns": "域名→IPv4"
+        },
+        {
+          "key": "AAAA",
+          "patterns": "域名→IPv6"
+        },
+        {
+          "key": "CNAME",
+          "patterns": "别名"
+        },
+        {
+          "key": "MX",
+          "patterns": "邮件交换"
+        },
+        {
+          "key": "TXT",
+          "patterns": "文本 SPF/DKIM"
+        },
+        {
+          "key": "PTR",
+          "patterns": "反向 IP→域名"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "A 是 IP 到 域名",
+          "triggers": [
+            "A.*IP.*域名"
+          ],
+          "correction": "A 是 域名→IP；PTR 反向"
+        }
+      ],
+      "model_answer": "A=v4/AAAA=v6/CNAME 别名/MX 邮件优先级/TXT 校验(SPF/DKIM)/NS 域权威/PTR 反向/SRV 服务定位。",
+      "mnemonic": "A 域→4 · AAAA 域→6 · MX 邮件 · PTR 反向",
+      "common_mistakes": [
+        "记混 PTR"
+      ]
+    },
+    {
+      "id": "C-RAID-SIZE",
+      "point": "P-MGMT-RAID",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "RAID 可用容量怎么算？给 N 块 X GB 盘 各 RAID 容量？",
+      "understanding_points": [
+        {
+          "key": "RAID0",
+          "patterns": "N×X"
+        },
+        {
+          "key": "RAID1",
+          "patterns": "X 或 (N/2)*X 全镜"
+        },
+        {
+          "key": "RAID5",
+          "patterns": "(N-1)×X"
+        },
+        {
+          "key": "RAID6",
+          "patterns": "(N-2)×X"
+        },
+        {
+          "key": "RAID10",
+          "patterns": "(N/2)×X"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "RAID5 容量 N/2",
+          "triggers": [
+            "N/2.*RAID5"
+          ],
+          "correction": "那是 RAID1/10"
+        }
+      ],
+      "model_answer": "0 全用；1 对镜 n/2 台；5 分 n-1；6 n-2；10 分镜组 n/2×X。给\"10 盘 2TB\"例：0=20T、1=10T、5=18T、6=16T、10=10T。",
+      "mnemonic": "0=全 · 1=一半 · 5=n-1 · 6=n-2 · 10=一半",
+      "common_mistakes": [
+        "忘 RAID5 减一"
+      ]
+    },
+    {
+      "id": "C-FW-IPSEC",
+      "point": "P-SEC-FW",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "防火墙+IPSec 组合部署：隧道终结在哪？安全策略？",
+      "understanding_points": [
+        {
+          "key": "IPSec 隧道终结",
+          "patterns": "防火墙接口"
+        },
+        {
+          "key": "安全策略",
+          "patterns": "源+目的+服务+动作"
+        },
+        {
+          "key": "NAT-T 让 IPSec 穿 NAT",
+          "patterns": "UDP 4500"
+        },
+        {
+          "key": "Pre-Shared Key",
+          "patterns": "或证书"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "IPSec 一定通 NAT",
+          "triggers": [
+            "IPSec.*NAT.*无碍"
+          ],
+          "correction": "ESP 无端口需 NAT-T"
+        }
+      ],
+      "model_answer": "华为防火墙作 IPSec 网关，虚拟隧道接口或物理口终结；安全策略按源区/目的区/service 匹配；ESP 无端口需 NAT-T(UDP 4500) 让 IKE/ESP 封 UDP 过 NAT。IKE v1/v2 PSK 或证书。",
+      "mnemonic": "隧道终结 · 策略匹配 · NAT-T 穿 NAT",
+      "common_mistakes": [
+        "忘 NAT-T"
+      ]
+    },
+    {
+      "id": "C-802.1X",
+      "point": "P-CASE-WLAN",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "802.1X 端口认证：Supplicant/Authenticator/Auth Server 三角色？",
+      "understanding_points": [
+        {
+          "key": "Supplicant",
+          "patterns": "客户端"
+        },
+        {
+          "key": "Authenticator",
+          "patterns": "交换机/AP 中间"
+        },
+        {
+          "key": "Auth Server",
+          "patterns": "RADIUS/TACACS"
+        },
+        {
+          "key": "EAP 帧透传",
+          "patterns": "封装"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "802.1X 加密流量",
+          "triggers": [
+            "802.1X.*加密"
+          ],
+          "correction": "只做认证不加密数据"
+        }
+      ],
+      "model_answer": "Supplicant(客户端)→Authenticator(交换/AP EAP 帧封装)→Auth Server(RADIUS 校验返回 allow/deny)。WPA2/WPA3 企业版依赖 802.1X。",
+      "mnemonic": "客户端-交换机-RADIUS 三角色",
+      "common_mistakes": [
+        "以为 802.1X 加密"
+      ]
+    },
+    {
+      "id": "C-802.11-AUTH",
+      "point": "P-LAN-WIFI",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "Wi-Fi 认证流程：Open/System/802.1X/WPA2 4 步握手？",
+      "understanding_points": [
+        {
+          "key": "Open",
+          "patterns": "无认证关联"
+        },
+        {
+          "key": "Shared Key",
+          "patterns": "WEP 挑战"
+        },
+        {
+          "key": "802.1X",
+          "patterns": "企业 RADIUS"
+        },
+        {
+          "key": "WPA2 4 步握手",
+          "patterns": "PMK→PTK/GTK"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "WPA2 PSK 不需握手",
+          "triggers": [
+            "WPA2.*不.*握手"
+          ],
+          "correction": "仍 4 次握 PTK"
+        }
+      ],
+      "model_answer": "关联认证：Open(无密码)/Shared Key(WEP)/802.1X(企业 RADIUS)。WPA2/WPA3 无论 PSK 或 802.1X 之后都走 4-Way Handshake 派生 PTK/GTK 加密单播/组播。",
+      "mnemonic": "Open 无 · 802.1X 企业 · WPA2 4 次握",
+      "common_mistakes": [
+        "以为 WPA2 直传密码"
+      ]
+    },
+    {
+      "id": "C-IGMP-PIM",
+      "point": "P-NET-APP",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "IGMP 和 PIM 分别在组播中干什么？版本差异？",
+      "understanding_points": [
+        {
+          "key": "IGMP",
+          "patterns": "主机↔路由器"
+        },
+        {
+          "key": "PIM",
+          "patterns": "路由器↔路由器"
+        },
+        {
+          "key": "IGMPv1",
+          "patterns": "查询器选举无版本"
+        },
+        {
+          "key": "IGMPv2",
+          "patterns": "查询器+离开组"
+        },
+        {
+          "key": "IGMPv3",
+          "patterns": "源过滤 SSM"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "PIM 用于主机",
+          "triggers": [
+            "PIM.*主机"
+          ],
+          "correction": "PIM 路由器间"
+        }
+      ],
+      "model_answer": "IGMP=主机↔直连路由器报告/查询组；v2 支持离开组。PIM=路由器之间建组播分布树；PIM-DM 稠密 · PIM-SM 稀疏有 RP · PIM-SSM 源指定无 RP。",
+      "mnemonic": "IGMP 末跳 · PIM 分布树 · v3 SSM",
+      "common_mistakes": [
+        "SSM 需要 RP"
+      ]
+    },
+    {
+      "id": "C-PST-RSTP-STATE",
+      "point": "P-LAN-STP",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "STP 5 状态 vs RSTP 3 状态？角色 RP/DP/Alternate/Backup？",
+      "understanding_points": [
+        {
+          "key": "STP 5 态",
+          "patterns": "Block/Listen/Learn/Fwd/Disabled"
+        },
+        {
+          "key": "RSTP 3 态",
+          "patterns": "Discard/Learn/Fwd"
+        },
+        {
+          "key": "RP",
+          "patterns": "根端口"
+        },
+        {
+          "key": "DP",
+          "patterns": "指定端口"
+        },
+        {
+          "key": "Alternate",
+          "patterns": "RP 备份"
+        },
+        {
+          "key": "Backup",
+          "patterns": "DP 备份"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "Alternate 是 DP 备",
+          "triggers": [
+            "Alternate.*DP.*备"
+          ],
+          "correction": "RP 备份"
+        }
+      ],
+      "model_answer": "STP 5 态：Blocking/Listening/Learning/Forwarding/Disabled。RSTP 3 态：Discarding/Learning/Forwarding。角色：RP 朝根/DP 朝下游/Alternate=RP 备份/Backup=DP 备份。",
+      "mnemonic": "STP 5 · RSTP 3 · 4 角色",
+      "common_mistakes": [
+        "角色记混"
+      ]
+    },
+    {
+      "id": "C-NAT-TYPES",
+      "point": "P-NET-NAT",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "静态/动态/NAPT/NAT Server 4 种 NAT 差别？",
+      "understanding_points": [
+        {
+          "key": "静态",
+          "patterns": "1:1 固定"
+        },
+        {
+          "key": "动态",
+          "patterns": "池但仍 1:1"
+        },
+        {
+          "key": "NAPT",
+          "patterns": "端口复用多对一"
+        },
+        {
+          "key": "NAT Server",
+          "patterns": "反向静态外→内"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "动态 NAT 端口复用",
+          "triggers": [
+            "动态.*端口复用"
+          ],
+          "correction": "仍 1:1"
+        }
+      ],
+      "model_answer": "静态永久 1:1 服务对外；动态从池取 IP 但仍 1:1；NAPT 多对一端口区分会话；NAT Server 反向把公网 IP:port 映内网。",
+      "mnemonic": "静 1:1 · 动 池 1:1 · NAPT 端口多对一 · Server 反",
+      "common_mistakes": [
+        "NAPT vs 动态混"
+      ]
+    },
+    {
+      "id": "C-IPv6-TRANS",
+      "point": "P-NET-IPV6",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "IPv6 过渡：双栈/隧道 6to4/GRE/Teredo/NAT64 各场景？",
+      "understanding_points": [
+        {
+          "key": "双栈",
+          "patterns": "v4+v6 并行"
+        },
+        {
+          "key": "6to4",
+          "patterns": "v6 岛跨 v4"
+        },
+        {
+          "key": "Teredo",
+          "patterns": "v6 穿 v4 NAT"
+        },
+        {
+          "key": "NAT64+DNS64",
+          "patterns": "v6 访 v4"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "Teredo 让 v6 访 v4",
+          "triggers": [
+            "Teredo.*访.*v4"
+          ],
+          "correction": "v6 穿 v4 到 v6"
+        }
+      ],
+      "model_answer": "双栈最主流；6to4=自动嵌入 v4 前缀 2002:: 岛间；Teredo=v6 报文封 UDP v4 穿 NAT；NAT64+DNS64=纯 v6 客户端访问 v4 服务器。",
+      "mnemonic": "双栈最优 · 6to4 岛 · Teredo 穿 NAT · NAT64 v6 访 v4",
+      "common_mistakes": [
+        "Teredo/NAT64 混"
+      ]
+    },
+    {
+      "id": "C-DHCP-RELAY",
+      "point": "P-CASE-DHCP",
+      "frequency": "中频",
+      "conceptType": "G字典",
+      "prompt": "DHCP 中继原理？何时需要？giaddr 作用？",
+      "understanding_points": [
+        {
+          "key": "跨网段必需",
+          "patterns": "广播不过路由"
+        },
+        {
+          "key": "giaddr",
+          "patterns": "中继 IP 填"
+        },
+        {
+          "key": "DHCP 服务器按 giaddr 选池",
+          "patterns": "分网段"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "DHCP 可跨路由无需中继",
+          "triggers": [
+            "DHCP.*不.*中继"
+          ],
+          "correction": "广播不跨"
+        }
+      ],
+      "model_answer": "客户端广播 Discover 不跨路由；中继/接口开 dhcp select relay，收到广播→把源 IP 填 giaddr→单播送远端 DHCP 服务器；服务器按 giaddr 选池回给中继→中继广播/转发客户端。",
+      "mnemonic": "中继填 giaddr · 服务器据此选池",
+      "common_mistakes": [
+        "忘记 giaddr"
+      ]
+    },
+    {
+      "id": "C-MPLS-LSP",
+      "point": "P-NET-MPLS",
+      "frequency": "中频",
+      "conceptType": "非G字典",
+      "prompt": "LSP 建立过程：LFIB/标签分发/递归解析？",
+      "understanding_points": [
+        {
+          "key": "LDP 分发",
+          "patterns": "UDP 947 TCP 646"
+        },
+        {
+          "key": "下游自主 DU",
+          "patterns": "主动"
+        },
+        {
+          "key": "下游按需 DOD",
+          "patterns": "请求"
+        },
+        {
+          "key": "标签栈 S=1",
+          "patterns": "底"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "MPLS 靠 IP 转发",
+          "triggers": [
+            "MPLS.*IP.*转发"
+          ],
+          "correction": "靠标签换"
+        }
+      ],
+      "model_answer": "LDP 靠 IGP 送达邻居；DU=下游主动分发(华为默认)；DOD=按需请求；标签栈 32bit：Label 20+EXP 3+S 1(底=1)+TTL 8；每跳查 LFIB 换标签。",
+      "mnemonic": "LDP 靠 IGP 送达 · DU 主动 DOD 按需",
+      "common_mistakes": [
+        "忘 EXP"
+      ]
+    },
+    {
+      "id": "C-VRRP",
+      "point": "P-CASE-BFD",
+      "frequency": "中频",
+      "conceptType": "G字典",
+      "prompt": "VRRP 主备选举？虚拟 IP/MAC？抢占？",
+      "understanding_points": [
+        {
+          "key": "VRID+虚 IP",
+          "patterns": "1-255"
+        },
+        {
+          "key": "Master 优先级",
+          "patterns": "大者为优"
+        },
+        {
+          "key": "虚拟 MAC 00-00-5E-00-01-VRID",
+          "patterns": [
+            "00-00-5E",
+            "虚 MAC"
+          ]
+        },
+        {
+          "key": "默认抢占开",
+          "patterns": [
+            "抢占",
+            "preempt"
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "VRRP 只 1 主可多备",
+          "triggers": [
+            "多.*主"
+          ],
+          "correction": "一主多备"
+        }
+      ],
+      "model_answer": "VRRP=一虚网一主多备；VRID 1-255 决定虚 MAC 00-00-5E-00-01-VRID；优先级大为主(默认 100，主常配 120)；Master 广播 VRRP 报文(224.0.0.18 proto 112)，超时 Backup 抢。",
+      "mnemonic": "VRID+虚 IP · 优先级大为主 · 支持抢占",
+      "common_mistakes": [
+        "HSRP Cisco 独有"
+      ]
+    },
+    {
+      "id": "C-HSRP-VRRP",
+      "point": "P-CASE-BFD",
+      "frequency": "低频",
+      "conceptType": "非G字典",
+      "prompt": "HSRP/VRRP/GLBP 三者差别？",
+      "understanding_points": [
+        {
+          "key": "HSRP",
+          "patterns": "Cisco 私有"
+        },
+        {
+          "key": "VRRP",
+          "patterns": "开放 224.0.0.18"
+        },
+        {
+          "key": "GLBP",
+          "patterns": "负载分担"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "VRRP 只能 Cisco",
+          "triggers": [
+            "VRRP.*Cisco"
+          ],
+          "correction": "标准"
+        }
+      ],
+      "model_answer": "HSRP=Cisco 私有一主一备虚 IP+MAC；VRRP=RFC 5798 标准；GLBP 支持多网关负载分担 AVF。三者都实现冗余网关。",
+      "mnemonic": "HSRP 思科 · VRRP 通用 · GLBP 负载",
+      "common_mistakes": [
+        "标准/私有混"
+      ]
+    },
+    {
+      "id": "C-STP-ROOT",
+      "point": "P-LAN-STP",
+      "frequency": "高频",
+      "conceptType": "非G字典",
+      "prompt": "STP 根桥选举依据？BID 结构？如何确保最优根？",
+      "understanding_points": [
+        {
+          "key": "BID",
+          "patterns": "优先级+MAC"
+        },
+        {
+          "key": "默认优先级 32768",
+          "patterns": [
+            "32768",
+            "默认"
+          ]
+        },
+        {
+          "key": "步长 4096",
+          "patterns": "priority"
+        },
+        {
+          "key": "越小越优",
+          "patterns": "优先"
+        }
+      ],
+      "misconceptions": [
+        {
+          "desc": "MAC 大优先",
+          "triggers": [
+            "MAC.*大.*优"
+          ],
+          "correction": "MAC 小优先"
+        }
+      ],
+      "model_answer": "BID=Bridge ID 8 字节 = 2 字节优先级+6 字节 MAC；默认 32768；步长 4096；比较先比优先级再比 MAC，都小者胜。华为 root primary 自动算小值。",
+      "mnemonic": "BID=优先级+MAC · 小者优",
+      "common_mistakes": [
+        "记反优先级"
+      ]
     }
   ]
 }
