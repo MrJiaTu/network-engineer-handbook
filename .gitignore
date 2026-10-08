@@ -1,0 +1,14 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Node (if tools scripts run locally)
+node_modules/
+
+# Web-app runtime artifacts (kept out of git; user's live sqlite is committed manually)
+web-app/vendor/*.wasm
+web-app/**/.cache/
