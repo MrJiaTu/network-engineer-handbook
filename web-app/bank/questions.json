@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "4.0",
+    "version": "4.3",
     "review_rule": "每题必须有 review 字段：approved=已审可直接刷题使用；pending=待审(不在练习/仿真中出现)；rejected=已驳回",
     "sources": [
       "Day21-第1套真题模拟.md",
@@ -12186,6 +12186,576 @@
       ],
       "answer": "B",
       "analysis": "快速",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-LINUX-001",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-LINUX",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "fstab 是永久挂载；mtab 是当前——下列表述正确的是（）。",
+      "options": [
+        "mount 无参",
+        "df -h",
+        "cat /etc/mtab",
+        "cat /etc/fstab 查开机自动挂载"
+      ],
+      "answer": "D",
+      "analysis": "fstab 是永久挂载；mtab 是当前",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-LINUX-002",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-LINUX",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "-t 仅 TCP -l 监听 -n 数字 -p 进程——下列表述正确的是（）。",
+      "options": [
+        "ifconfig",
+        "ss -uan",
+        "netstat -i",
+        "ss -tlnp 查监听 TCP 端口"
+      ],
+      "answer": "D",
+      "analysis": "-t 仅 TCP -l 监听 -n 数字 -p 进程",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-LINUX-003",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-LINUX",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "systemd 系统统一 systemctl——下列表述正确的是（）。",
+      "options": [
+        "systemctl start nginx 启动服务",
+        "启动",
+        "service nginx start 唯一",
+        "nginx start"
+      ],
+      "answer": "A",
+      "analysis": "systemd 系统统一 systemctl",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-LINUX-004",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-LINUX",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "新推荐 ip 命令，ifconfig 已弃用——下列表述正确的是（）。",
+      "options": [
+        "ip a / ip addr 看网卡 IP",
+        "netstat -r",
+        "ifconfig 也可",
+        "route -n"
+      ],
+      "answer": "A",
+      "analysis": "新推荐 ip 命令，ifconfig 已弃用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-LINUX-005",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-LINUX",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "sshd 是服务端；ssh_config 客户端——下列表述正确的是（）。",
+      "options": [
+        "SSH 服务端主配置 /etc/ssh/sshd_config",
+        "/etc/ssh/ssh_config",
+        "/etc/passwd",
+        "/etc/hosts"
+      ],
+      "answer": "A",
+      "analysis": "sshd 是服务端；ssh_config 客户端",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-NGINX-006",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-NGINX",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "upstream 定义后端池，proxy_pass 引用——下列表述正确的是（）。",
+      "options": [
+        "location",
+        "server_name",
+        "upstream + proxy_pass 组合做反向代理",
+        "listen"
+      ],
+      "answer": "C",
+      "analysis": "upstream 定义后端池，proxy_pass 引用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-NGINX-007",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-NGINX",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "前缀匹配 + 反代——下列表述正确的是（）。",
+      "options": [
+        "alias",
+        "root",
+        "location =",
+        "location /api/ { proxy_pass http://backend; }"
+      ],
+      "answer": "D",
+      "analysis": "前缀匹配 + 反代",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-NGINX-008",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-NGINX",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "443+ssl 组合——下列表述正确的是（）。",
+      "options": [
+        "listen ssl",
+        "listen 443",
+        "listen 443 ssl 支持 HTTPS",
+        "proxy_ssl"
+      ],
+      "answer": "C",
+      "analysis": "443+ssl 组合",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-NGINX-009",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-NGINX",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "按 CPU 数——下列表述正确的是（）。",
+      "options": [
+        "worker_processes auto 自动 CPU 数",
+        "固定 1",
+        "1024",
+        "off"
+      ],
+      "answer": "A",
+      "analysis": "按 CPU 数",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-NGINX-010",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-NGINX",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "UOS 基于 Deepin/Debian——下列表述正确的是（）。",
+      "options": [
+        "iOS",
+        "Anroid",
+        "Windows 内核",
+        "统信 UOS 属于国产 Linux 桌面"
+      ],
+      "answer": "D",
+      "analysis": "UOS 基于 Deepin/Debian",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-VPN-001",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-VPN",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "IKE v1 主模式——下列表述正确的是（）。",
+      "options": [
+        "IPSec 提议→IKE SA→IPSec SA 三步",
+        "四步",
+        "一步",
+        "二步"
+      ],
+      "answer": "A",
+      "analysis": "IKE v1 主模式",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-VPN-002",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-VPN",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "两阶段——下列表述正确的是（）。",
+      "options": [
+        "无关",
+        "只建 IPSec",
+        "不建",
+        "IKE v2 首次交换建 IKE SA"
+      ],
+      "answer": "D",
+      "analysis": "两阶段",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-VPN-003",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-VPN",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "接口配置——下列表述正确的是（）。",
+      "options": [
+        "ACL",
+        "GRE 隧道 source/destination 定端点",
+        "VLAN",
+        "路由"
+      ],
+      "answer": "B",
+      "analysis": "接口配置",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-VPN-004",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-VPN",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "16M 段——下列表述正确的是（）。",
+      "options": [
+        "VxLAN VNI 24bit",
+        "12",
+        "32",
+        "8"
+      ],
+      "answer": "A",
+      "analysis": "16M 段",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-VPN-005",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-VPN",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "需配 IPSec——下列表述正确的是（）。",
+      "options": [
+        "L2TP 只隧道不加密",
+        "认证",
+        "加密",
+        "压缩"
+      ],
+      "answer": "A",
+      "analysis": "需配 IPSec",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-VPN-006",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-VPN",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "mGRE+IPSec+NHRP——下列表述正确的是（）。",
+      "options": [
+        "无",
+        "静态",
+        "单点",
+        "DMVPN 多点动态"
+      ],
+      "answer": "D",
+      "analysis": "mGRE+IPSec+NHRP",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-VPN-007",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-VPN",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "浏览器——下列表述正确的是（）。",
+      "options": [
+        "网络层",
+        "SSL VPN 应用层",
+        "链路",
+        "物"
+      ],
+      "answer": "B",
+      "analysis": "浏览器",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-VPN-008",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-VPN",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "小网常见——下列表述正确的是（）。",
+      "options": [
+        "证书",
+        "IPSec PSK 预共享",
+        "无",
+        "口令"
+      ],
+      "answer": "B",
+      "analysis": "小网常见",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-FW-001",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-FW",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "华为策略入口——下列表述正确的是（）。",
+      "options": [
+        "firewall zone",
+        "acl",
+        "nat",
+        "security-policy 视图写安全策略"
+      ],
+      "answer": "D",
+      "analysis": "华为策略入口",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-FW-002",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-FW",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "完整策略要素——下列表述正确的是（）。",
+      "options": [
+        "rule name + 源目 zone + service + action",
+        "不需要动作",
+        "无源区",
+        "只 permit"
+      ],
+      "answer": "A",
+      "analysis": "完整策略要素",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-FW-003",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-FW",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "区域成员——下列表述正确的是（）。",
+      "options": [
+        "interface",
+        "port",
+        "link",
+        "add interface 加入区域"
+      ],
+      "answer": "D",
+      "analysis": "区域成员",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-FW-004",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-FW",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "最高——下列表述正确的是（）。",
+      "options": [
+        "trust 优先级 85",
+        "50",
+        "5",
+        "0"
+      ],
+      "answer": "A",
+      "analysis": "最高",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-FW-005",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-FW",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "最低——下列表述正确的是（）。",
+      "options": [
+        "untrust 优先级 5",
+        "50",
+        "85",
+        "0"
+      ],
+      "answer": "A",
+      "analysis": "最低",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-ATTACK-006",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-ATTACK",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "带宽型需清洗——下列表述正确的是（）。",
+      "options": [
+        "DDoS 清洗中心",
+        "防火墙单挡",
+        "关掉",
+        "IDS 单挡"
+      ],
+      "answer": "A",
+      "analysis": "带宽型需清洗",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-ATTACK-007",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-ATTACK",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "TCP 三次握手——下列表述正确的是（）。",
+      "options": [
+        "ARP",
+        "UDP 泛洪",
+        "SYN Flood 半开连接队列",
+        "DNS 放大"
+      ],
+      "answer": "C",
+      "analysis": "TCP 三次握手",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-ATTACK-008",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-ATTACK",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "Dynamic ARP Inspection——下列表述正确的是（）。",
+      "options": [
+        "VLAN",
+        "ARP 欺骗用 DAI 防",
+        "STP",
+        "加密"
+      ],
+      "answer": "B",
+      "analysis": "Dynamic ARP Inspection",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-ATTACK-009",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-ATTACK",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "代码层根治——下列表述正确的是（）。",
+      "options": [
+        "SQL 注入参数化查询",
+        "WAF 单靠",
+        "防火墙",
+        "IDS"
+      ],
+      "answer": "A",
+      "analysis": "代码层根治",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-ATTACK-010",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-ATTACK",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "防注入——下列表述正确的是（）。",
+      "options": [
+        "关 Cookie",
+        "只加密",
+        "关 JS",
+        "XSS 输出编码 + CSP"
+      ],
+      "answer": "D",
+      "analysis": "防注入",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-ATTACK-011",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-ATTACK",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "邮件认证三件套——下列表述正确的是（）。",
+      "options": [
+        "加密",
+        "钓鱼 SPF/DKIM/DMARC",
+        "WAF",
+        "IDS"
+      ],
+      "answer": "B",
+      "analysis": "邮件认证三件套",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-ATTACK-012",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-ATTACK",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "3-2-1——下列表述正确的是（）。",
+      "options": [
+        "勒索软件离线备份",
+        "装 AV",
+        "关网",
+        "重装"
+      ],
+      "answer": "A",
+      "analysis": "3-2-1",
       "source": "generated"
     }
   ]
