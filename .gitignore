@@ -9,6 +9,5 @@ Thumbs.db
 # Node (if tools scripts run locally)
 node_modules/
 
-# Web-app runtime artifacts (kept out of git; user's live sqlite is committed manually)
-web-app/vendor/*.wasm
+# Web-app: vendor/sql-wasm.js + sql-wasm.wasm 已入库，支持离线使用
 web-app/**/.cache/
