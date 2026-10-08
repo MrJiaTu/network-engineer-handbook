@@ -1,0 +1,692 @@
+{
+  "meta": {
+    "version": "1.1",
+    "generated": "2026-10-08T04:16:42.423Z"
+  },
+  "items": [
+    {
+      "id": "G-P-CS-CACHE-001",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-CACHE",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "Cache 与主存之间数据交换的最小单位是（）。",
+      "options": [
+        "页",
+        "字节",
+        "位",
+        "块 block"
+      ],
+      "answer": "D",
+      "analysis": "Cache 按块(行)交换,块=行大小",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-CACHE-002",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-CACHE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "全相联映射的主要优点是（）。",
+      "options": [
+        "硬件简单",
+        "容量最大",
+        "冲突率低",
+        "速度最快"
+      ],
+      "answer": "C",
+      "analysis": "任意块可放任意行,冲突最低但比较器复杂",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-CACHE-003",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-CACHE",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "2 路组相联表示（）。",
+      "options": [
+        "每组 2 个 Cache 行",
+        "总共 2 行",
+        "2 个组",
+        "每行 2 字节"
+      ],
+      "answer": "A",
+      "analysis": "k 路组相联=每组 k 行",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-CACHE-004",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-CACHE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "TLB 快表的作用是（）。",
+      "options": [
+        "替代主存",
+        "存放全部页表",
+        "缓存指令",
+        "缓存活跃页表项加速地址转换"
+      ],
+      "answer": "D",
+      "analysis": "TLB=页表高速缓存,命中省一次访存",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-CACHE-005",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-CACHE",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "LRU 页面置换算法基于（）。",
+      "options": [
+        "最近最久未使用",
+        "频率计数",
+        "随机",
+        "先进先出"
+      ],
+      "answer": "A",
+      "analysis": "LRU=淘汰最长时间未访问的页",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-MEM-006",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-MEM",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "断电后仍保留数据的是（）。",
+      "options": [
+        "ROM/Flash",
+        "SRAM",
+        "DRAM",
+        "Cache"
+      ],
+      "answer": "A",
+      "analysis": "ROM/Flash 非易失;SRAM/DRAM 易失",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-MEM-007",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-MEM",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "DRAM 相比 SRAM 的特点是（）。",
+      "options": [
+        "无需刷新",
+        "成本更高",
+        "速度更快",
+        "集成度高但需刷新"
+      ],
+      "answer": "D",
+      "analysis": "DRAM=1T1C 电容存电荷,密但漏电需刷新",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-MEM-008",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-MEM",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "SSD 的核心存储介质是（）。",
+      "options": [
+        "NAND Flash",
+        "DRAM",
+        "相变材料",
+        "磁盘"
+      ],
+      "answer": "A",
+      "analysis": "主流 SSD 用 NAND Flash",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-MEM-009",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-MEM",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "Flash 擦除的最小单位是（）。",
+      "options": [
+        "页 page",
+        "块 block",
+        "扇区 sector",
+        "位 bit"
+      ],
+      "answer": "B",
+      "analysis": "Flash 读/写按页,擦除按块",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-MEM-010",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-MEM",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "ECC 内存的额外能力是（）。",
+      "options": [
+        "检测并纠正单位错误",
+        "更快",
+        "更大",
+        "更便宜"
+      ],
+      "answer": "A",
+      "analysis": "ECC 加校验位可检+纠 1 位",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-OS-PROC-011",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-OS-PROC",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "进程从运行态转阻塞态的原因是（）。",
+      "options": [
+        "时间片用完",
+        "父进程创建",
+        "等待 I/O 或事件",
+        "被调度器选中"
+      ],
+      "answer": "C",
+      "analysis": "主动等事件→阻塞;被动让出→就绪",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-OS-PROC-012",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-OS-PROC",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "死锁的四个必要条件不包括（）。",
+      "options": [
+        "可抢占",
+        "互斥",
+        "循环等待",
+        "请求与保持"
+      ],
+      "answer": "A",
+      "analysis": "四必要:互斥+不可抢占+请求保持+循环等待",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-OS-PROC-013",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-OS-PROC",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "FCFS 调度算法的缺点是（）。",
+      "options": [
+        "需要优先级",
+        "短作业等长作业(护航效应)",
+        "饿死长作业",
+        "无法实现"
+      ],
+      "answer": "B",
+      "analysis": "先来先服务对短作业不利",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-OS-PROC-014",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-OS-PROC",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "时间片轮转 RR 主要适用于（）系统。",
+      "options": [
+        "批处理",
+        "实时",
+        "分时",
+        "数据库"
+      ],
+      "answer": "C",
+      "analysis": "RR 保证响应时间,分时系统典型",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SE-LIFE-015",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SE-LIFE",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "瀑布模型的主要缺点是（）。",
+      "options": [
+        "需求变更困难",
+        "文档少",
+        "无法测试",
+        "不适合大项目"
+      ],
+      "answer": "A",
+      "analysis": "瀑布线性阶段,需求前期锁定,后期变更代价大",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SE-LIFE-016",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SE-LIFE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "螺旋模型相比瀑布增加了（）。",
+      "options": [
+        "测试",
+        "风险分析",
+        "编码",
+        "设计"
+      ],
+      "answer": "B",
+      "analysis": "螺旋=瀑布+原型+风险分析,适合大型高风险项目",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SE-LIFE-017",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SE-LIFE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "敏捷宣言价值观不包括（）。",
+      "options": [
+        "响应变化高于遵循计划",
+        "个体互动高于过程工具",
+        "客户协作高于合同谈判",
+        "详尽文档高于可工作软件"
+      ],
+      "answer": "D",
+      "analysis": "敏捷:可工作软件>详尽文档",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SE-LIFE-018",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SE-LIFE",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "增量模型的特点是（）。",
+      "options": [
+        "分批交付可用增量",
+        "一次全部交付",
+        "完全原型",
+        "无需求阶段"
+      ],
+      "answer": "A",
+      "analysis": "每迭代交付一个可用功能子集",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SE-LIFE-019",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SE-LIFE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "V 模型主要强调（）。",
+      "options": [
+        "测试与开发阶段一一对应",
+        "对象建模",
+        "快速迭代",
+        "风险驱动"
+      ],
+      "answer": "A",
+      "analysis": "V 模型每开发阶段对应一个测试级别",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-TCPIP-020",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-TCPIP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "TCP/IP 四层自下而上第 2 层是（）。",
+      "options": [
+        "应用层",
+        "传输层",
+        "网际层",
+        "网络接口层"
+      ],
+      "answer": "C",
+      "analysis": "接口/网际/传输/应用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-TCPIP-021",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-TCPIP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "TCP/IP 中对应 OSI 1-2 层的是（）。",
+      "options": [
+        "应用层",
+        "网络接口层",
+        "网际层",
+        "传输层"
+      ],
+      "answer": "B",
+      "analysis": "网络接口层合并 OSI 1-2",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-TCPIP-022",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-TCPIP",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "下列属于 TCP/IP 应用层的是（）。",
+      "options": [
+        "HTTP",
+        "IP",
+        "Ethernet",
+        "TCP"
+      ],
+      "answer": "A",
+      "analysis": "HTTP/DNS/SMTP 应用层",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-TCPIP-023",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-TCPIP",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "网际层核心协议是（）。",
+      "options": [
+        "IP",
+        "TCP",
+        "UDP",
+        "HTTP"
+      ],
+      "answer": "A",
+      "analysis": "IP+ICMP+ARP+IGMP",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-TCPIP-024",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-TCPIP",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "ARP 位于 TCP/IP 模型的（）。",
+      "options": [
+        "网络接口层",
+        "网际层",
+        "传输层",
+        "应用层"
+      ],
+      "answer": "B",
+      "analysis": "ARP 归网络层(3)虽用二层帧",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-MOD-025",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-MOD",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "QAM16 每个码元携带（）bit。",
+      "options": [
+        "4",
+        "2",
+        "8",
+        "16"
+      ],
+      "answer": "A",
+      "analysis": "log₂16=4",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-MOD-026",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-MOD",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "PCM 电话语音采样频率是（）。",
+      "options": [
+        "8kHz",
+        "44.1kHz",
+        "4kHz",
+        "16kHz"
+      ],
+      "answer": "A",
+      "analysis": "语音带宽 4kHz,奈氏 2×4k=8kHz",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-MOD-027",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-MOD",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "ASK/FSK/PSK 分别用（）表示信息。",
+      "options": [
+        "三者都不同",
+        "相位/幅度/频率",
+        "频率/相位/幅度",
+        "幅度/频率/相位"
+      ],
+      "answer": "D",
+      "analysis": "幅移/频移/相移键控",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-PPP-028",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-PPP",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "PPP 协议工作在 OSI 的（）。",
+      "options": [
+        "传输层",
+        "物理层",
+        "网络层",
+        "数据链路层"
+      ],
+      "answer": "D",
+      "analysis": "PPP=点对点二层协议",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-PPP-029",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-PPP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "PAP 与 CHAP 的区别是（）。",
+      "options": [
+        "CHAP 三次+MD5,PAP 二次明文",
+        "CHAP 明文",
+        "等价",
+        "PAP 更安全"
+      ],
+      "answer": "A",
+      "analysis": "CHAP 挑战-应答防重放",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-PPP-030",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-PPP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "PPP 中 LCP 负责（）。",
+      "options": [
+        "路由",
+        "数据加密",
+        "网络层协议",
+        "链路建立/维护/终止"
+      ],
+      "answer": "D",
+      "analysis": "LCP=链路控制,NCP=网络控制",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-PPP-031",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-PPP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "PPPoE 常用于（）。",
+      "options": [
+        "光纤物理层",
+        "以太网承载 PPP,宽带拨号",
+        "卫星通信",
+        "同步广域"
+      ],
+      "answer": "B",
+      "analysis": "PPPoE=ADSL/光纤入户典型",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-PPP-032",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-PPP",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "PPP 帧 Protocol 字段作用（）。",
+      "options": [
+        "校验",
+        "标识载荷网络层协议类型",
+        "定界",
+        "序列号"
+      ],
+      "answer": "B",
+      "analysis": "0x0021 IP/0xC023 LCP/0x8021 IPCP",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-SWITCH-033",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-SWITCH",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "电路交换典型代表是（）。",
+      "options": [
+        "以太网",
+        "帧中继",
+        "传统电话 PSTN",
+        "IP 网"
+      ],
+      "answer": "C",
+      "analysis": "独占通路,通话前建立",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-SWITCH-034",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-SWITCH",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "ATM 交换采用（）。",
+      "options": [
+        "固定 53 字节信元",
+        "可变长分组",
+        "帧",
+        "比特流"
+      ],
+      "answer": "A",
+      "analysis": "ATM 信元 5 头+48 载荷",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-IP-LAW-035",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-IP-LAW",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "《网络安全法》施行时间是（）。",
+      "options": [
+        "2014-01-01",
+        "2021-09-01",
+        "2017-06-01",
+        "2016-11-07"
+      ],
+      "answer": "C",
+      "analysis": "2016.11.7 通过,2017.6.1 施行",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-IP-LAW-036",
+      "review": "pending",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-IP-LAW",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "《数据安全法》三分类不包括（）。",
+      "options": [
+        "核心数据",
+        "个人数据",
+        "一般数据",
+        "重要数据"
+      ],
+      "answer": "B",
+      "analysis": "一般/重要/核心;个人由个保法管",
+      "source": "generated"
+    }
+  ]
+}

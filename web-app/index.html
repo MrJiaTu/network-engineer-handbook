@@ -75,6 +75,14 @@ footer { text-align: center; padding: 15px; color: #6b7280; font-size: 0.8em; }
 .filter-bar { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
 .filter-bar > * { flex: 1; min-width: 140px; }
 canvas { max-width: 100%; }
+.badge { display:inline-block; background:#ff006e; color:#fff; border-radius:10px; padding:0 6px; font-size:0.75em; margin-left:4px; vertical-align:middle; }
+.badge.hidden { display:none; }
+.rv-item { background:rgba(11,17,32,0.4); border:1px solid rgba(0,212,255,0.15); border-radius:6px; padding:10px; margin:8px 0; }
+.rv-item.approved { border-color:#00c864; }
+.rv-item.rejected { border-color:#ff006e; opacity:0.55; }
+.rv-item.rejected .rv-stem { text-decoration:line-through; }
+.rv-actions button { margin-right:6px; }
+.rv-stem { margin:6px 0; }
 .visual-box { background: rgba(0,0,0,0.35); padding: 12px; border-radius: 8px; border: 1px solid rgba(0,212,255,0.2); overflow-x: auto; }
 .visual-box pre { background: transparent; color: #7dd3fc; }
 .visual-box svg { display: block; margin: 0 auto; }
@@ -97,6 +105,7 @@ canvas { max-width: 100%; }
   <button class="tab" data-tab="quiz">刷题 Quiz</button>
   <button class="tab" data-tab="track">记录 Track</button>
   <button class="tab" data-tab="loop">反馈 Loop</button>
+  <button class="tab" data-tab="review">审核 Review <span id="pendBadge" class="badge hidden">0</span></button>
   <button class="tab" data-tab="sim">仿真考试</button>
   <button class="tab" data-tab="cfg">案例默写</button>
 </div>
@@ -112,6 +121,7 @@ canvas { max-width: 100%; }
 <div id="panelQuiz" class="panel"><div class="card"><h3>刷题</h3><div id="quizBody"></div></div></div>
 <div id="panelTrack" class="panel"><div class="card"><h3>记录</h3><div id="trackBody"></div></div></div>
 <div id="panelLoop" class="panel"><div class="card"><h3>反馈迭代</h3><div id="loopBody"></div></div></div>
+<div id="panelReview" class="panel"><div class="card"><h3>题目审核</h3><div id="reviewBody"></div></div></div>
 <div id="panelSim" class="panel"><div class="card"><h3>仿真考试</h3><div id="simBody"></div></div></div>
 <div id="panelCfg" class="panel"><div class="card"><h3>案例配置默写</h3><div id="cfgBody"></div></div></div>
 
@@ -134,6 +144,7 @@ const App = {
   questions: null,
   concepts: null,
   svgs: {},
+  pending: [],
   pointMap: {},
   moduleMap: {},
   db: null,
@@ -148,13 +159,16 @@ const App = {
 
   async init() {
     try {
-      const [cov, qs, cs, svg] = await Promise.all([
+      const [cov, qs, cs, svg, pend] = await Promise.all([
         fetch('bank/coverage.json').then(r=>r.json()),
         fetch('bank/questions.json').then(r=>r.json()),
         fetch('bank/concepts.json').then(r=>r.json()),
-        fetch('bank/svgs.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
+        fetch('bank/svgs.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
+        fetch('bank/questions.pending.json').then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]}))
       ]);
       this.coverage = cov; this.questions = qs; this.concepts = cs; this.svgs = svg;
+      this.pending = pend.items || [];
+      this.pending.forEach(q=>{ if(!q.review) q.review='pending'; });
       cov.points.forEach(p=>this.pointMap[p.id]=p);
       cov.modules.forEach(m=>this.moduleMap[m.id]=m);
       await this.initDb();
@@ -179,6 +193,7 @@ const App = {
       if(k==='quiz') this.renderQuizHome();
       if(k==='track') this.renderTrack();
       if(k==='loop') this.renderLoop();
+      if(k==='review') this.renderReview();
       if(k==='sim') this.renderSimHome();
       if(k==='cfg') this.renderCfgHome();
       if(k==='dash') this.renderDash();
@@ -312,13 +327,20 @@ const App = {
       if(p.freq==='低频'){ lfTotal++; if(rate>=p.target && tries>=1) lfOk++; }
     });
     const totalRate = totalTries? (totalCorrect/totalTries*100).toFixed(1) : '—';
+    const pendCnt = this.pending.filter(q=>q.review==='pending').length;
+    const bdg = document.getElementById('pendBadge');
+    if(bdg) { bdg.textContent = pendCnt; bdg.classList.toggle('hidden', pendCnt===0); }
     document.getElementById('topStatus').innerHTML =
       '<div class="stat-chip '+(days<=3?'danger':days<=7?'warn':'')+'">距考试<strong>'+days+' 天</strong></div>'+
+      '<div class="stat-chip">已审题量<strong>'+this.approvedCount()+'</strong></div>'+
       '<div class="stat-chip">总正确率<strong>'+totalRate+'%</strong></div>'+
       '<div class="stat-chip">高频达标<strong>'+hfOk+'/'+hfTotal+'</strong></div>'+
       '<div class="stat-chip">低频达标<strong>'+lfOk+'/'+lfTotal+'</strong></div>'+
-      '<div class="stat-chip">题库总量<strong>'+this.questions.items.length+'</strong></div>'+
       '<div class="stat-chip">今日待复习<strong>'+this.getDueList().length+'</strong></div>';
+  },
+
+  approvedCount() {
+    return this.questions.items.filter(q=>q.review==='approved').length + this.pending.filter(q=>q.review==='approved').length;
   },
 
   getDueList() {
@@ -589,7 +611,10 @@ const App = {
   },
 
   pickQuestions(filter, n) {
-    let list = this.questions.items.filter(q=>{
+    // 题库总池 = approved(questions.json) + approved(已就地批准的 pending)
+    const pool = this.questions.items.filter(q=>q.review==='approved')
+      .concat(this.pending.filter(q=>q.review==='approved'));
+    let list = pool.filter(q=>{
       const p = this.pointMap[q.point]; if(!p) return false;
       if(filter.module && p.module!==filter.module) return false;
       if(filter.freq && p.freq!==filter.freq) return false;
@@ -619,7 +644,8 @@ const App = {
   startQuizWrong() {
     const wq = [...new Set(this.getWrongList().map(w=>w.qid))];
     if(!wq.length) { alert('错题本为空'); return; }
-    this.startQuizSession(this.questions.items.filter(q=>wq.includes(q.id)), '错题重刷');
+    const pool = this.questions.items.filter(q=>q.review==='approved').concat(this.pending.filter(q=>q.review==='approved'));
+    this.startQuizSession(pool.filter(q=>wq.includes(q.id)), '错题重刷');
   },
   startQuizCustom() {
     const filter = { module: document.getElementById('qzMod').value, freq: document.getElementById('qzFreq').value, conceptType: document.getElementById('qzCt').value };
@@ -813,6 +839,75 @@ const App = {
     document.querySelector('[data-tab="quiz"]').click();
   },
 
+  /* ============ 题目审核 ============ */
+  renderReview() {
+    const pend = this.pending.filter(q=>q.review==='pending');
+    const rej = this.pending.filter(q=>q.review==='rejected');
+    const app = this.pending.filter(q=>q.review==='approved');
+    const byPoint = {};
+    pend.forEach(q=>{ (byPoint[q.point]=byPoint[q.point]||[]).push(q); });
+    let html = '<div class="card"><h3>审核队列</h3>'+
+      '<div class="muted">新批次会先写到 <code>bank/questions.pending.json</code>，仅标记为 approved 才会进入刷题/仿真。</div>'+
+      '<div class="grid-3" style="margin-top:8px">'+
+      '<div class="stat-chip">待审<strong>'+pend.length+'</strong></div>'+
+      '<div class="stat-chip" style="border-color:#00c864">本轮已批<strong>'+app.length+'</strong></div>'+
+      '<div class="stat-chip" style="border-color:#ff006e">已驳回<strong>'+rej.length+'</strong></div>'+
+      '</div>'+
+      '<div class="center" style="margin-top:10px"><button class="btn warn" onclick="App.approveAll()">全部批准</button>'+
+      '<button class="btn" onclick="App.exportPending()">⬇ 导出修改后的 pending.json</button>'+
+      '<button class="btn ghost" onclick="App.promoteApproved()">将已批题归入 questions.json</button></div></div>';
+    if(!pend.length && !app.length && !rej.length) {
+      html += '<div class="feedback info">无待审题目。跑 <code>node tools/fill-gaps.js</code> 生成后刷新。</div>';
+    }
+    Object.entries(byPoint).forEach(([pid,list])=>{
+      const p = this.pointMap[pid];
+      html += '<div class="card"><h3>'+(p?p.name:pid)+' '+this.freqTag(p?p.freq:'')+' · '+list.length+' 题</h3>';
+      list.forEach(q=>{
+        html += '<div class="rv-item" id="rv-'+q.id+'">'+
+          '<div class="muted"><code>'+q.id+'</code> 难度'+q.difficulty+'★ '+this.conceptTag(q.conceptType)+' 来源:'+q.source+'</div>'+
+          '<div class="rv-stem">'+this.escHtml(q.stem)+'</div>'+
+          (q.options?'<ul style="margin-left:20px">'+q.options.map((o,i)=>{const L=String.fromCharCode(65+i);return '<li>'+(L===q.answer?'<b style="color:#4ade80">'+L+'. '+this.escHtml(o)+' ✔</b>':'<span class="muted">'+L+'. '+this.escHtml(o)+'</span>');}).join('')+'</ul>':'')+ 
+          (q.analysis?'<div class="muted" style="margin-top:6px">解析：'+this.escHtml(q.analysis)+'</div>':'')+
+          '<div class="rv-actions" style="margin-top:8px">'+
+          '<button class="btn row-btn" onclick="App.approveOne(\''+q.id+'\')">✓ 批准</button>'+
+          '<button class="btn row-btn danger" onclick="App.rejectOne(\''+q.id+'\')">✗ 驳回</button>'+
+          '<button class="btn row-btn ghost" onclick="App.editAnswer(\''+q.id+'\')">✎ 改答案</button>'+
+          '</div></div>';
+      });
+      html += '</div>';
+    });
+    if(app.length){ html += '<div class="card"><h3>本轮已批 '+app.length+'</h3><ul>'+app.map(q=>'<li><code>'+q.id+'</code> '+this.escHtml(q.stem.slice(0,60))+'</li>').join('')+'</ul></div>'; }
+    if(rej.length){ html += '<div class="card"><h3>已驳回 '+rej.length+'</h3><ul>'+rej.map(q=>'<li><code>'+q.id+'</code> '+this.escHtml(q.stem.slice(0,60))+'</li>').join('')+'</ul></div>'; }
+    document.getElementById('reviewBody').innerHTML = html;
+  },
+
+  approveOne(qid) { const q = this.pending.find(x=>x.id===qid); if(q){ q.review='approved'; this.renderReview(); this.renderTopStatus(); } },
+  rejectOne(qid) { const q = this.pending.find(x=>x.id===qid); if(q){ q.review='rejected'; this.renderReview(); this.renderTopStatus(); } },
+  approveAll() { if(!confirm('确认批准所有待审?'))return; this.pending.forEach(q=>{ if(q.review==='pending') q.review='approved'; }); this.renderReview(); this.renderTopStatus(); },
+  editAnswer(qid) {
+    const q = this.pending.find(x=>x.id===qid); if(!q) return;
+    const n = prompt('输入新答案 ('+q.options.map((_,i)=>String.fromCharCode(65+i)).join('/')+')','当前:'+q.answer);
+    if(n && q.options){ q.answer = n.toUpperCase(); this.renderReview(); }
+  },
+  exportPending() {
+    const data = JSON.stringify({ meta:{ version:'2.1', note:'题目审核中…' }, items: this.pending }, null, 2);
+    const blob = new Blob([data], {type:'application/json'});
+    const url = URL.createObjectURL(blob); const a=document.createElement('a');
+    a.href=url; a.download='questions.pending.json'; a.click(); URL.revokeObjectURL(url);
+  },
+  promoteApproved() {
+    if(!confirm('将已批题归回 questions.json（导出后手动覆盖到 bank/）'))return;
+    const app = this.pending.filter(q=>q.review==='approved');
+    if(!app.length){ alert('无已批题'); return; }
+    const merged = { meta: Object.assign({}, this.questions.meta, {version:'2.2'}), items: this.questions.items.concat(app) };
+    const remaining = this.pending.filter(q=>q.review!=='approved');
+    const blobQ = new Blob([JSON.stringify(merged,null,2)], {type:'application/json'});
+    const blobP = new Blob([JSON.stringify({meta:{version:'2.1'},items:remaining},null,2)], {type:'application/json'});
+    const u1=URL.createObjectURL(blobQ); const a1=document.createElement('a'); a1.href=u1; a1.download='questions.json'; a1.click();
+    const u2=URL.createObjectURL(blobP); const a2=document.createElement('a'); a2.href=u2; a2.download='questions.pending.json'; a2.click();
+    alert('已导出 questions.json 和 questions.pending.json → 覆盖到 bank/ 后 commit');
+  },
+
   /* ============ 仿真考试 ============ */
   renderSimHome() {
     document.getElementById('simBody').innerHTML = `
@@ -829,11 +924,12 @@ const App = {
     if(subj===1) {
       const buckets = { 'M-CS':12, 'M-SE':2, 'M-IP':2, 'M-ARCH':2, 'M-COMM':5, 'M-WAN':3, 'M-LAN':8, 'M-NET':22, 'M-SEC':6, 'M-MGMT':8, 'M-NEW':7, 'M-ENG':5 };
       list=[]; const used=new Set();
-      Object.entries(buckets).forEach(([mid,n])=>{ const pool = this.questions.items.filter(q=>{const p=this.pointMap[q.point]; return p && q.subject===1 && p.module===mid;}); const shuffled = pool.slice().sort(()=>Math.random()-0.5); for(let i=0;i<n;i++){ if(shuffled[i] && !used.has(shuffled[i].id)) { list.push(shuffled[i]); used.add(shuffled[i].id); } } });
-      while(list.length<75){ const pool = this.questions.items.filter(q=>this.pointMap[q.point]?.subject===1 && !used.has(q.id)); if(!pool.length) break; const q=pool[Math.floor(Math.random()*pool.length)]; list.push(q); used.add(q.id); }
+      const s1Pool = this.questions.items.filter(q=>q.subject===1 && q.review==='approved');
+      Object.entries(buckets).forEach(([mid,n])=>{ const pool = s1Pool.filter(q=>{const p=this.pointMap[q.point]; return p && p.module===mid;}); const shuffled = pool.slice().sort(()=>Math.random()-0.5); for(let i=0;i<n;i++){ if(shuffled[i] && !used.has(shuffled[i].id)) { list.push(shuffled[i]); used.add(shuffled[i].id); } } });
+      while(list.length<75){ const pool = s1Pool.filter(q=>!used.has(q.id)); if(!pool.length) break; const q=pool[Math.floor(Math.random()*pool.length)]; list.push(q); used.add(q.id); }
       list = list.slice(0,75);
     } else {
-      list = this.questions.items.filter(q=>q.subject===2);
+      list = this.questions.items.filter(q=>q.subject===2 && q.review==='approved');
     }
     this.sim = { active:true, subject:subj, list, answers:{}, idx:0, startTs:Date.now(), duration:120*60*1000 };
     this.sim.timerId = setInterval(()=>this.renderSimTimer(), 1000);
@@ -907,8 +1003,8 @@ const App = {
       </tbody></table></div>`;
   },
 
-  startCfgAll() { this.startQuizSession(this.questions.items.filter(q=>q.subject===2), '案例全套默写'); document.querySelector('[data-tab="quiz"]').click(); },
-  startCfgModule(mid) { const list=this.questions.items.filter(q=>{const p=this.pointMap[q.point]; return p && p.module===mid;}); if(!list.length){alert('该类别无题');return;} this.startQuizSession(list, this.moduleMap[mid].name+' 默写'); document.querySelector('[data-tab="quiz"]').click(); },
+  startCfgAll() { const pool=this.questions.items.filter(q=>q.subject===2 && q.review==='approved').concat(this.pending.filter(q=>q.subject===2 && q.review==='approved')); this.startQuizSession(pool, '案例全套默写'); document.querySelector('[data-tab="quiz"]').click(); },
+  startCfgModule(mid) { const pool=this.questions.items.concat(this.pending); const list=pool.filter(q=>{const p=this.pointMap[q.point]; return p && p.module===mid && q.review==='approved';}); if(!list.length){alert('该类别无已批题');return;} this.startQuizSession(list, this.moduleMap[mid].name+' 默写'); document.querySelector('[data-tab="quiz"]').click(); },
 };
 
 window.addEventListener('DOMContentLoaded', ()=>App.init());
