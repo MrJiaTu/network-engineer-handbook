@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络工程师中级 - OSPF与VLAN完整生命周期流程图</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --purple: #8b5cf6;
+            --pink: #ec4899;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            color: var(--text-light);
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: var(--text-muted);
+        }
+
+        .nav-tab:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .nav-tab.ospf.active {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .nav-tab.vlan.active {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* 流程图区域 */
+        .flowchart-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .flowchart-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 流程图容器 */
+        .flowchart-container {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .flowchart-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .ospf-title {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .vlan-title {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ========== 纯CSS流程图样式 ========== */
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            padding: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .flowchart.horizontal {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .flow-node {
+            position: relative;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin: 0.3rem;
+            min-width: 280px;
+            max-width: 400px;
+            text-align: center;
+            border: 3px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .flow-node.start {
+            background: linear-gradient(135deg, #065f46, #10b981);
+            border-color: #10b981;
+        }
+
+        .flow-node.stage1 { border-color: #10b981; background: linear-gradient(135deg, #064e3b, #065f46); }
+        .flow-node.stage2 { border-color: #06b6d4; background: linear-gradient(135deg, #0e7490, #0891b2); }
+        .flow-node.stage3 { border-color: #8b5cf6; background: linear-gradient(135deg, #5b21b6, #7c3aed); }
+        .flow-node.stage4 { border-color: #ec4899; background: linear-gradient(135deg, #9d174d, #be185d); }
+        .flow-node.stage5 { border-color: #6366f1; background: linear-gradient(135deg, #3730a3, #4338ca); }
+        .flow-node.stage6 { border-color: #ef4444; background: linear-gradient(135deg, #991b1b, #dc2626); }
+        .flow-node.stage7 { border-color: #14b8a6; background: linear-gradient(135deg, #115e59, #0d9488); }
+        .flow-node.decision { 
+            border-color: #f59e0b; 
+            background: linear-gradient(135deg, #92400e, #b45309);
+            transform: skewX(-2deg);
+        }
+        .flow-node.memo {
+            border-color: #f59e0b;
+            border-style: dashed;
+            background: rgba(245, 158, 11, 0.2);
+        }
+        .flow-node.summary {
+            background: linear-gradient(135deg, #065f46, #10b981);
+            border-color: #10b981;
+        }
+
+        .flow-node-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .flow-node-content {
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        .flow-node-content .separator {
+            display: block;
+            border-top: 1px dashed #64748b;
+            margin: 0.5rem 0;
+        }
+
+        .flow-node-content .highlight {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        .flow-node-content .tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin: 0.1rem;
+        }
+
+        .flow-node-content .note {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        /* 连接线 */
+        .flow-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #64748b;
+            font-size: 1.2rem;
+            margin: 0.2rem 0;
+        }
+
+        .flow-arrow::before {
+            content: '';
+            width: 3px;
+            height: 20px;
+            background: linear-gradient(to bottom, #64748b, #94a3b8);
+        }
+
+        .flow-arrow::after {
+            content: '▼';
+            margin-top: -2px;
+        }
+
+        .flow-arrow-label {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.3rem 1rem;
+            background: rgba(100, 116, 139, 0.3);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #fbbf24;
+            margin: 0.2rem 0;
+        }
+
+        .flow-arrow-label::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 15px;
+            background: #64748b;
+        }
+
+        .flow-arrow-label::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 15px;
+            background: #64748b;
+        }
+
+        /* 水平连接 */
+        .flow-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .flow-row .flow-arrow-h {
+            color: #64748b;
+            font-size: 1.5rem;
+        }
+
+        /* VLAN子图容器 */
+        .vlan-sub-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        .vlan-sub-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .vlan-sub-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #a78bfa;
+            margin-bottom: 1rem;
+        }
+
+        /* 图例 */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .legend-ospf-start { background: linear-gradient(135deg, #10b981, #059669); }
+        .legend-ospf-hello { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+        .legend-ospf-neighbor { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        .legend-ospf-dr { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .legend-ospf-area { background: linear-gradient(135deg, #ec4899, #db2777); }
+        .legend-ospf-exchange { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+        .legend-ospf-full { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .legend-ospf-lsa { background: linear-gradient(135deg, #14b8a6, #0d9488); }
+        .legend-ospf-spf { background: linear-gradient(135deg, #84cc16, #65a30d); }
+
+        .legend-vlan-start { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        .legend-vlan-config { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+        .legend-vlan-stp { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .legend-vlan-complete { background: linear-gradient(135deg, #10b981, #059669); }
+
+        /* 区域类型表格 */
+        .area-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+        }
+
+        .area-table th, .area-table td {
+            border: 1px solid var(--border-color);
+            padding: 0.5rem;
+            text-align: center;
+        }
+
+        .area-table th {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+        }
+
+        .area-table .allowed {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+        }
+
+        .area-table .blocked {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+
+        .area-table .partial {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-tabs {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .flowchart-container {
+                padding: 1rem;
+            }
+
+            .legend {
+                gap: 1rem;
+            }
+
+            .area-table {
+                font-size: 0.75rem;
+            }
+
+            .flow-node {
+                min-width: 260px;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">网络工程师中级备考</h1>
+            <div class="nav-tabs">
+                <button class="nav-tab ospf active" onclick="showSection('ospf')">
+                    OSPF完整生命周期
+                </button>
+                <button class="nav-tab vlan" onclick="showSection('vlan')">
+                    VLAN+STP完整生命周期
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- OSPF流程图 -->
+        <section id="ospf-section" class="flowchart-section active">
+            <div class="flowchart-container">
+                <h2 class="flowchart-title ospf-title">OSPF完整生命周期流程图（含区域类型）</h2>
+                
+                <div class="flowchart">
+                    <!-- 阶段一 -->
+                    <div class="flow-node stage1">
+                        <div class="flow-node-title">阶段一：路由器启动</div>
+                        <div class="flow-node-content">
+                            路由器启动OSPF进程<br/>
+                            <span class="separator"></span>
+                            <span class="highlight">Router-ID选择规则</span><br/>
+                            手动配置 > Loopback > 物理最大IP<br/>
+                            <span class="separator"></span>
+                            <span class="note">OSPF协议号 = 89</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- 阶段二 -->
+                    <div class="flow-node stage1">
+                        <div class="flow-node-title">阶段二：Hello报文交互</div>
+                        <div class="flow-node-content">
+                            接口激活 发送Hello<br/>
+                            <span class="separator"></span>
+                            <span class="highlight">组播地址：224.0.0.5</span><br/>
+                            AllSPFRouters全员监听<br/>
+                            <span class="separator"></span>
+                            Hello/Dead时间<br/>
+                            广播：10s/40s<br/>
+                            P2P：30s/120s
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <div class="flow-node stage1">
+                        <div class="flow-node-title">收到对端Hello</div>
+                        <div class="flow-node-content">
+                            建邻居必要条件<br/>
+                            <span class="separator"></span>
+                            <span class="highlight">Hello/Dead一致</span><br/>
+                            <span class="highlight">区域ID一致</span><br/>
+                            <span class="highlight">认证一致</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <div class="flow-node decision">
+                        <div class="flow-node-title">双向确认 2-Way?</div>
+                    </div>
+                    <div class="flow-arrow-label">是 → DR选举</div>
+                    <div class="flow-arrow-label">否 → 进入Area判断</div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- 阶段三 -->
+                    <div class="flow-node decision">
+                        <div class="flow-node-title">网络类型 广播型/NBMA?</div>
+                    </div>
+                    <div class="flow-arrow-label">是 → 选举DR/BDR</div>
+                    <div class="flow-arrow-label">否 → 进入Area判断</div>
+
+                    <div class="flow-node stage2">
+                        <div class="flow-node-title">选举DR/BDR</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">优先级大优先</span><br/>
+                            相同比Router-ID越大越优<br/>
+                            <span class="note">Priority=0不参与弃权，非抢占</span><br/>
+                            <span class="separator"></span>
+                            全为0卡在2-Way
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <div class="flow-node stage2">
+                        <div class="flow-node-title">DR/BDR选举完成</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">DR监听224.0.0.6</span><br/>
+                            <span class="note">DRother发往224.0.0.6</span><br/>
+                            <span class="highlight">全员发往224.0.0.5</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- 阶段四 -->
+                    <div class="flow-node decision">
+                        <div class="flow-node-title">LSA进入目标区域<br/>先判断区域类型!</div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- Area 0 -->
+                    <div class="flow-node stage4">
+                        <div class="flow-node-title">Area 0 骨干区域</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">必须连续!</span><br/>
+                            所有区域间流量必经<br/>
+                            <span class="separator"></span>
+                            允许所有LSA类型通过<br/>
+                            Type1/2/3/4/5/7<br/>
+                            <span class="separator"></span>
+                            <span class="note">虚链路=临时修复不连续</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- 普通区域 -->
+                    <div class="flow-node stage4">
+                        <div class="flow-node-title">普通区域</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">必须直连Area 0</span><br/>
+                            <span class="separator"></span>
+                            允许所有LSA类型进入<br/>
+                            Type1/2/3/4/5
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- Stub -->
+                    <div class="flow-node stage4">
+                        <div class="flow-node-title">Stub区域</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">不允许Type5进入</span><br/>
+                            <span class="highlight">不允许Type4进入</span><br/>
+                            <span class="separator"></span>
+                            ABR下发默认路由Type3<br/>
+                            一条默认路由代替外部<br/>
+                            <span class="separator"></span>
+                            <span class="note">不能包含ASBR</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- Totally Stub -->
+                    <div class="flow-node stage4">
+                        <div class="flow-node-title">Totally Stub区域</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">比Stub更严格</span><br/>
+                            不允许Type3/4/5进入<br/>
+                            <span class="separator"></span>
+                            只保留一条默认路由<br/>
+                            区域内+域间路由全不要<br/>
+                            <span class="separator"></span>
+                            ABR下发默认路由
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- NSSA -->
+                    <div class="flow-node stage4">
+                        <div class="flow-node-title">NSSA区域</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">不允许Type5进入</span><br/>
+                            允许本区域ASBR生成Type7<br/>
+                            <span class="separator"></span>
+                            ABR将Type7转为Type5传出<br/>
+                            <span class="highlight">口诀：7进5出</span><br/>
+                            <span class="separator"></span>
+                            Stub+NSSA区别：NSSA允许ASBR
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- Totally NSSA -->
+                    <div class="flow-node stage4">
+                        <div class="flow-node-title">Totally NSSA区域</div>
+                        <div class="flow-node-content">
+                            NSSA + 不允许Type3进入<br/>
+                            <span class="separator"></span>
+                            <span class="highlight">只保留默认路由</span><br/>
+                            最严格!外部+域间全不要<br/>
+                            <span class="separator"></span>
+                            ABR下发默认路由
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- 阶段五 -->
+                    <div class="flow-node decision">
+                        <div class="flow-node-title">LSA类型流转判断<br/>进入此区域?</div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- Type1/2 -->
+                    <div class="flow-node stage5">
+                        <div class="flow-node-title">Type1/2 Router/Network LSA</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">本区域生成本区域泛洪</span><br/>
+                            泛洪范围：本区域<br/>
+                            <span class="separator"></span>
+                            所有区域都能通过<br/>
+                            Area0/普通/Stub/Totally Stub/NSSA/Totally NSSA
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- Type3 -->
+                    <div class="flow-node stage5">
+                        <div class="flow-node-title">Type3 Summary LSA</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">ABR汇总后跨区域传递</span><br/>
+                            泛洪范围：跨区域<br/>
+                            <span class="separator"></span>
+                            普通区域/NSSA 可进入<br/>
+                            Stub/Totally Stub 被阻挡<br/>
+                            Stub仅默认路由替代
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- Type4 -->
+                    <div class="flow-node stage5">
+                        <div class="flow-node-title">Type4 Summary ASBR LSA</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">ABR为ASBR指路</span><br/>
+                            泛洪范围：跨区域<br/>
+                            <span class="separator"></span>
+                            Stub区域 被阻挡<br/>
+                            Totally Stub 被阻挡<br/>
+                            普通/NSSA 可进入
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- Type5 -->
+                    <div class="flow-node stage5">
+                        <div class="flow-node-title">Type5 AS-External LSA</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">ASBR引入外部路由</span><br/>
+                            泛洪范围：全AS<br/>
+                            <span class="separator"></span>
+                            Stub/NSSA/Totally NSSA<br/>
+                            <span class="highlight">全部阻挡!</span><br/>
+                            Stub用默认路由替代<br/>
+                            NSSA用Type7替代7进5出
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- Type7 -->
+                    <div class="flow-node stage5">
+                        <div class="flow-node-title">Type7 NSSA External LSA</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">NSSA内ASBR生成</span><br/>
+                            泛洪范围：NSSA内<br/>
+                            <span class="separator"></span>
+                            仅NSSA/Totally NSSA允许<br/>
+                            ABR将Type7转为Type5传出<br/>
+                            <span class="note">离开NSSA时必须转换</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- LSA对照表 -->
+                    <div class="flow-node stage5">
+                        <div class="flow-node-title">OSPF区域类型LSA对照表</div>
+                        <div class="flow-node-content">
+                            区域 | T1/T2 | T3 | T4 | T5 | T7 | 默认<br/>
+                            <span class="separator"></span>
+                            Area0 | 允许 | 允许 | 允许 | 允许 | 无 | 无<br/>
+                            普通 | 允许 | 允许 | 允许 | 允许 | 无 | 无<br/>
+                            Stub | 允许 | 阻断 | 阻断 | 阻断 | 无 | <span class="highlight">有</span><br/>
+                            TotallyS | 允许 | 阻断 | 阻断 | 阻断 | 无 | <span class="highlight">有</span><br/>
+                            NSSA | 允许 | 允许 | 允许 | 阻断 | <span class="highlight">有</span> | 无<br/>
+                            TotallyN | 允许 | 阻断 | 允许 | 阻断 | <span class="highlight">有</span> | <span class="highlight">有</span><br/>
+                            <span class="separator"></span>
+                            <span class="note">阻断=阻挡/不存在 允许=放行</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- 阶段六 -->
+                    <div class="flow-node stage3">
+                        <div class="flow-node-title">ExStart状态</div>
+                        <div class="flow-node-content">
+                            协商主从关系<br/>
+                            <span class="separator"></span>
+                            比Router-ID大的当Master<br/>
+                            确定DD序列号起始值
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <div class="flow-node stage3">
+                        <div class="flow-node-title">Exchange状态</div>
+                        <div class="flow-node-content">
+                            交换DD报文<br/>
+                            <span class="separator"></span>
+                            DD = LSDB摘要/目录<br/>
+                            <span class="note">不是完整LSA</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <div class="flow-node stage3">
+                        <div class="flow-node-title">Loading状态</div>
+                        <div class="flow-node-content">
+                            LSR请求LSA<br/>
+                            LSU发送LSA内容<br/>
+                            LSAck确认收到
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- 阶段七 -->
+                    <div class="flow-node stage6">
+                        <div class="flow-node-title">到达Full状态</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">Full = 邻接关系!</span><br/>
+                            LSDB完全同步!<br/>
+                            <span class="separator"></span>
+                            2-Way打招呼不等于Full合作
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- 阶段八 -->
+                    <div class="flow-node stage7">
+                        <div class="flow-node-title">链路状态变化 触发LSA生成</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">触发式增量更新</span><br/>
+                            不是定期全量同步(RIP才全量)<br/>
+                            <span class="separator"></span>
+                            LSA选择规则<br/>
+                            先比SeqNum再比Checksum<br/>
+                            越大越优
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <div class="flow-node stage7">
+                        <div class="flow-node-title">LSA泛洪机制</div>
+                        <div class="flow-node-content">
+                            全员向224.0.0.5泛洪<br/>
+                            DRother向DR的224.0.0.6发送<br/>
+                            <span class="separator"></span>
+                            回流时判断<br/>
+                            根据目标区域类型决定放行/阻挡
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- LSA类型详解 -->
+                    <div class="flow-node stage6">
+                        <div class="flow-node-title">Type1 Router LSA</div>
+                        <div class="flow-node-content">
+                            谁：每台路由器<br/>
+                            描述自己的链路<br/>
+                            本区域泛洪<br/>
+                            <span class="separator"></span>
+                            <span class="highlight">口诀：1自述</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <div class="flow-node stage6">
+                        <div class="flow-node-title">Type2 Network LSA</div>
+                        <div class="flow-node-content">
+                            谁：DR<br/>
+                            描述网段所有成员<br/>
+                            本区域泛洪<br/>
+                            <span class="separator"></span>
+                            <span class="highlight">口诀：2报员</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <div class="flow-node stage6">
+                        <div class="flow-node-title">Type3 Summary LSA</div>
+                        <div class="flow-node-content">
+                            谁：ABR<br/>
+                            汇总区域内路由<br/>
+                            跨区域泛洪<br/>
+                            <span class="separator"></span>
+                            <span class="highlight">口诀：3跨</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <div class="flow-node stage6">
+                        <div class="flow-node-title">Type4 Summary ASBR LSA</div>
+                        <div class="flow-node-content">
+                            谁：ABR<br/>
+                            为ASBR指路<br/>
+                            <span class="separator"></span>
+                            <span class="highlight">口诀：4指路</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <div class="flow-node stage6">
+                        <div class="flow-node-title">Type5 AS-External LSA</div>
+                        <div class="flow-node-content">
+                            谁：ASBR<br/>
+                            引入外部路由<br/>
+                            全AS泛洪<br/>
+                            <span class="separator"></span>
+                            <span class="highlight">口诀：5带货</span><br/>
+                            <span class="note">Stub/NSSA除外</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <div class="flow-node stage6">
+                        <div class="flow-node-title">Type7 NSSA LSA</div>
+                        <div class="flow-node-content">
+                            谁：NSSA内ASBR<br/>
+                            NSSA区域专用<br/>
+                            <span class="separator"></span>
+                            <span class="highlight">口诀：7专用</span><br/>
+                            ABR将Type7转为Type5传出
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- 区域设计 -->
+                    <div class="flow-node stage2">
+                        <div class="flow-node-title">Area 0核心规则</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">必须连续</span><br/>
+                            所有非骨干区域必须直连Area0<br/>
+                            区域间流量必须经过Area0<br/>
+                            <span class="separator"></span>
+                            虚链路：临时修复Area0不连续<br/>
+                            穿越非骨干区域建立隧道<br/>
+                            <span class="note">不应长期使用</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <div class="flow-node stage2">
+                        <div class="flow-node-title">区域划分原则</div>
+                        <div class="flow-node-content">
+                            1 性能优先：按地域/业务划分<br/>
+                            2 Area0居中：星型/总线型结构<br/>
+                            3 ABR合理：一个ABR管2-3区域<br/>
+                            4 路由汇总：减少LSA数量<br/>
+                            <span class="separator"></span>
+                            <span class="note">理想拓扑：Area0为中心<br/>各普通区域如轮辐连接</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- 阶段九 -->
+                    <div class="flow-node stage7">
+                        <div class="flow-node-title">阶段九：运行SPF算法</div>
+                        <div class="flow-node-content">
+                            LSDB同步完成<br/>
+                            <span class="highlight">触发SPF计算</span><br/>
+                            <span class="separator"></span>
+                            Dijkstra算法<br/>
+                            计算最短路径<br/>
+                            <span class="note">每台路由器以自己为根</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- 阶段十 -->
+                    <div class="flow-node stage7">
+                        <div class="flow-node-title">阶段十：生成路由表</div>
+                        <div class="flow-node-content">
+                            各角色职责：<br/>
+                            <span class="separator"></span>
+                            <span class="highlight">IR</span>内部路由器<br/>
+                            生成Type1，只跑本区域SPF<br/>
+                            <span class="separator"></span>
+                            <span class="highlight">BR</span>骨干路由器<br/>
+                            有Area0接口，参与骨干SPF<br/>
+                            <span class="separator"></span>
+                            <span class="highlight">ABR</span>区域边界路由器<br/>
+                            跨区域传递，生成Type3/4<br/>
+                            <span class="separator"></span>
+                            <span class="highlight">ASBR</span>自治系统边界路由器<br/>
+                            引入外部路由，生成Type5<br/>
+                            <span class="note">可同时是BR+ABR+ASBR</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <!-- 口诀汇总 -->
+                    <div class="flow-node memo">
+                        <div class="flow-node-title">LSA口诀</div>
+                        <div class="flow-node-content">
+                            1自述 2报员<br/>
+                            3跨 4指路<br/>
+                            5带货 7专用<br/>
+                            <span class="highlight">7进5出</span><br/>
+                            <span class="separator"></span>
+                            <span class="note">12本 3跨 5全</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <div class="flow-node memo">
+                        <div class="flow-node-title">区域阻断口诀</div>
+                        <div class="flow-node-content">
+                            <span class="highlight">Stub阻断4和5</span><br/>
+                            <span class="highlight">Totally阻断3/4/5</span><br/>
+                            <span class="highlight">NSSA阻断5放行7</span><br/>
+                            7进5出是转换不是放行
+                        </div>
+                    </div>
+                    <div class="flow-arrow"></div>
+
+                    <div class="flow-node memo">
+                        <div class="flow-node-title">区域设计口诀</div>
+                        <div class="flow-node-content">
+                            Area0必须连续<br/>
+                            非骨干直连Area0<br/>
+                            区域间必过Area0<br/>
+                            虚链路临时修复
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图例 -->
+                <div class="legend">
+                    <div class="legend-item"><div class="legend-color legend-ospf-start"></div>启动与Hello</div>
+                    <div class="legend-item"><div class="legend-color legend-ospf-dr"></div>DR/BDR选举</div>
+                    <div class="legend-item"><div class="legend-color legend-ospf-area"></div>区域类型判断</div>
+                    <div class="legend-item"><div class="legend-color legend-ospf-neighbor"></div>邻接建立</div>
+                    <div class="legend-item"><div class="legend-color legend-ospf-lsa"></div>LSA与SPF</div>
+                    <div class="legend-item"><div class="legend-color legend-ospf-spf"></div>路由表生成</div>
+                </div>
+
+                <!-- 区域类型详细表格 -->
+                <div class="flowchart-container" style="margin-top:2rem;">
+                    <h3 class="flowchart-title" style="font-size:1.3rem;">OSPF区域类型完整对照表</h3>
+                    <table class="area-table">
+                        <thead>
+                            <tr>
+                                <th>区域类型</th>
+                                <th>Type1/2</th>
+                                <th>Type3</th>
+                                <th>Type4</th>
+                                <th>Type5</th>
+                                <th>Type7</th>
+                                <th>默认路由</th>
+                                <th>关键特性</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Area 0 骨干</strong></td>
+                                <td class="allowed">允许</td>
+                                <td class="allowed">允许</td>
+                                <td class="allowed">允许</td>
+                                <td class="allowed">允许</td>
+                                <td class="blocked">阻断</td>
+                                <td class="blocked">无</td>
+                                <td>必须连续，所有区域间流量必经</td>
+                            </tr>
+                            <tr>
+                                <td><strong>普通区域</strong></td>
+                                <td class="allowed">允许</td>
+                                <td class="allowed">允许</td>
+                                <td class="allowed">允许</td>
+                                <td class="allowed">允许</td>
+                                <td class="blocked">阻断</td>
+                                <td class="blocked">无</td>
+                                <td>必须直连Area 0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Stub</strong></td>
+                                <td class="allowed">允许</td>
+                                <td class="allowed">默认</td>
+                                <td class="blocked">阻断</td>
+                                <td class="blocked">阻断</td>
+                                <td class="blocked">阻断</td>
+                                <td class="allowed">有</td>
+                                <td>不允许Type4/5，ABR下发默认路由</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Totally Stub</strong></td>
+                                <td class="allowed">允许</td>
+                                <td class="blocked">阻断</td>
+                                <td class="blocked">阻断</td>
+                                <td class="blocked">阻断</td>
+                                <td class="blocked">阻断</td>
+                                <td class="allowed">有</td>
+                                <td>比Stub更严格，阻断Type3/4/5</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NSSA</strong></td>
+                                <td class="allowed">允许</td>
+                                <td class="allowed">允许</td>
+                                <td class="allowed">允许</td>
+                                <td class="blocked">阻断</td>
+                                <td class="allowed">允许</td>
+                                <td class="blocked">无</td>
+                                <td>允许ASBR，Type7进5出转换</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Totally NSSA</strong></td>
+                                <td class="allowed">允许</td>
+                                <td class="blocked">阻断</td>
+                                <td class="allowed">允许</td>
+                                <td class="blocked">阻断</td>
+                                <td class="allowed">允许</td>
+                                <td class="allowed">有</td>
+                                <td>NSSA+阻断Type3，最强限制</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top:1rem;font-size:0.9rem;color:var(--text-muted);">
+                        <strong>图例：</strong>
+                        <span style="color:#34d399;">允许 允许进入</span> | 
+                        <span style="color:#f87171;">阻断 阻挡在外</span> | 
+                        <span style="color:#fbbf24;">默认 用默认路由替代</span>
+                    </p>
+                    <p style="margin-top:0.5rem;font-size:0.9rem;">
+                        <strong>记忆口诀：</strong>
+                        <span style="color:#fbbf24;">Stub阻断45，Totally阻断345</span> | 
+                        <span style="color:#fbbf24;">NSSA阻断5放行7，7进5出要转换</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VLAN流程图 -->
+        <section id="vlan-section" class="flowchart-section">
+            <div class="flowchart-container">
+                <h2 class="flowchart-title vlan-title">VLAN+STP完整生命周期流程图</h2>
+                
+                <!-- 图1：VLAN基础 -->
+                <div class="vlan-sub-section">
+                    <h3 class="vlan-sub-title">图1：VLAN基础（启动 → 创建VLAN → 802.1Q标签 → 端口类型）</h3>
+                    <div class="flowchart">
+                        <div class="flow-node stage1">
+                            <div class="flow-node-title">交换机上电启动</div>
+                            <div class="flow-node-content">
+                                默认VLAN1<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">VLAN1不可删除</span><br/>
+                                <span class="separator"></span>
+                                VLAN范围<br/>
+                                0和4095：保留<br/>
+                                <span class="highlight">1-4094：可用</span>
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage2">
+                            <div class="flow-node-title">创建VLAN</div>
+                            <div class="flow-node-content">
+                                划分方式：<br/>
+                                <span class="tag">基于端口</span>最常用<br/>
+                                <span class="tag">基于MAC</span><br/>
+                                <span class="tag">基于协议</span><br/>
+                                <span class="tag">基于子网</span><br/>
+                                <span class="separator"></span>
+                                <span class="highlight">核心作用：隔离广播域</span>
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage2">
+                            <div class="flow-node-title">802.1Q标签结构</div>
+                            <div class="flow-node-content">
+                                <span class="highlight">标签位置</span><br/>
+                                SA之后 Length/Type之前<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">标签长度：4字节</span><br/>
+                                TPID = 0x8100<br/>
+                                802.1Q身份证<br/>
+                                <span class="separator"></span>
+                                <span class="note">注意：0x0800=IPv4的EtherType</span>
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage2">
+                            <div class="flow-node-title">标签内部结构</div>
+                            <div class="flow-node-content">
+                                TPID 2B + TCI 2B<br/>
+                                <span class="separator"></span>
+                                TCI内部：<br/>
+                                Priority: 3bit<br/>
+                                CFI: 1bit<br/>
+                                <span class="highlight">VID: 12bit</span> 0-4095<br/>
+                                <span class="separator"></span>
+                                插入标签后FCS需重算
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage4">
+                            <div class="flow-node-title">Access端口</div>
+                            <div class="flow-node-content">
+                                <span class="highlight">只属于1个VLAN</span><br/>
+                                <span class="separator"></span>
+                                收发规则：<br/>
+                                收无标签 → 打PVID标签<br/>
+                                收有标签 → 丢弃<br/>
+                                发时剥离标签<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">口诀：入打出脱</span><br/>
+                                <span class="note">连接终端设备</span>
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage4">
+                            <div class="flow-node-title">Trunk端口</div>
+                            <div class="flow-node-content">
+                                <span class="highlight">承载多个VLAN</span><br/>
+                                <span class="separator"></span>
+                                默认只允许VLAN1通过<br/>
+                                <span class="separator"></span>
+                                命令示例：<br/>
+                                华为：allow-pass vlan 10 20<br/>
+                                思科：用permit<br/>
+                                <span class="separator"></span>
+                                <span class="note">连接网络设备</span>
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage4">
+                            <div class="flow-node-title">Hybrid端口</div>
+                            <div class="flow-node-content">
+                                <span class="highlight">华为特有</span><br/>
+                                <span class="separator"></span>
+                                可配置：<br/>
+                                <span class="tag">Tagged</span><br/>
+                                <span class="tag">Untagged</span><br/>
+                                <span class="separator"></span>
+                                用途：连接终端+多VLAN需求<br/>
+                                <span class="note">注意：连路由器用Trunk不是Hybrid</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图2：VLAN间通信+环路 -->
+                <div class="vlan-sub-section">
+                    <h3 class="vlan-sub-title">图2：VLAN间通信 + 环路问题（通信方案 → 环路检测）</h3>
+                    <div class="flowchart">
+                        <div class="flow-node decision">
+                            <div class="flow-node-title">不同VLAN能通信吗？<br/>二层隔离 ≠ 三层隔离</div>
+                        </div>
+                        <div class="flow-arrow-label">三层还能通 →</div>
+
+                        <div class="flow-node stage4">
+                            <div class="flow-node-title">关键误区</div>
+                            <div class="flow-node-content">
+                                只创建VLAN<br/>
+                                <span class="highlight">不能完全隔离!</span><br/>
+                                <span class="separator"></span>
+                                三层还能通<br/>
+                                <span class="note">完全隔离需要ACL</span>
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node decision">
+                            <div class="flow-node-title">需要通信？</div>
+                        </div>
+                        <div class="flow-arrow-label">是 → VLAN间路由方案</div>
+
+                        <div class="flow-node stage4">
+                            <div class="flow-node-title">VLAN间路由方案</div>
+                            <div class="flow-node-content">
+                                <span class="highlight">方案1：单臂路由</span><br/>
+                                路由器子接口+Trunk<br/>
+                                软件转发慢<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">方案2：三层交换机SVI</span><br/>
+                                硬件转发CEF速度快<br/>
+                                华为：interface Vlanif10
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage4">
+                            <div class="flow-node-title">VLAN间通信流程</div>
+                            <div class="flow-node-content">
+                                1 PC_A在VLAN10<br/>
+                                2 发往VLAN20的包<br/>
+                                3 到达三层交换机SVI<br/>
+                                4 三层路由查找<br/>
+                                5 转发到VLAN20<br/>
+                                <span class="separator"></span>
+                                <span class="note">类比：单臂路由=一个门<br/>三层交换=每层都有门</span>
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage5">
+                            <div class="flow-node-title">环路检测</div>
+                            <div class="flow-node-content">
+                                多台交换机连接<br/>
+                                <span class="highlight">形成物理环路</span><br/>
+                                <span class="separator"></span>
+                                <span class="highlight">广播风暴</span><br/>
+                                帧在环路中无限循环<br/>
+                                <span class="highlight">MAC地址漂移</span><br/>
+                                数据库震荡<br/>
+                                <span class="highlight">设备负载飙升</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图3：STP完整流程 -->
+                <div class="vlan-sub-section">
+                    <h3 class="vlan-sub-title">图3：STP生成树完整流程（启动STP → 端口角色 → 端口状态 → BPDU → RSTP → 华为标识）</h3>
+                    <div class="flowchart">
+                        <div class="flow-node stage5">
+                            <div class="flow-node-title">交换机启动STP</div>
+                            <div class="flow-node-content">
+                                <span class="highlight">目的：防止二层环路</span><br/>
+                                <span class="separator"></span>
+                                根桥选举依据<br/>
+                                <span class="highlight">Bridge ID</span><br/>
+                                = 优先级默认32768 + MAC<br/>
+                                <span class="highlight">越小越优先</span><br/>
+                                <span class="note">优先级相同比MAC</span>
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage5">
+                            <div class="flow-node-title">端口角色判定</div>
+                            <div class="flow-node-content">
+                                <span class="highlight">根端口RP</span><br/>
+                                非根桥上去往根桥最优端口<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">指定端口DP</span><br/>
+                                每个网段上转发BPDU的端口<br/>
+                                <span class="separator"></span>
+                                根桥上所有端口都是指定端口<br/>
+                                <span class="note">根桥没有根端口</span>
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage5">
+                            <div class="flow-node-title">备用端口 RSTP新增</div>
+                            <div class="flow-node-content">
+                                <span class="highlight">Alternate Port</span><br/>
+                                替代RP的备份<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">Backup Port</span><br/>
+                                替代DP的备份
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage5">
+                            <div class="flow-node-title">STP端口状态转换</div>
+                            <div class="flow-node-content">
+                                Disabled → Blocking<br/>
+                                → <span class="highlight">Listening 15s</span><br/>
+                                → <span class="highlight">Learning 15s</span><br/>
+                                → Forwarding<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">Forward Delay = 15秒</span><br/>
+                                每段15s不是30s<br/>
+                                <span class="separator"></span>
+                                收敛时间：<br/>
+                                直连收敛：30s<br/>
+                                非直连收敛：50s<br/>
+                                Max Age：20s
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage5">
+                            <div class="flow-node-title">BPDU类型</div>
+                            <div class="flow-node-content">
+                                <span class="highlight">Configuration BPDU</span><br/>
+                                根桥发送<br/>
+                                选根+维持拓扑<br/>
+                                周期Hello=2s<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">TCN BPDU</span><br/>
+                                Forwarding到Blocking时<br/>
+                                <span class="highlight">立即发送</span><br/>
+                                逐跳到根桥
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage5">
+                            <div class="flow-node-title">TCN vs Max Age</div>
+                            <div class="flow-node-content">
+                                <span class="highlight">TCN是主动上报</span><br/>
+                                不等定时器<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">Max Age是被动等待</span><br/>
+                                20秒没收到BPDU才感知<br/>
+                                <span class="separator"></span>
+                                根桥故障：<br/>
+                                20秒感知+20秒选新根+30秒恢复<br/>
+                                = <span class="highlight">50秒</span>
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage5">
+                            <div class="flow-node-title">RSTP vs STP</div>
+                            <div class="flow-node-content">
+                                <span class="highlight">端口状态3种</span><br/>
+                                Discarding<br/>
+                                Learning<br/>
+                                Forwarding<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">新增角色</span><br/>
+                                Alternate<br/>
+                                Backup<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">快速收敛</span><br/>
+                                Proposal/Agreement机制<br/>
+                                收敛毫秒级
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage5">
+                            <div class="flow-node-title">BPDU兼容性</div>
+                            <div class="flow-node-content">
+                                BPDU格式不同<br/>
+                                RSTP增加Port Role等字段<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">兼容STP</span><br/>
+                                检测到STP设备<br/>
+                                <span class="note">自动降级</span>
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node stage5">
+                            <div class="flow-node-title">华为端口标识</div>
+                            <div class="flow-node-content">
+                                <span class="highlight">UT = Untagged = Access</span><br/>
+                                剥标签<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">TG = Tagged = Trunk</span><br/>
+                                保持标签<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">HY = Hybrid</span><br/>
+                                混合模式
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node summary">
+                            <div class="flow-node-title">VLAN核心要点</div>
+                            <div class="flow-node-content">
+                                隔离广播域<br/>
+                                标签位置SA后Length前<br/>
+                                TPID=0x8100<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">Access入打出脱</span><br/>
+                                Trunk默认VLAN1<br/>
+                                华为用allow-pass
+                            </div>
+                        </div>
+                        <div class="flow-arrow"></div>
+
+                        <div class="flow-node summary">
+                            <div class="flow-node-title">STP核心要点</div>
+                            <div class="flow-node-content">
+                                Bridge ID=优先级+MAC<br/>
+                                越小越优先<br/>
+                                根桥所有端口都是DP<br/>
+                                <span class="separator"></span>
+                                <span class="highlight">Forward Delay=15s</span><br/>
+                                直连30s 非直连50s<br/>
+                                TCN主动 Max Age被动
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图例 -->
+                <div class="legend">
+                    <div class="legend-item"><div class="legend-color legend-vlan-start"></div>VLAN基础</div>
+                    <div class="legend-item"><div class="legend-color legend-vlan-config"></div>VLAN配置与标签</div>
+                    <div class="legend-item"><div class="legend-color legend-vlan-stp"></div>STP生成树</div>
+                    <div class="legend-item"><div class="legend-color legend-vlan-complete"></div>总结</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // 切换显示section
+        function showSection(section) {
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            document.querySelectorAll('.flowchart-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.getElementById(section + '-section').classList.add('active');
+        }
+    </script>
+</body>
+</html>

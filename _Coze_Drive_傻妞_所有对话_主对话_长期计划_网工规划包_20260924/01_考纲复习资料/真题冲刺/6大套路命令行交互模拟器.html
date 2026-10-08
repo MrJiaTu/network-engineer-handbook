@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络工程师科二 · 6大套路命令行交互模拟器</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1600px; margin: 0 auto; padding: 15px; }
+
+        /* ===== 标题区 ===== */
+        .header {
+            text-align: center;
+            padding: 15px 0;
+            position: relative;
+        }
+        .header h1 {
+            font-size: 1.8em;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+        .header p { color: #8892b0; font-size: 0.95em; }
+        .score-bar {
+            position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+            background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3);
+            padding: 8px 18px; border-radius: 15px; display: flex; align-items: center; gap: 15px;
+        }
+        .score-display { font-size: 1.1em; color: #00d4ff; }
+        .stars { color: #ffd700; font-size: 1.2em; }
+
+        /* ===== Tab 栏 ===== */
+        .tab-bar {
+            display: flex; gap: 6px; margin: 15px 0; flex-wrap: wrap;
+            background: rgba(13,17,23,0.6); border-radius: 12px; padding: 6px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .tab-item {
+            flex: 1; min-width: 120px; padding: 10px 8px; border-radius: 10px;
+            background: transparent; border: 1px solid transparent; cursor: pointer;
+            text-align: center; font-size: 0.85em; font-weight: bold;
+            color: #8892b0; transition: all 0.3s ease; position: relative;
+        }
+        .tab-item:hover { background: rgba(0,212,255,0.08); color: #c9d1d9; }
+        .tab-item.active {
+            background: rgba(0,212,255,0.15); border-color: rgba(0,212,255,0.4);
+            color: #00d4ff;
+        }
+        .tab-item.completed-tab::after {
+            content: '✓'; position: absolute; top: 4px; right: 8px;
+            color: #3fb950; font-size: 0.8em;
+        }
+        .tab-icon { font-size: 1.3em; display: block; margin-bottom: 3px; }
+        .tab-label { font-size: 0.8em; }
+
+        /* ===== 主布局 ===== */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr 300px;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        @media (max-width: 1200px) {
+            .main-layout { grid-template-columns: 1fr 1fr; }
+            .topology-section { grid-column: 1 / -1; }
+        }
+        @media (max-width: 800px) {
+            .main-layout { grid-template-columns: 1fr; }
+        }
+
+        /* ===== 任务面板 ===== */
+        .task-panel {
+            background: rgba(26,26,46,0.95); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px; padding: 18px; align-self: start;
+        }
+        .task-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .task-title { color: #00d4ff; font-size: 1.1em; display: flex; align-items: center; gap: 8px; }
+        .task-progress { color: #7b8794; font-size: 0.85em; }
+        .task-description {
+            background: rgba(0,212,255,0.1); border-left: 4px solid #00d4ff;
+            padding: 10px 12px; border-radius: 0 8px 8px 0; margin-bottom: 12px;
+            font-size: 0.9em; line-height: 1.5;
+        }
+        .mnemonic-box {
+            background: rgba(255,159,28,0.1); border: 1px solid rgba(255,159,28,0.25);
+            border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
+            font-size: 0.85em; color: #ff9f1c; position: relative;
+        }
+        .mnemonic-label { font-weight: bold; margin-right: 6px; }
+        .mnemonic-content { font-family: 'Consolas', monospace; }
+        .task-steps { list-style: none; }
+        .task-step {
+            display: flex; align-items: center; gap: 8px;
+            padding: 7px 10px; margin-bottom: 4px; border-radius: 8px;
+            background: rgba(255,255,255,0.02); transition: all 0.3s ease;
+            font-size: 0.85em;
+        }
+        .task-step.completed { background: rgba(63,185,80,0.15); }
+        .task-step.current {
+            background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3);
+        }
+        .step-checkbox {
+            width: 18px; height: 18px; border-radius: 50%; border: 2px solid #3a4a5a;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px; transition: all 0.3s ease; flex-shrink: 0;
+        }
+        .task-step.completed .step-checkbox { background: #3fb950; border-color: #3fb950; color: white; }
+        .task-step.current .step-checkbox { border-color: #00d4ff; animation: pulse 1.5s infinite; }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0,212,255,0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(0,212,255,0); }
+        }
+        .step-text { flex: 1; }
+        .step-text code {
+            background: #161b22; padding: 2px 6px; border-radius: 4px;
+            font-family: 'Consolas', monospace; color: #c9d1d9; font-size: 0.9em;
+        }
+        .restart-btn {
+            margin-top: 12px; width: 100%; padding: 10px;
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px; color: #8892b0; cursor: pointer;
+            font-size: 0.9em; transition: all 0.3s ease;
+        }
+        .restart-btn:hover { background: rgba(0,212,255,0.1); color: #00d4ff; border-color: rgba(0,212,255,0.3); }
+
+        /* ===== 终端区域 ===== */
+        .terminal-section { display: flex; flex-direction: column; }
+        .terminal-container {
+            flex: 1; background: #0d1117; border-radius: 15px;
+            border: 1px solid #30363d; overflow: hidden;
+            display: flex; flex-direction: column; min-height: 420px;
+        }
+        .terminal-header {
+            background: #161b22; padding: 8px 12px; display: flex;
+            align-items: center; gap: 12px; border-bottom: 1px solid #30363d;
+        }
+        .terminal-dots { color: #484f58; font-size: 12px; letter-spacing: 3px; }
+        .terminal-title { color: #7b8794; font-size: 12px; }
+        .help-btn {
+            margin-left: auto; background: rgba(255,159,28,0.2); color: #ff9f1c;
+            border: 1px solid rgba(255,159,28,0.3); padding: 4px 10px;
+            border-radius: 15px; cursor: pointer; font-size: 11px; transition: all 0.3s ease;
+        }
+        .help-btn:hover { background: rgba(255,159,28,0.3); }
+        .terminal-body {
+            flex: 1; padding: 12px; overflow-y: auto;
+            font-family: 'Consolas', 'Monaco', monospace; font-size: 13px; line-height: 1.6;
+        }
+        .output-line { margin-bottom: 3px; white-space: pre-wrap; word-break: break-all; }
+        .output-prompt { color: #00d4ff; }
+        .output-command { color: #c9d1d9; }
+        .output-success { color: #3fb950; }
+        .output-error { color: #f85149; }
+        .output-warning { color: #d29922; }
+        .output-info { color: #58a6ff; }
+        .output-hint {
+            color: #ff9f1c; font-style: italic; font-size: 12px;
+            padding: 6px 10px; background: rgba(255,159,28,0.1);
+            border-radius: 8px; margin: 8px 0;
+        }
+        .output-explain {
+            color: #a371f7; font-size: 12px; padding: 5px 8px;
+            background: rgba(163,113,247,0.1); border-radius: 5px;
+            margin: 4px 0 8px 20px; border-left: 2px solid #a371f7;
+        }
+        .terminal-input-area {
+            display: flex; align-items: center; padding: 10px 12px;
+            background: #161b22; border-top: 1px solid #30363d;
+        }
+        .input-prompt {
+            color: #00d4ff; font-family: 'Consolas', monospace;
+            margin-right: 8px; font-size: 13px; white-space: nowrap;
+        }
+        .terminal-input {
+            flex: 1; background: transparent; border: none; outline: none;
+            color: #c9d1d9; font-family: 'Consolas', monospace; font-size: 13px;
+            caret-color: #00d4ff;
+        }
+        .terminal-input::placeholder { color: #484f58; }
+
+        /* 提示计时器 */
+        .hint-timer {
+            position: absolute; bottom: 65px; left: 50%; transform: translateX(-50%);
+            background: rgba(255,159,28,0.15); border: 1px solid rgba(255,159,28,0.3);
+            color: #ff9f1c; padding: 6px 14px; border-radius: 20px;
+            font-size: 12px; opacity: 0; transition: opacity 0.3s ease; z-index: 50;
+        }
+        .hint-timer.show { opacity: 1; }
+
+        /* 求助面板 */
+        .help-panel {
+            position: absolute; bottom: 60px; right: 15px;
+            background: rgba(13,17,23,0.95); border: 1px solid rgba(255,159,28,0.3);
+            border-radius: 12px; padding: 12px 16px; max-width: 340px;
+            z-index: 100; opacity: 0; visibility: hidden; transition: all 0.3s ease;
+        }
+        .help-panel.show { opacity: 1; visibility: visible; }
+        .help-panel-title { color: #ff9f1c; font-size: 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+        .help-panel-content {
+            background: #161b22; border-radius: 8px; padding: 10px;
+            font-family: 'Consolas', monospace; font-size: 12px; color: #c9d1d9;
+        }
+        .help-panel-content code {
+            display: block; margin-bottom: 4px; padding: 4px 6px;
+            background: #0d1117; border-radius: 4px; border-left: 2px solid #00d4ff;
+        }
+
+        /* ===== 拓扑图区域 ===== */
+        .topology-section {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px; padding: 15px; align-self: start;
+        }
+        .section-title {
+            font-size: 1em; margin-bottom: 12px; color: #00d4ff;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .section-title::before {
+            content: ''; width: 3px; height: 15px;
+            background: linear-gradient(180deg, #00d4ff, #7b2cbf); border-radius: 2px;
+        }
+        .topology-container { position: relative; width: 100%; }
+        svg.topology { width: 100%; height: auto; }
+
+        /* 设备样式 */
+        .device-box {
+            fill: #1e2a3a; stroke: #3a4a5a; stroke-width: 2; rx: 8;
+            transition: all 0.3s ease;
+        }
+        .device.active .device-box {
+            stroke: #00d4ff; stroke-width: 3;
+            filter: drop-shadow(0 0 12px rgba(0,212,255,0.6));
+        }
+        .device-icon { font-size: 20px; fill: #8892b0; transition: all 0.3s ease; }
+        .device.active .device-icon { fill: #00d4ff; }
+        .device-label { fill: #e0e0e0; font-size: 12px; font-weight: bold; text-anchor: middle; }
+        .device-sublabel { fill: #7b8794; font-size: 9px; text-anchor: middle; }
+
+        .link-line { stroke: #3a4a5a; stroke-width: 2.5; fill: none; transition: all 0.5s ease; }
+        .link-line.vlan-active { stroke: #ff9f1c; stroke-width: 3; filter: drop-shadow(0 0 6px rgba(255,159,28,0.5)); }
+        .link-line.ospf-active { stroke: url(#activeGradient); stroke-width: 3; filter: drop-shadow(0 0 6px rgba(0,212,255,0.5)); }
+        .link-line.acl-active { stroke: #f85149; stroke-width: 3; filter: drop-shadow(0 0 6px rgba(248,81,73,0.5)); }
+        .link-line.nat-active { stroke: #a371f7; stroke-width: 3; filter: drop-shadow(0 0 6px rgba(163,113,247,0.5)); }
+        .link-line.fw-active { stroke: #3fb950; stroke-width: 3; filter: drop-shadow(0 0 6px rgba(63,185,80,0.5)); }
+        .link-line.flowing { stroke-dasharray: 12, 6; animation: flowAnimation 0.8s linear infinite; }
+        @keyframes flowAnimation { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -18; } }
+
+        .area-label { fill: rgba(123,44,191,0.15); stroke: #7b2cbf; stroke-width: 1.5; stroke-dasharray: 6,3; rx: 10; }
+        .area-text { fill: #9d4edd; font-size: 11px; font-weight: bold; }
+
+        .vlan-tag { fill: #ff9f1c; font-size: 8px; font-weight: bold; opacity: 0; transition: opacity 0.5s ease; text-anchor: middle; }
+        .vlan-tag.show { opacity: 1; }
+        .pc-box { fill: #1e2a3a; stroke: #3a4a5a; stroke-width: 2; rx: 6; transition: all 0.3s ease; }
+        .pc-box.active { stroke: #ff9f1c; stroke-width: 2.5; filter: drop-shadow(0 0 8px rgba(255,159,28,0.5)); }
+        .interface-label { fill: #7b8794; font-size: 8px; font-family: 'Consolas', monospace; }
+        .interface-label.active { fill: #00d4ff; font-weight: bold; }
+
+        /* ===== 速查卡 ===== */
+        .cheatsheet-section {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px; padding: 15px; margin-top: 15px;
+        }
+        .cheatsheet-toggle {
+            display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; padding: 8px 10px; background: rgba(0,212,255,0.05);
+            border-radius: 10px; transition: all 0.3s ease;
+        }
+        .cheatsheet-toggle:hover { background: rgba(0,212,255,0.1); }
+        .cheatsheet-toggle span { color: #00d4ff; font-weight: bold; font-size: 0.9em; }
+        .cheatsheet-toggle .toggle-icon { color: #7b8794; transition: transform 0.3s ease; }
+        .cheatsheet-toggle.expanded .toggle-icon { transform: rotate(180deg); }
+        .cheatsheet-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; margin-top: 10px; }
+        .cheatsheet-content.expanded { max-height: 600px; }
+        .cheatsheet-commands {
+            background: #0d1117; border-radius: 8px; padding: 12px;
+            font-family: 'Consolas', monospace; font-size: 12px; color: #c9d1d9;
+            border-left: 3px solid #00d4ff;
+        }
+        .cheatsheet-commands div { padding: 4px 0; }
+        .cheatsheet-commands .cmd-comment { color: #6a737d; font-style: italic; }
+        .kw-vlan { color: #ff9f1c; font-weight: bold; }
+        .kw-ospf { color: #3fb950; font-weight: bold; }
+        .kw-acl { color: #f85149; font-weight: bold; }
+        .kw-nat { color: #a371f7; font-weight: bold; }
+        .kw-fw { color: #3fb950; font-weight: bold; }
+        .kw-iface { color: #58a6ff; }
+        .kw-area { color: #a371f7; }
+
+        /* ===== G字典翻卡 ===== */
+        .gdict-section {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px; padding: 15px; margin-top: 15px;
+        }
+        .gdict-title { color: #ff9f1c; font-size: 1em; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .gdict-title::before {
+            content: ''; width: 3px; height: 15px;
+            background: linear-gradient(180deg, #ff9f1c, #ff006e); border-radius: 2px;
+        }
+        .gdict-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        .gdict-card {
+            perspective: 600px; height: 110px; cursor: pointer;
+        }
+        .gdict-card-inner {
+            position: relative; width: 100%; height: 100%;
+            transition: transform 0.5s ease; transform-style: preserve-3d;
+        }
+        .gdict-card.flipped .gdict-card-inner { transform: rotateY(180deg); }
+        .gdict-front, .gdict-back {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; border-radius: 10px; padding: 10px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .gdict-front {
+            background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(123,44,191,0.1));
+            border: 1px solid rgba(0,212,255,0.3);
+        }
+        .gdict-front .gdict-num {
+            font-size: 0.7em; color: #7b8794; margin-bottom: 4px;
+        }
+        .gdict-front .gdict-question {
+            font-size: 0.85em; color: #00d4ff; text-align: center; font-weight: bold;
+        }
+        .gdict-back {
+            background: linear-gradient(135deg, rgba(63,185,80,0.1), rgba(0,212,255,0.1));
+            border: 1px solid rgba(63,185,80,0.3);
+            transform: rotateY(180deg);
+        }
+        .gdict-back .gdict-answer {
+            font-size: 0.85em; color: #3fb950; text-align: center; font-weight: bold;
+        }
+        .gdict-back .gdict-mnemonic {
+            font-size: 0.7em; color: #ff9f1c; margin-top: 5px; text-align: center;
+            font-style: italic;
+        }
+
+        /* ===== 完成弹窗 ===== */
+        .completion-modal {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8); display: flex; align-items: center;
+            justify-content: center; z-index: 1000; opacity: 0; visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .completion-modal.show { opacity: 1; visibility: visible; }
+        .completion-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 1px solid rgba(0,212,255,0.3); border-radius: 20px;
+            padding: 35px; text-align: center; max-width: 450px;
+            transform: scale(0.9); transition: transform 0.3s ease;
+        }
+        .completion-modal.show .completion-content { transform: scale(1); }
+        .completion-title { font-size: 2.2em; margin-bottom: 15px; }
+        .completion-score { font-size: 2.5em; color: #00d4ff; font-weight: bold; margin-bottom: 8px; }
+        .completion-stars { font-size: 1.8em; color: #ffd700; margin-bottom: 15px; }
+        .completion-message { color: #c9d1d9; margin-bottom: 25px; line-height: 1.6; font-size: 0.95em; }
+        .completion-buttons { display: flex; gap: 12px; justify-content: center; }
+        .btn {
+            padding: 10px 22px; border: none; border-radius: 20px;
+            font-size: 13px; font-weight: bold; cursor: pointer;
+            transition: all 0.3s ease; display: flex; align-items: center; gap: 6px;
+        }
+        .btn-primary { background: linear-gradient(135deg, #00d4ff, #0099cc); color: #0d1117; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(0,212,255,0.4); }
+        .btn-secondary { background: rgba(255,255,255,0.1); color: #e0e0e0; border: 1px solid rgba(255,255,255,0.2); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.15); }
+
+        /* ===== 滚动条 ===== */
+        .terminal-body::-webkit-scrollbar { width: 6px; }
+        .terminal-body::-webkit-scrollbar-track { background: #0d1117; }
+        .terminal-body::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+
+        /* ===== 终端区包裹(相对定位给help-panel) ===== */
+        .terminal-wrapper { position: relative; }
+
+        /* ===== 进度条 ===== */
+        .overall-progress {
+            margin-top: 8px; background: rgba(255,255,255,0.05); border-radius: 8px;
+            padding: 8px 12px; display: flex; align-items: center; gap: 10px;
+        }
+        .overall-progress-label { color: #7b8794; font-size: 0.8em; white-space: nowrap; }
+        .progress-bar-bg { flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #00d4ff, #7b2cbf); border-radius: 3px; transition: width 0.5s ease; width: 0%; }
+        .overall-progress-count { color: #00d4ff; font-size: 0.85em; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 标题区 -->
+    <header class="header">
+        <h1>⚡ 网络工程师科二 · 6大套路命令行交互模拟器</h1>
+        <p>覆盖科二高频配置套路，考前默写强化训练</p>
+        <div class="score-bar">
+            <span class="score-display">得分: <span id="scoreValue">0</span></span>
+            <span class="stars" id="starDisplay">☆☆☆☆☆☆</span>
+        </div>
+    </header>
+
+    <!-- 总体进度 -->
+    <div class="overall-progress">
+        <span class="overall-progress-label">总体进度</span>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="overallFill"></div></div>
+        <span class="overall-progress-count" id="overallCount">0/6 套路</span>
+    </div>
+
+    <!-- Tab 栏 -->
+    <div class="tab-bar" id="tabBar"></div>
+
+    <!-- 主布局 -->
+    <div class="main-layout">
+        <!-- 左：任务面板 -->
+        <aside class="task-panel" id="taskPanel">
+            <div class="task-header">
+                <div class="task-title"><span id="taskIcon">📋</span><span id="taskTitle">VLAN配置</span></div>
+                <div class="task-progress">步骤 <span id="stepNum">0</span>/<span id="totalSteps">0</span></div>
+            </div>
+            <div class="task-description" id="taskDescription"></div>
+            <div class="mnemonic-box">
+                <span class="mnemonic-label">🔑 口诀：</span>
+                <span class="mnemonic-content" id="mnemonicText"></span>
+            </div>
+            <ul class="task-steps" id="taskSteps"></ul>
+            <button class="restart-btn" onclick="restartCurrent()">🔄 重新练习此套路</button>
+        </aside>
+
+        <!-- 中：终端 -->
+        <div class="terminal-section">
+            <div class="terminal-wrapper">
+                <div class="terminal-container">
+                    <div class="terminal-header">
+                        <span class="terminal-dots">● ● ●</span>
+                        <span class="terminal-title">Huawei VRP Terminal</span>
+                        <button class="help-btn" id="helpBtn" onclick="showHelp()">💡 求助</button>
+                    </div>
+                    <div class="terminal-body" id="terminalBody"></div>
+                    <div class="terminal-input-area">
+                        <span class="input-prompt" id="promptSymbol">[SW]</span>
+                        <input type="text" class="terminal-input" id="commandInput" placeholder="输入命令后按回车..." autocomplete="off" autofocus>
+                    </div>
+                </div>
+                <div class="hint-timer" id="hintTimer"></div>
+                <div class="help-panel" id="helpPanel">
+                    <div class="help-panel-title">💡 当前步骤提示</div>
+                    <div class="help-panel-content" id="helpContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右：拓扑图 -->
+        <div class="topology-section">
+            <h2 class="section-title">拓扑示意</h2>
+            <div class="topology-container">
+                <svg class="topology" viewBox="0 0 280 320" id="topologySvg">
+                    <defs>
+                        <linearGradient id="activeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#00d4ff"/>
+                            <stop offset="100%" style="stop-color:#7b2cbf"/>
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                    </defs>
+                    <g id="topoContent"></g>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- 速查卡 -->
+    <section class="cheatsheet-section">
+        <div class="cheatsheet-toggle" id="cheatsheetToggle" onclick="toggleCheatsheet()">
+            <span>📋 命令速查卡</span>
+            <span class="toggle-icon">▼</span>
+        </div>
+        <div class="cheatsheet-content" id="cheatsheetContent">
+            <div class="cheatsheet-commands" id="cheatsheetCommands"></div>
+        </div>
+    </section>
+
+    <!-- G字典 -->
+    <section class="gdict-section">
+        <div class="gdict-title">📖 口诀G字典 · 18条必背（点击翻转）</div>
+        <div class="gdict-grid" id="gdictGrid"></div>
+    </section>
+</div>
+
+<!-- 完成弹窗 -->
+<div class="completion-modal" id="completionModal">
+    <div class="completion-content">
+        <div class="completion-title" id="completionEmoji">🎉</div>
+        <div class="completion-score" id="finalScore">0</div>
+        <div class="completion-stars" id="finalStars"></div>
+        <div class="completion-message" id="completionMessage"></div>
+        <div class="completion-buttons">
+            <button class="btn btn-primary" onclick="restartCurrent()">🔄 重新练习</button>
+            <button class="btn btn-secondary" onclick="closeModal()">关闭</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ========== 6大套路数据 ==========
+const scenarios = [
+    {
+        id: 'vlan',
+        icon: '🏷️',
+        label: 'VLAN配置',
+        device: 'SW',
+        description: '在交换机上创建VLAN 10，将G0/0/1设为Access划入VLAN10，G0/0/2设为Trunk放行VLAN10和20。',
+        mnemonic: '建VLAN → 设类型 → 划进去/放行',
+        steps: [
+            { text: '创建VLAN 10', cmd: 'vlan 10', hint: 'vlan [编号]', prompt: '[SW]' },
+            { text: '进入G0/0/1接口', cmd: 'interface g0/0/1', hint: 'interface [接口]，可用简写 int g0/0/1', prompt: '[SW]' },
+            { text: '设置Access类型', cmd: 'port link-type access', hint: 'port link-type access', prompt: '[SW-G0/0/1]' },
+            { text: '划入VLAN 10', cmd: 'port default vlan 10', hint: 'port default vlan [编号]', prompt: '[SW-G0/0/1]' },
+            { text: '进入G0/0/2接口', cmd: 'interface g0/0/2', hint: 'interface [接口]', prompt: '[SW-G0/0/1]' },
+            { text: '设置Trunk类型', cmd: 'port link-type trunk', hint: 'port link-type trunk', prompt: '[SW-G0/0/2]' },
+            { text: '放行VLAN 10 20', cmd: 'port trunk allow-pass vlan 10 20', hint: 'port trunk allow-pass vlan [列表]', prompt: '[SW-G0/0/2]' }
+        ],
+        cheatsheet: `<div><span class="kw-vlan">vlan</span> 10</div>
+<div><span class="kw-iface">interface</span> g0/0/1</div>
+<div>  <span class="kw-vlan">port link-type</span> access</div>
+<div>  <span class="kw-vlan">port default vlan</span> 10</div>
+<div><span class="kw-iface">interface</span> g0/0/2</div>
+<div>  <span class="kw-vlan">port link-type</span> trunk</div>
+<div>  <span class="kw-vlan">port trunk allow-pass vlan</span> 10 20</div>`,
+        topoType: 'vlan'
+    },
+    {
+        id: 'vlanif',
+        icon: '🔀',
+        label: 'VLAN间路由',
+        device: 'SW',
+        description: '在三层交换机上批量创建VLAN10/20，配置VLANIF接口作为网关实现VLAN间路由。',
+        mnemonic: '建VLAN → VLANIF当网关 → 配IP',
+        steps: [
+            { text: '批量创建VLAN 10 20', cmd: 'vlan batch 10 20', hint: 'vlan batch [编号列表]', prompt: '[SW]' },
+            { text: '进入Vlanif10', cmd: 'interface vlanif 10', hint: 'interface vlanif [编号]', prompt: '[SW]' },
+            { text: '配置网关IP 192.168.10.254/24', cmd: 'ip address 192.168.10.254 24', hint: 'ip address [IP] [掩码位数]', prompt: '[SW-Vlanif10]' },
+            { text: '进入Vlanif20', cmd: 'interface vlanif 20', hint: 'interface vlanif [编号]', prompt: '[SW-Vlanif10]' },
+            { text: '配置网关IP 192.168.20.254/24', cmd: 'ip address 192.168.20.254 24', hint: 'ip address [IP] [掩码位数]', prompt: '[SW-Vlanif20]' }
+        ],
+        cheatsheet: `<div><span class="kw-vlan">vlan batch</span> 10 20</div>
+<div><span class="kw-iface">interface vlanif</span> 10</div>
+<div>  <span class="kw-vlan">ip address</span> 192.168.10.254 24</div>
+<div><span class="kw-iface">interface vlanif</span> 20</div>
+<div>  <span class="kw-vlan">ip address</span> 192.168.20.254 24</div>`,
+        topoType: 'vlanif'
+    },
+    {
+        id: 'ospf',
+        icon: '🌐',
+        label: 'OSPF配置',
+        device: 'R1',
+        description: '在路由器R1上配置OSPF进程1，在Area 0中宣告192.168.10.0和192.168.20.0网段。',
+        mnemonic: '进进程 → 进区域 → 宣网段',
+        steps: [
+            { text: '进入OSPF进程1', cmd: 'ospf 1', hint: 'ospf [进程号]', prompt: '[R1]' },
+            { text: '进入Area 0', cmd: 'area 0', hint: 'area [区域号]，0为骨干区域', prompt: '[R1-ospf-1]' },
+            { text: '宣告192.168.10.0/24', cmd: 'network 192.168.10.0 0.0.0.255', hint: 'network [网段] [反掩码]', prompt: '[R1-ospf-1-area-0]' },
+            { text: '宣告192.168.20.0/24', cmd: 'network 192.168.20.0 0.0.0.255', hint: 'network [网段] [反掩码]', prompt: '[R1-ospf-1-area-0]' }
+        ],
+        cheatsheet: `<div><span class="kw-ospf">ospf</span> 1</div>
+<div>  <span class="kw-area">area</span> 0</div>
+<div>    <span class="kw-ospf">network</span> 192.168.10.0 0.0.0.255</div>
+<div>    <span class="kw-ospf">network</span> 192.168.20.0 0.0.0.255</div>`,
+        topoType: 'ospf'
+    },
+    {
+        id: 'acl',
+        icon: '🛡️',
+        label: 'ACL过滤',
+        device: 'SW',
+        description: '配置高级ACL 3000，拒绝192.168.20.0到192.168.10.0的流量，允许其他所有流量，绑定到Vlanif20入方向。',
+        mnemonic: '建ACL → deny源到目的 → permit放行其他 → 绑到接口',
+        steps: [
+            { text: '创建高级ACL 3000', cmd: 'acl 3000', hint: 'acl [编号]，高级3000-3999', prompt: '[SW]' },
+            { text: '拒绝20.0网段到10.0网段', cmd: 'rule deny ip source 192.168.20.0 0.0.0.255 destination 192.168.10.0 0.0.0.255', hint: 'rule deny ip source [源网段] [反掩码] destination [目的网段] [反掩码]', prompt: '[SW-acl-3000]' },
+            { text: '允许其他所有流量', cmd: 'rule permit ip', hint: 'rule permit ip', prompt: '[SW-acl-3000]' },
+            { text: '进入Vlanif20接口', cmd: 'interface vlanif 20', hint: 'interface vlanif 20', prompt: '[SW-acl-3000]' },
+            { text: '入方向绑定ACL 3000', cmd: 'traffic-filter inbound acl 3000', hint: 'traffic-filter inbound acl [编号]', prompt: '[SW-Vlanif20]' }
+        ],
+        cheatsheet: `<div><span class="kw-acl">acl</span> 3000</div>
+<div>  <span class="kw-acl">rule deny</span> ip source 192.168.20.0 0.0.0.255 destination 192.168.10.0 0.0.0.255</div>
+<div>  <span class="kw-acl">rule permit</span> ip</div>
+<div><span class="kw-iface">interface vlanif</span> 20</div>
+<div>  <span class="kw-acl">traffic-filter inbound acl</span> 3000</div>`,
+        topoType: 'acl'
+    },
+    {
+        id: 'napt',
+        icon: '🔄',
+        label: 'NAPT',
+        device: 'R1',
+        description: '在R1上配置NAPT，用ACL 2000抓取内网192.168.1.0/24流量，建立地址池，在外网口做NAT outbound。',
+        mnemonic: 'ACL抓内网 → 建地址池 → 进外网口 → nat outbound',
+        steps: [
+            { text: '创建基本ACL 2000', cmd: 'acl 2000', hint: 'acl [编号]，基本2000-2999', prompt: '[R1]' },
+            { text: '允许内网源192.168.1.0/24', cmd: 'rule permit source 192.168.1.0 0.0.0.255', hint: 'rule permit source [网段] [反掩码]', prompt: '[R1-acl-2000]' },
+            { text: '创建NAT地址池', cmd: 'nat address-group 1 202.100.1.2 202.100.1.2', hint: 'nat address-group [组号] [起始IP] [结束IP]', prompt: '[R1]' },
+            { text: '进入外网接口G0/0/1', cmd: 'interface g0/0/1', hint: 'interface [接口]', prompt: '[R1]' },
+            { text: '配置NAT outbound', cmd: 'nat outbound 2000 address-group 1', hint: 'nat outbound [ACL号] address-group [组号]', prompt: '[R1-G0/0/1]' }
+        ],
+        cheatsheet: `<div><span class="kw-acl">acl</span> 2000</div>
+<div>  <span class="kw-acl">rule permit source</span> 192.168.1.0 0.0.0.255</div>
+<div><span class="kw-nat">nat address-group</span> 1 202.100.1.2 202.100.1.2</div>
+<div><span class="kw-iface">interface</span> g0/0/1</div>
+<div>  <span class="kw-nat">nat outbound</span> 2000 address-group 1</div>`,
+        topoType: 'napt'
+    },
+    {
+        id: 'firewall',
+        icon: '🔥',
+        label: '防火墙',
+        device: 'FW',
+        description: '防火墙三大配置：接口加区域、安全策略、NAT Server。掌握防火墙配置的完整流程。',
+        mnemonic: '区域:进区域→加接口 | 策略:命名→源区→目的区→动作(+service) | NATServer:nat server+协议+global公网IP端口+inside内网IP端口',
+        steps: [
+            { text: '进入trust区域', cmd: 'firewall zone trust', hint: 'firewall zone [区域名]', prompt: '[FW]' },
+            { text: '将G1/0/1加入trust', cmd: 'add interface g1/0/1', hint: 'add interface [接口]', prompt: '[FW-zone-trust]' },
+            { text: '进入安全策略视图', cmd: 'security-policy', hint: 'security-policy', prompt: '[FW]' },
+            { text: '创建策略规则', cmd: 'rule name untrust_to_dmz', hint: 'rule name [规则名]', prompt: '[FW-policy-security]' },
+            { text: '指定源区域untrust', cmd: 'source-zone untrust', hint: 'source-zone [区域名]', prompt: '[FW-policy-security-rule-untrust_to_dmz]' },
+            { text: '指定目的区域dmz', cmd: 'destination-zone dmz', hint: 'destination-zone [区域名]', prompt: '[FW-policy-security-rule-untrust_to_dmz]' },
+            { text: '设置动作为允许', cmd: 'action permit', hint: 'action permit/deny', prompt: '[FW-policy-security-rule-untrust_to_dmz]' },
+            { text: '指定服务HTTP', cmd: 'service http', hint: 'service [协议名]', prompt: '[FW-policy-security-rule-untrust_to_dmz]' },
+            { text: '配置NAT Server', cmd: 'nat server protocol tcp global 202.100.1.1 80 inside 10.1.1.100 80', hint: 'nat server protocol [协议] global [公网IP] [端口] inside [内网IP] [端口]', prompt: '[FW]' }
+        ],
+        cheatsheet: `<div class="cmd-comment">-- 接口加区域 --</div>
+<div><span class="kw-fw">firewall zone</span> trust</div>
+<div>  <span class="kw-fw">add interface</span> g1/0/1</div>
+<div class="cmd-comment">-- 安全策略 --</div>
+<div><span class="kw-fw">security-policy</span></div>
+<div>  <span class="kw-fw">rule name</span> untrust_to_dmz</div>
+<div>    <span class="kw-fw">source-zone</span> untrust</div>
+<div>    <span class="kw-fw">destination-zone</span> dmz</div>
+<div>    <span class="kw-fw">action permit</span></div>
+<div>    <span class="kw-fw">service</span> http</div>
+<div class="cmd-comment">-- NAT Server --</div>
+<div><span class="kw-nat">nat server</span> protocol tcp global 202.100.1.1 80 inside 10.1.1.100 80</div>`,
+        topoType: 'firewall'
+    }
+];
+
+// ========== G字典18条 ==========
+const gdict = [
+    { q: 'OSPF Hello/Dead间隔', a: '10s / 40s', m: '4倍关系' },
+    { q: 'ASBR/ABR产生LSA类型', a: 'ASBR生5类，ABR转3类', m: '5出3转' },
+    { q: 'SM2/SM3/SM4', a: 'SM2公钥/SM3哈希/SM4对称', m: '2双3散4对齐' },
+    { q: 'IPSec两种模式', a: 'Transport + Tunnel', m: '传隧道' },
+    { q: '防火墙安全区域级别', a: 'Trust:85 DMZ:50 Untrust:5', m: '信85敌5半信半疑50' },
+    { q: 'ACL编号范围', a: '基本2000-2999 高级3000-3999', m: '2千基本3千高' },
+    { q: 'SDN南向接口协议', a: 'OpenFlow', m: '南开OpenFlow' },
+    { q: 'PCM采样频率', a: '8kHz', m: '8K采样电话标准' },
+    { q: '5G三大场景', a: 'eMBB / uRLLC / mMTC', m: '大低多' },
+    { q: 'NAPT vs NAT', a: 'NAPT端口转换多对一 / NAT地址转换一对一', m: 'P=端口多对一' },
+    { q: 'RSTP快在哪', a: 'P/A快速握手 + 边缘端口', m: 'PA快握手+边缘' },
+    { q: '2-Way vs Full', a: '2-Way=邻居 / Full=邻接', m: '2-Way只是认识Full才是真爱' },
+    { q: 'STP根桥选举', a: 'Bridge ID最小者', m: '小者当选' },
+    { q: '曼彻斯特编码效率', a: '50%', m: '曼彻斯特=50%' },
+    { q: '香农公式', a: 'C = B × log₂(1+S/N)', m: '香农=带宽×log' },
+    { q: 'Trunk默认VLAN', a: 'VLAN 1', m: 'Trunk默认VLAN1' },
+    { q: 'Access口收到带tag帧', a: '丢弃', m: 'Access只认untag' },
+    { q: '查看OSPF邻居命令', a: 'display ospf peer', m: 'dis ospf peer' }
+];
+
+// ========== 命令解释 ==========
+const explanations = {
+    'vlan 10': '📖 创建VLAN 10。交换机默认只有VLAN1，需要手动创建其他VLAN。',
+    'interface g0/0/1': '📖 进入GigabitEthernet 0/0/1接口视图。g0/0/1是简写，完整为gigabitethernet 0/0/1。',
+    'port link-type access': '📖 将端口设为Access类型。Access端口只允许一个VLAN通过，用于连接终端设备。',
+    'port default vlan 10': '📖 将Access端口划入VLAN 10。连接此端口的设备属于VLAN 10。',
+    'interface g0/0/2': '📖 进入G0/0/2接口视图，准备配置Trunk。',
+    'port link-type trunk': '📖 将端口设为Trunk类型。Trunk端口可承载多个VLAN流量，用于交换机间互联。',
+    'port trunk allow-pass vlan 10 20': '📖 允许VLAN 10和20的流量通过Trunk链路。默认只允许VLAN1通过。',
+    'vlan batch 10 20': '📖 批量创建VLAN 10和VLAN 20，比逐个创建更高效。',
+    'interface vlanif 10': '📖 进入VLANIF 10接口（三层虚接口），作为VLAN 10的网关。',
+    'ip address 192.168.10.254 24': '📖 配置VLANIF接口IP地址和掩码长度。192.168.10.254/24作为VLAN10的网关地址。',
+    'interface vlanif 20': '📖 进入VLANIF 20接口，作为VLAN 20的网关。',
+    'ip address 192.168.20.254 24': '📖 配置VLANIF 20的IP地址。两个VLANIF不同网段，实现VLAN间路由。',
+    'ospf 1': '📖 创建/进入OSPF进程1。进程号本地有效，不同路由器可用不同进程号。',
+    'area 0': '📖 进入OSPF Area 0（骨干区域）。所有非骨干区域必须与Area 0直连。',
+    'network 192.168.10.0 0.0.0.255': '📖 宣告网段192.168.10.0/24。反掩码0.0.0.255表示匹配前24位。该网段接口将参与OSPF。',
+    'network 192.168.20.0 0.0.0.255': '📖 宣告网段192.168.20.0/24到OSPF Area 0。',
+    'acl 3000': '📖 创建高级ACL 3000。高级ACL(3000-3999)可基于源IP、目的IP、协议等过滤。',
+    'rule deny ip source 192.168.20.0 0.0.0.255 destination 192.168.10.0 0.0.0.255': '📖 拒绝源192.168.20.0/24到目的192.168.10.0/24的所有IP流量。',
+    'rule permit ip': '📖 允许所有其他IP流量通过。ACL末尾隐含deny any，必须显式permit放行其他流量。',
+    'interface vlanif 20': '📖 进入VLANIF 20接口，准备绑定ACL。',
+    'traffic-filter inbound acl 3000': '📖 在Vlanif20入方向应用ACL 3000。从VLAN20进入的流量将被ACL过滤。',
+    'acl 2000': '📖 创建基本ACL 2000。基本ACL(2000-2999)只能基于源IP过滤。',
+    'rule permit source 192.168.1.0 0.0.0.255': '📖 允许源地址为192.168.1.0/24的流量。用于NAPT中标识需要地址转换的内网流量。',
+    'nat address-group 1 202.100.1.2 202.100.1.2': '📖 创建NAT地址池1，范围202.100.1.2到202.100.1.2（只有一个公网IP）。NAPT多个内网IP共用一个公网IP。',
+    'interface g0/0/1': '📖 进入外网接口G0/0/1，准备配置NAT outbound。',
+    'nat outbound 2000 address-group 1': '📖 配置NAPT outbound。匹配ACL 2000的流量使用地址池1做源地址转换。',
+    'firewall zone trust': '📖 进入trust（信任）安全区域。防火墙通过区域划分网络，trust级别85。',
+    'add interface g1/0/1': '📖 将G1/0/1接口加入trust区域。接口必须加入区域才能转发流量。',
+    'security-policy': '📖 进入安全策略视图。防火墙通过安全策略控制区域间流量。',
+    'rule name untrust_to_dmz': '📖 创建名为untrust_to_dmz的安全策略规则。命名规则建议：源区域_to_目的区域。',
+    'source-zone untrust': '📖 指定源安全区域为untrust（不信任区域，级别5，通常连接外网）。',
+    'destination-zone dmz': '📖 指定目的安全区域为dmz（隔离区，级别50，放置服务器）。',
+    'action permit': '📖 设置策略动作为允许。默认策略是拒绝所有，必须显式permit。',
+    'service http': '📖 指定服务为HTTP（TCP 80端口）。只允许HTTP流量通过。',
+    'nat server protocol tcp global 202.100.1.1 80 inside 10.1.1.100 80': '📖 配置NAT Server：将公网202.100.1.1:80映射到内网10.1.1.100:80。外部访问公网IP的80端口会被转发到内网服务器。'
+};
+
+// ========== 拓扑SVG生成 ==========
+function getTopology(type) {
+    const svgs = {
+        vlan: `<rect class="area-label" x="10" y="10" width="260" height="300"/>
+<text class="area-text" x="25" y="30">交换网络</text>
+<g class="device" id="topoSw" transform="translate(140,100)">
+    <rect class="device-box" x="-50" y="-35" width="100" height="70"/>
+    <text class="device-icon" x="0" y="5" text-anchor="middle">🔷</text>
+    <text class="device-label" x="0" y="28">SW</text>
+</g>
+<g id="topoPc1" transform="translate(60,240)">
+    <rect class="pc-box" id="topoPc1Box" x="-30" y="-20" width="60" height="40"/>
+    <text class="device-icon" x="0" y="3" text-anchor="middle" font-size="16">💻</text>
+    <text class="device-label" x="0" y="16" font-size="9">PC1</text>
+    <text class="vlan-tag" id="topoVlan10" x="0" y="-28">VLAN10</text>
+</g>
+<g id="topoPc2" transform="translate(220,240)">
+    <rect class="pc-box" id="topoPc2Box" x="-30" y="-20" width="60" height="40"/>
+    <text class="device-icon" x="0" y="3" text-anchor="middle" font-size="16">🖥</text>
+    <text class="device-label" x="0" y="16" font-size="9">PC2</text>
+    <text class="vlan-tag" id="topoVlan20" x="0" y="-28">VLAN20</text>
+</g>
+<path class="link-line" id="topoLink1" d="M 100 135 L 60 220"/>
+<text class="interface-label" id="topoIface1" x="55" y="180">G0/0/1</text>
+<path class="link-line" id="topoLink2" d="M 180 135 L 220 220"/>
+<text class="interface-label" id="topoIface2" x="195" y="180">G0/0/2</text>`,
+
+        vlanif: `<rect class="area-label" x="10" y="10" width="260" height="300"/>
+<text class="area-text" x="25" y="30">三层交换</text>
+<g class="device" id="topoSw" transform="translate(140,100)">
+    <rect class="device-box" x="-50" y="-35" width="100" height="70"/>
+    <text class="device-icon" x="0" y="5" text-anchor="middle">🔷</text>
+    <text class="device-label" x="0" y="28">SW(L3)</text>
+</g>
+<g id="topoPc1" transform="translate(60,240)">
+    <rect class="pc-box" id="topoPc1Box" x="-30" y="-20" width="60" height="40"/>
+    <text class="device-icon" x="0" y="3" text-anchor="middle" font-size="16">💻</text>
+    <text class="device-label" x="0" y="16" font-size="9">VLAN10</text>
+    <text x="0" y="-10" text-anchor="middle" fill="#8892b0" font-size="8">192.168.10.x</text>
+</g>
+<g id="topoPc2" transform="translate(220,240)">
+    <rect class="pc-box" id="topoPc2Box" x="-30" y="-20" width="60" height="40"/>
+    <text class="device-icon" x="0" y="3" text-anchor="middle" font-size="16">🖥</text>
+    <text class="device-label" x="0" y="16" font-size="9">VLAN20</text>
+    <text x="0" y="-10" text-anchor="middle" fill="#8892b0" font-size="8">192.168.20.x</text>
+</g>
+<path class="link-line" id="topoLink1" d="M 100 135 L 60 220"/>
+<path class="link-line" id="topoLink2" d="M 180 135 L 220 220"/>
+<text x="140" y="75" text-anchor="middle" fill="#ff9f1c" font-size="9" font-weight="bold" id="topoVlanif10">Vlanif10: .254/24</text>
+<text x="140" y="60" text-anchor="middle" fill="#58a6ff" font-size="9" font-weight="bold" id="topoVlanif20">Vlanif20: .254/24</text>`,
+
+        ospf: `<rect class="area-label" x="10" y="10" width="260" height="300"/>
+<text class="area-text" x="25" y="30">Area 0</text>
+<g class="device" id="topoR1" transform="translate(140,120)">
+    <rect class="device-box" x="-45" y="-30" width="90" height="60"/>
+    <text class="device-icon" x="0" y="3" text-anchor="middle">🌐</text>
+    <text class="device-label" x="0" y="23">R1</text>
+</g>
+<g id="topoNet1" transform="translate(60,260)">
+    <rect class="pc-box" id="topoNet1Box" x="-35" y="-15" width="70" height="30"/>
+    <text x="0" y="4" text-anchor="middle" fill="#c9d1d9" font-size="9">192.168.10.0/24</text>
+</g>
+<g id="topoNet2" transform="translate(220,260)">
+    <rect class="pc-box" id="topoNet2Box" x="-35" y="-15" width="70" height="30"/>
+    <text x="0" y="4" text-anchor="middle" fill="#c9d1d9" font-size="9">192.168.20.0/24</text>
+</g>
+<path class="link-line" id="topoLink1" d="M 105 150 L 60 245"/>
+<path class="link-line" id="topoLink2" d="M 175 150 L 220 245"/>`,
+
+        acl: `<rect class="area-label" x="10" y="10" width="260" height="300"/>
+<text class="area-text" x="25" y="30">ACL过滤</text>
+<g class="device" id="topoSw" transform="translate(140,100)">
+    <rect class="device-box" x="-50" y="-35" width="100" height="70"/>
+    <text class="device-icon" x="0" y="5" text-anchor="middle">🛡️</text>
+    <text class="device-label" x="0" y="28">SW</text>
+</g>
+<g id="topoVlan20" transform="translate(60,250)">
+    <rect class="pc-box" id="topoVlan20Box" x="-35" y="-18" width="70" height="36"/>
+    <text x="0" y="0" text-anchor="middle" fill="#f85149" font-size="9" font-weight="bold">VLAN20</text>
+    <text x="0" y="12" text-anchor="middle" fill="#8892b0" font-size="8">192.168.20.0</text>
+</g>
+<g id="topoVlan10" transform="translate(220,250)">
+    <rect class="pc-box" id="topoVlan10Box" x="-35" y="-18" width="70" height="36"/>
+    <text x="0" y="0" text-anchor="middle" fill="#3fb950" font-size="9" font-weight="bold">VLAN10</text>
+    <text x="0" y="12" text-anchor="middle" fill="#8892b0" font-size="8">192.168.10.0</text>
+</g>
+<path class="link-line" id="topoLink1" d="M 100 135 L 60 232"/>
+<path class="link-line" id="topoLink2" d="M 180 135 L 220 232"/>
+<text x="140" y="195" text-anchor="middle" fill="#f85149" font-size="9" id="topoAclLabel">ACL 3000 ✗</text>`,
+
+        napt: `<rect class="area-label" x="10" y="60" width="110" height="200"/>
+<text class="area-text" x="25" y="82">内网</text>
+<rect class="area-label" x="160" y="60" width="110" height="200"/>
+<text class="area-text" x="175" y="82">外网</text>
+<g class="device" id="topoR1" transform="translate(140,160)">
+    <rect class="device-box" x="-45" y="-30" width="90" height="60"/>
+    <text class="device-icon" x="0" y="3" text-anchor="middle">🌐</text>
+    <text class="device-label" x="0" y="23">R1</text>
+</g>
+<g id="topoLan" transform="translate(60,200)">
+    <rect class="pc-box" id="topoLanBox" x="-35" y="-15" width="70" height="30"/>
+    <text x="0" y="4" text-anchor="middle" fill="#c9d1d9" font-size="8">192.168.1.0/24</text>
+</g>
+<g id="topoWan" transform="translate(220,200)">
+    <rect class="pc-box" id="topoWanBox" x="-35" y="-15" width="70" height="30"/>
+    <text x="0" y="4" text-anchor="middle" fill="#c9d1d9" font-size="8">Internet</text>
+</g>
+<path class="link-line" id="topoLinkInner" d="M 95 160 L 60 185"/>
+<path class="link-line" id="topoLinkOuter" d="M 185 160 L 220 185"/>
+<text x="80" y="140" text-anchor="middle" fill="#8892b0" font-size="8">G0/0/0</text>
+<text x="200" y="140" text-anchor="middle" fill="#8892b0" font-size="8">G0/0/1</text>
+<text x="140" y="120" text-anchor="middle" fill="#a371f7" font-size="8" id="topoNatLabel">NAPT</text>`,
+
+        firewall: `<rect class="area-label" x="5" y="50" width="85" height="200" style="fill:rgba(63,185,80,0.08);stroke:#3fb950"/>
+<text x="48" y="70" text-anchor="middle" fill="#3fb950" font-size="10" font-weight="bold">Trust</text>
+<rect class="area-label" x="95" y="50" width="90" height="200" style="fill:rgba(255,159,28,0.08);stroke:#ff9f1c"/>
+<text x="140" y="70" text-anchor="middle" fill="#ff9f1c" font-size="10" font-weight="bold">DMZ</text>
+<rect class="area-label" x="190" y="50" width="85" height="200" style="fill:rgba(248,81,73,0.08);stroke:#f85149"/>
+<text x="232" y="70" text-anchor="middle" fill="#f85149" font-size="10" font-weight="bold">Untrust</text>
+<g class="device" id="topoFw" transform="translate(140,160)">
+    <rect class="device-box" x="-40" y="-28" width="80" height="56"/>
+    <text class="device-icon" x="0" y="3" text-anchor="middle">🔥</text>
+    <text class="device-label" x="0" y="22">FW</text>
+</g>
+<g id="topoTrust" transform="translate(48,240)">
+    <rect class="pc-box" x="-25" y="-15" width="50" height="30" style="stroke:#3fb950"/>
+    <text x="0" y="4" text-anchor="middle" fill="#c9d1d9" font-size="8">内网</text>
+</g>
+<g id="topoDmz" transform="translate(140,260)">
+    <rect class="pc-box" x="-25" y="-15" width="50" height="30" style="stroke:#ff9f1c"/>
+    <text x="0" y="4" text-anchor="middle" fill="#c9d1d9" font-size="8">服务器</text>
+</g>
+<g id="topoUntrust" transform="translate(232,240)">
+    <rect class="pc-box" x="-25" y="-15" width="50" height="30" style="stroke:#f85149"/>
+    <text x="0" y="4" text-anchor="middle" fill="#c9d1d9" font-size="8">外网</text>
+</g>
+<path class="link-line" id="topoLinkTrust" d="M 100 160 L 48 225"/>
+<path class="link-line" id="topoLinkDmz" d="M 140 188 L 140 245"/>
+<path class="link-line" id="topoLinkUntrust" d="M 180 160 L 232 225"/>
+<text x="72" y="195" text-anchor="middle" fill="#8892b0" font-size="7">G1/0/1</text>
+<text x="157" y="225" text-anchor="middle" fill="#8892b0" font-size="7">G1/0/2</text>
+<text x="208" y="195" text-anchor="middle" fill="#8892b0" font-size="7">G1/0/3</text>`
+    };
+    return svgs[type] || '';
+}
+
+// ========== 状态管理 ==========
+let state = {
+    currentScenario: 0,
+    currentStep: 0,
+    score: 0,
+    usedHelp: false,
+    hintTimer: null,
+    hintSeconds: 0,
+    completed: new Set(),
+    scenarioScores: {}
+};
+
+// ========== DOM元素 ==========
+const terminalBody = document.getElementById('terminalBody');
+const commandInput = document.getElementById('commandInput');
+const promptSymbol = document.getElementById('promptSymbol');
+
+// ========== 初始化 ==========
+document.addEventListener('DOMContentLoaded', function() {
+    renderTabs();
+    renderGdict();
+    loadScenario(0);
+
+    commandInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            processCommand(this.value.trim());
+            this.value = '';
+        }
+    });
+    document.querySelector('.terminal-container').addEventListener('click', function() {
+        commandInput.focus();
+    });
+});
+
+// ========== Tab渲染 ==========
+function renderTabs() {
+    const bar = document.getElementById('tabBar');
+    bar.innerHTML = scenarios.map((s, i) => `
+        <div class="tab-item ${i === state.currentScenario ? 'active' : ''} ${state.completed.has(i) ? 'completed-tab' : ''}" onclick="loadScenario(${i})">
+            <span class="tab-icon">${s.icon}</span>
+            <span class="tab-label">${s.label}</span>
+        </div>
+    `).join('');
+}
+
+// ========== 加载场景 ==========
+function loadScenario(index) {
+    state.currentScenario = index;
+    state.currentStep = 0;
+    state.usedHelp = false;
+    state.hintSeconds = 0;
+    clearTimeout(state.hintTimer);
+
+    const sc = scenarios[index];
+    renderTabs();
+
+    // 任务面板
+    document.getElementById('taskIcon').textContent = sc.icon;
+    document.getElementById('taskTitle').textContent = sc.label;
+    document.getElementById('taskDescription').textContent = sc.description;
+    document.getElementById('mnemonicText').textContent = sc.mnemonic;
+    document.getElementById('totalSteps').textContent = sc.steps.length;
+    document.getElementById('stepNum').textContent = '0';
+
+    // 步骤列表
+    const stepsEl = document.getElementById('taskSteps');
+    stepsEl.innerHTML = sc.steps.map((step, i) => `
+        <li class="task-step ${i === 0 ? 'current' : ''}" id="step-${i}">
+            <span class="step-checkbox">${i + 1}</span>
+            <span class="step-text">${step.text}</span>
+        </li>
+    `).join('');
+
+    // 提示符
+    promptSymbol.textContent = sc.steps[0].prompt;
+
+    // 拓扑图
+    document.getElementById('topoContent').innerHTML = getTopology(sc.topoType);
+
+    // 速查卡
+    document.getElementById('cheatsheetCommands').innerHTML = sc.cheatsheet;
+
+    // 终端初始化
+    terminalBody.innerHTML = `
+        <div class="terminal-output">
+            <div class="output-line"><span class="output-info">Welcome to Huawei VRP CLI Simulator — ${sc.label}</span></div>
+            <div class="output-line"><span class="output-info">输入命令进行配置，输入 'clear' 清屏</span></div>
+            <div class="output-line" style="color:#6a737d">---</div>
+        </div>`;
+
+    // 隐藏帮助面板
+    document.getElementById('helpPanel').classList.remove('show');
+    document.getElementById('hintTimer').classList.remove('show');
+
+    // 重置速查卡折叠
+    document.getElementById('cheatsheetContent').classList.remove('expanded');
+    document.getElementById('cheatsheetToggle').classList.remove('expanded');
+
+    updateOverallProgress();
+    resetHintTimer();
+    commandInput.focus();
+}
+
+// ========== 命令处理 ==========
+function processCommand(input) {
+    if (!input) return;
+    const normalized = normalizeCmd(input);
+
+    if (normalized === 'clear') { clearTerminal(); return; }
+
+    const sc = scenarios[state.currentScenario];
+    const step = sc.steps[state.currentStep];
+
+    // 显示用户输入
+    appendOutput(`<span class="output-prompt">${escHtml(promptSymbol.textContent)}</span> <span class="output-command">${escHtml(input)}</span>`);
+
+    resetHintTimer();
+    state.hintSeconds = 0;
+
+    const result = validateCmd(input, step);
+    if (result.correct) {
+        handleCorrect(step);
+    } else if (result.partial) {
+        appendOutput(`<span class="output-warning">⚠️ ${result.message}</span>`);
+    } else {
+        handleWrong(result.message, step);
+    }
+}
+
+function normalizeCmd(c) {
+    return c.toLowerCase().replace(/\s+/g, ' ').replace(/,/g, ' ').trim();
+}
+
+function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ========== 命令验证 ==========
+function validateCmd(input, step) {
+    const norm = normalizeCmd(input);
+    const exp = normalizeCmd(step.cmd);
+
+    // 完全匹配
+    if (norm === exp) return { correct: true };
+
+    // 扩展简写映射后匹配
+    const expanded = expandAbbrev(norm);
+    if (normalizeCmd(expanded) === exp) return { correct: true };
+
+    // ---- 逐类宽松匹配 ----
+
+    // vlan N
+    if (exp.match(/^vlan\s+\d+$/)) {
+        const m = norm.match(/^vlan\s+(\d+)$/);
+        if (m) return m[1] === exp.match(/vlan\s+(\d+)/)[1]
+            ? { correct: true }
+            : { correct: false, message: `VLAN编号不正确，应为 ${exp.match(/vlan\s+(\d+)/)[1]}` };
+    }
+
+    // vlan batch
+    if (exp.match(/^vlan\s+batch/)) {
+        if (norm.includes('vlan')) {
+            const m = norm.match(/vlan\s+(?:batch\s+)?([\d\s]+)$/);
+            const e = exp.match(/vlan\s+batch\s+([\d\s]+)$/);
+            if (m && e) {
+                const got = m[1].split(/\s+/).filter(v=>v).sort().join(' ');
+                const want = e[1].split(/\s+/).filter(v=>v).sort().join(' ');
+                if (got === want) return { correct: true };
+                return { correct: false, message: `VLAN列表不正确，应为 ${e[1].trim()}` };
+            }
+            return { partial: true, message: '格式不正确，应为: vlan batch [编号列表]' };
+        }
+    }
+
+    // interface (含简写)
+    if (exp.includes('interface') || exp.match(/^int\s/)) {
+        const normIface = normalizeIface(norm);
+        const expIface = normalizeIface(exp);
+        if (normIface === expIface) return { correct: true };
+        if (norm.includes('interface') || norm.match(/^(int|vlanif)\s/i)) {
+            return { correct: false, message: `接口不正确，应为 ${step.cmd}` };
+        }
+    }
+
+    // ip address
+    if (exp.includes('ip address')) {
+        const m = norm.match(/ip\s+address\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+)/);
+        const e = exp.match(/ip\s+address\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+)/);
+        if (m && e) {
+            if (m[1] === e[1] && m[2] === e[2]) return { correct: true };
+            if (m[1] !== e[1]) return { correct: false, message: `IP地址不正确，应为 ${e[1]}` };
+            return { correct: false, message: `掩码不正确，应为 /${e[2]}` };
+        }
+        if (norm.includes('ip address')) return { partial: true, message: '格式: ip address [IP] [掩码位数]' };
+    }
+
+    // port link-type
+    if (exp.includes('port link-type')) {
+        const type = exp.includes('trunk') ? 'trunk' : 'access';
+        if (norm.includes('port') && norm.includes('link-type') && norm.includes(type)) return { correct: true };
+        if (norm.includes('port') && norm.includes('link-type'))
+            return { correct: false, message: `端口类型不正确，应为 ${type}` };
+    }
+
+    // port default vlan
+    if (exp.includes('port default vlan')) {
+        const m = norm.match(/port\s+default\s+vlan\s+(\d+)/);
+        const e = exp.match(/port\s+default\s+vlan\s+(\d+)/);
+        if (m && e) {
+            if (m[1] === e[1]) return { correct: true };
+            return { correct: false, message: `VLAN编号不正确，应为 ${e[1]}` };
+        }
+    }
+
+    // port trunk allow-pass vlan
+    if (exp.includes('port trunk allow-pass')) {
+        const m = norm.match(/port\s+trunk\s+allow-pass\s+vlan\s+([\d\s]+)/);
+        const e = exp.match(/port\s+trunk\s+allow-pass\s+vlan\s+([\d\s]+)/);
+        if (m && e) {
+            const got = m[1].split(/\s+/).filter(v=>v).sort().join(' ');
+            const want = e[1].split(/\s+/).filter(v=>v).sort().join(' ');
+            if (got === want) return { correct: true };
+            return { correct: false, message: `VLAN列表不正确，应为 ${e[1].trim()}` };
+        }
+    }
+
+    // ospf N
+    if (exp.match(/^ospf\s+\d+$/)) {
+        const m = norm.match(/^ospf\s+(\d+)$/);
+        const e = exp.match(/^ospf\s+(\d+)$/);
+        if (m && e) {
+            if (m[1] === e[1]) return { correct: true };
+            return { correct: false, message: `OSPF进程号不正确，应为 ${e[1]}` };
+        }
+    }
+
+    // area N
+    if (exp.match(/^area\s+\d+$/)) {
+        const m = norm.match(/^area\s+(\d+)$/);
+        const e = exp.match(/^area\s+(\d+)$/);
+        if (m && e) {
+            if (m[1] === e[1]) return { correct: true };
+            return { correct: false, message: `区域号不正确，应为 ${e[1]}` };
+        }
+    }
+
+    // network
+    if (exp.match(/^network\s+/)) {
+        const m = norm.match(/^network\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+\.\d+\.\d+\.\d+)$/);
+        const e = exp.match(/^network\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+\.\d+\.\d+\.\d+)$/);
+        if (m && e) {
+            if (m[1] === e[1] && m[2] === e[2]) return { correct: true };
+            if (m[1] !== e[1]) return { correct: false, message: `网段不正确，应为 ${e[1]}` };
+            return { correct: false, message: `反掩码不正确，应为 ${e[2]}` };
+        }
+        if (norm.startsWith('network')) return { partial: true, message: '格式: network [网段] [反掩码]' };
+    }
+
+    // acl N
+    if (exp.match(/^acl\s+\d+$/)) {
+        const m = norm.match(/^acl\s+(\d+)$/);
+        const e = exp.match(/^acl\s+(\d+)$/);
+        if (m && e) {
+            if (m[1] === e[1]) return { correct: true };
+            return { correct: false, message: `ACL编号不正确，应为 ${e[1]}` };
+        }
+    }
+
+    // rule deny / rule permit (ACL)
+    if (exp.includes('rule deny ip source')) {
+        if (norm.includes('rule') && (norm.includes('deny') || norm.includes('permit'))) {
+            // 宽松：检查关键词都有
+            const hasAll = ['rule','deny','source','destination'].every(kw => norm.includes(kw));
+            if (hasAll) {
+                // 进一步比较源和目的
+                const srcM = norm.match(/source\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+\.\d+\.\d+\.\d+)/);
+                const srcE = exp.match(/source\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+\.\d+\.\d+\.\d+)/);
+                const dstM = norm.match(/destination\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+\.\d+\.\d+\.\d+)/);
+                const dstE = exp.match(/destination\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+\.\d+\.\d+\.\d+)/);
+                if (srcM && srcE && dstM && dstE) {
+                    if (srcM[1]===srcE[1] && srcM[2]===srcE[2] && dstM[1]===dstE[1] && dstM[2]===dstE[2])
+                        return { correct: true };
+                    return { correct: false, message: '源/目的网段或反掩码不正确' };
+                }
+            }
+            return { partial: true, message: '格式: rule deny ip source [源网段] [反掩码] destination [目的网段] [反掩码]' };
+        }
+    }
+
+    if (exp === 'rule permit ip') {
+        if (norm.includes('rule') && norm.includes('permit') && norm.includes('ip')) return { correct: true };
+    }
+
+    // traffic-filter
+    if (exp.includes('traffic-filter')) {
+        const m = norm.match(/traffic-filter\s+(inbound|outbound)\s+acl\s+(\d+)/);
+        const e = exp.match(/traffic-filter\s+(inbound|outbound)\s+acl\s+(\d+)/);
+        if (m && e) {
+            if (m[1]===e[1] && m[2]===e[2]) return { correct: true };
+            return { correct: false, message: `方向或ACL编号不正确` };
+        }
+        if (norm.includes('traffic-filter')) return { partial: true, message: '格式: traffic-filter inbound acl [编号]' };
+    }
+
+    // rule permit source (基本ACL)
+    if (exp.match(/^rule\s+permit\s+source/)) {
+        const m = norm.match(/rule\s+permit\s+source\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+\.\d+\.\d+\.\d+)/);
+        const e = exp.match(/rule\s+permit\s+source\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+\.\d+\.\d+\.\d+)/);
+        if (m && e) {
+            if (m[1]===e[1] && m[2]===e[2]) return { correct: true };
+            return { correct: false, message: '源网段或反掩码不正确' };
+        }
+    }
+
+    // nat address-group
+    if (exp.includes('nat address-group')) {
+        const m = norm.match(/nat\s+address-group\s+(\d+)\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+\.\d+\.\d+\.\d+)/);
+        const e = exp.match(/nat\s+address-group\s+(\d+)\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+\.\d+\.\d+\.\d+)/);
+        if (m && e) {
+            if (m[1]===e[1] && m[2]===e[2] && m[3]===e[3]) return { correct: true };
+            return { correct: false, message: '地址池参数不正确' };
+        }
+        if (norm.includes('nat address-group')) return { partial: true, message: '格式: nat address-group [组号] [起始IP] [结束IP]' };
+    }
+
+    // nat outbound
+    if (exp.includes('nat outbound')) {
+        const m = norm.match(/nat\s+outbound\s+(\d+)\s+address-group\s+(\d+)/);
+        const e = exp.match(/nat\s+outbound\s+(\d+)\s+address-group\s+(\d+)/);
+        if (m && e) {
+            if (m[1]===e[1] && m[2]===e[2]) return { correct: true };
+            return { correct: false, message: 'ACL号或地址池号不正确' };
+        }
+        if (norm.includes('nat outbound')) return { partial: true, message: '格式: nat outbound [ACL号] address-group [组号]' };
+    }
+
+    // firewall zone
+    if (exp.includes('firewall zone')) {
+        const m = norm.match(/firewall\s+zone\s+(\S+)/);
+        const e = exp.match(/firewall\s+zone\s+(\S+)/);
+        if (m && e && m[1]===e[1]) return { correct: true };
+        if (norm.includes('firewall') && norm.includes('zone'))
+            return { correct: false, message: `区域名不正确，应为 ${e[1]}` };
+    }
+
+    // add interface
+    if (exp.includes('add interface')) {
+        const normI = normalizeIface(norm.replace(/^add\s+interface\s+/, 'interface '));
+        const expI = normalizeIface(exp.replace(/^add\s+interface\s+/, 'interface '));
+        if (normI === expI) return { correct: true };
+        if (norm.includes('add interface'))
+            return { correct: false, message: '接口不正确' };
+    }
+
+    // security-policy
+    if (exp === 'security-policy') {
+        if (norm === 'security-policy') return { correct: true };
+    }
+
+    // rule name
+    if (exp.includes('rule name')) {
+        const m = norm.match(/rule\s+name\s+(\S+)/);
+        const e = exp.match(/rule\s+name\s+(\S+)/);
+        if (m && e && m[1]===e[1]) return { correct: true };
+        if (norm.includes('rule name'))
+            return { correct: false, message: `规则名不正确，应为 ${e[1]}` };
+    }
+
+    // source-zone / destination-zone
+    if (exp.includes('source-zone')) {
+        const m = norm.match(/source-zone\s+(\S+)/);
+        const e = exp.match(/source-zone\s+(\S+)/);
+        if (m && e && m[1]===e[1]) return { correct: true };
+        if (norm.includes('source-zone'))
+            return { correct: false, message: `源区域不正确，应为 ${e[1]}` };
+    }
+    if (exp.includes('destination-zone')) {
+        const m = norm.match(/destination-zone\s+(\S+)/);
+        const e = exp.match(/destination-zone\s+(\S+)/);
+        if (m && e && m[1]===e[1]) return { correct: true };
+        if (norm.includes('destination-zone'))
+            return { correct: false, message: `目的区域不正确，应为 ${e[1]}` };
+    }
+
+    // action permit/deny
+    if (exp.match(/^action\s+(permit|deny)$/)) {
+        if (norm.match(/^action\s+(permit|deny)$/)) {
+            if (norm === exp) return { correct: true };
+            return { correct: false, message: `动作不正确，应为 ${exp.split(' ')[1]}` };
+        }
+    }
+
+    // service
+    if (exp.match(/^service\s+/)) {
+        const m = norm.match(/^service\s+(\S+)$/);
+        const e = exp.match(/^service\s+(\S+)$/);
+        if (m && e && m[1]===e[1]) return { correct: true };
+        if (norm.includes('service'))
+            return { correct: false, message: `服务不正确，应为 ${e[1]}` };
+    }
+
+    // nat server
+    if (exp.includes('nat server protocol')) {
+        if (norm.includes('nat server') && norm.includes('protocol') && norm.includes('global') && norm.includes('inside')) {
+            const m = norm.match(/nat\s+server\s+protocol\s+(\w+)\s+global\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+)\s+inside\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+)/);
+            const e = exp.match(/nat\s+server\s+protocol\s+(\w+)\s+global\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+)\s+inside\s+(\d+\.\d+\.\d+\.\d+)\s+(\d+)/);
+            if (m && e) {
+                if (m[1]===e[1] && m[2]===e[2] && m[3]===e[3] && m[4]===e[4] && m[5]===e[5]) return { correct: true };
+                return { correct: false, message: 'NAT Server参数不正确，请检查协议/公网IP/端口/内网IP/端口' };
+            }
+        }
+        if (norm.includes('nat server'))
+            return { partial: true, message: '格式: nat server protocol tcp global [公网IP] [端口] inside [内网IP] [端口]' };
+    }
+
+    // 通用：包含关键词但参数错误
+    const cmdKeywords = ['vlan','interface','port','ospf','area','network','acl','rule','traffic-filter','ip address','nat','firewall','security-policy','add interface','source-zone','destination-zone','action','service'];
+    for (const kw of cmdKeywords) {
+        if (norm.includes(kw) && !exp.includes(kw)) {
+            return { correct: false, message: `当前步骤不需要此命令。提示：${step.hint}` };
+        }
+    }
+
+    return { correct: false, message: `未识别的命令。提示：${step.hint}` };
+}
+
+// 简写扩展
+function expandAbbrev(cmd) {
+    let c = cmd;
+    // int -> interface
+    c = c.replace(/\bint\s+/gi, 'interface ');
+    // dis -> display
+    c = c.replace(/\bdis\s+/gi, 'display ');
+    // g0/0/N -> gigabitethernet 0/0/N (for interface context)
+    c = c.replace(/\bg(\d+)\/(\d+)\/(\d+)/gi, 'gigabitethernet $1/$2/$3');
+    return c;
+}
+
+// 接口名标准化
+function normalizeIface(s) {
+    return s.toLowerCase()
+        .replace(/interface\s+/g, '')
+        .replace(/gigabitethernet/g, 'g')
+        .replace(/ethernet/g, 'e')
+        .replace(/\s+/g, '')
+        .replace(/vlanif/g, 'vlanif');
+}
+
+// ========== 正确处理 ==========
+function handleCorrect(step) {
+    appendOutput(`<span class="output-success">✓ 命令执行成功！</span>`);
+    if (explanations[step.cmd]) {
+        appendOutput(`<div class="output-explain">${explanations[step.cmd]}</div>`);
+    }
+
+    // 计分
+    if (state.usedHelp) {
+        state.score += 5;
+        appendOutput(`<span class="output-warning" style="font-size:12px">+5分（使用过求助）</span>`);
+    } else {
+        state.score += 10;
+        appendOutput(`<span class="output-success" style="font-size:12px">+10分</span>`);
+    }
+    updateScore();
+    state.usedHelp = false;
+
+    // 更新步骤
+    const stepEl = document.getElementById(`step-${state.currentStep}`);
+    if (stepEl) {
+        stepEl.classList.remove('current');
+        stepEl.classList.add('completed');
+        stepEl.querySelector('.step-checkbox').textContent = '✓';
+    }
+    state.currentStep++;
+    document.getElementById('stepNum').textContent = state.currentStep;
+
+    // 更新拓扑动画
+    updateTopology();
+
+    // 检查完成
+    const sc = scenarios[state.currentScenario];
+    if (state.currentStep >= sc.steps.length) {
+        handleScenarioComplete();
+    } else {
+        // 更新下一个步骤
+        const nextStepEl = document.getElementById(`step-${state.currentStep}`);
+        if (nextStepEl) nextStepEl.classList.add('current');
+        promptSymbol.textContent = sc.steps[state.currentStep].prompt;
+        resetHintTimer();
+    }
+}
+
+// ========== 错误处理 ==========
+function handleWrong(msg, step) {
+    appendOutput(`<span class="output-error">✗ ${msg}</span>`);
+    state.score = Math.max(0, state.score - 2);
+    updateScore();
+    appendOutput(`<span class="output-error" style="font-size:12px">-2分</span>`);
+}
+
+// ========== 场景完成 ==========
+function handleScenarioComplete() {
+    state.completed.add(state.currentScenario);
+    const sc = scenarios[state.currentScenario];
+    const maxScore = sc.steps.length * 10;
+    const actualScore = state.scenarioScores[state.currentScenario] || 0;
+    const ratio = 1; // 完成即满分比
+    const stars = getStars(state.score, maxScore);
+
+    state.scenarioScores[state.currentScenario] = state.score;
+
+    renderTabs();
+    updateOverallProgress();
+
+    // 拓扑全亮
+    document.querySelectorAll('.link-line').forEach(l => {
+        l.classList.add('flowing');
+        const type = sc.topoType;
+        if (type === 'vlan' || type === 'vlanif') l.classList.add('vlan-active');
+        else if (type === 'ospf') l.classList.add('ospf-active');
+        else if (type === 'acl') l.classList.add('acl-active');
+        else if (type === 'napt') l.classList.add('nat-active');
+        else if (type === 'firewall') l.classList.add('fw-active');
+    });
+    document.querySelectorAll('.device').forEach(d => d.classList.add('active'));
+    document.querySelectorAll('.vlan-tag').forEach(v => v.classList.add('show'));
+
+    appendOutput(`<span class="output-success">🎉 套路"${sc.label}"练习完成！</span>`);
+
+    // 弹窗
+    const maxPossible = sc.steps.length * 10;
+    const earned = Math.min(state.score, maxPossible);
+    document.getElementById('completionEmoji').textContent = '🎉';
+    document.getElementById('finalScore').textContent = earned + ' / ' + maxPossible;
+    document.getElementById('finalStars').textContent = getStarsText(earned, maxPossible);
+    document.getElementById('completionMessage').innerHTML = `你已完成<strong>${sc.label}</strong>套路练习！<br>继续练习下一个套路，或重新练习巩固。`;
+    document.getElementById('completionModal').classList.add('show');
+}
+
+function getStars(score, max) {
+    if (max <= 0) return 5;
+    const r = score / max;
+    if (r >= 0.95) return 5;
+    if (r >= 0.8) return 4;
+    if (r >= 0.6) return 3;
+    if (r >= 0.4) return 2;
+    return 1;
+}
+
+function getStarsText(score, max) {
+    const n = getStars(score, max);
+    return '★'.repeat(n) + '☆'.repeat(5 - n);
+}
+
+function closeModal() {
+    document.getElementById('completionModal').classList.remove('show');
+}
+
+// ========== 重新练习 ==========
+function restartCurrent() {
+    closeModal();
+    // 重置此套路分数
+    state.score = 0;
+    updateScore();
+    updateStarDisplay();
+    loadScenario(state.currentScenario);
+}
+
+// ========== 拓扑更新 ==========
+function updateTopology() {
+    const sc = scenarios[state.currentScenario];
+    const step = state.currentStep; // already incremented
+
+    // 根据进度更新拓扑元素
+    if (sc.topoType === 'vlan') {
+        if (step >= 1) { // vlan 10 done
+            const sw = document.getElementById('topoSw');
+            if (sw) sw.classList.add('active');
+        }
+        if (step >= 4) { // access configured
+            const l1 = document.getElementById('topoLink1');
+            const v10 = document.getElementById('topoVlan10');
+            const i1 = document.getElementById('topoIface1');
+            if (l1) { l1.classList.add('vlan-active'); l1.classList.add('flowing'); }
+            if (v10) v10.classList.add('show');
+            if (i1) i1.classList.add('active');
+        }
+        if (step >= 7) { // trunk configured
+            const l2 = document.getElementById('topoLink2');
+            const v20 = document.getElementById('topoVlan20');
+            const i2 = document.getElementById('topoIface2');
+            if (l2) { l2.classList.add('vlan-active'); l2.classList.add('flowing'); }
+            if (v20) v20.classList.add('show');
+            if (i2) i2.classList.add('active');
+        }
+    } else if (sc.topoType === 'vlanif') {
+        if (step >= 1) {
+            const sw = document.getElementById('topoSw');
+            if (sw) sw.classList.add('active');
+        }
+        if (step >= 3) { // vlanif10 ip done
+            const l1 = document.getElementById('topoLink1');
+            const v10 = document.getElementById('topoVlanif10');
+            if (l1) { l1.classList.add('vlan-active'); l1.classList.add('flowing'); }
+            if (v10) v10.style.fill = '#3fb950';
+        }
+        if (step >= 5) { // vlanif20 ip done
+            const l2 = document.getElementById('topoLink2');
+            const v20 = document.getElementById('topoVlanif20');
+            if (l2) { l2.classList.add('vlan-active'); l2.classList.add('flowing'); }
+            if (v20) v20.style.fill = '#3fb950';
+        }
+    } else if (sc.topoType === 'ospf') {
+        const r1 = document.getElementById('topoR1');
+        if (step >= 1 && r1) r1.classList.add('active');
+        if (step >= 3) {
+            const l1 = document.getElementById('topoLink1');
+            if (l1) { l1.classList.add('ospf-active'); l1.classList.add('flowing'); }
+        }
+        if (step >= 4) {
+            const l2 = document.getElementById('topoLink2');
+            if (l2) { l2.classList.add('ospf-active'); l2.classList.add('flowing'); }
+        }
+    } else if (sc.topoType === 'acl') {
+        if (step >= 1) {
+            const sw = document.getElementById('topoSw');
+            if (sw) sw.classList.add('active');
+        }
+        if (step >= 4) {
+            const l1 = document.getElementById('topoLink1');
+            if (l1) { l1.classList.add('acl-active'); l1.classList.add('flowing'); }
+        }
+        if (step >= 5) {
+            const label = document.getElementById('topoAclLabel');
+            if (label) label.style.fill = '#3fb950';
+        }
+    } else if (sc.topoType === 'napt') {
+        if (step >= 2) {
+            const r1 = document.getElementById('topoR1');
+            if (r1) r1.classList.add('active');
+        }
+        if (step >= 4) {
+            const li = document.getElementById('topoLinkInner');
+            if (li) { li.classList.add('nat-active'); li.classList.add('flowing'); }
+        }
+        if (step >= 5) {
+            const lo = document.getElementById('topoLinkOuter');
+            const nl = document.getElementById('topoNatLabel');
+            if (lo) { lo.classList.add('nat-active'); lo.classList.add('flowing'); }
+            if (nl) nl.style.fill = '#3fb950';
+        }
+    } else if (sc.topoType === 'firewall') {
+        if (step >= 2) {
+            const fw = document.getElementById('topoFw');
+            const lt = document.getElementById('topoLinkTrust');
+            if (fw) fw.classList.add('active');
+            if (lt) { lt.classList.add('fw-active'); lt.classList.add('flowing'); }
+        }
+        if (step >= 7) {
+            const lu = document.getElementById('topoLinkUntrust');
+            if (lu) { lu.classList.add('fw-active'); lu.classList.add('flowing'); }
+        }
+        if (step >= 8) {
+            const ld = document.getElementById('topoLinkDmz');
+            if (ld) { ld.classList.add('fw-active'); ld.classList.add('flowing'); }
+        }
+        if (step >= 9) {
+            document.querySelectorAll('.link-line').forEach(l => { l.classList.add('nat-active'); l.classList.add('flowing'); });
+        }
+    }
+}
+
+// ========== 评分更新 ==========
+function updateScore() {
+    document.getElementById('scoreValue').textContent = state.score;
+    updateStarDisplay();
+}
+
+function updateStarDisplay() {
+    const sc = scenarios[state.currentScenario];
+    const max = sc.steps.length * 10;
+    const n = getStars(state.score, max);
+    document.getElementById('starDisplay').textContent = '★'.repeat(n) + '☆'.repeat(5 - n);
+}
+
+function updateOverallProgress() {
+    const count = state.completed.size;
+    document.getElementById('overallCount').textContent = count + '/6 套路';
+    document.getElementById('overallFill').style.width = (count / 6 * 100) + '%';
+}
+
+// ========== 终端输出 ==========
+function appendOutput(html) {
+    const div = document.createElement('div');
+    div.className = 'output-line';
+    div.innerHTML = html;
+    terminalBody.appendChild(div);
+    terminalBody.scrollTop = terminalBody.scrollHeight;
+}
+
+function clearTerminal() {
+    const sc = scenarios[state.currentScenario];
+    terminalBody.innerHTML = `
+        <div class="terminal-output">
+            <div class="output-line"><span class="output-info">Welcome to Huawei VRP CLI Simulator — ${sc.label}</span></div>
+            <div class="output-line"><span class="output-info">输入命令进行配置，输入 'clear' 清屏</span></div>
+            <div class="output-line" style="color:#6a737d">---</div>
+        </div>`;
+    commandInput.focus();
+}
+
+// ========== 提示系统 ==========
+function resetHintTimer() {
+    clearTimeout(state.hintTimer);
+    document.getElementById('hintTimer').classList.remove('show');
+    state.hintSeconds = 0;
+    state.hintTimer = setInterval(() => {
+        state.hintSeconds++;
+        if (state.hintSeconds >= 30) {
+            showAutoHint();
+            clearInterval(state.hintTimer);
+        }
+    }, 1000);
+}
+
+function showAutoHint() {
+    const sc = scenarios[state.currentScenario];
+    if (state.currentStep >= sc.steps.length) return;
+    const step = sc.steps[state.currentStep];
+    const el = document.getElementById('hintTimer');
+    el.textContent = `💡 提示：${step.hint}`;
+    el.classList.add('show');
+}
+
+function showHelp() {
+    const sc = scenarios[state.currentScenario];
+    if (state.currentStep >= sc.steps.length) return;
+    const step = sc.steps[state.currentStep];
+    const panel = document.getElementById('helpPanel');
+    const content = document.getElementById('helpContent');
+    content.innerHTML = `<code>${escHtml(step.cmd)}</code><div style="margin-top:8px;color:#7b8794;font-size:11px">${escHtml(step.hint)}</div>`;
+    panel.classList.add('show');
+    state.usedHelp = true;
+    setTimeout(() => panel.classList.remove('show'), 5000);
+}
+
+// ========== 速查卡 ==========
+function toggleCheatsheet() {
+    const content = document.getElementById('cheatsheetContent');
+    const toggle = document.getElementById('cheatsheetToggle');
+    content.classList.toggle('expanded');
+    toggle.classList.toggle('expanded');
+}
+
+// ========== G字典 ==========
+function renderGdict() {
+    const grid = document.getElementById('gdictGrid');
+    grid.innerHTML = gdict.map((item, i) => `
+        <div class="gdict-card" onclick="this.classList.toggle('flipped')">
+            <div class="gdict-card-inner">
+                <div class="gdict-front">
+                    <div class="gdict-num">#${i + 1}</div>
+                    <div class="gdict-question">${item.q}</div>
+                </div>
+                <div class="gdict-back">
+                    <div class="gdict-answer">${item.a}</div>
+                    <div class="gdict-mnemonic">🔑 ${item.m}</div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+</script>
+</body>
+</html>

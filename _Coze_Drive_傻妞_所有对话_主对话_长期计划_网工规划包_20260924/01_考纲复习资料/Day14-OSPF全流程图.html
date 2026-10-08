@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSPF全流程图 - 网络工程师中级备考</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-header: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-light: #ffffff;
+            --border-color: #e2e8f0;
+            
+            /* 流程图配色 */
+            --color-start: #3b82f6;      /* 蓝色-启动类 */
+            --color-state: #22c55e;      /* 绿色-状态类 */
+            --color-decision: #f97316;  /* 橙色-判断类 */
+            --color-result: #8b5cf6;    /* 紫色-结果类 */
+            --color-error: #ef4444;     /* 红色-易错点 */
+            --color-highlight: #fef3c7; /* 黄色-口诀背景 */
+            
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* 头部样式 */
+        .header {
+            background: var(--bg-header);
+            color: var(--text-light);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .header .badges {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 0.35rem 0.85rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* 导航 */
+        .nav {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.75rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .nav::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .nav::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            justify-content: flex-start;
+        }
+
+        .nav-item {
+            flex-shrink: 0;
+        }
+
+        .nav-link {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: #f1f5f9;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--color-start);
+            color: white;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+
+        /* 流程图卡片 */
+        .flowchart-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+
+        .flowchart-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .card-header:hover {
+            background: #f8fafc;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-title .icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .card-title h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .card-title .sub-title {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .toggle-icon {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            transition: transform 0.3s;
+        }
+
+        .card-header.collapsed .toggle-icon {
+            transform: rotate(-90deg);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            max-height: 2000px;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.3s;
+        }
+
+        .card-content.collapsed {
+            max-height: 0;
+            padding: 0 1.5rem;
+        }
+
+        /* 流程图容器 */
+        .flowchart-container {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .flowchart-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .flowchart-container::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* 知识点区块 */
+        .knowledge-section {
+            margin-top: 1.5rem;
+        }
+
+        .knowledge-section h3 {
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .knowledge-item {
+            background: #f8fafc;
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            border-left: 4px solid var(--color-start);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .knowledge-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .knowledge-item.error {
+            border-left-color: var(--color-error);
+            background: #fef2f2;
+        }
+
+        .knowledge-item.tip {
+            border-left-color: var(--color-state);
+            background: #f0fdf4;
+        }
+
+        .knowledge-item.rhyme {
+            border-left-color: #eab308;
+            background: var(--color-highlight);
+        }
+
+        .knowledge-item .label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .knowledge-item.error .label {
+            color: var(--color-error);
+        }
+
+        .knowledge-item.tip .label {
+            color: var(--color-state);
+        }
+
+        .knowledge-item.rhyme .label {
+            color: #ca8a04;
+        }
+
+        .knowledge-item p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .knowledge-item strong {
+            color: var(--text-primary);
+        }
+
+        /* 图例 */
+        .legend {
+            background: #f1f5f9;
+            border-radius: var(--radius-md);
+            padding: 1rem 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .legend h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .legend-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        /* Mermaid样式覆盖 */
+        .node rect, .node circle, .node ellipse, .node polygon {
+            stroke-width: 2px !important;
+        }
+
+        .node.start rect, .node.start circle {
+            fill: var(--color-start) !important;
+            stroke: var(--color-start) !important;
+        }
+
+        .node.state rect, .node.state circle {
+            fill: var(--color-state) !important;
+            stroke: var(--color-state) !important;
+        }
+
+        .node.decision polygon {
+            fill: var(--color-decision) !important;
+            stroke: var(--color-decision) !important;
+        }
+
+        .node.result rect, .node.result circle {
+            fill: var(--color-result) !important;
+            stroke: var(--color-result) !important;
+        }
+
+        .node.error rect, .node.error circle {
+            stroke: var(--color-error) !important;
+            stroke-width: 3px !important;
+        }
+
+        /* 底部提示 */
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .fallback-notice {
+            background: #fffbeb;
+            border: 1px solid #fbbf24;
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .fallback-notice .icon {
+            font-size: 1.5rem;
+        }
+
+        .fallback-notice p {
+            font-size: 0.9rem;
+            color: #92400e;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.35rem;
+            }
+
+            .card-header {
+                padding: 1rem;
+            }
+
+            .card-content {
+                padding: 1rem;
+            }
+
+            .flowchart-container {
+                padding: 1rem;
+            }
+
+            .knowledge-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-list {
+                padding-left: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 1.5rem 0.75rem;
+            }
+
+            .container {
+                padding: 1rem 0.75rem;
+            }
+
+            .badge {
+                font-size: 0.7rem;
+                padding: 0.25rem 0.6rem;
+            }
+        }
+
+        /* 加载动画 */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #e2e8f0;
+            border-top-color: var(--color-start);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section[id] {
+            scroll-margin-top: 70px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🌐 OSPF全流程图</h1>
+        <p class="subtitle">网络工程师中级备考 · 核心协议工作原理可视化</p>
+        <div class="badges">
+            <span class="badge">📚 Day 14</span>
+            <span class="badge">🔄 8大流程</span>
+            <span class="badge">⭐ 易错点标注</span>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <ul class="nav-list">
+            <li class="nav-item"><a href="#startup" class="nav-link">🚀 启动流程</a></li>
+            <li class="nav-item"><a href="#neighbor" class="nav-link">🤝 邻居建立</a></li>
+            <li class="nav-item"><a href="#dr-bdr" class="nav-link">👑 DR/BDR</a></li>
+            <li class="nav-item"><a href="#adjacency" class="nav-link">🔗 邻接建立</a></li>
+            <li class="nav-item"><a href="#lsa-flood" class="nav-link">📡 LSA泛洪</a></li>
+            <li class="nav-item"><a href="#lsa-types" class="nav-link">📋 LSA类型</a></li>
+            <li class="nav-item"><a href="#inter-area" class="nav-link">🌍 区域间路由</a></li>
+            <li class="nav-item"><a href="#roles" class="nav-link">🎯 角色判定</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- 流程1: OSPF启动流程 -->
+        <article id="startup" class="flowchart-card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title">
+                    <div class="icon" style="background: #dbeafe;">🚀</div>
+                    <div>
+                        <h2>流程1：OSPF启动流程</h2>
+                        <p class="sub-title">进程启动 → Router-ID选择 → 接口激活 → 发送Hello</p>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="flowchart-container">
+                    <pre class="mermaid">
+flowchart TD
+    A["🚀 进程启动<br/><small>协议号: 89</small>"] --> B["📍 Router-ID选择<br/><small>唯一标识路由器</small>"]
+    B --> C{"选择方式?"}
+    C -->|"1. 手动配置"| D["✅ 手动指定<br/><small style='color:#22c55e'>最高优先级</small>"]
+    C -->|"2. Loopback"| E["✅ 最大Loopback IP"]
+    C -->|"3. 物理接口"| F["✅ 最大物理接口IP"]
+    F --> G["⚠️ 最后手段<br/><small style='color:#ef4444'>接口UP即可</small>"]
+    D & E & G --> H["🔌 接口激活<br/><small>加入OSPF进程</small>"]
+    H --> I["📡 发送Hello<br/><small>组播 224.0.0.5</small>"]
+    I --> J["🔄 邻居发现循环<br/><small>等待Hello响应</small>"]
+    
+    style A fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style D fill:#22c55e,stroke:#22c55e,color:#fff
+    style E fill:#22c55e,stroke:#22c55e,color:#fff
+    style F fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style G fill:#f97316,stroke:#f97316,color:#fff
+    style H fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style I fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style J fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+    style C fill:#f97316,stroke:#f97316,color:#fff
+                    </pre>
+                </div>
+
+                <div class="knowledge-section">
+                    <h3>📚 知识点详解</h3>
+                    <div class="knowledge-grid">
+                        <div class="knowledge-item">
+                            <div class="label">⭐ 核心口诀</div>
+                            <p><strong>Router-ID优先级：</strong><br/>手动 > Loopback > 最大物理接口IP</p>
+                        </div>
+                        <div class="knowledge-item error">
+                            <div class="label">⚠️ 易错点</div>
+                            <p>物理接口IP作为Router-ID时，<strong>接口不需要UP</strong>，只要能配IP就行！</p>
+                        </div>
+                        <div class="knowledge-item tip">
+                            <div class="label">💡 考试要点</div>
+                            <p>OSPF协议号为<strong>89</strong>（不是58！），位于IP头部的协议字段</p>
+                        </div>
+                        <div class="knowledge-item rhyme">
+                            <div class="label">🧠 口诀记忆</div>
+                            <p><strong>"Router-ID三选一，手动最稳Loopback备，物理接口垫底"</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 流程2: 邻居建立流程 -->
+        <article id="neighbor" class="flowchart-card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title">
+                    <div class="icon" style="background: #dcfce7;">🤝</div>
+                    <div>
+                        <h2>流程2：邻居建立流程</h2>
+                        <p class="sub-title">Down → Init → 2-Way（邻居关系建立）</p>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="flowchart-container">
+                    <pre class="mermaid">
+flowchart TD
+    A["🔴 Down状态<br/><small>初始/无邻居</small>"] -->|发送Hello| B["🟡 Init状态<br/><small>收到Hello<br/>对方不在列表</small>"]
+    B -->|对方把我加入邻居表| C{"检查条件?"}
+    C -->|"✅ Hello/Dead一致"| D{"✅ 区域ID一致?"}
+    C -->|"❌ 条件不一致"| E["🔴 回滚Down<br/><small style='color:#ef4444'>建邻失败</small>"]
+    D -->|"✅"| F{"✅ 认证一致?"}
+    D -->|"❌"| E
+    F -->|"✅"| G["🟢 2-Way状态<br/><small>邻居关系建立</small>"]
+    F -->|"❌"| E
+    G --> H{"是否需要邻接?"}
+    H -->|"是(DR/BDR/All)"| I["🔗 进入邻接建立"]
+    H -->|"否(DRother间)"| J["📍 保持2-WAY<br/><small>邻居关系稳定</small>"]
+    
+    style A fill:#ef4444,stroke:#ef4444,color:#fff
+    style B fill:#eab308,stroke:#eab308,color:#000
+    style C fill:#f97316,stroke:#f97316,color:#fff
+    style D fill:#f97316,stroke:#f97316,color:#fff
+    style E fill:#ef4444,stroke:#ef4444,color:#fff
+    style F fill:#f97316,stroke:#f97316,color:#fff
+    style G fill:#22c55e,stroke:#22c55e,color:#fff
+    style H fill:#f97316,stroke:#f97316,color:#fff
+    style I fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+    style J fill:#3b82f6,stroke:#3b82f6,color:#fff
+                    </pre>
+                </div>
+
+                <div class="knowledge-section">
+                    <h3>📚 知识点详解</h3>
+                    <div class="knowledge-grid">
+                        <div class="knowledge-item error">
+                            <div class="label">⭐⭐⭐ 核心区别</div>
+                            <p><strong>邻居(2-Way)</strong> = 打招呼知道对方存在<br/>
+                            <strong>邻接(Full)</strong> = 深度合作交换LSDB</p>
+                        </div>
+                        <div class="knowledge-item tip">
+                            <div class="label">💡 建邻居条件</div>
+                            <p>✅ Hello/Dead一致 | ✅ 区域ID一致 | ✅ 认证一致<br/>
+                            <strong>Priority不需要一致！</strong></p>
+                        </div>
+                        <div class="knowledge-item error">
+                            <div class="label">⚠️ 时间倍数</div>
+                            <p><strong>Dead = Hello × 4</strong><br/>
+                            广播网: Hello 10s, Dead 40s</p>
+                        </div>
+                        <div class="knowledge-item rhyme">
+                            <div class="label">🧠 组播地址</div>
+                            <p><strong>224.0.0.5</strong> = 全员监听<br/>
+                            <strong>224.0.0.6</strong> = 仅DR/BDR</p>
+                        </div>
+                        <div class="knowledge-item">
+                            <div class="label">📋 状态含义</div>
+                            <p><strong>Down:</strong> 未收到Hello<br/>
+                            <strong>Init:</strong> 收到Hello含自己<br/>
+                            <strong>2-Way:</strong> 双向通信确认</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 流程3: DR/BDR选举流程 -->
+        <article id="dr-bdr" class="flowchart-card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title">
+                    <div class="icon" style="background: #fef3c7;">👑</div>
+                    <div>
+                        <h2>流程3：DR/BDR选举流程</h2>
+                        <p class="sub-title">判断网络类型 → 检查Priority → 比较Router-ID → 选举结果</p>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="flowchart-container">
+                    <pre class="mermaid">
+flowchart TD
+    A["🔍 判断网络类型"] --> B{"类型?"}
+    B -->|"点到点/环回"| C["📍 无DR/BDR<br/><small>直接Full邻接</small>"]
+    B -->|"广播/NBMA"| D["🔍 检查Priority<br/><small>优先级范围 0-255</small>"]
+    D --> E{"优先级=0?"}
+    E -->|"是"| F["❌ 不参与选举<br/><small>放弃DR/BDR</small>"]
+    E -->|"否"| G{"所有优先级=0?"}
+    G -->|"是"| H["⚠️ 全部放弃<br/><small style='color:#ef4444'>卡在2-WAY!</small>"]
+    G -->|"否"| I["📊 选举机制"]
+    I --> J["1️⃣ Priority最大→DR<br/>2️⃣ 次大→BDR<br/>3️⃣ Priority相同→比Router-ID"]
+    J --> K["👑 DR/BDR确认<br/><small>非抢占!</small>"]
+    
+    style A fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style B fill:#f97316,stroke:#f97316,color:#fff
+    style C fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+    style D fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style E fill:#f97316,stroke:#f97316,color:#fff
+    style F fill:#64748b,stroke:#64748b,color:#fff
+    style G fill:#f97316,stroke:#f97316,color:#fff
+    style H fill:#ef4444,stroke:#ef4444,color:#fff
+    style I fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style J fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style K fill:#eab308,stroke:#eab308,color:#000
+                    </pre>
+                </div>
+
+                <div class="knowledge-section">
+                    <h3>📚 知识点详解</h3>
+                    <div class="knowledge-grid">
+                        <div class="knowledge-item error">
+                            <div class="label">⚠️ 易错点: 非抢占</div>
+                            <p>DR/BDR选举后<strong>不会自动抢占</strong><br/>
+                            即使后来者Priority更高也只能等DR失效</p>
+                        </div>
+                        <div class="knowledge-item error">
+                            <div class="label">⚠️ 易错点: 全0陷阱</div>
+                            <p>所有路由器Priority=0时<br/>
+                            网络<strong>卡在2-WAY状态</strong>，无法建立Full邻接！</p>
+                        </div>
+                        <div class="knowledge-item tip">
+                            <div class="label">💡 选举规则</div>
+                            <p><strong>Priority大优先</strong>，0不参与<br/>
+                            相同则比较Router-ID</p>
+                        </div>
+                        <div class="knowledge-item rhyme">
+                            <div class="label">🧠 记忆口诀</div>
+                            <p><strong>"Priority大当DR，0是不参与，比的是Router-ID"</strong></p>
+                        </div>
+                        <div class="knowledge-item">
+                            <div class="label">📋 网络类型</div>
+                            <p><strong>点到点:</strong> 无DR/BDR，直接邻接<br/>
+                            <strong>广播:</strong> 选DR/BDR</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 流程4: 邻接建立流程 -->
+        <article id="adjacency" class="flowchart-card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title">
+                    <div class="icon" style="background: #f3e8ff;">🔗</div>
+                    <div>
+                        <h2>流程4：邻接建立流程</h2>
+                        <p class="sub-title">ExStart → Exchange → Loading → Full</p>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="flowchart-container">
+                    <pre class="mermaid">
+flowchart LR
+    subgraph 主路由器
+        A1["🔄 ExStart<br/><small>协商主从</small>"] -->|DD报文| A2["📤 Exchange<br/><small>交换摘要</small>"]
+        A2 -->|LSR请求| A3["⏳ Loading<br/><small>加载数据"]
+        A3 -->|LSU响应| A4["✅ Full<br/><small>邻接完成</small>"]
+    end
+    
+    subgraph 邻居路由器
+        B1["🔄 ExStart"]
+        B2["📥 Exchange"]
+        B3["⏳ Loading"]
+        B4["✅ Full"]
+    end
+    
+    A1 <-->|DD Init=1| B1
+    A2 <-->|DD Summary| B2
+    A3 <-->|LSR/LSU| B3
+    A4 === B4
+    
+    style A1 fill:#f97316,stroke:#f97316,color:#fff
+    style A2 fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style A3 fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style A4 fill:#22c55e,stroke:#22c55e,color:#fff
+    style B1 fill:#f97316,stroke:#f97316,color:#fff
+    style B2 fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style B3 fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style B4 fill:#22c55e,stroke:#22c55e,color:#fff
+                    </pre>
+                </div>
+
+                <div class="flowchart-container">
+                    <pre class="mermaid">
+flowchart TD
+    A["🔄 ExStart阶段"] --> B{"交换什么?"}
+    B -->|"协商主从<br/>确定Seq"| C["📦 Exchange阶段"]
+    C --> D["交换DD报文<br/><small>包含LSA头部摘要</small>"]
+    D --> E{"需要哪些LSA?"}
+    E -->|"请求"| F["📨 Loading阶段"]
+    E -->|"已有"| G["✅ Full"]
+    F --> H["发送LSR请求"]
+    H --> I["收到LSU响应"]
+    I --> J["发送LSAck确认"]
+    J --> G
+    
+    style A fill:#f97316,stroke:#f97316,color:#fff
+    style B fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style C fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style D fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style E fill:#f97316,stroke:#f97316,color:#fff
+    style F fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style G fill:#22c55e,stroke:#22c55e,color:#fff
+    style H fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+    style I fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+    style J fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+                    </pre>
+                </div>
+
+                <div class="knowledge-section">
+                    <h3>📚 知识点详解</h3>
+                    <div class="knowledge-grid">
+                        <div class="knowledge-item tip">
+                            <div class="label">📋 报文与阶段对应</div>
+                            <p><strong>ExStart:</strong> DD (Init=1)<br/>
+                            <strong>Exchange:</strong> DD (Init=0)<br/>
+                            <strong>Loading:</strong> LSR + LSU + LSAck<br/>
+                            <strong>Full:</strong> 无需报文</p>
+                        </div>
+                        <div class="knowledge-item error">
+                            <div class="label">⭐⭐ 邻居vs邻接</div>
+                            <p><strong>2-Way</strong> = 邻居打招呼<br/>
+                            <strong>Full</strong> = 邻接深度合作<br/>
+                            <strong>口诀:</strong> 2-Way是认识，Full是深度合作</p>
+                        </div>
+                        <div class="knowledge-item">
+                            <div class="label">💡 DD报文作用</div>
+                            <p>携带LSA<strong>头部摘要</strong><br/>
+                            对方对比后决定是否请求完整LSA</p>
+                        </div>
+                        <div class="knowledge-item rhyme">
+                            <div class="label">🧠 五种报文记忆</div>
+                            <p><strong>"Hello打招呼，DD报摘要，<br/>LSR要货，LSU发货，LSAck签收"</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 流程5: LSA泛洪流程 -->
+        <article id="lsa-flood" class="flowchart-card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title">
+                    <div class="icon" style="background: #fee2e2;">📡</div>
+                    <div>
+                        <h2>流程5：LSA泛洪流程</h2>
+                        <p class="sub-title">链路变化 → 生成LSA → 泛洪 → LSDB同步 → SPF计算</p>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="flowchart-container">
+                    <pre class="mermaid">
+flowchart TD
+    A["⚡ 链路状态变化<br/><small>触发条件</small>"] --> B["📝 生成新LSA<br/><small>Seq+1</small>"]
+    B --> C["🔄 泛洪<br/><small>向所有邻居扩散</small>"]
+    C --> D["📨 LSU组播发送<br/><small>224.0.0.5/6</small>"]
+    D --> E{"邻居收到?"}
+    E -->|"是"| F["✅ 存入LSDB<br/>发送LSAck"]
+    E -->|"否"| G["🔁 重传<br/><small>等待确认</small>"]
+    G --> E
+    F --> H["🔄 所有路由器LSDB同步"]
+    H --> I["🌲 SPF计算<br/><small>构建最短路径树</small>"]
+    I --> J["📊 生成路由表"]
+    
+    style A fill:#ef4444,stroke:#ef4444,color:#fff
+    style B fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style C fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style D fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style E fill:#f97316,stroke:#f97316,color:#fff
+    style F fill:#22c55e,stroke:#22c55e,color:#fff
+    style G fill:#eab308,stroke:#eab308,color:#000
+    style H fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+    style I fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+    style J fill:#22c55e,stroke:#22c55e,color:#fff
+                    </pre>
+                </div>
+
+                <div class="knowledge-section">
+                    <h3>📚 知识点详解</h3>
+                    <div class="knowledge-grid">
+                        <div class="knowledge-item error">
+                            <div class="label">⭐ 重要特性</div>
+                            <p><strong>触发式增量更新！</strong><br/>
+                            不是定期全量更新<br/>
+                            有变化才发LSA</p>
+                        </div>
+                        <div class="knowledge-item error">
+                            <div class="label">⭐ LSA优选规则</div>
+                            <p><strong>1. 先比SeqNum</strong> → 越大越优<br/>
+                            <strong>2. 再比Checksum</strong> → 越大越优<br/>
+                            <strong>3. 最后MaxAge</strong> → 3600s被删除</p>
+                        </div>
+                        <div class="knowledge-item tip">
+                            <div class="label">💡 重传机制</div>
+                            <p>邻居5s内无LSAck则<strong>重传</strong><br/>
+                            等待时间 = PollInterval</p>
+                        </div>
+                        <div class="knowledge-item rhyme">
+                            <div class="label">🧠 泛洪原则</div>
+                            <p><strong>"变化触发、逐跳扩散、可靠确认"</strong></p>
+                        </div>
+                        <div class="knowledge-item">
+                            <div class="label">📋 LSAAge范围</div>
+                            <p>0-3600秒<br/>
+                            MaxAge=3600秒表示要删除</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 流程6: LSA类型流转流程 -->
+        <article id="lsa-types" class="flowchart-card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title">
+                    <div class="icon" style="background: #e0e7ff;">📋</div>
+                    <div>
+                        <h2>流程6：LSA类型流转流程</h2>
+                        <p class="sub-title">Type1~Type7 各司其职</p>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="flowchart-container">
+                    <pre class="mermaid">
+flowchart TB
+    subgraph 路由器角色
+        A["Router<br/>(任何OSPF路由器)"]
+        B["DR<br/>(指定路由器)"]
+        C["ABR<br/>(区域边界路由器)"]
+        D["ASBR<br/>(自治系统边界)"]
+    end
+    
+    A -->|产生| E["Type1 路由器LSA<br/><small>本路由器所有链路<br/>⭐1=自述</small>"]
+    B -->|产生| F["Type2 网络LSA<br/><small>DR描述区域内所有路由器<br/>⭐2=DR报成员</small>"]
+    C -->|产生| G["Type3 网络汇总LSA<br/><small>ABR跨区域传递<br/>⭐3=跨区汇总</small>"]
+    C -->|产生| H["Type4 ASBR汇总LSA<br/><small>描述ASBR位置<br/>⭐4=指路到ASBR</small>"]
+    D -->|产生| I["Type5 外部LSA<br/><small>引入的外部路由<br/>⭐5=带货外部路由</small>"]
+    D -->|在NSSA区域| J["Type7 NSSA外部LSA<br/><small>NSSA区域专用<br/>⭐7=NSSA专用</small>"]
+    J -->|到达ABR| K["🔄 Type7转Type5<br/><small>⭐7进5出</small>"]
+    
+    style E fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style F fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style G fill:#f97316,stroke:#f97316,color:#fff
+    style H fill:#f97316,stroke:#f97316,color:#fff
+    style I fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+    style J fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+    style K fill:#ef4444,stroke:#ef4444,color:#fff
+                    </pre>
+                </div>
+
+                <div class="flowchart-container">
+                    <pre class="mermaid">
+flowchart TD
+    A["📍 泛洪范围口诀"] --> B["12本 3跨 5全"]
+    B --> C["1类 2类: <strong>本区域</strong>"]
+    B --> D["3类: <strong>跨区域</strong> (Area0转发)"]
+    B --> E["4类: <strong>跨区域</strong> (辅助找ASBR)"]
+    B --> F["5类: <strong>全自治系统</strong>"]
+    B --> G["7类: <strong>NSSA区域</strong>"]
+    
+    style A fill:#eab308,stroke:#eab308,color:#000
+    style B fill:#eab308,stroke:#eab308,color:#000
+    style C fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style D fill:#f97316,stroke:#f97316,color:#fff
+    style E fill:#f97316,stroke:#f97316,color:#fff
+    style F fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+    style G fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+                    </pre>
+                </div>
+
+                <div class="knowledge-section">
+                    <h3>📚 知识点详解</h3>
+                    <div class="knowledge-grid">
+                        <div class="knowledge-item rhyme">
+                            <div class="label">🧠 类型口诀</div>
+                            <p><strong>1=自述</strong> (路由器介绍自己)<br/>
+                            <strong>2=报成员</strong> (DR报告区域成员)<br/>
+                            <strong>3=跨区汇总</strong> (ABR汇总)<br/>
+                            <strong>4=指路</strong> (4指路到ASBR)<br/>
+                            <strong>5=带货</strong> (5带货外部路由)</p>
+                        </div>
+                        <div class="knowledge-item error">
+                            <div class="label">⭐ 7进5出</div>
+                            <p>Type7只在NSSA区域存在<br/>
+                            进入ABR后<strong>转换为Type5</strong><br/>
+                            离开NSSA区域时转换</p>
+                        </div>
+                        <div class="knowledge-item rhyme">
+                            <div class="label">🧠 泛洪范围</div>
+                            <p><strong>"12本 3跨 5全"</strong><br/>
+                            1/2本区域，3/4跨区域，5全自治系统</p>
+                        </div>
+                        <div class="knowledge-item tip">
+                            <div class="label">💡 Type4的作用</div>
+                            <p>其他区域路由器通过Type3知道ASBR存在<br/>
+                            但不知道<strong>如何到达ASBR</strong><br/>
+                            Type4由ABR产生，<strong>告诉如何到ASBR</strong></p>
+                        </div>
+                        <div class="knowledge-item">
+                            <div class="label">📋 汇总关系</div>
+                            <p><strong>ABR汇总:</strong> Type1→Type3<br/>
+                            <strong>ASBR汇总:</strong> 通过Type4定位ASBR</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 流程7: 区域间路由流程 -->
+        <article id="inter-area" class="flowchart-card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title">
+                    <div class="icon" style="background: #ccfbf1;">🌍</div>
+                    <div>
+                        <h2>流程7：区域间路由流程</h2>
+                        <p class="sub-title">区域内部 → ABR汇总 → Area0转发 → 目标区域</p>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="flowchart-container">
+                    <pre class="mermaid">
+flowchart TB
+    subgraph Area1
+        R1["Router 1"]
+        R1 -->|"Type1 LSA"| A1["Area1内部"]
+    end
+    
+    subgraph ABR["ABR (区域边界路由器)"]
+        ABR1["ABR有Area0接口<br/>+其他区域接口"]
+        A1 -->|"生成Type3"| ABR1
+        ABR1 -->|"进入Area0"| A0["骨干区域 Area0"]
+    end
+    
+    subgraph Area0
+        A0 --- ABR2["另一台ABR"]
+    end
+    
+    subgraph Area2
+        ABR2 -->|"Type3 LSA"| A2["Area2内部"]
+    end
+    
+    A2 --> R2["Router 2"]
+    
+    style R1 fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style R2 fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style ABR1 fill:#f97316,stroke:#f97316,color:#fff
+    style ABR2 fill:#f97316,stroke:#f97316,color:#fff
+    style A0 fill:#22c55e,stroke:#22c55e,color:#fff
+    style A1 fill:#dbeafe,stroke:#3b82f6,color:#1e3a5f
+    style A2 fill:#dbeafe,stroke:#3b82f6,color:#1e3a5f
+                    </pre>
+                </div>
+
+                <div class="flowchart-container">
+                    <pre class="mermaid">
+flowchart TD
+    A["📍 区域间路由规则"] --> B["⭐ Area0必须连续"]
+    B --> C["所有区域间路由<br/>必须经过Area0"]
+    C --> D{"是否经过Area0?"}
+    D -->|"否(次优路径)"| E["⚠️ 可能产生环路"]
+    D -->|"是(正常)"| F["✅ 正确转发"]
+    F --> G["🔄 Type3 LSA转换"]
+    G --> H["ABR生成新Type3<br/>泛洪到其他区域"]
+    
+    style A fill:#eab308,stroke:#eab308,color:#000
+    style B fill:#ef4444,stroke:#ef4444,color:#fff
+    style C fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style D fill:#f97316,stroke:#f97316,color:#fff
+    style E fill:#ef4444,stroke:#ef4444,color:#fff
+    style F fill:#22c55e,stroke:#22c55e,color:#fff
+    style G fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+    style H fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+                    </pre>
+                </div>
+
+                <div class="knowledge-section">
+                    <h3>📚 知识点详解</h3>
+                    <div class="knowledge-grid">
+                        <div class="knowledge-item error">
+                            <div class="label">⭐ ABR定义</div>
+                            <p><strong>ABR = Area0接口 + 其他区域接口</strong><br/>
+                            必须同时连接Area0和至少一个非Area0</p>
+                        </div>
+                        <div class="knowledge-item error">
+                            <div class="label">⭐⭐ Area0连续性</div>
+                            <p>Area0必须是连续的！<br/>
+                            所有区域间流量<strong>必须经过Area0</strong></p>
+                        </div>
+                        <div class="knowledge-item error">
+                            <div class="label">⭐ 虚链路</div>
+                            <p>虚链路是<strong>临时解决方案</strong><br/>
+                            用于修复Area0不连续问题<br/>
+                            <strong>不是最佳实践</strong></p>
+                        </div>
+                        <div class="knowledge-item rhyme">
+                            <div class="label">🧠 路由传递规则</div>
+                            <p><strong>"非Area0路由进Area0，<br/>Area0路由出到其他区域"</strong></p>
+                        </div>
+                        <div class="knowledge-item tip">
+                            <div class="label">💡 Type3生成规则</div>
+                            <p>ABR将区域内的Type1/2<br/>
+                            <strong>汇总</strong>为Type3发送</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 流程8: 路由器角色判定流程 -->
+        <article id="roles" class="flowchart-card">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div class="card-title">
+                    <div class="icon" style="background: #fce7f3;">🎯</div>
+                    <div>
+                        <h2>流程8：路由器角色判定流程</h2>
+                        <p class="sub-title">决策树判断IR/BR/ABR/ASBR</p>
+                    </div>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="flowchart-container">
+                    <pre class="mermaid">
+flowchart TD
+    A["🔍 路由器角色判定"] --> B{"所有接口在同区域?"}
+    B -->|"是"| C["🟢 IR 内部路由器<br/><small>Internal Router</small>"]
+    B -->|"否"| D{"有Area0接口?"}
+    D -->|"是"| E["🟣 BR 骨干路由器<br/><small>Backbone Router"]
+    D -->|"否"| F["🔴 不是BR"]
+    E --> G{"还连接其他区域?"}
+    G -->|"是"| H["🟠 ABR 区域边界路由器<br/><small>⭐ ABR是BR的进阶"]
+    G -->|"否"| I["⚠️ 仅BR无ABR"]
+    
+    A --> J{"是否引入外部路由?"}
+    J -->|"是"| K["🔵 ASBR 自治系统边界路由器<br/><small>⭐ 可在任何区域</small>"]
+    J -->|"否"| L["⚠️ 不是ASBR"]
+    
+    H --> M{"也是ASBR?"}
+    M -->|"是"| N["⭐⭐⭐ 三合一<br/><small>BR + ABR + ASBR</small>"]
+    M -->|"否"| O["🔀 可能是BR+ABR<br/>或仅ABR"]
+    
+    style A fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style B fill:#f97316,stroke:#f97316,color:#fff
+    style C fill:#22c55e,stroke:#22c55e,color:#fff
+    style D fill:#f97316,stroke:#f97316,color:#fff
+    style E fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+    style F fill:#ef4444,stroke:#ef4444,color:#fff
+    style G fill:#f97316,stroke:#f97316,color:#fff
+    style H fill:#f97316,stroke:#f97316,color:#fff
+    style I fill:#eab308,stroke:#eab308,color:#000
+    style J fill:#f97316,stroke:#f97316,color:#fff
+    style K fill:#3b82f6,stroke:#3b82f6,color:#fff
+    style L fill:#eab308,stroke:#eab308,color:#000
+    style M fill:#f97316,stroke:#f97316,color:#fff
+    style N fill:#ef4444,stroke:#ef4444,color:#fff
+    style O fill:#8b5cf6,stroke:#8b5cf6,color:#fff
+                    </pre>
+                </div>
+
+                <div class="knowledge-section">
+                    <h3>📚 知识点详解</h3>
+                    <div class="knowledge-grid">
+                        <div class="knowledge-item tip">
+                            <div class="label">📋 四种角色定义</div>
+                            <p><strong>IR:</strong> 所有接口同区域<br/>
+                            <strong>BR:</strong> 有Area0接口<br/>
+                            <strong>ABR:</strong> Area0 + 其他区域<br/>
+                            <strong>ASBR:</strong> 引入外部路由</p>
+                        </div>
+                        <div class="knowledge-item error">
+                            <div class="label">⭐ ABR是BR的进阶</div>
+                            <p>ABR一定是BR<br/>
+                            BR不一定是ABR<br/>
+                            <strong>关系:</strong> BR ⊂ ABR的父集？不对<br/>
+                            正确: <strong>ABR包含BR特性</strong></p>
+                        </div>
+                        <div class="knowledge-item error">
+                            <div class="label">⭐⭐⭐ 三合一可能</div>
+                            <p><strong>一台路由器可以同时是：</strong><br/>
+                            BR + ABR + ASBR<br/>
+                            即连接Area0、又连接其他区域、又引入外部路由</p>
+                        </div>
+                        <div class="knowledge-item error">
+                            <div class="label">⭐ ASBR位置</div>
+                            <p>ASBR<strong>可以在任何区域</strong><br/>
+                            不是只能在Area0边缘！</p>
+                        </div>
+                        <div class="knowledge-item rhyme">
+                            <div class="label">🧠 记忆口诀</div>
+                            <p><strong>"IR全同区，BR连Area0，<br/>ABR更强大BR加其他区，<br/>ASBR带货外部路由"</strong></p>
+                        </div>
+                        <div class="knowledge-item">
+                            <div class="label">📋 LSA类型与角色</div>
+                            <p><strong>ABR:</strong> 产生Type3、Type4<br/>
+                            <strong>ASBR:</strong> 产生Type5、Type7</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图例 -->
+                <div class="legend">
+                    <h4>📖 图例说明</h4>
+                    <div class="legend-grid">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #3b82f6;"></div>
+                            <span>启动/配置类节点</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #22c55e;"></div>
+                            <span>状态/结果类节点</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #f97316;"></div>
+                            <span>判断/条件类节点</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #8b5cf6;"></div>
+                            <span>过程/处理类节点</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #ef4444; border: 2px solid #ef4444;"></div>
+                            <span>⚠️ 易错点标注</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #fef3c7;"></div>
+                            <span>🧠 口诀高亮</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 底部总结 -->
+        <article class="flowchart-card" style="background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%); color: white;">
+            <div class="card-header" onclick="toggleCard(this)" style="border-bottom: 1px solid rgba(255,255,255,0.2);">
+                <div class="card-title">
+                    <div class="icon" style="background: rgba(255,255,255,0.2);">📝</div>
+                    <div>
+                        <h2 style="color: white;">OSPF核心知识点速记</h2>
+                        <p class="sub-title" style="color: rgba(255,255,255,0.8);">考前必背清单</p>
+                    </div>
+                </div>
+                <span class="toggle-icon" style="color: white;">▼</span>
+            </div>
+            <div class="card-content">
+                <div class="knowledge-section" style="color: white;">
+                    <div class="knowledge-grid">
+                        <div class="knowledge-item" style="background: rgba(255,255,255,0.1); border-left-color: #fbbf24;">
+                            <div class="label" style="color: #fbbf24;">🧠 必背口诀</div>
+                            <p style="color: rgba(255,255,255,0.9);">
+                                <strong>Router-ID:</strong> 手动 > Loopback > 最大物理IP<br/>
+                                <strong>邻居条件:</strong> Hello/Dead一致、区域一致、认证一致<br/>
+                                <strong>时间关系:</strong> Dead = Hello × 4<br/>
+                                <strong>组播地址:</strong> 5全员听、6DR/BDR<br/>
+                                <strong>LSA泛洪:</strong> 12本、3跨、5全<br/>
+                                <strong>7进5出:</strong> Type7转Type5
+                            </p>
+                        </div>
+                        <div class="knowledge-item" style="background: rgba(255,255,255,0.1); border-left-color: #ef4444;">
+                            <div class="label" style="color: #f87171;">⚠️ 常见易错</div>
+                            <p style="color: rgba(255,255,255,0.9);">
+                                1. 物理接口选Router-ID<strong>不需要UP</strong><br/>
+                                2. DR/BDR<strong>非抢占</strong><br/>
+                                3. 全Priority=0<strong>卡2-WAY</strong><br/>
+                                4. Area0<strong>必须连续</strong><br/>
+                                5. ASBR<strong>可在任何区域</strong><br/>
+                                6. 2-Way≠Full<br/>
+                                7. Priority<strong>不需一致</strong>也能建邻
+                            </p>
+                        </div>
+                        <div class="knowledge-item" style="background: rgba(255,255,255,0.1); border-left-color: #22c55e;">
+                            <div class="label" style="color: #4ade80;">💡 考试要点</div>
+                            <p style="color: rgba(255,255,255,0.9);">
+                                <strong>协议号:</strong> 89<br/>
+                                <strong>Hello:</strong> 10s(广播) / 30s(点对点)<br/>
+                                <strong>MaxAge:</strong> 3600s<br/>
+                                <strong>LSA优选:</strong> SeqNum大→Checksum大→MaxAge正常<br/>
+                                <strong>虚链路:</strong> 临时方案非最佳实践
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <p>📚 网络工程师中级备考 · OSPF协议专题 · Day 14</p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem;">点击每个流程图卡片可展开/收起详细内容</p>
+    </footer>
+
+    <script>
+        // 初始化Mermaid
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#3b82f6',
+                primaryTextColor: '#fff',
+                primaryBorderColor: '#3b82f6',
+                lineColor: '#64748b',
+                secondaryColor: '#f1f5f9',
+                tertiaryColor: '#f8fafc',
+                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis',
+                nodeSpacing: 50,
+                rankSpacing: 50
+            },
+            securityLevel: 'loose'
+        });
+
+        // 卡片展开/收起
+        function toggleCard(header) {
+            header.classList.toggle('collapsed');
+            const content = header.nextElementSibling;
+            content.classList.toggle('collapsed');
+        }
+
+        // 导航高亮
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('article[id]');
+
+            // 监听滚动更新导航
+            window.addEventListener('scroll', function() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    if (scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // 点击导航平滑滚动
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth' });
+                        // 展开卡片
+                        const header = targetSection.querySelector('.card-header');
+                        if (header && header.classList.contains('collapsed')) {
+                            header.classList.remove('collapsed');
+                            header.nextElementSibling.classList.remove('collapsed');
+                        }
+                    }
+                });
+            });
+
+            // Mermaid渲染后调整SVG大小
+            setTimeout(() => {
+                const svgs = document.querySelectorAll('.mermaid svg');
+                svgs.forEach(svg => {
+                    svg.style.maxWidth = '100%';
+                    svg.style.height = 'auto';
+                });
+            }, 1000);
+        });
+
+        // Fallback检测
+        window.addEventListener('load', function() {
+            const mermaidSvgs = document.querySelectorAll('.mermaid svg');
+            if (mermaidSvgs.length === 0) {
+                console.warn('Mermaid未能成功渲染图表，请检查网络连接或刷新页面');
+            }
+        });
+    </script>
+</body>
+</html>

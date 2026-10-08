@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华为交换机命令行交互模拟器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 标题区 */
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #8892b0;
+            font-size: 1em;
+        }
+
+        /* 分数和星级 */
+        .score-bar {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .score-display {
+            font-size: 1.2em;
+            color: #00d4ff;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.3em;
+        }
+
+        /* 主布局 */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 1100px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 任务面板 */
+        .task-panel {
+            background: rgba(26, 26, 46, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .task-title {
+            color: #00d4ff;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-progress {
+            color: #7b8794;
+            font-size: 0.9em;
+        }
+
+        .task-description {
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 4px solid #00d4ff;
+            padding: 12px 15px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .task-steps {
+            list-style: none;
+        }
+
+        .task-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            transition: all 0.3s ease;
+        }
+
+        .task-step.completed {
+            background: rgba(63, 185, 80, 0.15);
+        }
+
+        .task-step.current {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .step-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #3a4a5a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .task-step.completed .step-checkbox {
+            background: #3fb950;
+            border-color: #3fb950;
+            color: white;
+        }
+
+        .task-step.current .step-checkbox {
+            border-color: #00d4ff;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(0, 212, 255, 0); }
+        }
+
+        .step-text {
+            flex: 1;
+            font-size: 0.9em;
+        }
+
+        .step-text code {
+            background: #161b22;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            color: #c9d1d9;
+        }
+
+        /* 终端区域 */
+        .terminal-section {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .terminal-container {
+            flex: 1;
+            background: #0d1117;
+            border-radius: 15px;
+            border: 1px solid #30363d;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 450px;
+        }
+
+        .terminal-header {
+            background: #161b22;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .terminal-dots {
+            color: #484f58;
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        .terminal-title {
+            color: #7b8794;
+            font-size: 13px;
+        }
+
+        .help-btn {
+            margin-left: auto;
+            background: rgba(255, 159, 28, 0.2);
+            color: #ff9f1c;
+            border: 1px solid rgba(255, 159, 28, 0.3);
+            padding: 5px 12px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .help-btn:hover {
+            background: rgba(255, 159, 28, 0.3);
+        }
+
+        .help-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .terminal-body {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .terminal-output {
+            margin-bottom: 10px;
+        }
+
+        .output-line {
+            margin-bottom: 5px;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .output-prompt {
+            color: #00d4ff;
+        }
+
+        .output-command {
+            color: #c9d1d9;
+        }
+
+        .output-success {
+            color: #3fb950;
+        }
+
+        .output-error {
+            color: #f85149;
+        }
+
+        .output-warning {
+            color: #d29922;
+        }
+
+        .output-info {
+            color: #58a6ff;
+        }
+
+        .output-hint {
+            color: #ff9f1c;
+            font-style: italic;
+            font-size: 13px;
+            padding: 8px 12px;
+            background: rgba(255, 159, 28, 0.1);
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .output-explain {
+            color: #a371f7;
+            font-size: 13px;
+            padding: 5px 10px;
+            background: rgba(163, 113, 247, 0.1);
+            border-radius: 5px;
+            margin: 5px 0 10px 20px;
+            border-left: 2px solid #a371f7;
+        }
+
+        .output-config {
+            background: #161b22;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 10px 0;
+            border-left: 3px solid #58a6ff;
+            font-size: 13px;
+            color: #c9d1d9;
+        }
+
+        /* 命令输入区 */
+        .terminal-input-area {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: #161b22;
+            border-top: 1px solid #30363d;
+        }
+
+        .input-prompt {
+            color: #00d4ff;
+            font-family: 'Consolas', monospace;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+        .terminal-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #c9d1d9;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            caret-color: #00d4ff;
+        }
+
+        .terminal-input::placeholder {
+            color: #484f58;
+        }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: #00d4ff;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* 拓扑图区域 */
+        .topology-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .section-title {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #00d4ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: linear-gradient(180deg, #00d4ff, #7b2cbf);
+            border-radius: 2px;
+        }
+
+        .topology-container {
+            position: relative;
+            width: 100%;
+            height: 380px;
+        }
+
+        svg.topology {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 设备样式 */
+        .device {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .device-box {
+            fill: #1e2a3a;
+            stroke: #3a4a5a;
+            stroke-width: 2;
+            rx: 10;
+            transition: all 0.3s ease;
+        }
+
+        .device.active .device-box {
+            stroke: #00d4ff;
+            stroke-width: 3;
+            filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.6));
+        }
+
+        .device-icon {
+            font-size: 26px;
+            fill: #8892b0;
+            transition: all 0.3s ease;
+        }
+
+        .device.active .device-icon {
+            fill: #00d4ff;
+        }
+
+        .device-label {
+            fill: #e0e0e0;
+            font-size: 13px;
+            font-weight: bold;
+            text-anchor: middle;
+        }
+
+        .device-sublabel {
+            fill: #7b8794;
+            font-size: 10px;
+            text-anchor: middle;
+        }
+
+        /* 区域标注 */
+        .area-label {
+            fill: rgba(123, 44, 191, 0.2);
+            stroke: #7b2cbf;
+            stroke-width: 2;
+            stroke-dasharray: 8, 4;
+            rx: 12;
+        }
+
+        .area-text {
+            fill: #9d4edd;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* 连线样式 */
+        .link-line {
+            stroke: #3a4a5a;
+            stroke-width: 3;
+            fill: none;
+            transition: all 0.5s ease;
+        }
+
+        .link-line.ospf-active {
+            stroke: url(#ospfGradient);
+            stroke-width: 4;
+            filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.5));
+        }
+
+        .link-line.trunk-active {
+            stroke: #58a6ff;
+            stroke-width: 4;
+            filter: drop-shadow(0 0 8px rgba(88, 166, 255, 0.5));
+        }
+
+        .link-line.access-active {
+            stroke: #ff9f1c;
+            stroke-width: 3;
+        }
+
+        /* 流动动画 */
+        .link-line.flowing {
+            stroke-dasharray: 15, 8;
+            animation: flowAnimation 0.8s linear infinite;
+        }
+
+        @keyframes flowAnimation {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -23; }
+        }
+
+        /* 接口标注 */
+        .interface-label {
+            fill: #7b8794;
+            font-size: 10px;
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+
+        .interface-label.active {
+            fill: #00d4ff;
+            font-weight: bold;
+        }
+
+        /* PC设备 */
+        .pc-box {
+            fill: #1e2a3a;
+            stroke: #3a4a5a;
+            stroke-width: 2;
+            rx: 8;
+            transition: all 0.3s ease;
+        }
+
+        .pc-box.vlan-active {
+            stroke: #ff9f1c;
+            stroke-width: 3;
+            filter: drop-shadow(0 0 12px rgba(255, 159, 28, 0.6));
+        }
+
+        .pc-icon {
+            font-size: 22px;
+            fill: #8892b0;
+        }
+
+        .vlan-tag {
+            fill: #ff9f1c;
+            font-size: 9px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            text-anchor: middle;
+        }
+
+        .vlan-tag.show {
+            opacity: 1;
+        }
+
+        /* 端口发光 */
+        .port-glow {
+            fill: none;
+            stroke: #00d4ff;
+            stroke-width: 2;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .port-glow.active {
+            opacity: 1;
+            animation: portPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes portPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* 图例 */
+        .legend {
+            position: absolute;
+            bottom: 5px;
+            right: 10px;
+            background: rgba(13, 17, 23, 0.9);
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 11px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .legend-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .legend-color {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+        }
+
+        /* 提示计时器 */
+        .hint-timer {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 159, 28, 0.15);
+            border: 1px solid rgba(255, 159, 28, 0.3);
+            color: #ff9f1c;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 50;
+        }
+
+        .hint-timer.show {
+            opacity: 1;
+        }
+
+        /* 完成任务弹窗 */
+        .completion-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .completion-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .completion-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .completion-modal.show .completion-content {
+            transform: scale(1);
+        }
+
+        .completion-title {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .completion-score {
+            font-size: 3em;
+            color: #00d4ff;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .completion-stars {
+            font-size: 2em;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .completion-message {
+            color: #c9d1d9;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .completion-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #0d1117;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* 命令速查卡 */
+        .cheatsheet-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .cheatsheet-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .cheatsheet-toggle:hover {
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .cheatsheet-toggle span {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        .cheatsheet-toggle .toggle-icon {
+            color: #7b8794;
+            transition: transform 0.3s ease;
+        }
+
+        .cheatsheet-toggle.expanded .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .cheatsheet-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            margin-top: 15px;
+        }
+
+        .cheatsheet-content.expanded {
+            max-height: 800px;
+        }
+
+        .cheatsheet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .cheatsheet-card {
+            background: #0d1117;
+            border-radius: 10px;
+            border: 1px solid #30363d;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 12px 15px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .card-header.ospf { border-left: 3px solid #3fb950; color: #3fb950; }
+        .card-header.vlan { border-left: 3px solid #ff9f1c; color: #ff9f1c; }
+        .card-header.trunk { border-left: 3px solid #58a6ff; color: #58a6ff; }
+
+        .card-body {
+            padding: 0 15px 15px;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            color: #c9d1d9;
+        }
+
+        .card-body div {
+            background: #161b22;
+            padding: 8px 10px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+
+        /* 命令高亮 */
+        .keyword-ospf { color: #3fb950; font-weight: bold; }
+        .keyword-vlan { color: #ff9f1c; font-weight: bold; }
+        .keyword-trunk { color: #58a6ff; font-weight: bold; }
+        .keyword-area { color: #a371f7; }
+        .keyword-network { color: #79c0ff; }
+        .comment { color: #6a737d; font-style: italic; }
+
+        /* 滚动条 */
+        .terminal-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .terminal-body::-webkit-scrollbar-track {
+            background: #0d1117;
+        }
+
+        .terminal-body::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 4px;
+        }
+
+        .terminal-body::-webkit-scrollbar-thumb:hover {
+            background: #484f58;
+        }
+
+        /* 求助面板 */
+        .help-panel {
+            position: absolute;
+            bottom: 60px;
+            right: 20px;
+            background: rgba(13, 17, 23, 0.95);
+            border: 1px solid rgba(255, 159, 28, 0.3);
+            border-radius: 12px;
+            padding: 15px 20px;
+            max-width: 350px;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .help-panel.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .help-panel-title {
+            color: #ff9f1c;
+            font-size: 13px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .help-panel-content {
+            background: #161b22;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            color: #c9d1d9;
+        }
+
+        .help-panel-content code {
+            display: block;
+            margin-bottom: 5px;
+            padding: 5px 8px;
+            background: #0d1117;
+            border-radius: 4px;
+            border-left: 2px solid #00d4ff;
+        }
+
+        /* 帮助按钮冷却 */
+        .help-btn.cooling {
+            animation: coolingPulse 0.5s ease;
+        }
+
+        @keyframes coolingPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 标题区 -->
+        <header class="header">
+            <h1>🖥️ 华为交换机命令行交互模拟器</h1>
+            <p>通过动手实践，掌握OSPF+VLAN+Trunk配置技能</p>
+            <div class="score-bar">
+                <span class="score-display">得分: <span id="scoreValue">0</span></span>
+                <span class="stars" id="starDisplay">☆☆☆</span>
+            </div>
+        </header>
+
+        <!-- 任务面板 -->
+        <section class="task-panel">
+            <div class="task-header">
+                <div class="task-title">
+                    <span id="taskIcon">📋</span>
+                    <span id="taskTitle">任务 1：S1 OSPF配置</span>
+                </div>
+                <div class="task-progress">
+                    任务 <span id="taskNum">1</span> / <span id="totalTasks">6</span>
+                </div>
+            </div>
+            <div class="task-description" id="taskDescription">
+                在核心交换机S1上完成OSPF进程1的配置，指定Router-ID为1.1.1.1，加入Area 0骨干区域。
+            </div>
+            <ul class="task-steps" id="taskSteps">
+                <!-- 动态生成 -->
+            </ul>
+        </section>
+
+        <!-- 主布局 -->
+        <div class="main-layout">
+            <!-- 终端区域 -->
+            <div class="terminal-section">
+                <div class="terminal-container">
+                    <div class="terminal-header">
+                        <span class="terminal-dots">● ● ●</span>
+                        <span class="terminal-title">Huawei VRP Terminal</span>
+                        <button class="help-btn" id="helpBtn" onclick="showHelp()">💡 求助</button>
+                    </div>
+                    <div class="terminal-body" id="terminalBody">
+                        <!-- 终端输出内容动态生成 -->
+                    </div>
+                    <div class="terminal-input-area">
+                        <span class="input-prompt" id="promptSymbol">[S1]</span>
+                        <input type="text" class="terminal-input" id="commandInput" placeholder="输入命令后按回车..." autocomplete="off" autofocus>
+                    </div>
+                </div>
+
+                <!-- 提示计时器 -->
+                <div class="hint-timer" id="hintTimer">💡 提示：先进入OSPF进程试试</div>
+
+                <!-- 求助面板 -->
+                <div class="help-panel" id="helpPanel">
+                    <div class="help-panel-title">💡 当前步骤提示</div>
+                    <div class="help-panel-content" id="helpContent">
+                        <!-- 动态生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 拓扑图区域 -->
+            <div class="topology-section">
+                <h2 class="section-title">网络拓扑</h2>
+                <div class="topology-container">
+                    <svg class="topology" viewBox="0 0 1000 380" id="topologySvg">
+                        <defs>
+                            <linearGradient id="ospfGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#00d4ff"/>
+                                <stop offset="100%" style="stop-color:#7b2cbf"/>
+                            </linearGradient>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        <!-- Area 0 区域 -->
+                        <rect class="area-label" x="50" y="60" width="420" height="200" id="area0Bg"/>
+                        <text class="area-text" x="75" y="85">Area 0 (骨干区域)</text>
+
+                        <!-- Area 1 区域 -->
+                        <rect class="area-label" x="530" y="60" width="420" height="280" id="area1Bg"/>
+                        <text class="area-text" x="555" y="85">Area 1 (接入区域)</text>
+
+                        <!-- S1 核心交换机 -->
+                        <g class="device" id="s1" transform="translate(150, 150)">
+                            <rect class="device-box" x="-55" y="-45" width="110" height="90"/>
+                            <text class="device-icon" x="0" y="5" text-anchor="middle">🔷</text>
+                            <text class="device-label" x="0" y="35">S1</text>
+                            <text class="device-sublabel" x="0" y="48">核心交换机</text>
+                        </g>
+
+                        <!-- S2 汇聚交换机(ABR) -->
+                        <g class="device" id="s2" transform="translate(500, 150)">
+                            <rect class="device-box" x="-55" y="-45" width="110" height="90"/>
+                            <text class="device-icon" x="0" y="5" text-anchor="middle">🔶</text>
+                            <text class="device-label" x="0" y="35">S2</text>
+                            <text class="device-sublabel" x="0" y="48">ABR · 汇聚</text>
+                        </g>
+
+                        <!-- S3 接入交换机 -->
+                        <g class="device" id="s3" transform="translate(850, 150)">
+                            <rect class="device-box" x="-55" y="-45" width="110" height="90"/>
+                            <text class="device-icon" x="0" y="5" text-anchor="middle">🔸</text>
+                            <text class="device-label" x="0" y="35">S3</text>
+                            <text class="device-sublabel" x="0" y="48">接入交换机</text>
+                        </g>
+
+                        <!-- PC1 -->
+                        <g id="pc1" transform="translate(750, 300)">
+                            <rect class="pc-box" id="pc1Box" x="-35" y="-25" width="70" height="50"/>
+                            <text class="pc-icon" x="0" y="5" text-anchor="middle">💻</text>
+                            <text class="device-label" x="0" y="20" font-size="11">PC1</text>
+                            <text class="vlan-tag" id="pc1Vlan" x="0" y="-35">VLAN10</text>
+                        </g>
+
+                        <!-- PC2 -->
+                        <g id="pc2" transform="translate(950, 300)">
+                            <rect class="pc-box" id="pc2Box" x="-35" y="-25" width="70" height="50"/>
+                            <text class="pc-icon" x="0" y="5" text-anchor="middle">🖥️</text>
+                            <text class="device-label" x="0" y="20" font-size="11">PC2</text>
+                            <text class="vlan-tag" id="pc2Vlan" x="0" y="-35">VLAN20</text>
+                        </g>
+
+                        <!-- 连线 S1 - S2 (Area0) -->
+                        <path class="link-line" id="linkS1S2" d="M 205 150 L 445 150"/>
+                        <text class="interface-label" id="s1G0/0/1" x="285" y="140">S1:G0/0/1</text>
+                        <text class="interface-label" id="s2G0/0/1" x="285" y="170">S2:G0/0/1</text>
+
+                        <!-- 连线 S2 - S3 (Area1) -->
+                        <path class="link-line" id="linkS2S3" d="M 555 150 L 795 150"/>
+                        <text class="interface-label" id="s2G0/0/2" x="630" y="140">S2:G0/0/2</text>
+                        <text class="interface-label" id="s3G0/0/1" x="630" y="170">S3:G0/0/1</text>
+
+                        <!-- 连线 S3 - PC1 -->
+                        <path class="link-line" id="linkS3PC1" d="M 850 195 L 750 275"/>
+                        <text class="interface-label" id="s3G0/0/2" x="800" y="240">S3:G0/0/2</text>
+
+                        <!-- 连线 S3 - PC2 -->
+                        <path class="link-line" id="linkS3PC2" d="M 850 195 L 950 275"/>
+                        <text class="interface-label" id="s3G0/0/3" x="905" y="240">S3:G0/0/3</text>
+
+                        <!-- 流动粒子容器 -->
+                        <g id="flowParticles"></g>
+                    </svg>
+
+                    <!-- 图例 -->
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: linear-gradient(90deg, #00d4ff, #7b2cbf);"></div>
+                            <span>OSPF邻接</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #58a6ff;"></div>
+                            <span>Trunk链路</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #ff9f1c;"></div>
+                            <span>VLAN标签</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 命令速查卡 -->
+        <section class="cheatsheet-section">
+            <div class="cheatsheet-toggle" onclick="toggleCheatsheet()">
+                <span>📋 命令速查卡</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="cheatsheet-content" id="cheatsheetContent">
+                <div class="cheatsheet-grid">
+                    <div class="cheatsheet-card">
+                        <div class="card-header ospf">OSPF 配置</div>
+                        <div class="card-body">
+                            <div><span class="keyword-ospf">ospf</span> 1 <span class="keyword-area">router-id</span> 1.1.1.1</div>
+                            <div><span class="keyword-area">area</span> 0</div>
+                            <div><span class="keyword-network">network</span> 10.1.0.0 0.0.255.255</div>
+                            <div><span class="comment"># 退出当前视图</span></div>
+                            <div>quit</div>
+                        </div>
+                    </div>
+                    <div class="cheatsheet-card">
+                        <div class="card-header vlan">VLAN 配置</div>
+                        <div class="card-body">
+                            <div><span class="keyword-vlan">vlan batch</span> 10 20</div>
+                            <div><span class="keyword-vlan">interface</span> GigabitEthernet 0/0/1</div>
+                            <div><span class="keyword-vlan">port link-type access</span></div>
+                            <div><span class="keyword-vlan">port default vlan</span> 10</div>
+                        </div>
+                    </div>
+                    <div class="cheatsheet-card">
+                        <div class="card-header trunk">Trunk 配置</div>
+                        <div class="card-body">
+                            <div><span class="keyword-trunk">interface</span> GigabitEthernet 0/0/1</div>
+                            <div><span class="keyword-trunk">port link-type trunk</span></div>
+                            <div><span class="keyword-trunk">port trunk allow-pass vlan</span> 10 20</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 完成任务弹窗 -->
+    <div class="completion-modal" id="completionModal">
+        <div class="completion-content">
+            <div class="completion-title">🎉</div>
+            <div class="completion-score" id="finalScore">85</div>
+            <div class="completion-stars" id="finalStars">★★★</div>
+            <div class="completion-message" id="completionMessage">
+                恭喜！你已成功完成所有网络设备配置！<br>
+                扎实的配置技能让你离认证更近一步！
+            </div>
+            <div class="completion-buttons">
+                <button class="btn btn-primary" onclick="restartGame()">🔄 再来一次</button>
+                <button class="btn btn-secondary" onclick="closeModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ 命令解释（教育价值） ============
+        const commandExplanations = {
+            'ospf 1 router-id 1.1.1.1': '📖 这条命令开启了OSPF进程1，并设置了路由器的身份标识Router-ID为1.1.1.1。Router-ID就像路由器的"身份证号"，在OSPF网络中必须唯一，用于选举DR/BDR和标识邻居。',
+            'area 0': '📖 进入OSPF的Area 0视图。Area 0是OSPF的骨干区域，所有其他Area必须与Area 0直连。数据跨区域传输必须经过骨干区域。',
+            'network 10.1.0.0 0.0.255.255': '📖 宣告网段10.1.0.0/16到OSPF。反掩码0.0.255.255表示匹配10.1.0.0～10.1.255.255范围内的所有接口，这些接口将参与OSPF邻接关系建立。',
+            'ospf 1 router-id 2.2.2.2': '📖 在S2上开启OSPF进程1，Router-ID设为2.2.2.2。S2作为ABR（区域边界路由器），需要同时属于Area 0和Area 1。',
+            'network 10.1.0.0 0.0.0.255': '📖 宣告网段10.1.0.0/24到Area 0。反掩码0.0.0.255只匹配10.1.0.0～10.1.0.255（S1-S2直连接口网段）。',
+            'quit': '📖 quit命令退出当前视图，返回上一级视图。在OSPF Area视图输入quit返回OSPF进程视图，再输入quit返回系统视图。',
+            'ospf 1': '📖 重新进入已存在的OSPF进程1，不指定router-id参数直接进入进程视图。这是配置多区域OSPF时的标准操作。',
+            'area 1': '📖 进入OSPF的Area 1视图。S2作为ABR需要在这个区域宣告连接S3的网段。',
+            'network 10.2.0.0 0.0.0.255': '📖 宣告网段10.2.0.0/24到Area 1。这是S2-S3直连接口所在的网段，使S2成为Area 0和Area 1之间的ABR。',
+            'vlan batch 10 20': '📖 批量创建VLAN 10和VLAN 20。VLAN（虚拟局域网）可以在逻辑上划分网络，相同VLAN内的设备才能互相通信。PC1属于VLAN10，PC2属于VLAN20。',
+            'interface GigabitEthernet 0/0/2': '📖 进入交换机的G0/0/2接口视图，准备配置该端口。注意：配置端口时必须先进入接口视图。',
+            'port link-type access': '📖 将端口类型设置为Access。Access端口用于连接终端设备（如PC），只允许一个VLAN通过，且会剥离VLAN标签。',
+            'port default vlan 10': '📖 将该Access端口划入VLAN 10。连接到这个端口的PC将成为VLAN 10的成员，可以与同VLAN的其他设备通信。',
+            'interface GigabitEthernet 0/0/3': '📖 进入G0/0/3接口视图，配置第二个Access端口。',
+            'port default vlan 20': '📖 将G0/0/3端口划入VLAN 20，PC2将属于VLAN 20。',
+            'interface GigabitEthernet 0/0/1': '📖 进入G0/0/1接口视图。注意：这是S3上连接S2的端口，需要配置为Trunk。',
+            'port link-type trunk': '📖 将端口类型设置为Trunk。Trunk端口用于连接交换机之间，可以承载多个VLAN的流量，通过VLAN标签区分。',
+            'port trunk allow-pass vlan 10 20': '📖 允许VLAN 10和VLAN 20的流量通过这条Trunk链路。这样PC1和PC2的流量才能通过S3→S2→S1的路径传输。',
+            'display current-configuration': '📖 显示设备当前运行的所有配置。这是最常用的验证命令，可以查看已配置的所有参数是否正确。'
+        };
+
+        // ============ 任务配置 ============
+        const tasks = [
+            {
+                id: 1,
+                device: 'S1',
+                title: '任务 1：S1 OSPF配置',
+                icon: '🌐',
+                description: '在核心交换机S1上完成OSPF进程1的配置，指定Router-ID为1.1.1.1，加入Area 0骨干区域。',
+                steps: [
+                    { text: '进入OSPF进程并指定Router-ID', cmd: 'ospf 1 router-id 1.1.1.1', hint: 'ospf [进程号] router-id [IP地址]' },
+                    { text: '进入Area 0', cmd: 'area 0', hint: 'area [区域号]，Area 0是骨干区域' },
+                    { text: '宣告网段10.1.0.0/16到Area 0', cmd: 'network 10.1.0.0 0.0.255.255', hint: 'network [网段] [反掩码]，/16网段反掩码为0.0.255.255' }
+                ],
+                topology: {
+                    activeDevices: ['s1'],
+                    linkS1S2: 'ospf-active'
+                }
+            },
+            {
+                id: 2,
+                device: 'S2',
+                title: '任务 2：S2 ABR配置',
+                icon: '🔄',
+                description: '在汇聚交换机S2上配置OSPF ABR，使其同时属于Area 0和Area 1。S2是ABR（区域边界路由器），连接骨干区域和接入区域。',
+                steps: [
+                    { text: '进入OSPF进程并指定Router-ID', cmd: 'ospf 1 router-id 2.2.2.2', hint: 'ospf [进程号] router-id [IP地址]' },
+                    { text: '进入Area 0', cmd: 'area 0', hint: 'area [区域号]' },
+                    { text: '宣告S1-S2直连网段到Area 0', cmd: 'network 10.1.0.0 0.0.0.255', hint: 'network [网段] [反掩码]，S1-S2使用10.1.0.0/24' },
+                    { text: '退出到系统视图', cmd: 'quit', hint: 'quit 退出当前视图，返回系统视图' },
+                    { text: '重新进入OSPF进程', cmd: 'ospf 1', hint: 'ospf [进程号]，不指定router-id直接进入已有进程' },
+                    { text: '进入Area 1', cmd: 'area 1', hint: 'area [区域号]' },
+                    { text: '宣告S2-S3直连网段到Area 1', cmd: 'network 10.2.0.0 0.0.0.255', hint: 'network [网段] [反掩码]，S2-S3使用10.2.0.0/24' }
+                ],
+                topology: {
+                    activeDevices: ['s1', 's2'],
+                    linkS1S2: 'ospf-active',
+                    linkS2S3: 'ospf-active'
+                }
+            },
+            {
+                id: 3,
+                device: 'S3',
+                title: '任务 3：S3 VLAN创建',
+                icon: '🏷️',
+                description: '在接入交换机S3上创建VLAN 10和VLAN 20，为后续端口划分做准备。PC1将属于VLAN10，PC2将属于VLAN20。',
+                steps: [
+                    { text: '批量创建VLAN 10和VLAN 20', cmd: 'vlan batch 10 20', hint: 'vlan batch [VLAN列表]，可以同时创建多个VLAN' }
+                ],
+                topology: {
+                    activeDevices: ['s3'],
+                    showVlan: true
+                }
+            },
+            {
+                id: 4,
+                device: 'S3',
+                title: '任务 4：S3 Access端口配置',
+                icon: '🔌',
+                description: '配置S3的G0/0/2连接PC1划入VLAN10，G0/0/3连接PC2划入VLAN20。Access端口只允许一个VLAN通过。',
+                steps: [
+                    { text: '进入G0/0/2接口(连接PC1)', cmd: 'interface GigabitEthernet 0/0/2', hint: 'interface [完整接口名]，可用简写 int g0/0/2' },
+                    { text: '设置端口类型为Access', cmd: 'port link-type access', hint: 'port link-type access，连接PC必须用Access类型' },
+                    { text: '将端口划入VLAN 10', cmd: 'port default vlan 10', hint: 'port default vlan [VLAN号]，PC1属于VLAN10' },
+                    { text: '退出接口视图', cmd: 'quit', hint: 'quit 退出到系统视图' },
+                    { text: '进入G0/0/3接口(连接PC2)', cmd: 'interface GigabitEthernet 0/0/3', hint: 'interface [完整接口名]' },
+                    { text: '设置端口类型为Access', cmd: 'port link-type access', hint: 'port link-type access' },
+                    { text: '将端口划入VLAN 20', cmd: 'port default vlan 20', hint: 'port default vlan [VLAN号]，PC2属于VLAN20' }
+                ],
+                topology: {
+                    activeDevices: ['s3'],
+                    linkS3PC1: 'access-active',
+                    linkS3PC2: 'access-active'
+                }
+            },
+            {
+                id: 5,
+                device: 'S3',
+                title: '任务 5：S3 Trunk端口配置',
+                icon: '🔀',
+                description: '配置S3的G0/0/1（连接S2）为Trunk端口，允许VLAN 10和VLAN 20的流量通过。Trunk链路承载多VLAN通信。',
+                steps: [
+                    { text: '进入G0/0/1接口(连接S2)', cmd: 'interface GigabitEthernet 0/0/1', hint: 'interface [完整接口名]，这是上联S2的端口' },
+                    { text: '设置端口类型为Trunk', cmd: 'port link-type trunk', hint: 'port link-type trunk，交换机互联必须用Trunk' },
+                    { text: '允许VLAN 10和20通过', cmd: 'port trunk allow-pass vlan 10 20', hint: 'port trunk allow-pass vlan [VLAN列表]' }
+                ],
+                topology: {
+                    activeDevices: ['s2', 's3'],
+                    linkS2S3: 'trunk-active',
+                    showVlan: true
+                }
+            },
+            {
+                id: 6,
+                device: 'S3',
+                title: '任务 6：验证配置',
+                icon: '✅',
+                description: '使用display命令查看当前配置，验证所有设置是否正确。学习如何检查配置是否生效。',
+                steps: [
+                    { text: '查看完整配置', cmd: 'display current-configuration', hint: 'display current-configuration 或简写 dis cur / disp cur' }
+                ],
+                topology: {
+                    activeDevices: ['s1', 's2', 's3'],
+                    linkS1S2: 'ospf-active flowing',
+                    linkS2S3: 'trunk-active flowing',
+                    linkS3PC1: 'access-active',
+                    linkS3PC2: 'access-active',
+                    showVlan: true,
+                    showFullPath: true
+                }
+            }
+        ];
+
+        // ============ 游戏状态 ============
+        let state = {
+            currentTask: 0,
+            currentStep: 0,
+            score: 0,
+            usedHelp: false,
+            consecutiveErrors: 0,
+            hintTimer: null,
+            hintSeconds: 0,
+            commands: [],
+            topologyState: {
+                ospfS1: false,
+                ospfS2: false,
+                vlanCreated: false,
+                accessConfigured: false,
+                trunkConfigured: false
+            }
+        };
+
+        // ============ DOM元素 ============
+        const terminalBody = document.getElementById('terminalBody');
+        const commandInput = document.getElementById('commandInput');
+        const promptSymbol = document.getElementById('promptSymbol');
+        const hintTimerEl = document.getElementById('hintTimer');
+        const helpPanel = document.getElementById('helpPanel');
+        const helpContent = document.getElementById('helpContent');
+
+        // ============ 初始化 ============
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTask();
+            commandInput.focus();
+            
+            commandInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    processCommand(this.value.trim());
+                    this.value = '';
+                }
+            });
+
+            // 聚焦终端区域时重新聚焦输入框
+            document.querySelector('.terminal-container').addEventListener('click', function() {
+                commandInput.focus();
+            });
+            
+            // 初始化欢迎信息
+            initWelcomeMessage();
+        });
+
+        // ============ 初始化欢迎信息 ============
+        function initWelcomeMessage() {
+            terminalBody.innerHTML = `
+                <div class="terminal-output">
+                    <div class="output-line"><span class="output-info">Welcome to Huawei Switch CLI Simulator</span></div>
+                    <div class="output-line"><span class="output-info">输入命令进行配置。输入 'quit' 退出视图，输入 'clear' 清屏。</span></div>
+                    <div class="output-line"><span class="comment">---</span></div>
+                </div>
+            `;
+            scrollToBottom();
+        }
+
+        // ============ 命令处理 ============
+        function processCommand(input) {
+            if (!input) return;
+
+            const normalizedInput = normalizeCommand(input);
+
+            // 处理 clear 命令 - 清空终端输出（在任务任何阶段都可用）
+            if (normalizedInput === 'clear') {
+                clearTerminal();
+                return;
+            }
+
+            const task = tasks[state.currentTask];
+            const expectedStep = task.steps[state.currentStep];
+            
+            // 显示用户输入
+            appendOutput(`<span class="output-prompt">${promptSymbol.textContent}</span> <span class="output-command">${escapeHtml(input)}</span>`);
+
+            // 重置提示计时器
+            resetHintTimer();
+            state.hintSeconds = 0;
+
+            // 检查命令是否正确
+            const result = validateCommand(input, expectedStep);
+
+            if (result.correct) {
+                // 正确
+                handleCorrectCommand(input, result);
+            } else if (result.incomplete) {
+                // 不完整
+                handleIncompleteCommand(result);
+            } else {
+                // 错误
+                handleWrongCommand(result);
+            }
+        }
+
+        // 命令验证（宽容匹配）
+        function validateCommand(input, expectedStep) {
+            const normalized = normalizeCommand(input);
+            const expected = normalizeCommand(expectedStep.cmd);
+
+            // 完全匹配（标准化后）
+            if (normalized === expected) {
+                return { correct: true, type: 'exact' };
+            }
+
+            // quit命令特殊处理（大小写不敏感）
+            if (normalized === 'quit' && expected === 'quit') {
+                return { correct: true, type: 'exact' };
+            }
+
+            // ospf命令特殊处理（支持多种格式）
+            if (expected.includes('ospf')) {
+                // ospf 1 router-id x.x.x.x 完整格式
+                const fullOspfMatch = normalized.match(/^ospf\s+(\d+)(?:\s+router-id\s+(\d+\.\d+\.\d+\.\d+))?$/);
+                const expectedFullMatch = expected.match(/^ospf\s+(\d+)(?:\s+router-id\s+(\d+\.\d+\.\d+\.\d+))?$/);
+                
+                if (fullOspfMatch && expectedFullMatch) {
+                    if (fullOspfMatch[1] === expectedFullMatch[1]) {
+                        // 进程号匹配
+                        if (!expectedFullMatch[2]) {
+                            // 期望只有进程号
+                            return { correct: true, type: 'ospf_process_only' };
+                        } else if (fullOspfMatch[2] === expectedFullMatch[2]) {
+                            // 完整匹配
+                            return { correct: true, type: 'ospf_full' };
+                        } else if (!fullOspfMatch[2]) {
+                            // 输入缺少router-id
+                            return { correct: false, type: 'incomplete', message: '命令不完整，需要指定 router-id 参数' };
+                        } else {
+                            return { correct: false, type: 'param_error', message: `Router-ID不正确，当前应为 ${expectedFullMatch[2]}` };
+                        }
+                    } else {
+                        return { correct: false, type: 'param_error', message: `OSPF进程号不正确，当前应为 ${expectedFullMatch[1]}` };
+                    }
+                }
+                
+                // 检查是否有ospf命令但参数完全错误
+                if (normalized.startsWith('ospf')) {
+                    return { correct: false, type: 'param_error', message: `ospf命令格式不正确，应为: ${expectedStep.cmd}` };
+                }
+            }
+
+            // area命令处理
+            if (expected.startsWith('area')) {
+                const areaMatch = normalized.match(/^area\s+(\d+)$/);
+                const expectedAreaMatch = expected.match(/^area\s+(\d+)$/);
+                if (areaMatch && expectedAreaMatch) {
+                    if (areaMatch[1] === expectedAreaMatch[1]) {
+                        return { correct: true, type: 'area_match' };
+                    } else {
+                        return { correct: false, type: 'param_error', message: `Area区域号不正确，当前应为 ${expectedAreaMatch[1]}` };
+                    }
+                }
+                if (normalized.startsWith('area') && normalized !== expected) {
+                    return { correct: false, type: 'param_error', message: `Area区域号不正确，当前应为 ${expectedAreaMatch[1]}` };
+                }
+            }
+
+            // network命令处理
+            if (expected.startsWith('network')) {
+                if (normalized.startsWith('network')) {
+                    const networkMatch = normalized.match(/^network\s+(\d+\.\d+\.\d+\.\d+)\s+(\S+)$/);
+                    const expectedNetworkMatch = expected.match(/^network\s+(\d+\.\d+\.\d+\.\d+)\s+(\S+)$/);
+                    
+                    if (networkMatch && expectedNetworkMatch) {
+                        if (networkMatch[1] === expectedNetworkMatch[1]) {
+                            if (networkMatch[2] === expectedNetworkMatch[2]) {
+                                return { correct: true, type: 'network_match' };
+                            } else {
+                                return { correct: false, type: 'param_error', message: `反掩码不正确！/16网段反掩码应为 0.0.255.255，/24网段反掩码应为 0.0.0.255` };
+                            }
+                        } else {
+                            return { correct: false, type: 'param_error', message: `网段地址不正确，当前应为 ${expectedNetworkMatch[1]}` };
+                        }
+                    } else if (networkMatch) {
+                        return { correct: false, type: 'param_error', message: `反掩码格式不正确` };
+                    }
+                }
+            }
+
+            // vlan batch命令处理
+            if (expected.startsWith('vlan batch')) {
+                if (normalized.startsWith('vlan')) {
+                    const vlanMatch = normalized.match(/^vlan\s+(?:batch\s+)?([\d\s]+)$/);
+                    const expectedVlanMatch = expected.match(/^vlan\s+batch\s+([\d\s]+)$/);
+                    if (vlanMatch && expectedVlanMatch) {
+                        const vlans = vlanMatch[1].split(/\s+/).filter(v => v).sort().join(' ');
+                        const expectedVlans = expectedVlanMatch[1].split(/\s+/).filter(v => v).sort().join(' ');
+                        if (vlans === expectedVlans) {
+                            return { correct: true, type: 'vlan_match' };
+                        } else {
+                            return { correct: false, type: 'param_error', message: `VLAN列表不正确，当前应为 ${expectedVlanMatch[1].trim()}` };
+                        }
+                    }
+                }
+            }
+
+            // interface命令处理（支持多种简写）
+            if (expected.startsWith('interface')) {
+                // 提取期望的接口名称
+                const expectedIntf = expected.replace(/^interface\s+/i, '').toLowerCase();
+                const inputIntf = normalized.replace(/^interface\s+/i, '').replace(/^(int|g|ge|eth|ethernet)\s*/i, match => {
+                    // 简写转换
+                    if (match.toLowerCase().startsWith('int')) return '';
+                    if (match.toLowerCase().startsWith('g')) return 'g';
+                    if (match.toLowerCase().startsWith('ge')) return 'g';
+                    if (match.toLowerCase().startsWith('eth')) return 'e';
+                    return match;
+                });
+                
+                // 标准化接口名称进行比较
+                const normalizeIntf = (str) => {
+                    return str.toLowerCase()
+                        .replace(/gigabitethernet/g, 'g')
+                        .replace(/ethernet/g, 'e')
+                        .replace(/\s+/g, '')
+                        .replace(/,/g, '');
+                };
+                
+                const expectedNorm = normalizeIntf(expectedIntf);
+                const inputNorm = normalizeIntf(inputIntf);
+                
+                if (inputNorm === expectedNorm) {
+                    return { correct: true, type: 'interface_match' };
+                }
+                
+                // 检查是否包含interface关键词但接口号错误
+                if (normalized.includes('interface') || normalized.match(/^(int|g|ge)\s*0\/0\/\d+$/i)) {
+                    return { correct: false, type: 'param_error', message: `接口不正确，当前应为 ${expected.replace('interface ', '')}` };
+                }
+            }
+
+            // port link-type命令处理
+            if (expected.includes('port link-type')) {
+                const expectedType = expected.includes('trunk') ? 'trunk' : 'access';
+                if (normalized.includes('port') && normalized.includes('link-type') && normalized.includes(expectedType)) {
+                    return { correct: true, type: 'linktype_match' };
+                }
+                if (normalized.includes('port') && normalized.includes('link-type')) {
+                    return { correct: false, type: 'param_error', message: `端口类型不正确，应为 ${expectedType}` };
+                }
+            }
+
+            // port default vlan命令处理
+            if (expected.includes('port default vlan')) {
+                const vlanMatch = normalized.match(/port\s+default\s+vlan\s+(\d+)/);
+                const expectedVlanMatch = expected.match(/port\s+default\s+vlan\s+(\d+)/);
+                if (vlanMatch && expectedVlanMatch) {
+                    if (vlanMatch[1] === expectedVlanMatch[1]) {
+                        return { correct: true, type: 'portvlan_match' };
+                    } else {
+                        return { correct: false, type: 'param_error', message: `VLAN号不正确，当前应为 ${expectedVlanMatch[1]}` };
+                    }
+                }
+                if (normalized.includes('port') && normalized.includes('default') && normalized.includes('vlan')) {
+                    return { correct: false, type: 'param_error', message: `VLAN号不正确` };
+                }
+            }
+
+            // port trunk allow-pass vlan命令处理
+            if (expected.includes('port trunk allow-pass')) {
+                const trunkMatch = normalized.match(/port\s+trunk\s+allow-pass\s+vlan\s+([\d\s]+)/);
+                const expectedTrunkMatch = expected.match(/port\s+trunk\s+allow-pass\s+vlan\s+([\d\s]+)/);
+                if (trunkMatch && expectedTrunkMatch) {
+                    const vlans = trunkMatch[1].split(/\s+/).filter(v => v).sort().join(' ');
+                    const expectedVlans = expectedTrunkMatch[1].split(/\s+/).filter(v => v).sort().join(' ');
+                    if (vlans === expectedVlans) {
+                        return { correct: true, type: 'trunkvlan_match' };
+                    } else {
+                        return { correct: false, type: 'param_error', message: `VLAN列表不正确，当前应为 ${expectedTrunkMatch[1].trim()}` };
+                    }
+                }
+                if (normalized.includes('trunk') && normalized.includes('allow-pass') && normalized.includes('vlan')) {
+                    return { correct: false, type: 'param_error', message: `VLAN列表不正确` };
+                }
+            }
+
+            // display命令特殊处理（支持多种简写）
+            if (expected.includes('display')) {
+                if (normalized.includes('display') || normalized.includes('dis') || normalized.includes('disp')) {
+                    if (normalized.includes('current') || normalized.includes('cur') || normalized.includes('conf')) {
+                        return { correct: true, type: 'display_match' };
+                    } else {
+                        return { correct: false, type: 'param_error', message: `请使用 display current-configuration 查看完整配置` };
+                    }
+                }
+            }
+
+            // 检查是否包含命令开头但参数错误
+            const cmdKeywords = ['ospf', 'area', 'network', 'vlan', 'interface', 'port', 'display'];
+            for (const keyword of cmdKeywords) {
+                if (normalized.includes(keyword) && !expected.includes(keyword)) {
+                    return { 
+                        correct: false, 
+                        type: 'wrong_command', 
+                        message: `命令错误！当前步骤需要输入：${expectedStep.cmd}` 
+                    };
+                }
+            }
+
+            // 完全错误
+            return { 
+                correct: false, 
+                type: 'syntax_error', 
+                message: `命令错误！未识别的命令 "${escapeHtml(input)}"。提示：${expectedStep.hint}` 
+            };
+        }
+
+        // 标准化命令（去多余空格、转小写）
+        function normalizeCommand(cmd) {
+            return cmd.toLowerCase()
+                .replace(/\s+/g, ' ')
+                .replace(/,/g, ' ')
+                .trim();
+        }
+
+        // 清空终端输出（clear命令）- 保留欢迎信息
+        function clearTerminal() {
+            // 清空所有内容
+            terminalBody.innerHTML = '';
+            // 重新显示欢迎信息
+            initWelcomeMessage();
+            // 聚焦输入框
+            commandInput.focus();
+        }
+
+        // 处理正确命令
+        function handleCorrectCommand(input, result) {
+            const task = tasks[state.currentTask];
+            const expectedStep = task.steps[state.currentStep];
+            
+            // 显示成功信息
+            appendOutput(`<span class="output-success">✓ 命令执行成功！</span>`);
+
+            // 显示命令解释
+            if (commandExplanations[expectedStep.cmd]) {
+                appendOutput(`<div class="output-explain">${commandExplanations[expectedStep.cmd]}</div>`);
+            }
+
+            // 增加分数
+            state.score += 10;
+            updateScore();
+
+            // 重置错误计数
+            state.consecutiveErrors = 0;
+            state.usedHelp = false;
+
+            // 更新拓扑状态
+            updateTopologyState(expectedStep.cmd);
+
+            // 记录命令
+            state.commands.push(expectedStep.cmd);
+
+            // 标记步骤完成
+            state.currentStep++;
+
+            // 检查任务是否完成
+            if (state.currentStep >= task.steps.length) {
+                completeTask();
+            } else {
+                renderTask();
+            }
+        }
+
+        // 处理不完整命令
+        function handleIncompleteCommand(result) {
+            appendOutput(`<span class="output-warning">⚠ ${result.message}</span>`);
+            
+            // 小扣分
+            state.score = Math.max(0, state.score - 1);
+            updateScore();
+        }
+
+        // 处理错误命令
+        function handleWrongCommand(result) {
+            appendOutput(`<span class="output-error">✗ ${result.message}</span>`);
+            
+            // 扣分
+            state.score = Math.max(0, state.score - 2);
+            updateScore();
+            
+            // 增加连续错误计数
+            state.consecutiveErrors++;
+            
+            // 显示更具体的提示（连续2次错误）
+            if (state.consecutiveErrors >= 2) {
+                const task = tasks[state.currentTask];
+                const hint = task.steps[state.currentStep].hint;
+                appendHint(`💡 提示：${hint}`);
+            }
+        }
+
+        // 更新拓扑状态
+        function updateTopologyState(cmd) {
+            const normalized = normalizeCommand(cmd);
+            
+            if (normalized.includes('ospf') && normalized.includes('router-id')) {
+                if (state.currentTask === 0) state.topologyState.ospfS1 = true;
+                if (state.currentTask === 1) state.topologyState.ospfS2 = true;
+            }
+            if (normalized.includes('vlan') && normalized.includes('batch')) {
+                state.topologyState.vlanCreated = true;
+            }
+            if (normalized.includes('port') && normalized.includes('default') && normalized.includes('vlan')) {
+                state.topologyState.accessConfigured = true;
+            }
+            if (normalized.includes('port') && normalized.includes('trunk') && normalized.includes('allow-pass')) {
+                state.topologyState.trunkConfigured = true;
+            }
+        }
+
+        // 完成当前任务
+        function completeTask() {
+            const task = tasks[state.currentTask];
+            
+            // 显示任务完成信息
+            if (task.topology.showFullPath) {
+                appendOutput(`<span class="output-success">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>`);
+                appendOutput(`<span class="output-success">🎉 所有配置任务已完成！</span>`);
+                appendOutput(`<span class="output-success">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>`);
+                
+                // 显示配置汇总
+                showConfigSummary();
+                
+                // 显示最终得分
+                setTimeout(() => {
+                    showCompletionModal();
+                }, 1500);
+            } else {
+                appendOutput(`<span class="output-success">✓ 任务 ${task.id} 完成！准备进入下一任务...</span>`);
+            }
+
+            // 更新拓扑
+            updateTopology(task.topology);
+
+            // 切换到下一个任务
+            if (state.currentTask < tasks.length - 1) {
+                setTimeout(() => {
+                    state.currentTask++;
+                    state.currentStep = 0;
+                    renderTask();
+                    updatePrompt();
+                }, 1000);
+            }
+        }
+
+        // 显示配置汇总
+        function showConfigSummary() {
+            let summary = '<div class="output-config">📋 <strong>完整配置汇总</strong><br><br>';
+            
+            summary += '<span style="color:#3fb950">--- [S1] OSPF配置 ---</span><br>';
+            if (state.topologyState.ospfS1) {
+                summary += 'sysname S1<br>';
+                summary += 'ospf 1 router-id 1.1.1.1<br>';
+                summary += ' area 0.0.0.0<br>';
+                summary += '  network 10.1.0.0 0.0.255.255<br>';
+                summary += ' quit<br>';
+            }
+            
+            summary += '<br><span style="color:#a371f7">--- [S2] ABR配置 ---</span><br>';
+            if (state.topologyState.ospfS2) {
+                summary += 'sysname S2<br>';
+                summary += 'ospf 1 router-id 2.2.2.2<br>';
+                summary += ' area 0.0.0.0<br>';
+                summary += '  network 10.1.0.0 0.0.0.255<br>';
+                summary += ' quit<br>';
+                summary += ' ospf 1<br>';
+                summary += ' area 0.0.0.1<br>';
+                summary += '  network 10.2.0.0 0.0.0.255<br>';
+            }
+            
+            summary += '<br><span style="color:#ff9f1c">--- [S3] VLAN + Access端口 ---</span><br>';
+            if (state.topologyState.vlanCreated) {
+                summary += 'sysname S3<br>';
+                summary += 'vlan batch 10 20<br>';
+            }
+            if (state.topologyState.accessConfigured) {
+                summary += 'interface GigabitEthernet 0/0/2<br>';
+                summary += ' port link-type access<br>';
+                summary += ' port default vlan 10<br>';
+                summary += ' quit<br>';
+                summary += 'interface GigabitEthernet 0/0/3<br>';
+                summary += ' port link-type access<br>';
+                summary += ' port default vlan 20<br>';
+            }
+            
+            summary += '<br><span style="color:#58a6ff">--- [S3] Trunk端口 ---</span><br>';
+            if (state.topologyState.trunkConfigured) {
+                summary += 'interface GigabitEthernet 0/0/1<br>';
+                summary += ' port link-type trunk<br>';
+                summary += ' port trunk allow-pass vlan 10 20<br>';
+            }
+            
+            summary += '</div>';
+            appendOutput(summary);
+            
+            // 补充说明
+            appendOutput(`<div class="output-explain">📚 <strong>配置要点总结：</strong><br>
+• S1位于Area 0，负责核心路由<br>
+• S2是ABR，同时连接Area 0和Area 1，负责区域间路由<br>
+• S3创建VLAN 10/20，连接PC到对应VLAN<br>
+• S3的G0/0/1配置为Trunk，允许PC的VLAN流量通过到S2</div>`);
+        }
+
+        // 更新拓扑图
+        function updateTopology(config) {
+            // 重置样式
+            document.querySelectorAll('.device').forEach(d => d.classList.remove('active'));
+            document.querySelectorAll('.link-line').forEach(l => {
+                l.classList.remove('active', 'flowing', 'ospf-active', 'trunk-active', 'access-active');
+            });
+            document.querySelectorAll('.vlan-tag').forEach(v => v.classList.remove('show'));
+            document.querySelectorAll('.pc-box').forEach(p => p.classList.remove('vlan-active'));
+            document.querySelectorAll('.interface-label').forEach(l => l.classList.remove('active'));
+
+            // 激活设备
+            if (config.activeDevices) {
+                config.activeDevices.forEach(id => {
+                    const device = document.getElementById(id);
+                    if (device) device.classList.add('active');
+                });
+            }
+
+            // 激活链路
+            if (config.linkS1S2) {
+                document.getElementById('linkS1S2').classList.add(config.linkS1S2);
+            }
+            if (config.linkS2S3) {
+                document.getElementById('linkS2S3').classList.add(config.linkS2S3);
+            }
+            if (config.linkS3PC1) {
+                document.getElementById('linkS3PC1').classList.add(config.linkS3PC1);
+            }
+            if (config.linkS3PC2) {
+                document.getElementById('linkS3PC2').classList.add(config.linkS3PC2);
+            }
+
+            // 显示VLAN标签
+            if (config.showVlan) {
+                document.getElementById('pc1Vlan').classList.add('show');
+                document.getElementById('pc2Vlan').classList.add('show');
+                document.getElementById('pc1Box').classList.add('vlan-active');
+                document.getElementById('pc2Box').classList.add('vlan-active');
+            }
+
+            // 完整路径动画
+            if (config.showFullPath) {
+                playFullPathAnimation();
+            }
+        }
+
+        // 播放完整路径动画
+        function playFullPathAnimation() {
+            const svg = document.getElementById('topologySvg');
+            const ns = "http://www.w3.org/2000/svg";
+
+            // PC1到S2的路径动画
+            const path1 = [
+                { x: 750, y: 300 },  // PC1
+                { x: 850, y: 195 },  // S3
+                { x: 500, y: 150 },  // S2
+            ];
+
+            createPacketAnimation(path1, '#00d4ff', 0);
+            createPacketAnimation(path1, '#ff9f1c', 500);
+        }
+
+        function createPacketAnimation(path, color, delay) {
+            const svg = document.getElementById('topologySvg');
+            const ns = "http://www.w3.org/2000/svg";
+            
+            setTimeout(() => {
+                const packet = document.createElementNS(ns, "circle");
+                packet.setAttribute("r", "5");
+                packet.setAttribute("fill", color);
+                packet.setAttribute("filter", "url(#glow)");
+                svg.appendChild(packet);
+
+                let segment = 0;
+                let progress = 0;
+                
+                const animate = () => {
+                    if (segment >= path.length - 1) {
+                        if (svg.contains(packet)) {
+                            svg.removeChild(packet);
+                        }
+                        return;
+                    }
+
+                    const start = path[segment];
+                    const end = path[segment + 1];
+                    const x = start.x + (end.x - start.x) * progress;
+                    const y = start.y + (end.y - start.y) * progress;
+                    
+                    packet.setAttribute("cx", x);
+                    packet.setAttribute("cy", y);
+
+                    progress += 0.02;
+                    if (progress >= 1) {
+                        progress = 0;
+                        segment++;
+                    }
+
+                    requestAnimationFrame(animate);
+                };
+
+                animate();
+            }, delay);
+        }
+
+        // ============ UI更新 ============
+        function renderTask() {
+            const task = tasks[state.currentTask];
+            
+            document.getElementById('taskIcon').textContent = task.icon;
+            document.getElementById('taskTitle').textContent = task.title;
+            document.getElementById('taskNum').textContent = task.currentTask + 1;
+            document.getElementById('taskDescription').textContent = task.description;
+
+            // 渲染步骤列表
+            const stepsContainer = document.getElementById('taskSteps');
+            stepsContainer.innerHTML = task.steps.map((step, index) => {
+                let statusClass = '';
+                let checkbox = '☐';
+                
+                if (index < state.currentStep) {
+                    statusClass = 'completed';
+                    checkbox = '✓';
+                } else if (index === state.currentStep) {
+                    statusClass = 'current';
+                }
+
+                return `
+                    <li class="task-step ${statusClass}">
+                        <span class="step-checkbox">${checkbox}</span>
+                        <span class="step-text">${step.text}</span>
+                    </li>
+                `;
+            }).join('');
+
+            // 更新拓扑
+            updateTopology(task.topology);
+        }
+
+        function updatePrompt() {
+            const task = tasks[state.currentTask];
+            promptSymbol.textContent = `[${task.device}]`;
+        }
+
+        function updateScore() {
+            document.getElementById('scoreValue').textContent = state.score;
+            
+            // 计算星级
+            const maxScore = 100;
+            const percentage = state.score / maxScore;
+            let stars = '☆☆☆';
+            if (percentage >= 0.9) stars = '★★★';
+            else if (percentage >= 0.7) stars = '★★☆';
+            else if (percentage >= 0.5) stars = '★☆☆';
+            
+            document.getElementById('starDisplay').textContent = stars;
+        }
+
+        // ============ 终端滚动工具函数 ============
+        function scrollToBottom() {
+            // 使用 requestAnimationFrame 确保 DOM 更新完成后再滚动
+            requestAnimationFrame(() => {
+                if (terminalBody) {
+                    terminalBody.scrollTop = terminalBody.scrollHeight;
+                }
+            });
+        }
+
+        function appendOutput(html) {
+            const output = document.createElement('div');
+            output.className = 'terminal-output';
+            output.innerHTML = `<div class="output-line">${html}</div>`;
+            terminalBody.appendChild(output);
+            // 每次输出后立即滚动到底部
+            scrollToBottom();
+        }
+
+        function appendHint(text) {
+            appendOutput(`<div class="output-hint">${text}</div>`);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ============ 提示系统 ============
+        function resetHintTimer() {
+            if (state.hintTimer) {
+                clearInterval(state.hintTimer);
+            }
+            hintTimerEl.classList.remove('show');
+            
+            // 5秒无输入显示提示
+            state.hintTimer = setInterval(() => {
+                state.hintSeconds++;
+                if (state.hintSeconds === 5) {
+                    const task = tasks[state.currentTask];
+                    const step = task.steps[state.currentStep];
+                    hintTimerEl.textContent = `💡 提示：${step.hint}`;
+                    hintTimerEl.classList.add('show');
+                }
+            }, 1000);
+        }
+
+        // ============ 求助系统 ============
+        function showHelp() {
+            if (state.usedHelp) {
+                // 已经用过求助
+                return;
+            }
+
+            state.usedHelp = true;
+            state.score = Math.max(0, state.score - 5);
+            updateScore();
+            
+            const task = tasks[state.currentTask];
+            const step = task.steps[state.currentStep];
+            
+            // 显示求助面板
+            helpContent.innerHTML = `
+                <code>${step.cmd}</code>
+                <div style="color:#7b8794;margin-top:8px;font-size:11px;">提示：${step.hint}</div>
+            `;
+            helpPanel.classList.add('show');
+
+            // 禁用按钮
+            document.getElementById('helpBtn').disabled = true;
+            document.getElementById('helpBtn').classList.add('cooling');
+            
+            setTimeout(() => {
+                document.getElementById('helpBtn').classList.remove('cooling');
+            }, 500);
+
+            // 3秒后自动关闭
+            setTimeout(() => {
+                helpPanel.classList.remove('show');
+            }, 3000);
+        }
+
+        // ============ 速查卡 ============
+        function toggleCheatsheet() {
+            document.querySelector('.cheatsheet-toggle').classList.toggle('expanded');
+            document.getElementById('cheatsheetContent').classList.toggle('expanded');
+        }
+
+        // ============ 完成弹窗 ============
+        function showCompletionModal() {
+            const modal = document.getElementById('completionModal');
+            const percentage = state.score / 100;
+            
+            let stars = '☆☆☆';
+            let message = '继续加油！多练习几次就能掌握啦！';
+            
+            if (percentage >= 0.9) {
+                stars = '★★★';
+                message = '完美！你已掌握OSPF+VLAN+Trunk配置技能！';
+            } else if (percentage >= 0.7) {
+                stars = '★★☆';
+                message = '很好！基础扎实，继续保持！';
+            } else if (percentage >= 0.5) {
+                stars = '★☆☆';
+                message = '不错的开始！多练习几次会更熟练。';
+            }
+
+            document.getElementById('finalScore').textContent = state.score;
+            document.getElementById('finalStars').textContent = stars;
+            document.getElementById('completionMessage').innerHTML = message;
+            
+            modal.classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('completionModal').classList.remove('show');
+        }
+
+        function restartGame() {
+            // 重置状态
+            state = {
+                currentTask: 0,
+                currentStep: 0,
+                score: 0,
+                usedHelp: false,
+                consecutiveErrors: 0,
+                hintTimer: null,
+                hintSeconds: 0,
+                commands: [],
+                topologyState: {
+                    ospfS1: false,
+                    ospfS2: false,
+                    vlanCreated: false,
+                    accessConfigured: false,
+                    trunkConfigured: false
+                }
+            };
+
+            // 重置UI
+            updateScore();
+            updatePrompt();
+            renderTask();
+            resetHintTimer();
+            
+            // 清空终端并重新初始化欢迎信息
+            initWelcomeMessage();
+
+            // 启用求助按钮
+            document.getElementById('helpBtn').disabled = false;
+            
+            // 关闭弹窗
+            closeModal();
+            
+            // 聚焦输入框
+            commandInput.focus();
+        }
+
+        // 初始化提示计时器
+        resetHintTimer();
+    </script>
+</body>
+</html>

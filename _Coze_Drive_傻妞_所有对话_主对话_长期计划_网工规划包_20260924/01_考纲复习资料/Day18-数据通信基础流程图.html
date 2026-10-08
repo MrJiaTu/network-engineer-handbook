@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day18 - 数据通信基础完整流程图</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Microsoft YaHei', sans-serif; background: #0d1117; color: #e6edf3; padding: 20px; }
+h1 { text-align: center; color: #58a6ff; margin-bottom: 10px; font-size: 24px; }
+.subtitle { text-align: center; color: #8b949e; margin-bottom: 30px; font-size: 14px; }
+.section { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.section-title { color: #f0883e; font-size: 18px; font-weight: bold; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 2px solid #f0883e; display: flex; align-items: center; gap: 8px; }
+.section-title .tag { font-size: 11px; background: #f0883e33; color: #f0883e; padding: 2px 8px; border-radius: 10px; }
+.flow-container { display: flex; flex-direction: column; gap: 12px; }
+.flow-row { display: flex; align-items: stretch; gap: 12px; flex-wrap: wrap; }
+.flow-box { background: #21262d; border: 1px solid #30363d; border-radius: 8px; padding: 12px 16px; flex: 1; min-width: 200px; transition: all 0.3s; cursor: default; }
+.flow-box:hover { border-color: #58a6ff; box-shadow: 0 0 12px rgba(88,166,255,0.15); }
+.flow-box.highlight { border-color: #3fb950; background: #1a2e1a; }
+.flow-box.formula { border-color: #d2a8ff; background: #1e1530; }
+.flow-box.warning { border-color: #f85149; background: #2a1215; }
+.box-title { color: #58a6ff; font-weight: bold; font-size: 14px; margin-bottom: 6px; }
+.box-content { font-size: 13px; color: #c9d1d9; line-height: 1.6; }
+.box-content .key { color: #f0883e; font-weight: bold; }
+.box-content .val { color: #3fb950; }
+.box-content .formula-text { color: #d2a8ff; font-family: 'Consolas', monospace; font-size: 14px; }
+.box-content .warn { color: #f85149; }
+.arrow { display: flex; align-items: center; justify-content: center; color: #8b949e; font-size: 20px; min-width: 30px; }
+.arrow-down { text-align: center; color: #8b949e; font-size: 20px; padding: 4px 0; }
+.compare-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+.compare-table th { background: #30363d; color: #58a6ff; padding: 6px 10px; text-align: left; border: 1px solid #444; }
+.compare-table td { padding: 6px 10px; border: 1px solid #30363d; color: #c9d1d9; }
+.compare-table tr:hover td { background: #1c2128; }
+.tag-g { display: inline-block; background: #3fb95033; color: #3fb950; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+.tag-ng { display: inline-block; background: #f0883e33; color: #f0883e; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+.mnemonic { background: #1a2e1a; border-left: 3px solid #3fb950; padding: 8px 12px; margin-top: 6px; font-size: 12px; color: #3fb950; border-radius: 0 6px 6px 0; }
+.note { background: #2a1215; border-left: 3px solid #f85149; padding: 8px 12px; margin-top: 6px; font-size: 12px; color: #f85149; border-radius: 0 6px 6px 0; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } .flow-row { flex-direction: column; } }
+</style>
+</head>
+<body>
+
+<h1>📡 Day18 - 数据通信基础 完整流程图</h1>
+<div class="subtitle">OSI第1层（物理层）| 科一约5题4.5分 | 容错0-1题 | 2026.5.11</div>
+
+<!-- ========== 一、信号与信道基础 ========== -->
+<div class="section">
+<div class="section-title">一、信号与信道基础 <span class="tag">OSI第1层</span></div>
+<div class="flow-container">
+  <div class="flow-row">
+    <div class="flow-box highlight">
+      <div class="box-title">📡 信号分类</div>
+      <div class="box-content">
+        <span class="key">模拟信号</span>：连续变化（语音、电视）<br>
+        <span class="key">数字信号</span>：离散0/1脉冲（计算机数据）<br>
+        <span class="tag-g">G字典</span> 直接记忆
+      </div>
+    </div>
+    <div class="flow-box highlight">
+      <div class="box-title">📶 信道带宽 W</div>
+      <div class="box-content">
+        <span class="key">模拟信道</span>：W = f₂ - f₁（Hz）<br>
+        <span class="key">数字信道</span>：最大数据速率（bps）<br>
+        <span class="tag-g">G字典</span> 单位不同！
+      </div>
+    </div>
+    <div class="flow-box highlight">
+      <div class="box-title">🔢 码元与码元速率</div>
+      <div class="box-content">
+        <span class="key">码元</span>：一个信号状态（一个符号）<br>
+        <span class="key">码元速率B</span>：每秒码元数（Baud/波特）<br>
+        <span class="key">数据速率R</span>：每秒比特数（bps）<br>
+        <span class="val">R = B × log₂N</span>
+      </div>
+    </div>
+  </div>
+  <div class="mnemonic">💡 口诀：码元是"符号"，波特是"每秒几个符号"，bps是"每秒几个比特"。N种码元 → 每码元log₂N比特</div>
+</div>
+</div>
+
+<!-- ========== 二、信道容量两大定理 ========== -->
+<div class="section">
+<div class="section-title">二、信道容量两大定理 <span class="tag">必考计算题 ⭐⭐⭐</span></div>
+<div class="flow-container">
+  <div class="flow-row">
+    <div class="flow-box formula">
+      <div class="box-title">📐 奈奎斯特定理（无噪声）</div>
+      <div class="box-content">
+        <span class="formula-text">C = 2W × log₂N</span><br>
+        C=极限数据速率(bps)，W=带宽(Hz)，N=码元种类数<br>
+        <span class="key">适用条件</span>：题目未提及噪声/信噪比<br>
+        <span class="key">核心逻辑</span>：波特率上限=2W Baud<br>
+        <span class="tag-ng">非G字典</span> 理解公式含义+代入计算
+      </div>
+    </div>
+    <div class="flow-box formula">
+      <div class="box-title">📐 香农定理（有噪声）</div>
+      <div class="box-content">
+        <span class="formula-text">C = W × log₂(1 + S/N)</span><br>
+        C=极限数据速率(bps)，W=带宽(Hz)，S/N=信噪比<br>
+        <span class="key">适用条件</span>：题目给出噪声/信噪比/dB<br>
+        <span class="key">dB换算</span>：<span class="formula-text">dB = 10 × log₁₀(S/N)</span><br>
+        <span class="tag-ng">非G字典</span> 理解dB换算+代入计算
+      </div>
+    </div>
+  </div>
+  <div class="flow-row">
+    <div class="flow-box warning">
+      <div class="box-title">⚠️ 两公式同时出现</div>
+      <div class="box-content">
+        <span class="warn">取较小值！</span>实际信道速率受两者共同约束<br>
+        奈奎斯特=理想上限，香农=噪声上限<br>
+        <span class="val">实际速率 = min(奈奎斯特结果, 香农结果)</span>
+      </div>
+    </div>
+    <div class="flow-box highlight">
+      <div class="box-title">🔑 常用dB换算速查</div>
+      <div class="box-content">
+        <table class="compare-table">
+          <tr><th>dB</th><th>S/N</th><th>log₂(1+S/N)</th></tr>
+          <tr><td>10dB</td><td>10</td><td>≈3.46</td></tr>
+          <tr><td>20dB</td><td>100</td><td>≈6.66</td></tr>
+          <tr><td>30dB</td><td>1000</td><td>≈10</td></tr>
+        </table>
+        <span class="tag-g">G字典</span> 30dB≈10W（速算口诀）
+      </div>
+    </div>
+  </div>
+  <div class="mnemonic">💡 速算口诀：30dB → S/N=1000 → log₂(1001)≈10 → C≈10W<br>例：4kHz 30dB → C≈10×4000=40kbps</div>
+</div>
+</div>
+
+<!-- ========== 三、信道延迟 ========== -->
+<div class="section">
+<div class="section-title">三、信道延迟计算 <span class="tag">常考计算 ⭐⭐</span></div>
+<div class="flow-container">
+  <div class="flow-row">
+    <div class="flow-box formula">
+      <div class="box-title">⏱️ 信道延迟公式</div>
+      <div class="box-content">
+        <span class="formula-text">延迟 = 传输延迟 + 传播延迟</span><br><br>
+        <span class="key">传输延迟</span> = 数据长度 / 数据速率<br>
+        <span class="formula-text">= L(bit) / R(bps)</span><br><br>
+        <span class="key">传播延迟</span> = 信道长度 / 传播速度<br>
+        <span class="formula-text">= d(m) / v(m/s)</span><br><br>
+        <span class="key">电缆传播速度</span>：<span class="val">2×10⁸ m/s</span>（光速2/3）<br>
+        <span class="key">光纤传播速度</span>：<span class="val">2×10⁸ m/s</span>（光速2/3）
+      </div>
+    </div>
+    <div class="flow-box highlight">
+      <div class="box-title">📝 计算步骤</div>
+      <div class="box-content">
+        ① 确认数据长度L（bit）和数据速率R（bps）<br>
+        ② 传输延迟 = L/R（秒）<br>
+        ③ 确认距离d和介质<br>
+        ④ 传播延迟 = d / (2×10⁸)<br>
+        ⑤ 总延迟 = 传输 + 传播<br><br>
+        <span class="tag-ng">非G字典</span> 理解两种延迟区别
+      </div>
+    </div>
+  </div>
+  <div class="mnemonic">💡 口诀：传输延迟="数据排队出门的时间"，传播延迟="在路上跑的时间"。电缆和光纤都是光速2/3！</div>
+</div>
+</div>
+
+<!-- ========== 四、数据编码 ========== -->
+<div class="section">
+<div class="section-title">四、数据编码技术 <span class="tag">高频考点 ⭐⭐⭐</span></div>
+<div class="flow-container">
+  <div class="flow-row">
+    <div class="flow-box highlight">
+      <div class="box-title">📊 曼彻斯特编码</div>
+      <div class="box-content">
+        <span class="key">规则</span>：每比特中间都有跳变<br>
+        高→低 = <span class="val">1</span>，低→高 = <span class="val">0</span>（也可反定义）<br>
+        <span class="key">编码效率</span>：<span class="val">50%</span><br>
+        <span class="key">应用</span>：经典<span class="val">10M以太网</span><br>
+        <span class="key">特点</span>：自同步、自定时、可检错<br>
+        <span class="tag-g">G字典</span>
+      </div>
+    </div>
+    <div class="flow-box highlight">
+      <div class="box-title">📊 差分曼彻斯特编码</div>
+      <div class="box-content">
+        <span class="key">规则</span>：每比特中间都有跳变（同曼码）<br>
+        <span class="key">判断0/1</span>：看<span class="val">比特起始</span>有无跳变<br>
+        <span class="val">有跳变=0，无跳变=1</span>（有0无1）<br>
+        <span class="key">编码效率</span>：<span class="val">50%</span><br>
+        <span class="key">应用</span>：<span class="val">令牌环网</span><br>
+        <span class="tag-g">G字典</span>
+      </div>
+    </div>
+  </div>
+  <div class="flow-row">
+    <div class="flow-box highlight">
+      <div class="box-title">📊 其他编码效率对比</div>
+      <div class="box-content">
+        <table class="compare-table">
+          <tr><th>编码</th><th>效率</th><th>应用</th></tr>
+          <tr><td>曼彻斯特</td><td class="val">50%</td><td>10M以太网</td></tr>
+          <tr><td>4B/5B</td><td class="val">80%</td><td>100Base-FX/TX, FDDI</td></tr>
+          <tr><td>8B/10B</td><td class="val">80%</td><td>千兆以太网</td></tr>
+          <tr><td>64B/66B</td><td class="val">97%</td><td>万兆以太网</td></tr>
+        </table>
+        <span class="tag-g">G字典</span>
+      </div>
+    </div>
+    <div class="flow-box highlight">
+      <div class="box-title">📊 不归零码 NRZ</div>
+      <div class="box-content">
+        <span class="key">特点</span>：高电平=1，低电平=0<br>
+        <span class="key">问题</span>：无法自同步（长串0或1无跳变）<br>
+        <span class="key">NRZ-I</span>：遇1翻转，遇0不变<br>
+        <span class="tag-g">G字典</span>
+      </div>
+    </div>
+  </div>
+  <div class="mnemonic">💡 编码效率口诀：曼码50%最"慢"，4B/5B和8B/10B都是80%提速，64B/66B接近100%<br>💡 差分曼码口诀："有0无1"——起始有跳变=0，无跳变=1</div>
+</div>
+</div>
+
+<!-- ========== 五、调制技术 ========== -->
+<div class="section">
+<div class="section-title">五、调制技术 <span class="tag">数字→模拟 ⭐⭐</span></div>
+<div class="flow-container">
+  <div class="flow-row">
+    <div class="flow-box highlight">
+      <div class="box-title">📡 基本调制（N=2，1bit/码元）</div>
+      <div class="box-content">
+        <span class="key">ASK</span> 幅度键控 → 改变<span class="val">振幅</span><br>
+        <span class="key">FSK</span> 频移键控 → 改变<span class="val">频率</span><br>
+        <span class="key">PSK</span> 相移键控 → 改变<span class="val">相位</span><br>
+        三者N都=<span class="val">2</span>，log₂N=<span class="val">1</span>
+      </div>
+    </div>
+    <div class="flow-box highlight">
+      <div class="box-title">📡 高阶调制</div>
+      <div class="box-content">
+        <span class="key">QAM</span> 正交幅度调制 → 振幅+相位组合<br>
+        <span class="key">DPSK</span> 差分相移键控 → N=<span class="val">2</span>，1bit/码元<br>
+        <span class="key">QPSK</span> 四相相移键控 → N=<span class="val">4</span>，2bit/码元<br>
+        <span class="key">16-QAM</span> → N=<span class="val">16</span>，4bit/码元
+      </div>
+    </div>
+  </div>
+  <div class="flow-row">
+    <div class="flow-box warning">
+      <div class="box-title">⚠️ DPSK易错点</div>
+      <div class="box-content">
+        <span class="warn">DPSK也是有0无1！</span><br>
+        有变化=0，无变化=1<br>
+        2相调制，N=2，每码元1bit
+      </div>
+    </div>
+  </div>
+  <div class="mnemonic">💡 口诀：ASK变幅、FSK变频、PSK变相、QAM幅相双修<br>DPSK和QPSK区分：D=差分(N=2)，Q=四相(N=4)</div>
+</div>
+</div>
+
+<!-- ========== 六、PCM脉冲编码调制 ========== -->
+<div class="section">
+<div class="section-title">六、PCM脉冲编码调制 <span class="tag">必考 ⭐⭐⭐</span></div>
+<div class="flow-container">
+  <div class="flow-row">
+    <div class="flow-box formula">
+      <div class="box-title">🔄 PCM三步流程</div>
+      <div class="box-content">
+        <span class="val">① 采样</span> → 按时间间隔取模拟信号当前值<br>
+        <span class="val">② 量化</span> → 连续值→离散值（分级）<br>
+        <span class="val">③ 编码</span> → 离散值→二进制代码<br><br>
+        <span class="tag-ng">非G字典</span> 理解三步含义
+      </div>
+    </div>
+    <div class="flow-box formula">
+      <div class="box-title">📐 采样定理（奈奎斯特采样）</div>
+      <div class="box-content">
+        <span class="formula-text">f采样 ≥ 2 × fmax</span><br>
+        f采样=采样频率，fmax=信号最高频率<br><br>
+        <span class="key">语音经典参数</span>：<br>
+        语音最高频率=<span class="val">4kHz</span><br>
+        采样频率=≥<span class="val">8kHz</span>（8000次/秒）
+      </div>
+    </div>
+  </div>
+  <div class="flow-row">
+    <div class="flow-box highlight">
+      <div class="box-title">📝 PCM计算公式</div>
+      <div class="box-content">
+        <span class="formula-text">数据速率 = f采样 × 每样本bit数</span><br><br>
+        <span class="key">每样本bit数</span> = log₂(量化级数)<br><br>
+        <span class="key">经典语音计算</span>：<br>
+        128级量化 → 7bit/样本<br>
+        8kHz采样 → 8000×7 = <span class="val">56kbps</span>
+      </div>
+    </div>
+    <div class="flow-box warning">
+      <div class="box-title">⚠️ PCM易错点</div>
+      <div class="box-content">
+        <span class="warn">基带传输 = 数字信号传输 = PCM编码传输</span><br><br>
+        量化级数必须是2的幂次：<br>
+        16级→4bit，32级→5bit，64级→6bit<br>
+        128级→7bit，256级→8bit<br>
+        <span class="tag-g">G字典</span>
+      </div>
+    </div>
+  </div>
+  <div class="mnemonic">💡 PCM速算口诀：语音4kHz→采8kHz，N级量化→log₂N bit，速率=8k × log₂N<br>例：256级→8bit→8k×8=64kbps（就是E1一个子信道速率！）</div>
+</div>
+</div>
+
+<!-- ========== 七、通信方式与交换方式 ========== -->
+<div class="section">
+<div class="section-title">七、通信方式与交换方式 <span class="tag">⭐⭐</span></div>
+<div class="flow-container">
+  <div class="two-col">
+    <div class="flow-box highlight">
+      <div class="box-title">📡 通信方向</div>
+      <div class="box-content">
+        <span class="key">单工</span>：单向（电视/广播）<br>
+        <span class="key">半双工</span>：交替双向（对讲机/Hub）<br>
+        <span class="key">全双工</span>：同时双向（电话/交换机）<br>
+        <span class="tag-g">G字典</span>
+      </div>
+    </div>
+    <div class="flow-box highlight">
+      <div class="box-title">📡 同步方式</div>
+      <div class="box-content">
+        <span class="key">异步传输</span>：字符间加起止位，实现简单效率低<br>
+        典型：HDLC帧标志01111110<br>
+        <span class="key">同步传输</span>：先发SYNC同步字符，效率高<br>
+        适用于短距离高速传输<br>
+        <span class="tag-g">G字典</span>
+      </div>
+    </div>
+  </div>
+  <div class="flow-row" style="margin-top:12px;">
+    <div class="flow-box highlight">
+      <div class="box-title">🔄 三种交换方式（核心！）</div>
+      <div class="box-content">
+        <table class="compare-table">
+          <tr><th>方式</th><th>原理</th><th>代表</th><th>特点</th></tr>
+          <tr><td><span class="key">电路交换</span></td><td>先建立物理通路→传数据→拆除</td><td>早期电话</td><td>独占线路、延迟小、资源浪费</td></tr>
+          <tr><td><span class="key">报文交换</span></td><td>存储转发，不拆分</td><td>早期电报</td><td>共享线路、大报文需大缓存</td></tr>
+          <tr><td><span class="key">分组交换</span></td><td>拆成小分组存储转发</td><td>Internet</td><td>减小延迟、按分组纠错</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="flow-row">
+    <div class="flow-box highlight">
+      <div class="box-title">📦 分组交换两种方式</div>
+      <div class="box-content">
+        <span class="key">数据报</span>：每个分组独立路由，可能乱序 → <span class="val">IP协议</span><br>
+        <span class="key">虚电路</span>：先建逻辑连接，同路径不乱序 → <span class="val">X.25/FR/ATM</span><br>
+        <span class="key">SVC</span> 交换虚电路（临时），<span class="key">PVC</span> 永久虚电路（固定）<br>
+        <span class="key">ATM信元</span>：固定53B（5B首部+48B数据）<br>
+        <span class="tag-g">G字典</span> 分类+代表协议
+      </div>
+    </div>
+  </div>
+  <div class="mnemonic">💡 交换方式口诀：电路=打电话（先打通再说话），报文=发电报（整封发），分组=发快递（拆包寄）<br>💡 数据报vs虚电路：数据报像"各走各路可能乱序"，虚电路像"统一路线不乱序"</div>
+</div>
+</div>
+
+<!-- ========== 八、多路复用 ========== -->
+<div class="section">
+<div class="section-title">八、多路复用技术 <span class="tag">⭐⭐⭐</span></div>
+<div class="flow-container">
+  <div class="flow-row">
+    <div class="flow-box highlight">
+      <div class="box-title">🔀 四种复用技术</div>
+      <div class="box-content">
+        <table class="compare-table">
+          <tr><th>技术</th><th>划分方式</th><th>典型应用</th></tr>
+          <tr><td><span class="key">FDM频分</span></td><td>不同频率段</td><td>无线电、ADSL、FDD-LTE</td></tr>
+          <tr><td><span class="key">TDM时分</span></td><td>不同时隙（固定）</td><td>T1/E1、SDH、Wi-Fi、TDD-LTE</td></tr>
+          <tr><td><span class="key">WDM波分</span></td><td>不同光波长</td><td>光纤（本质也是频分）</td></tr>
+          <tr><td><span class="key">CDM/CDMA码分</span></td><td>正交码片序列</td><td>3G移动通信</td></tr>
+        </table>
+        <span class="tag-g">G字典</span>
+      </div>
+    </div>
+    <div class="flow-box highlight">
+      <div class="box-title">🔀 STDM统计时分</div>
+      <div class="box-content">
+        <span class="key">本质</span>：异步TDM，按需分配时隙<br>
+        <span class="key">vs TDM</span>：TDM固定分配，STDM动态分配<br>
+        有数据才分配，无数据不占资源<br>
+        <span class="tag-g">G字典</span>
+      </div>
+    </div>
+  </div>
+  <div class="flow-row">
+    <div class="flow-box formula">
+      <div class="box-title">📐 E1/T1载波（必考！）</div>
+      <div class="box-content">
+        <table class="compare-table">
+          <tr><th></th><th>E1（欧洲/中国）</th><th>T1（美/日）</th></tr>
+          <tr><td>速率</td><td class="val">2.048Mbps</td><td class="val">1.544Mbps</td></tr>
+          <tr><td>子信道</td><td>32路（30路语音+2路控制）</td><td>24路</td></tr>
+          <tr><td>每路速率</td><td>64kbps</td><td>64kbps</td></tr>
+          <tr><td>控制信道</td><td>CH0 + CH16</td><td>—</td></tr>
+          <tr><td>帧时长</td><td>125μs</td><td>125μs</td></tr>
+        </table>
+        <span class="tag-g">G字典</span>
+      </div>
+    </div>
+  </div>
+  <div class="mnemonic">💡 E1口诀：E1=2.048M，32路30用2控，CH0和CH16是控制，每路64k<br>💡 T1口诀：T1=1.544M，24路，美日用<br>💡 SDH/SONET基于TDM，125μs一帧</div>
+</div>
+</div>
+
+<!-- ========== 九、差错控制 ========== -->
+<div class="section">
+<div class="section-title">九、差错控制 <span class="tag">必考 ⭐⭐⭐</span></div>
+<div class="flow-container">
+  <div class="flow-row">
+    <div class="flow-box highlight">
+      <div class="box-title">✔️ 奇偶校验</div>
+      <div class="box-content">
+        <span class="key">奇校验</span>：1的个数为奇数→校验位补齐<br>
+        <span class="key">偶校验</span>：1的个数为偶数→校验位补齐<br>
+        <span class="warn">只能检错，不能纠错！</span><br>
+        <span class="warn">两位同时出错无法检测！</span><br>
+        <span class="tag-g">G字典</span>
+      </div>
+    </div>
+    <div class="flow-box formula">
+      <div class="box-title">📐 海明码（可纠1位错）</div>
+      <div class="box-content">
+        <span class="formula-text">2ᵏ ≥ m + k + 1</span><br>
+        m=数据位数，k=校验位数<br><br>
+        <span class="key">校验位位置</span>：放在<span class="val">2的幂次方</span>位<br>
+        即第1、2、4、8、16…位<br><br>
+        <span class="key">纠错方法</span>：监督关系式异或→定位出错位→取反<br>
+        <span class="tag-ng">非G字典</span> 理解校验位位置+纠错步骤
+      </div>
+    </div>
+  </div>
+  <div class="flow-row">
+    <div class="flow-box formula">
+      <div class="box-title">📐 CRC循环冗余校验</div>
+      <div class="box-content">
+        <span class="key">计算步骤</span>：<br>
+        ① 由生成多项式最高次幂r，在数据后补r个0<br>
+        ② 由生成多项式得到除数（如x⁴+x³+x+1→11011）<br>
+        ③ 模二除法（异或运算）求余数<br>
+        ④ 余数替换补的0 → CRC码<br><br>
+        <span class="warn">只能检错，不能纠错！</span><br>
+        <span class="key">应用</span>：以太网(CRC-32)、PPP/HDLC(CRC-16)、USB<br>
+        <span class="tag-ng">非G字典</span> 理解计算步骤
+      </div>
+    </div>
+    <div class="flow-box highlight">
+      <div class="box-title">✔️ 三种差错控制对比</div>
+      <div class="box-content">
+        <table class="compare-table">
+          <tr><th>方式</th><th>检错/纠错</th><th>关键参数</th></tr>
+          <tr><td>奇偶校验</td><td>仅检错</td><td>1位校验位</td></tr>
+          <tr><td>海明码</td><td><span class="val">检错+纠错(1位)</span></td><td>2ᵏ≥m+k+1</td></tr>
+          <tr><td>CRC</td><td>仅检错</td><td>生成多项式</td></tr>
+        </table>
+        <span class="tag-g">G字典</span>
+      </div>
+    </div>
+  </div>
+  <div class="mnemonic">💡 差错控制口诀：奇偶"只看不修"，CRC"只查不修"，海明码"查修一体"<br>💡 海明码校验位口诀："2的幂次放校验"：1、2、4、8、16…<br>💡 CRC口诀："多项式→除数→补零→模二除→余数替换"</div>
+</div>
+</div>
+
+<!-- ========== 十、知识图谱位置 ========== -->
+<div class="section">
+<div class="section-title">十、知识图谱位置（OSI七层）</div>
+<div class="flow-container">
+  <div class="flow-box" style="border-color:#58a6ff;">
+    <div class="box-title">🗺️ 数据通信基础在七层中的位置</div>
+    <div class="box-content" style="font-size:14px; line-height:2;">
+      <span style="color:#8b949e;">7 应用层</span>：HTTP·DNS·DHCP·FTP·SMTP·Telnet<br>
+      <span style="color:#8b949e;">6 表示层</span>：数据格式·加密·压缩（SSL/TLS）<br>
+      <span style="color:#8b949e;">5 会话层</span>：会话管理·RPC·NetBIOS<br>
+      <span style="color:#8b949e;">4 传输层</span>：TCP·UDP<br>
+      <span style="color:#8b949e;">3 网络层</span>：IP·OSPF·RIP·BGP·ACL·NAT·ICMP<br>
+      <span style="color:#8b949e;">2 数据链路层</span>：VLAN·STP·PPP·以太网帧<br>
+      <span style="color:#58a6ff; font-weight:bold;">⭐ 1 物理层</span>：<span style="color:#3fb950;">信号·编码·调制·复用·信道容量·PCM·差错控制</span>← 今天学这里！<br><br>
+      <span style="color:#f0883e;">关联路径</span>：<br>
+      · 物理层编码 → 数据链路层帧（CRC校验）→ 网络层IP包<br>
+      · PCM数字化 → E1/T1 → SDH → 广域网传输<br>
+      · 信道容量 → 子网带宽规划 → 网络设计（科目二案例）
+    </div>
+  </div>
+</div>
+</div>
+
+</body>
+</html>

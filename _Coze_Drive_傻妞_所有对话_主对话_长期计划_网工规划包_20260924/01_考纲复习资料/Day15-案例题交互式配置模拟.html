@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络工程师案例题配置模拟器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 标题区 */
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #8892b0;
+            font-size: 1.1em;
+        }
+
+        .step-indicator {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 212, 255, 0.15);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1.2em;
+        }
+
+        .step-indicator span {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        /* 拓扑图区域 */
+        .topology-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topology-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.5), transparent);
+        }
+
+        .section-title {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            color: #00d4ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(180deg, #00d4ff, #7b2cbf);
+            border-radius: 2px;
+        }
+
+        .topology-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+        }
+
+        svg.topology {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 设备样式 */
+        .device {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .device-box {
+            fill: #1e2a3a;
+            stroke: #3a4a5a;
+            stroke-width: 2;
+            rx: 10;
+            transition: all 0.3s ease;
+        }
+
+        .device.active .device-box {
+            stroke: #00d4ff;
+            stroke-width: 3;
+            filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.6));
+        }
+
+        .device-icon {
+            font-size: 28px;
+            fill: #8892b0;
+            transition: all 0.3s ease;
+        }
+
+        .device.active .device-icon {
+            fill: #00d4ff;
+        }
+
+        .device-label {
+            fill: #e0e0e0;
+            font-size: 14px;
+            font-weight: bold;
+            text-anchor: middle;
+        }
+
+        .device-sublabel {
+            fill: #7b8794;
+            font-size: 11px;
+            text-anchor: middle;
+        }
+
+        /* 区域标注 */
+        .area-label {
+            fill: rgba(123, 44, 191, 0.3);
+            stroke: #7b2cbf;
+            stroke-width: 2;
+            stroke-dasharray: 8, 4;
+            rx: 15;
+        }
+
+        .area-text {
+            fill: #9d4edd;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* 连线样式 */
+        .link-line {
+            stroke: #3a4a5a;
+            stroke-width: 3;
+            fill: none;
+            transition: all 0.5s ease;
+        }
+
+        .link-line.active {
+            stroke: url(#lineGradient);
+            stroke-width: 4;
+            filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.5));
+        }
+
+        /* 接口标注 */
+        .interface-label {
+            fill: #7b8794;
+            font-size: 11px;
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+
+        .interface-label.active {
+            fill: #00d4ff;
+            font-weight: bold;
+        }
+
+        /* PC设备 */
+        .pc-box {
+            fill: #1e2a3a;
+            stroke: #3a4a5a;
+            stroke-width: 2;
+            rx: 8;
+            transition: all 0.3s ease;
+        }
+
+        .pc-box.vlan-active {
+            stroke: #ff9f1c;
+            stroke-width: 3;
+            filter: drop-shadow(0 0 12px rgba(255, 159, 28, 0.6));
+        }
+
+        .pc-icon {
+            font-size: 24px;
+            fill: #8892b0;
+        }
+
+        .vlan-tag {
+            fill: #ff9f1c;
+            font-size: 10px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .vlan-tag.show {
+            opacity: 1;
+        }
+
+        /* 帧动画 */
+        .frame-dot {
+            r: 8;
+            opacity: 0;
+            filter: drop-shadow(0 0 6px currentColor);
+        }
+
+        .frame-dot.vlan10 {
+            fill: #00d4ff;
+        }
+
+        .frame-dot.vlan20 {
+            fill: #ff006e;
+        }
+
+        .frame-dot.animate {
+            animation: frameMove 2s ease-in-out forwards;
+        }
+
+        @keyframes frameMove {
+            0% {
+                opacity: 1;
+                offset-distance: 0%;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                offset-distance: 100%;
+            }
+        }
+
+        /* 步骤演示区 */
+        .step-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .step-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            min-height: 280px;
+        }
+
+        @media (max-width: 900px) {
+            .step-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .command-panel {
+            background: #0d1117;
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid #30363d;
+            font-family: 'Consolas', 'Monaco', monospace;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .command-panel::before {
+            content: '● ● ●';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            color: #484f58;
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        .command-title {
+            color: #00d4ff;
+            font-size: 14px;
+            margin-bottom: 15px;
+            padding-top: 10px;
+        }
+
+        .command-block {
+            background: #161b22;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .command-line {
+            color: #c9d1d9;
+            margin-bottom: 8px;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .command-line.highlight {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 5px 10px;
+            border-radius: 5px;
+            border-left: 3px solid #00d4ff;
+        }
+
+        .keyword-ospf {
+            color: #3fb950;
+            font-weight: bold;
+        }
+
+        .keyword-vlan {
+            color: #ff9f1c;
+            font-weight: bold;
+        }
+
+        .keyword-trunk {
+            color: #58a6ff;
+            font-weight: bold;
+        }
+
+        .keyword-acl {
+            color: #f778ba;
+            font-weight: bold;
+        }
+
+        .keyword-area {
+            color: #a371f7;
+        }
+
+        .keyword-network {
+            color: #79c0ff;
+        }
+
+        .comment {
+            color: #6a737d;
+            font-style: italic;
+        }
+
+        .explanation-panel {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(123, 44, 191, 0.05));
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .explanation-title {
+            color: #00d4ff;
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .explanation-content {
+            color: #c9d1d9;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .explanation-content p {
+            margin-bottom: 12px;
+            padding-left: 15px;
+            border-left: 2px solid #7b2cbf;
+        }
+
+        .highlight-box {
+            background: rgba(255, 159, 28, 0.15);
+            border: 1px solid rgba(255, 159, 28, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .highlight-box-title {
+            color: #ff9f1c;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        /* 控制按钮 */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #0d1117;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-reset {
+            background: rgba(255, 0, 110, 0.2);
+            color: #ff006e;
+            border: 1px solid rgba(255, 0, 110, 0.3);
+        }
+
+        .btn-reset:hover {
+            background: rgba(255, 0, 110, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* 步骤指示器 */
+        .step-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .step-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #3a4a5a;
+            transition: all 0.3s ease;
+        }
+
+        .step-dot.active {
+            background: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+        }
+
+        .step-dot.completed {
+            background: #3fb950;
+        }
+
+        /* 命令速查卡 */
+        .cheatsheet-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .cheatsheet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .cheatsheet-card {
+            background: #0d1117;
+            border-radius: 15px;
+            border: 1px solid #30363d;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cheatsheet-card:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.1);
+        }
+
+        .card-header {
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .card-header:hover {
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .card-header.ospf {
+            border-left: 4px solid #3fb950;
+        }
+
+        .card-header.vlan {
+            border-left: 4px solid #ff9f1c;
+        }
+
+        .card-header.trunk {
+            border-left: 4px solid #58a6ff;
+        }
+
+        .card-header.acl {
+            border-left: 4px solid #f778ba;
+        }
+
+        .card-title {
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .card-header.ospf .card-title {
+            color: #3fb950;
+        }
+
+        .card-header.vlan .card-title {
+            color: #ff9f1c;
+        }
+
+        .card-header.trunk .card-title {
+            color: #58a6ff;
+        }
+
+        .card-header.acl .card-title {
+            color: #f778ba;
+        }
+
+        .card-toggle {
+            color: #7b8794;
+            transition: transform 0.3s ease;
+        }
+
+        .card-header.expanded .card-toggle {
+            transform: rotate(180deg);
+        }
+
+        .card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .card-content.expanded {
+            max-height: 600px;
+        }
+
+        .card-body {
+            padding: 0 20px 20px;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            color: #c9d1d9;
+        }
+
+        .template-block {
+            background: #161b22;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .template-block:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 动画效果 */
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* 帧动画说明 */
+        .frame-animation-container {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        /* 图例 */
+        .legend {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(13, 17, 23, 0.9);
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 10px 15px;
+            font-size: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .legend-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        /* 底部信息 */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #5a6a7a;
+            font-size: 13px;
+        }
+
+        /* 流动动画 */
+        @keyframes flowRight {
+            0% { stroke-dashoffset: 100; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        @keyframes flowLeft {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: 100; }
+        }
+
+        .link-line.flowing {
+            stroke-dasharray: 20, 10;
+            animation: flowRight 1s linear infinite;
+        }
+
+        /* 端口动画 */
+        .port-glow {
+            fill: none;
+            stroke: #00d4ff;
+            stroke-width: 2;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .port-glow.active {
+            opacity: 1;
+            animation: portPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes portPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 标题区 -->
+        <header class="header">
+            <h1>🌐 网络工程师案例题配置模拟器</h1>
+            <p>通过可视化动画，深入理解OSPF+VLAN+Trunk配置过程</p>
+            <div class="step-indicator">
+                步骤 <span id="currentStep">1</span> / <span id="totalSteps">6</span>
+            </div>
+        </header>
+
+        <!-- 拓扑图区域 -->
+        <section class="topology-section">
+            <h2 class="section-title">网络拓扑</h2>
+            <div class="topology-container">
+                <svg class="topology" viewBox="0 0 1000 400" id="topologySvg">
+                    <defs>
+                        <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#00d4ff"/>
+                            <stop offset="100%" style="stop-color:#7b2cbf"/>
+                        </linearGradient>
+                        <linearGradient id="lineGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#7b2cbf"/>
+                            <stop offset="100%" style="stop-color:#00d4ff"/>
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#3a4a5a"/>
+                        </marker>
+                    </defs>
+
+                    <!-- Area 0 区域 -->
+                    <rect class="area-label" x="50" y="80" width="420" height="200" id="area0Bg"/>
+                    <text class="area-text" x="80" y="110">Area 0 (骨干区域)</text>
+
+                    <!-- Area 1 区域 -->
+                    <rect class="area-label" x="530" y="80" width="420" height="280" id="area1Bg"/>
+                    <text class="area-text" x="560" y="110">Area 1 (接入区域)</text>
+
+                    <!-- S1 核心交换机 -->
+                    <g class="device" id="s1" transform="translate(150, 160)">
+                        <rect class="device-box" x="-60" y="-50" width="120" height="100"/>
+                        <text class="device-icon" x="0" y="5" text-anchor="middle">🔷</text>
+                        <text class="device-label" x="0" y="40">S1</text>
+                        <text class="device-sublabel" x="0" y="55">核心交换机</text>
+                        <rect class="port-glow" x="-60" y="30" width="120" height="20" rx="5"/>
+                    </g>
+
+                    <!-- S2 汇聚交换机(ABR) -->
+                    <g class="device" id="s2" transform="translate(500, 160)">
+                        <rect class="device-box" x="-60" y="-50" width="120" height="100"/>
+                        <text class="device-icon" x="0" y="5" text-anchor="middle">🔶</text>
+                        <text class="device-label" x="0" y="40">S2</text>
+                        <text class="device-sublabel" x="0" y="55">ABR · 汇聚</text>
+                        <rect class="port-glow" x="-60" y="30" width="120" height="20" rx="5"/>
+                    </g>
+
+                    <!-- S3 接入交换机 -->
+                    <g class="device" id="s3" transform="translate(850, 160)">
+                        <rect class="device-box" x="-60" y="-50" width="120" height="100"/>
+                        <text class="device-icon" x="0" y="5" text-anchor="middle">🔸</text>
+                        <text class="device-label" x="0" y="40">S3</text>
+                        <text class="device-sublabel" x="0" y="55">接入交换机</text>
+                        <rect class="port-glow" x="-60" y="30" width="120" height="20" rx="5"/>
+                    </g>
+
+                    <!-- PC1 -->
+                    <g id="pc1" transform="translate(750, 320)">
+                        <rect class="pc-box" id="pc1Box" x="-40" y="-30" width="80" height="60"/>
+                        <text class="pc-icon" x="0" y="5" text-anchor="middle">💻</text>
+                        <text class="device-label" x="0" y="22" font-size="12">PC1</text>
+                        <text class="vlan-tag" id="pc1Vlan" x="0" y="-40" text-anchor="middle">VLAN10</text>
+                    </g>
+
+                    <!-- PC2 -->
+                    <g id="pc2" transform="translate(950, 320)">
+                        <rect class="pc-box" id="pc2Box" x="-40" y="-30" width="80" height="60"/>
+                        <text class="pc-icon" x="0" y="5" text-anchor="middle">🖥️</text>
+                        <text class="device-label" x="0" y="22" font-size="12">PC2</text>
+                        <text class="vlan-tag" id="pc2Vlan" x="0" y="-40" text-anchor="middle">VLAN20</text>
+                    </g>
+
+                    <!-- 连线 S1 - S2 -->
+                    <path class="link-line" id="linkS1S2" d="M 210 160 L 440 160"/>
+                    <text class="interface-label" id="s1G0/0/1" x="280" y="150">S1:G0/0/1</text>
+                    <text class="interface-label" id="s2G0/0/1" x="280" y="180">S2:G0/0/1</text>
+
+                    <!-- 连线 S2 - S3 -->
+                    <path class="link-line" id="linkS2S3" d="M 560 160 L 790 160"/>
+                    <text class="interface-label" id="s2G0/0/2" x="630" y="150">S2:G0/0/2</text>
+                    <text class="interface-label" id="s3G0/0/1" x="630" y="180">S3:G0/0/1</text>
+
+                    <!-- 连线 S3 - PC1 -->
+                    <path class="link-line" id="linkS3PC1" d="M 850 210 L 850 290 L 790 290 L 790 290"/>
+                    <path class="link-line" id="linkS3PC1Direct" d="M 850 210 L 750 290"/>
+                    <text class="interface-label" id="s3G0/0/2" x="800" y="260">S3:G0/0/2</text>
+
+                    <!-- 连线 S3 - PC2 -->
+                    <path class="link-line" id="linkS3PC2" d="M 850 210 L 950 290"/>
+                    <text class="interface-label" id="s3G0/0/3" x="910" y="250">S3:G0/0/3</text>
+
+                    <!-- 帧动画路径 -->
+                    <circle class="frame-dot vlan10" id="frameDot1" cx="0" cy="0" r="8"/>
+                    <circle class="frame-dot vlan20" id="frameDot2" cx="0" cy="0" r="8"/>
+
+                    <!-- 流动粒子容器 -->
+                    <g id="flowParticles"></g>
+                </svg>
+
+                <!-- 图例 -->
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: linear-gradient(90deg, #00d4ff, #7b2cbf);"></div>
+                        <span>OSPF邻接</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #ff9f1c;"></div>
+                        <span>VLAN标签</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #3fb950;"></div>
+                        <span>设备激活</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 步骤演示区 -->
+        <section class="step-section">
+            <h2 class="section-title">配置步骤演示</h2>
+            <div class="step-content" id="stepContent">
+                <!-- 动态内容 -->
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-secondary" id="prevBtn" onclick="prevStep()" disabled>
+                    ⬅️ 上一步
+                </button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">
+                    下一步 ➡️
+                </button>
+                <button class="btn btn-reset" id="resetBtn" onclick="resetDemo()">
+                    🔄 重置
+                </button>
+            </div>
+
+            <div class="step-dots" id="stepDots">
+                <div class="step-dot active" data-step="1"></div>
+                <div class="step-dot" data-step="2"></div>
+                <div class="step-dot" data-step="3"></div>
+                <div class="step-dot" data-step="4"></div>
+                <div class="step-dot" data-step="5"></div>
+                <div class="step-dot" data-step="6"></div>
+            </div>
+        </section>
+
+        <!-- 命令速查卡 -->
+        <section class="cheatsheet-section">
+            <h2 class="section-title">📋 命令速查卡</h2>
+            <div class="cheatsheet-grid">
+                <!-- OSPF模板 -->
+                <div class="cheatsheet-card">
+                    <div class="card-header ospf" onclick="toggleCard(this)">
+                        <span class="card-title">OSPF 配置模板</span>
+                        <span class="card-toggle">▼</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="template-block">
+                                <div class="comment"># 进入系统视图</div>
+                                system-view
+                            </div>
+                            <div class="template-block">
+                                <div class="comment"># 启用OSPF并进入进程</div>
+                                <span class="keyword-ospf">ospf</span> 1 <span class="keyword-area">area 0</span>
+                            </div>
+                            <div class="template-block">
+                                <div class="comment"># 宣告网络（骨干区域）</div>
+                                <span class="keyword-network">network</span> 10.1.1.0 0.0.0.255
+                            </div>
+                            <div class="template-block">
+                                <div class="comment"># ABR配置要点</div>
+                                <span class="keyword-ospf">ospf</span> 1 <span class="keyword-area">area 1</span><br/>
+                                <span class="keyword-network">network</span> 192.168.1.0 0.0.0.255
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VLAN模板 -->
+                <div class="cheatsheet-card">
+                    <div class="card-header vlan" onclick="toggleCard(this)">
+                        <span class="card-title">VLAN 配置模板</span>
+                        <span class="card-toggle">▼</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="template-block">
+                                <div class="comment"># 创建VLAN</div>
+                                <span class="keyword-vlan">vlan</span> batch 10 20
+                            </div>
+                            <div class="template-block">
+                                <div class="comment"># 进入接口配置</div>
+                                interface GigabitEthernet 0/0/1
+                            </div>
+                            <div class="template-block">
+                                <div class="comment"># 配置Access端口</div>
+                                <span class="keyword-vlan">port link-type access</span><br/>
+                                <span class="keyword-vlan">port default vlan</span> 10
+                            </div>
+                            <div class="template-block">
+                                <div class="comment"># 批量配置Access端口</div>
+                                <span class="keyword-vlan">port link-type access</span><br/>
+                                <span class="keyword-vlan">port default vlan</span> 20
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trunk模板 -->
+                <div class="cheatsheet-card">
+                    <div class="card-header trunk" onclick="toggleCard(this)">
+                        <span class="card-title">Trunk 配置模板</span>
+                        <span class="card-toggle">▼</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="template-block">
+                                <div class="comment"># 进入接口配置</div>
+                                interface GigabitEthernet 0/0/24
+                            </div>
+                            <div class="template-block">
+                                <div class="comment"># 配置Trunk端口</div>
+                                <span class="keyword-trunk">port link-type trunk</span>
+                            </div>
+                            <div class="template-block">
+                                <div class="comment"># 允许VLAN通过</div>
+                                <span class="keyword-trunk">port trunk allow-pass vlan</span> 10 20
+                            </div>
+                            <div class="template-block">
+                                <div class="comment"># 常用检查命令</div>
+                                display vlan<br/>
+                                display port trunk
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACL模板 -->
+                <div class="cheatsheet-card">
+                    <div class="card-header acl" onclick="toggleCard(this)">
+                        <span class="card-title">ACL 配置模板 <span style="font-size:11px;color:#f778ba;">（预告）</span></span>
+                        <span class="card-toggle">▼</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="template-block">
+                                <div class="comment"># 创建ACL</div>
+                                acl <span class="keyword-acl">number</span> 2000
+                            </div>
+                            <div class="template-block">
+                                <div class="comment"># 添加规则</div>
+                                rule <span class="keyword-acl">permit</span> source 192.168.1.0 0.0.0.255
+                            </div>
+                            <div class="template-block">
+                                <div class="comment"># 应用到接口</div>
+                                traffic-filter inbound acl 2000
+                            </div>
+                            <div class="highlight-box">
+                                <div class="highlight-box-title">💡 明日内容预告</div>
+                                <p style="color:#c9d1d9;font-size:12px;">ACL访问控制列表，用于过滤网络流量，控制用户访问权限。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>网络工程师中级认证 · 案例题专项训练 · Day 15</p>
+        </footer>
+    </div>
+
+    <script>
+        // 步骤数据
+        const stepsData = [
+            {
+                id: 1,
+                title: "Step 1: OSPF配置",
+                description: "在核心交换机S1上配置OSPF，建立Area 0邻居关系",
+                commands: [
+                    { cmd: "system-view", comment: "进入系统视图" },
+                    { cmd: "ospf 1 area 0", highlight: true, comment: "启用OSPF进程1，加入Area 0" },
+                    { cmd: 'network 10.1.1.0 0.0.0.255 area 0', highlight: true, comment: "宣告直连网段10.1.1.0/24到Area 0" }
+                ],
+                explanation: "OSPF是一种链路状态路由协议，配置后S1会与直连的S2建立邻居关系。通过network命令宣告接口网段，S1的G0/0/1接口IP在10.1.1.0/24范围内，所以会被宣告出去。",
+                highlight: "10.1.1.0/24是S1-S2的互联网络",
+                topology: {
+                    activeDevices: ["s1"],
+                    activeLinks: ["linkS1S2"],
+                    interfaceLabels: ["s1G0/0/1", "s2G0/0/1"]
+                }
+            },
+            {
+                id: 2,
+                title: "Step 2: ABR配置",
+                description: "在汇聚交换机S2上配置ABR，同时属于Area 0和Area 1",
+                commands: [
+                    { cmd: "system-view", comment: "进入系统视图" },
+                    { cmd: "ospf 1 area 0", highlight: true, comment: "启用OSPF，加入骨干区域Area 0" },
+                    { cmd: 'network 10.1.1.0 0.0.0.255 area 0', highlight: true, comment: "宣告S1-S2互联网络到Area 0" },
+                    { cmd: "ospf 1 area 1", highlight: true, comment: "进入Area 1配置视图" },
+                    { cmd: 'network 192.168.1.0 0.0.0.255 area 1', highlight: true, comment: "宣告S2-S3互联网络到Area 1" }
+                ],
+                explanation: "ABR(Area Border Router)是同时连接多个OSPF区域的路由器。S2的G0/0/1在10.1.1.0/24属于Area 0，G0/0/2在192.168.1.0/24属于Area 1。ABR会在两个区域间传递路由信息。",
+                highlight: "ABR是Area 0和Area 1之间的桥梁！",
+                topology: {
+                    activeDevices: ["s1", "s2"],
+                    activeLinks: ["linkS1S2", "linkS2S3"],
+                    interfaceLabels: ["s1G0/0/1", "s2G0/0/1", "s2G0/0/2", "s3G0/0/1"]
+                }
+            },
+            {
+                id: 3,
+                title: "Step 3: VLAN创建",
+                description: "在接入交换机S3上创建VLAN 10和VLAN 20",
+                commands: [
+                    { cmd: "system-view", comment: "进入系统视图" },
+                    { cmd: "vlan batch 10 20", highlight: true, comment: "批量创建VLAN 10和VLAN 20" },
+                    { cmd: "vlan 10", comment: "进入VLAN 10视图" },
+                    { cmd: "description PC1_VLAN", comment: "添加VLAN描述（可选）" },
+                    { cmd: "vlan 20", comment: "进入VLAN 20视图" },
+                    { cmd: "description PC2_VLAN", comment: "添加VLAN描述（可选）" }
+                ],
+                explanation: "VLAN(Virtual Local Area Network)用于在二层网络上划分逻辑广播域。创建VLAN后，相同VLAN内的设备可以通信，不同VLAN默认不能通信。",
+                highlight: "VLAN 10和VLAN 20是两个独立的广播域！",
+                topology: {
+                    activeDevices: ["s3"],
+                    showVlanTags: ["pc1Vlan", "pc2Vlan"]
+                }
+            },
+            {
+                id: 4,
+                title: "Step 4: Access端口配置",
+                description: "配置S3的G0/0/2和G0/0/3为Access端口，分别属于VLAN10和VLAN20",
+                commands: [
+                    { cmd: "interface GigabitEthernet 0/0/2", comment: "进入连接PC1的接口" },
+                    { cmd: "port link-type access", highlight: true, comment: "设置端口类型为Access" },
+                    { cmd: "port default vlan 10", highlight: true, comment: "将端口划入VLAN 10" },
+                    { cmd: "interface GigabitEthernet 0/0/3", comment: "进入连接PC2的接口" },
+                    { cmd: "port link-type access", highlight: true, comment: "设置端口类型为Access" },
+                    { cmd: "port default vlan 20", highlight: true, comment: "将端口划入VLAN 20" }
+                ],
+                explanation: "Access端口用于连接终端设备。PC发送的普通以太网帧进入Access端口后，会被打上该端口所属VLAN的标签。例如PC1的帧进入G0/0/2后会被打上VLAN10标签。",
+                highlight: "帧进入Access端口 → 打上VLAN标签！",
+                topology: {
+                    activeDevices: ["s3"],
+                    activePorts: ["s3G0/0/2", "s3G0/0/3"],
+                    showVlanTags: ["pc1Vlan", "pc2Vlan"],
+                    showFrameAnimation: "access"
+                }
+            },
+            {
+                id: 5,
+                title: "Step 5: Trunk端口配置",
+                description: "配置S3的G0/0/1为Trunk端口，允许VLAN10和VLAN20通过",
+                commands: [
+                    { cmd: "interface GigabitEthernet 0/0/1", comment: "进入连接S2的上行接口" },
+                    { cmd: "port link-type trunk", highlight: true, comment: "设置端口类型为Trunk" },
+                    { cmd: "port trunk allow-pass vlan 10 20", highlight: true, comment: "允许VLAN10和VLAN20通过" },
+                    { cmd: "undo port trunk allow-pass vlan 1", comment: "禁止默认VLAN 1通过（安全加固）" }
+                ],
+                explanation: "Trunk端口用于连接交换机之间，可以承载多个VLAN的流量。打了VLAN标签的帧通过Trunk时保留标签，这样对端交换机可以根据标签识别帧属于哪个VLAN。",
+                highlight: "Trunk链路 = 多VLAN高速公路！",
+                topology: {
+                    activeDevices: ["s2", "s3"],
+                    activeLinks: ["linkS2S3"],
+                    activePorts: ["s3G0/0/1"],
+                    interfaceLabels: ["s2G0/0/2", "s3G0/0/1"],
+                    showFrameAnimation: "trunk"
+                }
+            },
+            {
+                id: 6,
+                title: "Step 6: 完整数据流",
+                description: "展示PC1到PC2（或S2）的完整数据包转发过程",
+                commands: [
+                    { cmd: "# PC1 发送普通以太网帧", comment: "帧无VLAN标签" },
+                    { cmd: "# S3 G0/0/2 接收帧，打上VLAN10标签", highlight: true, comment: "帧变成802.1Q帧" },
+                    { cmd: "# 帧通过Trunk G0/0/1到达S2", highlight: true, comment: "带VLAN10标签传输" },
+                    { cmd: "# S2根据VLAN标签转发", highlight: true, comment: "识别VLAN10，查找MAC表" }
+                ],
+                explanation: "完整流程：PC1发出无标签帧 → S3 Access端口打上VLAN10标签 → 带标签帧通过Trunk到达S2 → S2根据VLAN标签和MAC地址表进行转发。不同VLAN的通信需要路由！",
+                highlight: "🎉 恭喜！你已完成OSPF+VLAN+Trunk完整配置！",
+                topology: {
+                    activeDevices: ["s1", "s2", "s3"],
+                    activeLinks: ["linkS1S2", "linkS2S3", "linkS3PC1Direct"],
+                    showVlanTags: ["pc1Vlan", "pc2Vlan"],
+                    showFrameAnimation: "full"
+                }
+            }
+        ];
+
+        let currentStep = 1;
+        const totalSteps = 6;
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            renderStep(currentStep);
+            updateControls();
+        });
+
+        // 渲染步骤内容
+        function renderStep(stepNum) {
+            const data = stepsData[stepNum - 1];
+            const container = document.getElementById('stepContent');
+            
+            let commandsHtml = data.commands.map(cmd => {
+                const highlightClass = cmd.highlight ? 'highlight' : '';
+                return `
+                    <div class="command-line ${highlightClass}">
+                        <span class="comment">[Huawei]</span> ${formatCommand(cmd.cmd)}<br/>
+                        <span style="color:#6a737d;font-size:13px;">  └─ ${cmd.comment}</span>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="command-panel fade-in">
+                    <div class="command-title">📝 ${data.title}</div>
+                    <div class="command-block">
+                        ${commandsHtml}
+                    </div>
+                </div>
+                <div class="explanation-panel fade-in">
+                    <div class="explanation-title">💡 命令解析</div>
+                    <div class="explanation-content">
+                        <p>${data.description}</p>
+                        <p>${data.explanation}</p>
+                    </div>
+                    <div class="highlight-box">
+                        <div class="highlight-box-title">🔑 核心要点</div>
+                        <p>${data.highlight}</p>
+                    </div>
+                </div>
+            `;
+
+            // 更新拓扑图
+            updateTopology(data.topology);
+            
+            // 更新步骤指示器
+            document.getElementById('currentStep').textContent = stepNum;
+            updateStepDots(stepNum);
+        }
+
+        // 格式化命令高亮
+        function formatCommand(cmd) {
+            return cmd
+                .replace(/ospf/g, '<span class="keyword-ospf">ospf</span>')
+                .replace(/vlan/g, '<span class="keyword-vlan">vlan</span>')
+                .replace(/trunk/g, '<span class="keyword-trunk">trunk</span>')
+                .replace(/area/g, '<span class="keyword-area">area</span>')
+                .replace(/network/g, '<span class="keyword-network">network</span>')
+                .replace(/port/g, '<span class="keyword-trunk">port</span>')
+                .replace(/acl/g, '<span class="keyword-acl">acl</span>');
+        }
+
+        // 更新拓扑图
+        function updateTopology(config) {
+            // 重置所有设备状态
+            document.querySelectorAll('.device').forEach(d => d.classList.remove('active'));
+            document.querySelectorAll('.link-line').forEach(l => {
+                l.classList.remove('active', 'flowing');
+            });
+            document.querySelectorAll('.interface-label').forEach(l => {
+                l.classList.remove('active');
+            });
+            document.querySelectorAll('.port-glow').forEach(p => {
+                p.classList.remove('active');
+            });
+            document.querySelectorAll('.pc-box').forEach(p => {
+                p.classList.remove('vlan-active');
+            });
+            document.querySelectorAll('.vlan-tag').forEach(v => {
+                v.classList.remove('show');
+            });
+
+            // 清除帧动画
+            clearFrameAnimations();
+
+            // 激活设备
+            if (config.activeDevices) {
+                config.activeDevices.forEach(id => {
+                    document.getElementById(id).classList.add('active');
+                });
+            }
+
+            // 激活链路
+            if (config.activeLinks) {
+                config.activeLinks.forEach(id => {
+                    const link = document.getElementById(id);
+                    if (link) {
+                        link.classList.add('active');
+                        if (id !== 'linkS3PC1Direct') {
+                            link.classList.add('flowing');
+                        }
+                    }
+                });
+            }
+
+            // 高亮接口标签
+            if (config.interfaceLabels) {
+                config.interfaceLabels.forEach(id => {
+                    document.getElementById(id).classList.add('active');
+                });
+            }
+
+            // 显示VLAN标签
+            if (config.showVlanTags) {
+                config.showVlanTags.forEach(id => {
+                    document.getElementById(id).classList.add('show');
+                });
+            }
+
+            // 激活端口
+            if (config.activePorts) {
+                config.activePorts.forEach(id => {
+                    const port = document.getElementById(id);
+                    if (port) {
+                        port.classList.add('active');
+                        // 同时激活对应的设备
+                        const device = port.closest('.device');
+                        if (device) {
+                            device.classList.add('active');
+                        }
+                    }
+                });
+            }
+
+            // PC高亮
+            if (config.showVlanTags) {
+                document.getElementById('pc1Box').classList.add('vlan-active');
+                document.getElementById('pc2Box').classList.add('vlan-active');
+            }
+
+            // 帧动画
+            if (config.showFrameAnimation) {
+                setTimeout(() => {
+                    playFrameAnimation(config.showFrameAnimation);
+                }, 500);
+            }
+        }
+
+        // 播放帧动画
+        function playFrameAnimation(type) {
+            clearFrameAnimations();
+            
+            const svg = document.getElementById('topologySvg');
+            const ns = "http://www.w3.org/2000/svg";
+
+            if (type === 'access' || type === 'full') {
+                // PC1帧进入S3动画
+                const frame = document.createElementNS(ns, "circle");
+                frame.setAttribute("r", "6");
+                frame.setAttribute("fill", "#00d4ff");
+                frame.setAttribute("filter", "url(#glow)");
+                svg.appendChild(frame);
+
+                const startX = 750, startY = 320;
+                const endX = 850, endY = 210;
+                
+                let progress = 0;
+                const animate = () => {
+                    if (progress > 1) {
+                        svg.removeChild(frame);
+                        return;
+                    }
+                    const x = startX + (endX - startX) * progress;
+                    const y = startY + (endY - startY) * progress - Math.sin(progress * Math.PI) * 30;
+                    frame.setAttribute("cx", x);
+                    frame.setAttribute("cy", y);
+                    frame.setAttribute("opacity", progress < 0.8 ? 1 : 1 - (progress - 0.8) * 5);
+                    progress += 0.02;
+                    requestAnimationFrame(animate);
+                };
+                animate();
+
+                // 添加标签动画说明
+                setTimeout(() => {
+                    showTagAnimation();
+                }, 1000);
+            }
+
+            if (type === 'trunk' || type === 'full') {
+                // VLAN帧在Trunk上传输
+                const colors = ['#00d4ff', '#ff006e'];
+                const startY = 160;
+                
+                colors.forEach((color, i) => {
+                    setTimeout(() => {
+                        const frame = document.createElementNS(ns, "circle");
+                        frame.setAttribute("r", "5");
+                        frame.setAttribute("fill", color);
+                        frame.setAttribute("filter", "url(#glow)");
+                        svg.appendChild(frame);
+
+                        const startX = 560, endX = 850;
+                        
+                        let progress = 0;
+                        const animate = () => {
+                            if (progress > 1) {
+                                if (svg.contains(frame)) {
+                                    svg.removeChild(frame);
+                                }
+                                return;
+                            }
+                            const x = startX + (endX - startX) * progress;
+                            frame.setAttribute("cx", x);
+                            frame.setAttribute("cy", startY);
+                            frame.setAttribute("opacity", progress < 0.8 ? 1 : 1 - (progress - 0.8) * 5);
+                            progress += 0.015;
+                            requestAnimationFrame(animate);
+                        };
+                        animate();
+                    }, i * 400);
+                });
+            }
+        }
+
+        // 显示标签动画
+        function showTagAnimation() {
+            const pc1Box = document.getElementById('pc1Box');
+            pc1Box.classList.add('vlan-active');
+        }
+
+        // 清除帧动画
+        function clearFrameAnimations() {
+            const svg = document.getElementById('topologySvg');
+            const circles = svg.querySelectorAll('circle:not(.frame-dot):not(.pc-icon)');
+            circles.forEach(c => {
+                if (c.getAttribute('r') == '6' || c.getAttribute('r') == '5') {
+                    svg.removeChild(c);
+                }
+            });
+        }
+
+        // 更新步骤点
+        function updateStepDots(current) {
+            document.querySelectorAll('.step-dot').forEach((dot, index) => {
+                dot.classList.remove('active', 'completed');
+                if (index + 1 === current) {
+                    dot.classList.add('active');
+                } else if (index + 1 < current) {
+                    dot.classList.add('completed');
+                }
+            });
+        }
+
+        // 更新控制按钮
+        function updateControls() {
+            document.getElementById('prevBtn').disabled = currentStep === 1;
+            document.getElementById('nextBtn').disabled = currentStep === totalSteps;
+            
+            if (currentStep === totalSteps) {
+                document.getElementById('nextBtn').textContent = '✅ 完成！';
+            } else {
+                document.getElementById('nextBtn').innerHTML = '下一步 ➡️';
+            }
+        }
+
+        // 下一步
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                renderStep(currentStep);
+                updateControls();
+            }
+        }
+
+        // 上一步
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                renderStep(currentStep);
+                updateControls();
+            }
+        }
+
+        // 重置
+        function resetDemo() {
+            currentStep = 1;
+            renderStep(currentStep);
+            updateControls();
+            
+            // 清除所有动画状态
+            document.querySelectorAll('.device').forEach(d => d.classList.remove('active'));
+            document.querySelectorAll('.link-line').forEach(l => {
+                l.classList.remove('active', 'flowing');
+            });
+            document.querySelectorAll('.vlan-tag').forEach(v => v.classList.remove('show'));
+            document.querySelectorAll('.pc-box').forEach(p => p.classList.remove('vlan-active'));
+            clearFrameAnimations();
+        }
+
+        // 切换速查卡展开/收起
+        function toggleCard(header) {
+            header.classList.toggle('expanded');
+            const content = header.nextElementSibling;
+            content.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>

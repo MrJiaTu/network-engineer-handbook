@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day19 - 计算机/操作系统/系统开发 知识图谱</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Microsoft YaHei',sans-serif; background:#0a0e27; color:#e0e0e0; padding:20px; }
+h1 { text-align:center; color:#00d4ff; font-size:24px; margin-bottom:5px; }
+.subtitle { text-align:center; color:#888; font-size:13px; margin-bottom:20px; }
+.container { display:flex; flex-wrap:wrap; gap:15px; justify-content:center; }
+.section { background:linear-gradient(135deg,#1a1f3a,#0f1428); border:1px solid #2a3a5c; border-radius:12px; padding:16px; width:48%; min-width:400px; }
+.section h2 { color:#00d4ff; font-size:16px; border-bottom:1px solid #2a3a5c; padding-bottom:8px; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.section h2 .icon { font-size:20px; }
+.node { background:#141832; border:1px solid #2a3a5c; border-radius:8px; padding:10px 14px; margin:8px 0; cursor:pointer; transition:all .2s; }
+.node:hover { border-color:#00d4ff; background:#1a2040; transform:translateX(4px); }
+.node .title { color:#ffd700; font-weight:bold; font-size:14px; }
+.node .detail { color:#aab; font-size:12px; margin-top:4px; display:none; line-height:1.6; }
+.node.open .detail { display:block; }
+.node .tag { display:inline-block; font-size:10px; padding:1px 6px; border-radius:3px; margin-left:4px; }
+.tag-g { background:#2a5a2a; color:#6f6; }
+.tag-ng { background:#5a2a2a; color:#f66; }
+.tag-calc { background:#2a2a5a; color:#66f; }
+.flow-arrow { text-align:center; color:#00d4ff; font-size:18px; margin:4px 0; }
+.sub-flow { margin-left:20px; border-left:2px solid #2a3a5c; padding-left:12px; }
+.highlight { color:#ff6b6b; font-weight:bold; }
+.key { color:#4ecdc4; }
+.warn { color:#ffd700; }
+.formula { background:#0d1020; border:1px solid #2a3a5c; border-radius:4px; padding:6px 10px; margin:4px 0; font-family:monospace; color:#4ecdc4; font-size:12px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.mini-node { background:#141832; border:1px solid #2a3a5c; border-radius:6px; padding:8px; font-size:12px; }
+.mini-node .mt { color:#ffd700; font-weight:bold; margin-bottom:4px; }
+.legend { display:flex; gap:15px; justify-content:center; margin:10px 0 20px; font-size:12px; }
+.legend span { display:flex; align-items:center; gap:4px; }
+</style>
+</head>
+<body>
+<h1>Day19 - 计算机/操作系统/系统开发 知识图谱</h1>
+<p class="subtitle">5.12冲刺 | 零基础模块 | 约12题/10分 | 容错2题 | 点击节点展开详情</p>
+
+<div class="legend">
+  <span><span class="tag tag-g">G</span> 记忆型-口诀</span>
+  <span><span class="tag tag-ng">非G</span> 理解型-口述</span>
+  <span><span class="tag tag-calc">计算</span> 必考计算题</span>
+</div>
+
+<div class="container">
+
+<!-- ============ 计算机硬件体系 ============ -->
+<div class="section">
+<h2><span class="icon">🔧</span> 一、计算机硬件体系</h2>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">CPU组成 <span class="tag tag-g">G</span></span>
+  <div class="detail">
+    <b>运算器</b>：ALU(算术逻辑单元) + 累加器 + 状态寄存器 + 通用寄存器<br>
+    <b>控制器</b>：CU(控制单元) + PC(程序计数器/下条指令地址) + IR(指令寄存器/当前指令) + ID(指令译码器)<br>
+    <span class="warn">口诀：运ALU累状通 → 控CU程指译</span><br>
+    <span class="highlight">易错：PC存的是下一条指令地址，IR存的是当前正在执行的指令</span>
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">CISC vs RISC <span class="tag tag-g">G</span></span>
+  <div class="detail">
+    <div class="grid">
+      <div class="mini-node"><div class="mt">CISC 复杂指令集</div>指令多/变长<br>微程序控制<br>强调硬件</div>
+      <div class="mini-node"><div class="mt">RISC 精简指令集</div>指令少/定长<br>硬布线控制<br>寄存器多/流水线</div>
+    </div>
+    <span class="warn">口诀：C多长微，R少短硬寄流</span>
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">流水线计算 <span class="tag tag-calc">计算</span><span class="tag tag-ng">非G</span></span>
+  <div class="detail">
+    <b>流水线周期</b> = max(取指, 分析, 执行) = <span class="highlight">最长段的时间</span><br>
+    <div class="formula">n条指令执行时间 = 一条指令各段时间之和 + (n-1) × 流水线周期</div>
+    <b>例</b>：取指2ns, 分析3ns, 执行1ns<br>
+    周期 = max(2,3,1) = 3ns<br>
+    10条指令 = (2+3+1) + (10-1)×3 = 6+27 = 33ns<br>
+    <span class="highlight">加速比 = 不用流水线时间 / 用流水线时间</span><br>
+    吞吐率 = n / 总时间
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">存储体系 <span class="tag tag-g">G</span></span>
+  <div class="detail">
+    <b>层次</b>：寄存器 → Cache → 主存 → 辅存<br>
+    速度：快→慢 | 容量：小→大 | 价格：高→低<br>
+    <span class="warn">口诀：寄C主辅，快小贵→慢大贱</span><br>
+    <span class="key">Cache解决CPU和主存速度不匹配</span><br>
+    <span class="key">虚拟存储器解决主存和辅存容量不匹配</span>
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">Cache计算 <span class="tag tag-calc">计算</span><span class="tag tag-ng">非G</span></span>
+  <div class="detail">
+    <div class="formula">命中率 h = 命中次数 / 总访问次数</div>
+    <b>先查Cache未命中再访主存</b>：<br>
+    <div class="formula">t_avg = h × t_cache + (1-h) × (t_cache + t_main)</div>
+    <b>同时访问（并行）</b>：<br>
+    <div class="formula">t_avg = h × t_cache + (1-h) × t_main</div>
+    <span class="highlight">易错：看清是哪种访问方式！先查再访要加两次</span>
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">Cache映射方式 <span class="tag tag-g">G</span></span>
+  <div class="detail">
+    <div class="grid">
+      <div class="mini-node"><div class="mt">直接映射</div>主存块→固定Cache行<br>取模确定行号<br>冲突多/速度最快</div>
+      <div class="mini-node"><div class="mt">全相联映射</div>主存块→任意Cache行<br>空间利用率最高<br>冲突少/速度最慢</div>
+      <div class="mini-node"><div class="mt">组相联映射</div>主存块→固定组→组内任行<br>折中方案<br>K路组相联</div>
+    </div>
+    <span class="warn">口诀：直定行，全任意，组定组内任</span>
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">总线与中断 <span class="tag tag-g">G</span></span>
+  <div class="detail">
+    <b>总线</b>：<br>
+    数据总线→传数据，宽度=一次传输数据量<br>
+    地址总线→传地址，宽度=寻址空间(2^n)<br>
+    控制总线→传控制信号<br>
+    <span class="warn">口诀：数传数，址寻空，控传控</span><br><br>
+    <b>中断</b>：<br>
+    响应优先级=硬件固定不可改<br>
+    处理优先级=软件可调<br>
+    中断向量=中断服务程序入口地址<br>
+    <span class="warn">口诀：响硬固，处软调，向量指入口</span>
+  </div>
+</div>
+</div>
+
+<!-- ============ 操作系统 ============ -->
+<div class="section">
+<h2><span class="icon">⚙️</span> 二、操作系统</h2>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">进程状态转换 <span class="tag tag-g">G</span></span>
+  <div class="detail">
+    <b>三态模型</b>：就绪 ↔ 运行 → 阻塞 → 就绪<br>
+    <b>五态模型</b>：创建→就绪→运行→阻塞→终止<br><br>
+    <span class="key">运行→就绪</span>：时间片到/被抢占<br>
+    <span class="key">运行→阻塞</span>：等待I/O等事件<br>
+    <span class="key">阻塞→就绪</span>：I/O完成/事件发生<br>
+    <span class="highlight">注意：不存在阻塞→运行！必须先到就绪</span><br>
+    <span class="highlight">注意：不存在就绪→阻塞！必须先运行</span>
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">进程同步互斥-PV操作 <span class="tag tag-ng">非G</span></span>
+  <div class="detail">
+    <b>P操作(申请)</b>：S=S-1，若S&lt;0则阻塞<br>
+    <b>V操作(释放)</b>：S=S+1，若S≤0则唤醒一个等待进程<br><br>
+    <b>互斥</b>：初值=1，P操作在进入区，V操作在退出区<br>
+    <b>同步</b>：初值=0或资源数<br><br>
+    <b>生产者-消费者问题</b>：<br>
+    互斥信号量mutex初值=1<br>
+    同步信号量empty(空缓冲)初值=n<br>
+    同步信号量full(满缓冲)初值=0<br>
+    <span class="highlight">易错：P操作顺序——先P同步再P互斥！否则死锁</span><br>
+    <span class="highlight">V操作顺序无要求</span>
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">死锁 <span class="tag tag-g">G</span></span>
+  <div class="detail">
+    <b>四个必要条件</b>：<br>
+    1. 互斥条件<br>
+    2. 占有并等待(请求和保持)<br>
+    3. 不可剥夺<br>
+    4. 循环等待<br>
+    <span class="warn">口诀：互占不循</span><br><br>
+    <b>死锁预防</b>：破坏四个条件之一<br>
+    <b>死锁避免</b>：银行家算法<br>
+    <b>死锁检测</b>：资源分配图<br>
+    <b>死锁解除</b>：剥夺资源/撤销进程<br><br>
+    <span class="key">安全序列：能找到就不会死锁</span>
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">存储管理 <span class="tag tag-g">G</span></span>
+  <div class="detail">
+    <div class="grid">
+      <div class="mini-node"><div class="mt">页式</div>等长分页<br>有内部碎片<br>地址：页号+页内偏移</div>
+      <div class="mini-node"><div class="mt">段式</div>按逻辑分段<br>有外部碎片<br>地址：段号+段内偏移</div>
+      <div class="mini-node"><div class="mt">段页式</div>先分段再分页<br>地址：段号+页号+偏移</div>
+      <div class="mini-node"><div class="mt">虚拟存储</div>局部性原理<br>页式虚存最常见</div>
+    </div>
+    <span class="warn">口诀：页等内碎，段逻外碎，段页先分再分</span><br>
+    <b>页面置换算法</b>：<br>
+    OPT(最优，不可实现) &gt; LRU(最近最少用) &gt; FIFO(先进先出) &gt; CLOCK<br>
+    <span class="highlight">FIFO有Belady异常：分配更多页面反而缺页更多</span>
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">进程调度算法 <span class="tag tag-ng">非G</span></span>
+  <div class="detail">
+    <b>FCFS</b>：先来先服务，非抢占<br>
+    <b>SJF/SPF</b>：短作业优先，非抢占，可能饥饿<br>
+    <b>SRTN</b>：最短剩余时间优先，抢占版SJF<br>
+    <b>RR</b>：时间片轮转，抢占，公平<br>
+    <b>优先级调度</b>：可抢占/非抢占<br>
+    <span class="warn">口诀：先短优轮</span><br>
+    <span class="highlight">SJF平均等待时间最短但可能饥饿</span><br>
+    <span class="highlight">RR时间片太大→退化为FCFS，太小→切换开销大</span>
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">SPOOLing与磁盘调度 <span class="tag tag-g">G</span></span>
+  <div class="detail">
+    <b>SPOOLing(假脱机)</b>：<br>
+    将独占设备改造成共享设备<br>
+    组成：输入井+输出井 + 输入缓冲+输出缓冲 + 输入进程+输出进程<br>
+    <span class="warn">口诀：井缓程，独变共</span><br><br>
+    <b>磁盘调度</b>：<br>
+    FCFS→SSTF(最短寻道优先)→SCAN(电梯/扫描)→C-SCAN(循环扫描)<br>
+    <span class="key">SCAN到头折返 | C-SCAN到头直接回起点</span>
+  </div>
+</div>
+</div>
+
+<!-- ============ 系统开发 ============ -->
+<div class="section">
+<h2><span class="icon">💻</span> 三、系统开发与软件工程</h2>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">软件开发模型 <span class="tag tag-g">G</span></span>
+  <div class="detail">
+    <b>瀑布模型</b>：顺序推进，文档驱动，需求明确时用<br>
+    <b>原型模型</b>：需求不明确时，先做原型再迭代<br>
+    <b>螺旋模型</b>：风险驱动，每轮4阶段(制定计划→风险分析→实施→评估)<br>
+    <b>增量模型</b>：分批交付，核心功能先上<br>
+    <b>喷泉模型</b>：面向对象，迭代无间隙(各阶段可重叠)<br>
+    <b>敏捷/Scrum</b>：快速迭代，拥抱变化，2-4周Sprint<br>
+    <b>V模型</b>：瀑布+测试对应(需求→验收测, 概要→系统测, 详细→集成测, 编码→单元测)<br>
+    <span class="warn">口诀：瀑文原需螺风增批喷面迭无间</span><br>
+    <span class="highlight">螺旋=唯一强调风险分析的模型</span>
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">软件测试 <span class="tag tag-g">G</span></span>
+  <div class="detail">
+    <b>白盒测试</b>（基于代码逻辑）：<br>
+    路径覆盖 &gt; 判定/分支覆盖 &gt; 条件覆盖 &gt; 语句覆盖<br>
+    覆盖强度：路径 &gt; 判定 &gt; 语句<br>
+    <br>
+    <b>黑盒测试</b>（基于功能）：<br>
+    等价类划分 | 边界值分析 | 因果图 | 错误推测<br>
+    <br>
+    <b>测试阶段</b>：单元→集成→系统→验收<br>
+    单元：开发自测 | 集成：模块间接口 | 系统：全系统 | 验收：用户参与<br>
+    <span class="warn">口诀：白路判语，黑等边因，单集系验</span><br>
+    <span class="highlight">回归测试=修改后重新测试确认未引入新缺陷</span>
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">UML图分类 <span class="tag tag-g">G</span></span>
+  <div class="detail">
+    <b>结构图(静态)</b>：<br>
+    类图 | 对象图 | 包图 | 组件图 | 部署图 | 组合结构图<br>
+    <b>行为图(动态)</b>：<br>
+    用例图 | 活动图 | 状态图 | 序列图(顺序图) | 通信图(协作图) | 定时图 | 交互概览图<br>
+    <span class="warn">口诀：结类对包组建部，行用活状序协</span><br>
+    <span class="key">用例图=需求建模最常用</span><br>
+    <span class="key">类图=静态结构最核心</span><br>
+    <span class="key">序列图=对象交互时序</span>
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">软件维护 <span class="tag tag-g">G</span></span>
+  <div class="detail">
+    <b>四种维护类型</b>：<br>
+    1. 改正性维护(21%)：修bug<br>
+    2. 适应性维护(25%)：适应环境变化<br>
+    3. 完善性维护(50%)：增加功能/改善性能，占比最大<br>
+    4. 预防性维护(4%)：提高可维护性<br>
+    <span class="warn">口诀：改适完预，2125→504</span><br>
+    <span class="highlight">完善性维护占比最大(50%)，必考</span>
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">耦合与内聚 <span class="tag tag-g">G</span></span>
+  <div class="detail">
+    <b>耦合(从松到紧)</b>：<br>
+    非直接耦合 → 数据耦合 → 标记耦合 → 控制耦合 → 外部耦合 → 公共耦合 → 内容耦合<br>
+    <span class="key">设计目标：低耦合高内聚</span><br><br>
+    <b>内聚(从低到高)</b>：<br>
+    偶然内聚 → 逻辑内聚 → 时间内聚 → 过程内聚 → 通信内聚 → 顺序内聚 → 功能内聚<br>
+    <span class="warn">口诀：耦数标控外公内，内偶逻时过通顺功</span><br>
+    <span class="highlight">功能内聚=最高 | 偶然内聚=最低</span>
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">需求分析与设计 <span class="tag tag-g">G</span></span>
+  <div class="detail">
+    <b>需求分析</b>：<br>
+    需求获取→需求建模→需求规格说明→需求验证<br>
+    产出：SRS(软件需求规格说明书)<br><br>
+    <b>设计阶段</b>：<br>
+    概要设计(体系结构/模块划分/接口定义)<br>
+    → 详细设计(每个模块算法/数据结构)<br><br>
+    <b> McCabe度量法</b>：<br>
+    <div class="formula">环路复杂度 V(G) = E - N + 2 （E=边数，N=节点数）</div>
+    <div class="formula">V(G) = 判定节点数 + 1</div>
+  </div>
+</div>
+</div>
+
+<!-- ============ 知识图谱位置 ============ -->
+<div class="section">
+<h2><span class="icon">🗺️</span> 四、七层知识图谱位置</h2>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">OSI七层中的定位</span>
+  <div class="detail">
+    <b>计算机硬件</b>：跨越L1物理层~L7应用层，是所有网络协议的运行基础<br>
+    <b>操作系统</b>：L7应用层的运行平台，进程管理支撑网络应用并发<br>
+    <b>系统开发</b>：L7应用层之上，软件开发方法论<br><br>
+    <span class="key">关联路径</span>：<br>
+    · 网络设备OS(如华为VRP) ← 操作系统知识<br>
+    · 进程调度 ← 网络应用并发处理<br>
+    · SPOOLing ← 网络打印服务<br>
+    · 软件开发模型 ← 网络工程实施<br>
+    · 页式存储 ← 路由器内存管理
+  </div>
+</div>
+
+<div class="node" onclick="this.classList.toggle('open')">
+  <span class="title">考试重点分布</span>
+  <div class="detail">
+    <b>必考计算题(2-3题)</b>：流水线、Cache命中率、页式地址转换<br>
+    <b>高频概念题(4-5题)</b>：进程状态转换、PV操作、死锁、开发模型<br>
+    <b>中频题(3-4题)</b>：测试方法、UML、耦合内聚、维护类型<br>
+    <b>低频题(1-2题)</b>：磁盘调度、McCabe度量、总线<br>
+    <span class="highlight">策略：计算题必拿满分，概念题靠口诀，低频题战略性放弃</span>
+  </div>
+</div>
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll('.node').forEach(n=>n.classList.add('open'));
+setTimeout(()=>{
+  document.querySelectorAll('.node').forEach(n=>n.classList.remove('open'));
+},3000);
+</script>
+</body>
+</html>

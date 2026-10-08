@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>网络安全知识全景流程图 - Day17</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Microsoft YaHei',sans-serif; background:#0d1117; color:#e6edf3; padding:20px; }
+.container { max-width:1200px; margin:0 auto; }
+h1 { text-align:center; font-size:28px; margin-bottom:8px; color:#58a6ff; }
+.subtitle { text-align:center; font-size:14px; color:#8b949e; margin-bottom:30px; }
+.section { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:24px; margin-bottom:24px; }
+.section-title { font-size:20px; font-weight:bold; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.section-title .icon { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; }
+.flow-box { background:#21262d; border:2px solid #30363d; border-radius:10px; padding:16px; margin:8px 0; position:relative; }
+.flow-box.highlight { border-color:#58a6ff; background:#1a2332; }
+.flow-box.warning { border-color:#f0883e; background:#2a1f0d; }
+.flow-box.success { border-color:#3fb950; background:#0d2818; }
+.flow-box.danger { border-color:#f85149; background:#2d0d0d; }
+.flow-box .title { font-weight:bold; font-size:15px; margin-bottom:8px; }
+.flow-box .content { font-size:13px; line-height:1.8; color:#c9d1d9; }
+.flow-box .tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:11px; margin:2px; }
+.tag-blue { background:#1f6feb33; color:#58a6ff; border:1px solid #1f6feb; }
+.tag-green { background:#23863633; color:#3fb950; border:1px solid #238636; }
+.tag-orange { background:#d2992233; color:#d29922; border:1px solid #d29922; }
+.tag-red { background:#da363333; color:#f85149; border:1px solid #da3633; }
+.tag-purple { background:#8957e533; color:#bc8cff; border:1px solid #8957e5; }
+.arrow { text-align:center; font-size:24px; color:#58a6ff; margin:4px 0; }
+.arrow-down::before { content:'▼'; }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+.comparison { display:grid; grid-template-columns:1fr auto 1fr; gap:8px; align-items:center; }
+.vs { text-align:center; font-weight:bold; color:#f0883e; font-size:16px; }
+.key-point { background:#1a2332; border-left:3px solid #58a6ff; padding:10px 14px; margin:8px 0; font-size:13px; line-height:1.7; }
+.key-point.warn { border-left-color:#f0883e; }
+.key-point.danger { border-left-color:#f85149; }
+.key-point.good { border-left-color:#3fb950; }
+table { width:100%; border-collapse:collapse; margin:8px 0; font-size:13px; }
+th { background:#30363d; padding:8px 12px; text-align:left; border:1px solid #444; }
+td { padding:8px 12px; border:1px solid #30363d; }
+tr:hover { background:#21262d; }
+.memory-tip { background:#2a1f0d; border:1px solid #f0883e; border-radius:8px; padding:12px; margin:8px 0; }
+.memory-tip .tip-title { color:#f0883e; font-weight:bold; font-size:14px; margin-bottom:6px; }
+.osi-layer { display:inline-block; background:#30363d; border-radius:6px; padding:4px 10px; font-size:12px; margin:2px; }
+.osi-3 { border:2px solid #58a6ff; color:#58a6ff; }
+.osi-4 { border:2px solid #3fb950; color:#3fb950; }
+.osi-6 { border:2px solid #bc8cff; color:#bc8cff; }
+.osi-7 { border:2px solid #d29922; color:#d29922; }
+.tab-bar { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+.tab { padding:6px 16px; background:#21262d; border:1px solid #30363d; border-radius:8px; cursor:pointer; font-size:13px; }
+.tab.active { background:#1f6feb; border-color:#1f6feb; color:white; }
+.config-block { background:#0d1117; border:1px solid #30363d; border-radius:8px; padding:12px; font-family:'Consolas',monospace; font-size:12px; line-height:1.6; color:#7ee787; margin:8px 0; }
+.config-block .comment { color:#8b949e; }
+.config-block .cmd { color:#79c0ff; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>🔐 网络安全知识全景流程图</h1>
+<div class="subtitle">Day17 | 5月10日 | 网络安全（国密/防火墙/VPN/IPSec） | 考纲分值：科一6题+科二10-20分</div>
+
+<!-- ============ 第一部分：安全链全景 ============ -->
+<div class="section">
+<div class="section-title">
+<div class="icon" style="background:#1f6feb33;color:#58a6ff;">🔗</div>
+安全链全景：从加密到防护一条线
+</div>
+
+<div class="key-point">
+<strong>OSI七层定位</strong>：
+<span class="osi-layer osi-3">L3 网络层：IPSec VPN、ACL、防火墙包过滤</span>
+<span class="osi-layer osi-4">L4 传输层：SSL/TLS、端口过滤</span>
+<span class="osi-layer osi-6">L6 表示层：加密/解密、数字签名</span>
+<span class="osi-layer osi-7">L7 应用层：HTTPS、应用层网关</span>
+</div>
+
+<div class="flow-box highlight">
+<div class="title">安全链：加密 → 签名 → PKI → VPN → 防火墙</div>
+<div class="content">
+明文数据 → <span class="tag tag-blue">加密算法</span>保护机密性 → <span class="tag tag-green">数字签名</span>保证完整性+不可抵赖 → <span class="tag tag-orange">PKI/CA</span>分发公钥 → <span class="tag tag-purple">VPN隧道</span>远程安全通信 → <span class="tag tag-red">防火墙</span>边界访问控制
+</div>
+</div>
+
+<div class="flow-box">
+<div class="title">五大安全需求 = CIA+NRA</div>
+<div class="content">
+<span class="tag tag-blue">机密性(C)</span>加密防窃听 → <span class="tag tag-green">完整性(I)</span>哈希/签名防篡改 → <span class="tag tag-orange">可用性(A)</span>防DDoS → <span class="tag tag-purple">不可抵赖(N)</span>数字签名 → <span class="tag tag-red">认证(R)</span>身份验证
+</div>
+</div>
+</div>
+
+<!-- ============ 第二部分：加密算法分类 ============ -->
+<div class="section">
+<div class="section-title">
+<div class="icon" style="background:#23863633;color:#3fb950;">🗝️</div>
+加密算法三分类（必考！Day8错7题的根源）
+</div>
+
+<div class="three-col">
+<div class="flow-box success">
+<div class="title">对称加密</div>
+<div class="content">
+<strong>同一把钥匙加解密</strong><br/>
+<span class="osi-layer osi-6">L6表示层</span><br/><br/>
+<table>
+<tr><th>算法</th><th>密钥长度</th><th>状态</th></tr>
+<tr><td>DES</td><td>56位</td><td style="color:#f85149">已淘汰</td></tr>
+<tr><td>3DES</td><td>168位</td><td style="color:#d29922">过渡</td></tr>
+<tr><td>AES</td><td>128/192/256位</td><td style="color:#3fb950">主流</td></tr>
+<tr><td>SM4</td><td>128位</td><td style="color:#3fb950">国密</td></tr>
+<tr><td>RC4</td><td>可变</td><td style="color:#f85149">已不安全</td></tr>
+</table>
+<br/>
+<span class="tag tag-green">速度快</span>
+<span class="tag tag-red">密钥分发难</span>
+</div>
+</div>
+
+<div class="flow-box highlight">
+<div class="title">非对称加密</div>
+<div class="content">
+<strong>公钥加密，私钥解密</strong><br/>
+<span class="osi-layer osi-6">L6表示层</span><br/><br/>
+<table>
+<tr><th>算法</th><th>基础</th><th>用途</th></tr>
+<tr><td>RSA</td><td>大数分解</td><td>加密+签名</td></tr>
+<tr><td>ECC</td><td>椭圆曲线</td><td>短密钥同等安全</td></tr>
+<tr><td>SM2</td><td>椭圆曲线</td><td>国密替代RSA</td></tr>
+<tr><td>DSA</td><td>离散对数</td><td>仅签名</td></tr>
+</table>
+<br/>
+<span class="tag tag-blue">密钥分发容易</span>
+<span class="tag tag-red">速度慢1000倍</span>
+</div>
+</div>
+
+<div class="flow-box warning">
+<div class="title">哈希/消息摘要</div>
+<div class="content">
+<strong>不可逆，验证完整性</strong><br/>
+<span class="osi-layer osi-6">L6表示层</span><br/><br/>
+<table>
+<tr><th>算法</th><th>输出长度</th><th>状态</th></tr>
+<tr><td>MD5</td><td>128位</td><td style="color:#f85149">已不安全</td></tr>
+<tr><td>SHA-1</td><td>160位</td><td style="color:#f85149">已不安全</td></tr>
+<tr><td>SHA-256</td><td>256位</td><td style="color:#3fb950">主流</td></tr>
+<tr><td>SM3</td><td>256位</td><td style="color:#3fb950">国密</td></tr>
+</table>
+<br/>
+<span class="tag tag-orange">单向不可逆</span>
+<span class="tag tag-green">防篡改</span>
+</div>
+</div>
+</div>
+
+<div class="memory-tip">
+<div class="tip-title">🧠 G字典口诀：国密三兄弟</div>
+<strong>SM2=非对称（公私钥）→ SM3=摘要（哈希）→ SM4=对称（一把钥匙）</strong><br/>
+口诀：<strong>"2非3摘4对称"</strong> → 2像两把钥匙(非对称)，3像三点校验(摘要)，4像四面对称(对称)
+</div>
+
+<div class="memory-tip">
+<div class="tip-title">🧠 G字典口诀：对称vs非对称</div>
+<strong>"对称快分发难，非对称慢分发易"</strong><br/>
+实际使用：<strong>混合加密</strong>——非对称传对称密钥，对称加密数据（HTTPS就这么干）
+</div>
+
+<div class="key-point danger">
+⚠️ <strong>考试高频坑</strong>：SM2≠对称、SM3≠加密、SM4≠摘要。记住"2非3摘4对称"！
+</div>
+</div>
+
+<!-- ============ 第三部分：数字签名与PKI ============ -->
+<div class="section">
+<div class="section-title">
+<div class="icon" style="background:#8957e533;color:#bc8cff;">✍️</div>
+数字签名与PKI流程（Day8错8题的理解型难点）
+</div>
+
+<div class="flow-box highlight">
+<div class="title">数字签名完整流程（重点理解！）</div>
+<div class="content" style="line-height:2.2">
+<strong>签名方（发送者）：</strong><br/>
+原文 → <span class="tag tag-orange">哈希(SM3/SHA-256)</span> → 摘要 → <span class="tag tag-blue">发送方私钥加密</span> → 数字签名<br/>
+原文 + 数字签名 → 一起发给对方<br/><br/>
+<strong>验证方（接收者）：</strong><br/>
+收到的原文 → <span class="tag tag-orange">哈希(SM3/SHA-256)</span> → 摘要A<br/>
+数字签名 → <span class="tag tag-green">发送方公钥解密</span> → 摘要B<br/>
+摘要A == 摘要B？ → 一致则验证通过 ✓
+</div>
+</div>
+
+<div class="two-col">
+<div class="key-point">
+<strong>签名用私钥</strong>→ 证明"是我发的"（不可抵赖）<br/>
+<strong>验证用公钥</strong>→ 谁都能验证（公开验证）
+</div>
+<div class="key-point warn">
+<strong>加密用公钥</strong>→ 只有私钥持有者能解密（保密性）<br/>
+<strong>签名 ≠ 加密</strong>→ 签名保证身份和完整性，不保证机密性
+</div>
+</div>
+
+<div class="arrow arrow-down"></div>
+
+<div class="flow-box success">
+<div class="title">PKI体系架构</div>
+<div class="content">
+<div class="three-col">
+<div style="text-align:center">
+<strong style="color:#58a6ff">CA</strong><br/>证书颁发机构<br/><span class="tag tag-blue">PKI核心</span><br/>签发/管理证书</div>
+<div style="text-align:center">
+<strong style="color:#3fb950">RA</strong><br/>注册机构<br/><span class="tag tag-green">身份审核</span><br/>受理证书申请</div>
+<div style="text-align:center">
+<strong style="color:#d29922">证书库/CRL</strong><br/>发布+撤销<br/><span class="tag tag-orange">在线查询</span><br/>CRL=证书撤销列表</div>
+</div>
+<br/>
+<div class="key-point">
+<strong>数字证书里有什么？</strong><br/>
+持有者信息 + <span class="tag tag-green">公钥</span> + 有效期 + CA签名<br/>
+⚠️ <strong>绝对不含私钥！</strong>私钥只在自己手里
+</div>
+</div>
+</div>
+
+<div class="memory-tip">
+<div class="tip-title">🧠 G字典口诀：签名vs加密</div>
+<strong>"私签公验，公加私解"</strong><br/>
+签名：私钥签→公钥验（证明身份）<br/>
+加密：公钥加→私钥解（保护机密）
+</div>
+</div>
+
+<!-- ============ 第四部分：IPSec VPN ============ -->
+<div class="section">
+<div class="section-title">
+<div class="icon" style="background:#da363333;color:#f85149;">🛡️</div>
+IPSec VPN（科一+科二双杀考点）
+</div>
+
+<div class="flow-box highlight">
+<div class="title">IPSec = AH + ESP + IKE</div>
+<div class="content">
+<span class="osi-layer osi-3">L3 网络层</span> 安全协议，保护IP包<br/><br/>
+<div class="three-col">
+<div style="text-align:center">
+<strong style="color:#f85149">AH</strong><br/>认证头<br/>只做认证<br/><span class="tag tag-red">无加密</span><br/>完整性+防重放</div>
+<div style="text-align:center">
+<strong style="color:#3fb950">ESP</strong><br/>封装安全载荷<br/>加密+认证<br/><span class="tag tag-green">最常用</span><br/>机密性+完整性</div>
+<div style="text-align:center">
+<strong style="color:#58a6ff">IKE</strong><br/>密钥交换<br/>协商SA<br/><span class="tag tag-blue">UDP 500</span><br/>自动建立密钥</div>
+</div>
+</div>
+</div>
+
+<div class="two-col">
+<div class="flow-box warning">
+<div class="title">传输模式（Transport）</div>
+<div class="content">
+<strong>IP头不变</strong>，只保护数据<br/>
+[原始IP头][IPSec头][加密数据]<br/><br/>
+<span class="tag tag-green">开销小</span>
+<span class="tag tag-red">暴露源/目IP</span><br/>
+适用：端到端通信
+</div>
+</div>
+<div class="flow-box success">
+<div class="title">隧道模式（Tunnel）⭐考试重点</div>
+<div class="content">
+<strong>新IP头封装</strong>，保护整个原始包<br/>
+[新IP头][IPSec头][加密的原始IP头+数据]<br/><br/>
+<span class="tag tag-green">隐藏内部IP</span>
+<span class="tag tag-orange">开销大</span><br/>
+适用：网关到网关VPN
+</div>
+</div>
+</div>
+
+<div class="arrow arrow-down"></div>
+
+<div class="flow-box highlight">
+<div class="title">IPSec建立流程（SA协商）</div>
+<div class="content" style="line-height:2.2">
+两端通信 → <span class="tag tag-blue">IKE阶段1</span>(主模式)协商ISAKMP SA → 建立安全通道 → <span class="tag tag-green">IKE阶段2</span>(快速模式)协商IPSec SA → 数据传输<br/><br/>
+<strong>SA（安全关联）</strong>：单向的！双向通信需要2个SA<br/>
+SA三要素：<span class="tag tag-blue">SPI</span>(安全参数索引) + <span class="tag tag-green">目的IP</span> + <span class="tag tag-orange">协议(AH/ESP)</span>
+</div>
+</div>
+
+<div class="memory-tip">
+<div class="tip-title">🧠 G字典口诀：IPSec模式</div>
+<strong>"传输保数据，隧道包中包"</strong><br/>
+传输模式 = IP头还在，数据加密<br/>
+隧道模式 = 新IP头包住旧IP头+数据，全部加密
+</div>
+
+<div class="memory-tip">
+<div class="tip-title">🧠 G字典口诀：AH vs ESP</div>
+<strong>"AH只认证不加密，ESP加密又认证"</strong><br/>
+考题问"只保证完整性不保证机密性"→ 选AH<br/>
+问"最常用的IPSec协议"→ 选ESP
+</div>
+</div>
+
+<!-- ============ 第五部分：其他VPN技术 ============ -->
+<div class="section">
+<div class="section-title">
+<div class="icon" style="background:#d2992233;color:#d29922;">🌐</div>
+VPN技术对比（第6版新增考点）
+</div>
+
+<div class="flow-box">
+<div class="title">四种VPN隧道对比</div>
+<div class="content">
+<table>
+<tr><th>VPN类型</th><th>工作层</th><th>加密</th><th>特点</th><th>场景</th></tr>
+<tr><td><strong>IPSec VPN</strong></td><td>L3网络层</td><td>✅ ESP</td><td>安全性最高</td><td>站点到站点</td></tr>
+<tr><td><strong>SSL/TLS VPN</strong></td><td>L6-L7</td><td>✅</td><td>免客户端，浏览器即可</td><td>远程接入</td></tr>
+<tr><td><strong>GRE隧道</strong></td><td>L3网络层</td><td>❌ 无加密</td><td>简单封装，常配IPSec用</td><td>隧道封装</td></tr>
+<tr><td><strong>MPLS-VPN</strong></td><td>L2/L3</td><td>❌ 标签隔离</td><td>运营商提供，隔离性好</td><td>企业专线</td></tr>
+</table>
+</div>
+</div>
+
+<div class="key-point warn">
+<strong>GRE不加密！</strong>GRE只是"把一种协议包塞进另一种协议包"的隧道封装，本身无安全性。考试常考：GRE+IPSec = 封装+加密（实际常用组合）
+</div>
+
+<div class="flow-box">
+<div class="title">VxLAN（第6版新增）</div>
+<div class="content">
+<span class="osi-layer osi-4">L4 UDP封装</span> <span class="osi-layer osi-3">L3跨网段</span><br/><br/>
+<strong>核心思想</strong>：把L2以太网帧封装在L4 UDP包里，实现跨L3网络的L2打通<br/>
+VNI=24位，支持<strong>1600万</strong>个隔离网络（VLAN才4096个）<br/>
+适用：数据中心大二层网络
+</div>
+</div>
+</div>
+
+<!-- ============ 第六部分：防火墙 ============ -->
+<div class="section">
+<div class="section-title">
+<div class="icon" style="background:#f8514933;color:#f85149;">🔥</div>
+防火墙类型与区域（科一高频+科二配置题）
+</div>
+
+<div class="three-col">
+<div class="flow-box warning">
+<div class="title">包过滤防火墙</div>
+<div class="content">
+<span class="osi-layer osi-3">L3网络层</span><br/><br/>
+基于五元组过滤：<br/>
+源IP + 目的IP + 协议 + 源端口 + 目的端口<br/><br/>
+<span class="tag tag-green">速度快</span>
+<span class="tag tag-red">无法检测应用层攻击</span><br/>
+<span class="tag tag-red">无法跟踪连接状态</span>
+</div>
+</div>
+<div class="flow-box success">
+<div class="title">状态检测防火墙 ⭐</div>
+<div class="content">
+<span class="osi-layer osi-3">L3-L4</span><br/><br/>
+跟踪连接状态表：<br/>
+SYN→建立→ESTABLISHED→FIN→关闭<br/><br/>
+<span class="tag tag-green">能识别合法回包</span>
+<span class="tag tag-green">安全性高</span><br/>
+<span class="tag tag-orange">消耗内存维护状态表</span>
+</div>
+</div>
+<div class="flow-box highlight">
+<div class="title">应用层网关/代理</div>
+<div class="content">
+<span class="osi-layer osi-7">L7应用层</span><br/><br/>
+深度检测应用层数据<br/>
+能识别HTTP/FTP等协议内容<br/><br/>
+<span class="tag tag-green">最安全</span>
+<span class="tag tag-red">最慢</span>
+<span class="tag tag-orange">需代理程序</span>
+</div>
+</div>
+</div>
+
+<div class="arrow arrow-down"></div>
+
+<div class="flow-box highlight">
+<div class="title">防火墙安全区域划分（华为设备）</div>
+<div class="content">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;text-align:center">
+<div style="background:#2d0d0d;padding:12px;border-radius:8px;border:1px solid #f85149">
+<strong style="color:#f85149">Untrust</strong><br/>优先级5<br/>外部网络(Internet)
+</div>
+<div style="background:#2a1f0d;padding:12px;border-radius:8px;border:1px solid #f0883e">
+<strong style="color:#f0883e">DMZ</strong><br/>优先级50<br/>服务器区(对外服务)
+</div>
+<div style="background:#0d2818;padding:12px;border-radius:8px;border:1px solid #3fb950">
+<strong style="color:#3fb950">Trust</strong><br/>优先级85<br/>内部网络(用户区)
+</div>
+<div style="background:#1a2332;padding:12px;border-radius:8px;border:1px solid #58a6ff">
+<strong style="color:#58a6ff">Local</strong><br/>优先级100<br/>防火墙自身
+</div>
+</div>
+<br/>
+<div class="key-point">
+<strong>流量方向规则</strong>：高优先级→低优先级 = Outbound（默认permit需策略控制）<br/>
+低优先级→高优先级 = Inbound（默认deny，必须放行策略）
+</div>
+</div>
+</div>
+
+<div class="memory-tip">
+<div class="tip-title">🧠 G字典口诀：防火墙三层进化</div>
+<strong>"包过滤看头，状态看连接，代理看内容"</strong><br/>
+L3包过滤 → L3-4状态检测 → L7应用层网关<br/>
+安全性递增，速度递减
+</div>
+</div>
+
+<!-- ============ 第七部分：安全设备 ============ -->
+<div class="section">
+<div class="section-title">
+<div class="icon" style="background:#23863633;color:#3fb950;">🏗️</div>
+安全设备与零信任（第6版新增）
+</div>
+
+<div class="two-col">
+<div class="flow-box">
+<div class="title">传统安全设备</div>
+<div class="content">
+<table>
+<tr><th>设备</th><th>功能</th></tr>
+<tr><td><strong>IDS</strong></td><td>入侵检测系统（只检测不阻断）</td></tr>
+<tr><td><strong>IPS</strong></td><td>入侵防御系统（检测+阻断）⭐</td></tr>
+<tr><td><strong>WAF</strong></td><td>Web应用防火墙（保护Web应用）</td></tr>
+<tr><td><strong>堡垒机</strong></td><td>运维审计，集中管理登录</td></tr>
+<tr><td><strong>漏洞扫描</strong></td><td>主动扫描系统弱点</td></tr>
+</table>
+</div>
+</div>
+<div class="flow-box highlight">
+<div class="title">零信任架构（第6版新增高频）</div>
+<div class="content">
+<strong>"永不信任，始终验证"</strong><br/><br/>
+三大原则：<br/>
+1. <span class="tag tag-blue">身份持续验证</span>——不只是登录时验证<br/>
+2. <span class="tag tag-green">最小权限</span>——只给必要权限<br/>
+3. <span class="tag tag-orange">动态访问策略</span>——根据上下文实时决策<br/><br/>
+vs 传统："内网=可信，外网=不可信"<br/>
+零信任："内外网都不信任，每次访问都验证"
+</div>
+</div>
+</div>
+
+<div class="memory-tip">
+<div class="tip-title">🧠 G字典口诀：IDS vs IPS</div>
+<strong>"IDS只报警，IPS能拦住"</strong><br/>
+Detection=检测（被动），Prevention=防御（主动）
+</div>
+</div>
+
+<!-- ============ 第八部分：华为安全配置 ============ -->
+<div class="section">
+<div class="section-title">
+<div class="icon" style="background:#58a6ff33;color:#58a6ff;">⌨️</div>
+华为防火墙安全策略配置（科二案例必考）
+</div>
+
+<div class="config-block">
+<span class="comment"># 1. 进入安全策略视图</span><br/>
+<span class="cmd">firewall</span> zone trust<br/>
+<span class="cmd">add interface</span> GigabitEthernet 0/0/1<br/>
+<br/>
+<span class="cmd">firewall</span> zone untrust<br/>
+<span class="cmd">add interface</span> GigabitEthernet 0/0/2<br/>
+<br/>
+<span class="cmd">firewall</span> zone dmz<br/>
+<span class="cmd">add interface</span> GigabitEthernet 0/0/3<br/>
+<br/>
+<span class="comment"># 2. 配置安全策略（允许Trust到Untrust的HTTP流量）</span><br/>
+<span class="cmd">security-policy</span><br/>
+<span class="cmd">rule name</span> allow_web<br/>
+<span class="cmd">source-zone</span> trust<br/>
+<span class="cmd">destination-zone</span> untrust<br/>
+<span class="cmd">source-address</span> 192.168.1.0 24<br/>
+<span class="cmd">destination-address</span> any<br/>
+<span class="cmd">service</span> http<br/>
+<span class="cmd">action</span> permit<br/>
+<br/>
+<span class="comment"># 3. 配置NAT（内网上网）</span><br/>
+<span class="cmd">nat-policy</span><br/>
+<span class="cmd">rule name</span> nat_out<br/>
+<span class="cmd">source-zone</span> trust<br/>
+<span class="cmd">destination-zone</span> untrust<br/>
+<span class="cmd">source-address</span> 192.168.1.0 24<br/>
+<span class="cmd">action</span> source-nat easy-ip<br/>
+</div>
+
+<div class="config-block">
+<span class="comment"># IPSec VPN配置（站点到站点）</span><br/>
+<span class="comment"># 1. 定义感兴趣流（触发IPSec的流量）</span><br/>
+<span class="cmd">acl</span> 3000<br/>
+<span class="cmd">rule</span> permit ip source 192.168.1.0 0.0.0.255 destination 10.0.0.0 0.0.0.255<br/>
+<br/>
+<span class="comment"># 2. IKE提议</span><br/>
+<span class="cmd">ike proposal</span> 1<br/>
+<span class="cmd">encryption-algorithm</span> aes-256<br/>
+<span class="cmd">dh</span> group14<br/>
+<span class="cmd">authentication-algorithm</span> sha2-256<br/>
+<br/>
+<span class="comment"># 3. IKE对等体</span><br/>
+<span class="cmd">ike peer</span> branch1<br/>
+<span class="cmd">pre-shared-key</span> MyKey123<br/>
+<span class="cmd">remote-address</span> 202.1.1.2<br/>
+<br/>
+<span class="comment"># 4. IPSec提议</span><br/>
+<span class="cmd">ipsec proposal</span> prop1<br/>
+<span class="cmd">transform</span> esp<br/>
+<span class="cmd">encapsulation-mode</span> tunnel<br/>
+<span class="cmd">esp authentication-algorithm</span> sha2-256<br/>
+<span class="cmd">esp encryption-algorithm</span> aes-256<br/>
+<br/>
+<span class="comment"># 5. IPSec策略</span><br/>
+<span class="cmd">ipsec policy</span> map1 10 isakmp<br/>
+<span class="cmd">security acl</span> 3000<br/>
+<span class="cmd">ike-peer</span> branch1<br/>
+<span class="cmd">proposal</span> prop1<br/>
+<br/>
+<span class="comment"># 6. 接口应用</span><br/>
+<span class="cmd">interface</span> GigabitEthernet 0/0/2<br/>
+<span class="cmd">ipsec policy</span> map1<br/>
+</div>
+
+<div class="key-point">
+<strong>配置命令记忆要点</strong>：<br/>
+1. 安全策略 = 源区域 + 目的区域 + 源地址 + 服务 + 动作<br/>
+2. IPSec配置顺序：ACL定义流量 → IKE提议 → IKE对等体 → IPSec提议 → IPSec策略 → 接口应用<br/>
+3. <strong>pre-shared-key两端必须一致！</strong>（和OSPF认证密钥同理）
+</div>
+</div>
+
+<!-- ============ 总结 ============ -->
+<div class="section">
+<div class="section-title">
+<div class="icon" style="background:#d2992233;color:#d29922;">📋</div>
+今日G字典速查表
+</div>
+<table>
+<tr><th>概念</th><th>答案</th><th>口诀</th></tr>
+<tr><td>SM2</td><td>非对称加密（椭圆曲线）</td><td>2非</td></tr>
+<tr><td>SM3</td><td>消息摘要（哈希）</td><td>3摘</td></tr>
+<tr><td>SM4</td><td>对称加密（128位）</td><td>4对称</td></tr>
+<tr><td>数字签名用什么</td><td>发送方私钥签名</td><td>私签公验</td></tr>
+<tr><td>PKI核心</td><td>CA证书颁发机构</td><td>CA=核心</td></tr>
+<tr><td>数字证书含什么</td><td>公钥+身份信息+CA签名（不含私钥！）</td><td>证书有公无私</td></tr>
+<tr><td>IPSec工作层</td><td>网络层（L3）</td><td>三层安全</td></tr>
+<tr><td>AH vs ESP</td><td>AH只认证，ESP加密+认证</td><td>AH只认，ESP双全</td></tr>
+<tr><td>传输vs隧道模式</td><td>传输保数据，隧道包中包</td><td>传输保数据，隧道包中包</td></tr>
+<tr><td>HTTPS端口</td><td>443</td><td>443=HTTPS</td></tr>
+<tr><td>GRE特点</td><td>无加密的隧道封装</td><td>GRE不加密</td></tr>
+<tr><td>防火墙区域优先级</td><td>Untrust5&lt;DMZ50&lt;Trust85&lt;Local100</td><td>5外50服85内100己</td></tr>
+<tr><td>IDS vs IPS</td><td>IDS只检测，IPS能阻断</td><td>IDS报警，IPS拦住</td></tr>
+<tr><td>零信任核心</td><td>永不信任，始终验证</td><td>永不信任</td></tr>
+<tr><td>SA方向</td><td>单向！双向需2个SA</td><td>SA单向</td></tr>
+<tr><td>对称加密代表</td><td>AES、DES、3DES、SM4</td><td>对称一把钥匙</td></tr>
+<tr><td>非对称加密代表</td><td>RSA、ECC、SM2</td><td>非对称两把钥匙</td></tr>
+</table>
+</div>
+
+</div>
+</body>
+</html>

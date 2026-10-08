@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day20 - 新增技术SDN/5G/云 + 网络管理 + 专业英语 流程图</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", sans-serif; background: #0a0e27; color: #e0e6ff; padding: 20px; }
+h1 { text-align: center; color: #7eb8ff; font-size: 1.6em; margin-bottom: 8px; }
+h2 { color: #7eb8ff; font-size: 1.2em; margin: 20px 0 10px; border-left: 4px solid #7eb8ff; padding-left: 10px; }
+.subtitle { text-align: center; color: #8899bb; margin-bottom: 20px; font-size: 0.9em; }
+.section { background: #131a3a; border-radius: 12px; padding: 20px; margin: 16px 0; border: 1px solid #2a3566; }
+.flow-row { display: flex; gap: 12px; margin: 10px 0; flex-wrap: wrap; justify-content: center; align-items: stretch; }
+.flow-col { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.box { background: linear-gradient(135deg, #1a2555, #1e2d66); border: 2px solid #3a4fa0; border-radius: 10px; padding: 12px 16px; text-align: center; min-width: 140px; max-width: 220px; position: relative; transition: all 0.3s; cursor: pointer; }
+.box:hover { border-color: #7eb8ff; transform: translateY(-2px); box-shadow: 0 4px 20px rgba(126,184,255,0.2); }
+.box .title { font-weight: bold; color: #7eb8ff; font-size: 0.95em; margin-bottom: 4px; }
+.box .desc { font-size: 0.78em; color: #8899bb; line-height: 1.4; }
+.box .tag { display: inline-block; background: #2a3a7a; color: #7eb8ff; padding: 2px 8px; border-radius: 4px; font-size: 0.7em; margin-top: 4px; }
+.box.key { border-color: #ff9f43; }
+.box.key .title { color: #ff9f43; }
+.box.key .tag { background: #4a2a10; color: #ff9f43; }
+.box.green { border-color: #2ecc71; }
+.box.green .title { color: #2ecc71; }
+.box.green .tag { background: #1a3a2a; color: #2ecc71; }
+.box.purple { border-color: #a78bfa; }
+.box.purple .title { color: #a78bfa; }
+.box.purple .tag { background: #2a1a4a; color: #a78bfa; }
+.arrow-down { text-align: center; color: #3a4fa0; font-size: 1.4em; margin: 2px 0; }
+.arrow-right { color: #3a4fa0; font-size: 1.4em; align-self: center; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 10px 0; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 10px 0; }
+.compare-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.82em; }
+.compare-table th { background: #1e2d66; color: #7eb8ff; padding: 8px; border: 1px solid #2a3566; }
+.compare-table td { padding: 6px 8px; border: 1px solid #2a3566; text-align: center; }
+.compare-table tr:hover td { background: #1a2555; }
+.memory-box { background: linear-gradient(135deg, #2a1a10, #3a2515); border: 2px solid #ff9f43; border-radius: 10px; padding: 12px; margin: 8px 0; }
+.memory-box .label { color: #ff9f43; font-weight: bold; font-size: 0.9em; }
+.memory-box .content { color: #ffd699; font-size: 0.85em; margin-top: 4px; }
+.note { background: #1a1a3a; border-left: 3px solid #7eb8ff; padding: 8px 12px; margin: 8px 0; font-size: 0.82em; color: #aabbdd; }
+.collapse-btn { background: #2a3566; color: #7eb8ff; border: none; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 0.85em; margin: 4px; }
+.collapse-btn:hover { background: #3a4fa0; }
+.collapsible { overflow: hidden; transition: max-height 0.4s ease; }
+@media (max-width: 768px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .flow-row { flex-direction: column; align-items: center; }
+  .box { min-width: 90%; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<h1>Day20 新增技术 + 网络管理 + 专业英语</h1>
+<p class="subtitle">5.13 | 阶段一最后一天 | OSI七层知识图谱定位</p>
+
+<!-- ===== 知识图谱定位 ===== -->
+<div class="section">
+<h2>🗺️ 知识图谱定位</h2>
+<div class="flow-row">
+  <div class="box">
+    <div class="title">7 应用层</div>
+    <div class="desc">SNMP<br>SDN北向API<br>云服务(SaaS)</div>
+  </div>
+  <div class="box">
+    <div class="title">3 网络层</div>
+    <div class="desc">MPLS标签交换<br>VxLAN(overlay)<br>5G网络切片<br>SDN数据面</div>
+  </div>
+  <div class="box">
+    <div class="title">1-2 物理/链路层</div>
+    <div class="desc">5G NR空口<br>NFV基础设施<br>OFDM/OFDMA</div>
+  </div>
+</div>
+<div class="note">📌 关联路径：IP地址链→路由链→交换链→安全链，今日新增"新技术链"：传统网络→SDN→NFV→云→5G切片</div>
+</div>
+
+<!-- ===== SDN架构 ===== -->
+<div class="section">
+<h2>1️⃣ SDN架构（软件定义网络）</h2>
+<div class="flow-row">
+  <div class="box key">
+    <div class="title">应用层</div>
+    <div class="desc">网络应用<br>防火墙/负载均衡<br>流量调度</div>
+    <div class="tag">北向接口 RESTful API</div>
+  </div>
+  <div class="arrow-right">⟷</div>
+  <div class="box key">
+    <div class="title">控制层</div>
+    <div class="desc">SDN控制器<br>全局网络视图<br>集中决策</div>
+    <div class="tag">南向接口 OpenFlow</div>
+  </div>
+  <div class="arrow-right">⟷</div>
+  <div class="box key">
+    <div class="title">基础设施层</div>
+    <div class="desc">白盒交换机<br>流表转发<br>纯转发无决策</div>
+    <div class="tag">数据面</div>
+  </div>
+</div>
+<div class="arrow-down">⬇</div>
+<div class="flow-row">
+  <div class="box green">
+    <div class="title">OpenFlow协议</div>
+    <div class="desc">控制器↔交换机通信<br>下发流表项<br>匹配→动作→计数</div>
+  </div>
+  <div class="box green">
+    <div class="title">SDN vs 传统网络</div>
+    <div class="desc">传统：控制面+数据面耦合<br>SDN：控制面集中，数据面分离<br>可编程、灵活调度</div>
+  </div>
+</div>
+<div class="memory-box">
+  <div class="label">🔑 G字典口诀</div>
+  <div class="content">SDN三层：应控基（应用-控制-基础设施）<br>SDN两接口：北REST南OpenFlow<br>SDN核心：集中控制、转发分离、可编程</div>
+</div>
+</div>
+
+<!-- ===== NFV ===== -->
+<div class="section">
+<h2>2️⃣ NFV（网络功能虚拟化）</h2>
+<div class="flow-row">
+  <div class="box purple">
+    <div class="title">NFV架构</div>
+    <div class="desc">VNF（虚拟网络功能）<br>NFVI（基础设施）<br>MANO（管理与编排）</div>
+  </div>
+  <div class="box purple">
+    <div class="title">SDN vs NFV</div>
+    <div class="desc">SDN：分离控制面和数据面<br>NFV：软件化网络功能<br>互补关系，可结合使用</div>
+  </div>
+</div>
+<div class="memory-box">
+  <div class="label">🔑 G字典口诀</div>
+  <div class="content">NFV三要素：VNF虚拟功能 + NFVI基础设施 + MANO管理编排<br>SDN重"控制集中"，NFV重"功能软件化"</div>
+</div>
+</div>
+
+<!-- ===== 5G ===== -->
+<div class="section">
+<h2>3️⃣ 5G关键技术</h2>
+<div class="flow-row">
+  <div class="box key">
+    <div class="title">5G三大场景</div>
+    <div class="desc">eMBB 增强移动宽带<br>URLLC 超可靠低时延<br>mMTC 海量物联</div>
+  </div>
+  <div class="box key">
+    <div class="title">5G关键技术</div>
+    <div class="desc">Massive MIMO<br>OFDMA<br>网络切片<br>毫米波</div>
+  </div>
+  <div class="box key">
+    <div class="title">5G vs 4G</div>
+    <div class="desc">速率: 10Gbps vs 1Gbps<br>时延: 1ms vs 10ms<br>连接: 百万/km² vs 十万/km²</div>
+  </div>
+</div>
+<div class="flow-row">
+  <div class="box green">
+    <div class="title">NSA vs SA</div>
+    <div class="desc">NSA：非独立组网<br>4G核心网+5G基站<br>SA：独立组网<br>5G核心网+5G基站</div>
+  </div>
+  <div class="box green">
+    <div class="title">网络切片</div>
+    <div class="desc">一张物理网→多个虚拟专网<br>基于SDN+NFV实现<br>每切片独立资源/QoS</div>
+  </div>
+</div>
+<div class="memory-box">
+  <div class="label">🔑 G字典口诀</div>
+  <div class="content">5G三大场景：e超增（eMBB）、U超低（URLLC）、m海量（mMTC）<br>5G关键：大规模天线MIMO、正交频分OFDMA、网络切片<br>5G核心：SA独立组网才是真5G</div>
+</div>
+</div>
+
+<!-- ===== 云计算 ===== -->
+<div class="section">
+<h2>4️⃣ 云计算</h2>
+<div class="grid-3">
+  <div class="box">
+    <div class="title">IaaS</div>
+    <div class="desc">基础设施即服务<br>虚拟机/存储/网络<br>例：AWS EC2</div>
+    <div class="tag">最底层</div>
+  </div>
+  <div class="box">
+    <div class="title">PaaS</div>
+    <div class="desc">平台即服务<br>开发环境/数据库<br>例：Azure App</div>
+    <div class="tag">中间层</div>
+  </div>
+  <div class="box">
+    <div class="title">SaaS</div>
+    <div class="desc">软件即服务<br>直接使用的应用<br>例：Office 365</div>
+    <div class="tag">最上层</div>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="box">
+    <div class="title">部署模型</div>
+    <div class="desc">公有云/私有云<br>混合云/社区云</div>
+  </div>
+  <div class="box">
+    <div class="title">VxLAN</div>
+    <div class="desc">overlay隧道技术<br>MAC-in-UDP封装<br>24bit VNI(1600万VLAN)<br>跨三层网络二层互通</div>
+  </div>
+</div>
+<div class="memory-box">
+  <div class="label">🔑 G字典口诀</div>
+  <div class="content">云服务三层：I基础P平台S软件（从下到上）<br>部署四模型：公私混社（公有、私有、混合、社区）<br>VxLAN核心：MAC-in-UDP，VNI 24bit，跨三建二</div>
+</div>
+</div>
+
+<!-- ===== MPLS ===== -->
+<div class="section">
+<h2>5️⃣ MPLS（多协议标签交换）</h2>
+<div class="flow-row">
+  <div class="box">
+    <div class="title">MPLS原理</div>
+    <div class="desc">在2层和3层之间<br>插入标签(Shim Header)<br>标签转发代替路由查找</div>
+  </div>
+  <div class="box">
+    <div class="title">关键概念</div>
+    <div class="desc">LSP 标签交换路径<br>LDP 标签分发协议<br>LER 入/出标签边缘<br>LSR 中间标签交换</div>
+  </div>
+  <div class="box">
+    <div class="title">MPLS-VPN</div>
+    <div class="desc">CE客户边缘/PE运营商边缘<br>BGP传递VPN路由<br>VRF虚拟路由转发</div>
+  </div>
+</div>
+<div class="memory-box">
+  <div class="label">🔑 G字典口诀</div>
+  <div class="content">MPLS：2.5层标签交换，LDP分发，LER入出，LSR中间<br>MPLS-VPN：CE-PE-P-PE-CE，BGP传路由，VRF隔表</div>
+</div>
+</div>
+
+<!-- ===== 网络管理 ===== -->
+<div class="section">
+<h2>6️⃣ 网络管理（SNMP + Linux + RAID）</h2>
+<div class="flow-row">
+  <div class="box key">
+    <div class="title">SNMP协议</div>
+    <div class="desc">v1：明文社区名<br>v2c：增强但明文<br>v3：加密+认证（USM）</div>
+    <div class="tag">UDP 161/162</div>
+  </div>
+  <div class="box key">
+    <div class="title">SNMP组件</div>
+    <div class="desc">NMS管理站<br>Agent代理<br>MIB管理信息库<br>OID对象标识符</div>
+  </div>
+</div>
+<div class="flow-row">
+  <div class="box green">
+    <div class="title">SNMP操作</div>
+    <div class="desc">Get/NexGet读<br>Set写<br>Trap主动告警<br>Inform确认告警(v2c+)</div>
+  </div>
+  <div class="box green">
+    <div class="title">Linux网管命令</div>
+    <div class="desc">ifconfig/ip addr<br>netstat/ss<br>ping/traceroute<br>tcpdump/iptables</div>
+  </div>
+</div>
+<div class="flow-row">
+  <div class="box purple">
+    <div class="title">RAID级别</div>
+    <div class="desc">RAID0 条带(快无冗余)<br>RAID1 镜像(50%利用率)<br>RAID5 校验(≥3盘1容错)<br>RAID10 镜像+条带</div>
+  </div>
+  <div class="box purple">
+    <div class="title">故障排查</div>
+    <div class="desc">分层法：物理→链路→网络→传输→应用<br>分段法：逐段隔离定位<br>对比法：正常vs异常对比</div>
+  </div>
+</div>
+<div class="memory-box">
+  <div class="label">🔑 G字典口诀</div>
+  <div class="content">SNMP版本：v1明v2c快v3安全（加密认证USM）<br>SNMP端口：161被管端轮询/162管理端Trap<br>SNMP操作：读Get/写Set/告警Trap<br>RAID：0条1镜5校验10镜像条带<br>故障排查：分层(物理到应用)+分段(逐段隔离)</div>
+</div>
+</div>
+
+<!-- ===== 零信任 & 统信UOS ===== -->
+<div class="section">
+<h2>7️⃣ 零信任架构 + 统信UOS + Nginx</h2>
+<div class="flow-row">
+  <div class="box">
+    <div class="title">零信任</div>
+    <div class="desc">永不信任，始终验证<br>身份持续验证<br>最小权限原则<br>动态访问策略</div>
+  </div>
+  <div class="box">
+    <div class="title">统信UOS</div>
+    <div class="desc">国产Linux操作系统<br>替代Windows Server<br>支持Apache/Nginx部署<br>兼容国密算法</div>
+  </div>
+  <div class="box">
+    <div class="title">Nginx</div>
+    <div class="desc">高性能Web/反向代理<br>负载均衡<br>配置：nginx.conf<br>命令：nginx -s reload</div>
+  </div>
+</div>
+<div class="memory-box">
+  <div class="label">🔑 G字典口诀</div>
+  <div class="content">零信任三核心：持续验证+最小权限+动态策略<br>统信UOS：国产Linux，支持Nginx/Apache+国密<br>Nginx：反向代理+负载均衡，配置nginx.conf</div>
+</div>
+</div>
+
+<!-- ===== 专业英语 ===== -->
+<div class="section">
+<h2>8️⃣ 专业英语高频术语</h2>
+<table class="compare-table">
+<tr><th>英文</th><th>中文</th><th>英文</th><th>中文</th></tr>
+<tr><td>Software-Defined Network</td><td>软件定义网络</td><td>Network Function Virtualization</td><td>网络功能虚拟化</td></tr>
+<tr><td>OpenFlow</td><td>开放流协议</td><td>Network Slicing</td><td>网络切片</td></tr>
+<tr><td>Massive MIMO</td><td>大规模天线阵列</td><td>Orthogonal Frequency Division</td><td>正交频分复用</td></tr>
+<tr><td>Infrastructure as a Service</td><td>基础设施即服务</td><td>Virtual Extensible LAN</td><td>虚拟扩展局域网</td></tr>
+<tr><td>Multi-Protocol Label Switching</td><td>多协议标签交换</td><td>Simple Network Management Protocol</td><td>简单网络管理协议</td></tr>
+<tr><td>Management Information Base</td><td>管理信息库</td><td>Redundant Array of Independent Disks</td><td>独立磁盘冗余阵列</td></tr>
+<tr><td>Zero Trust Architecture</td><td>零信任架构</td><td>Reverse Proxy</td><td>反向代理</td></tr>
+<tr><td>Label Distribution Protocol</td><td>标签分发协议</td><td>Virtual Routing and Forwarding</td><td>虚拟路由转发</td></tr>
+</table>
+</div>
+
+<!-- ===== 综合关联图 ===== -->
+<div class="section">
+<h2>🔗 新技术关联全景图</h2>
+<div class="flow-col" style="align-items: stretch;">
+  <div class="box key" style="max-width:100%;width:100%;">
+    <div class="title">传统网络 → 新技术演进</div>
+    <div class="desc">
+      传统网络（控制+转发耦合） → SDN（控制面集中分离） → NFV（网络功能软件化） → 云计算（资源池化按需服务）<br>
+      ↓ 5G使能 ↓<br>
+      网络切片（SDN+NFV支撑，一张物理网切出多个虚拟专网） → VxLAN（数据中心overlay互联） → MPLS-VPN（广域VPN）<br>
+      ↓ 管理支撑 ↓<br>
+      SNMP（网络监控） + Linux（系统管理） + RAID（存储冗余） + 零信任（安全架构） + 统信UOS（国产替代）
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="note" style="text-align:center; margin-top:20px;">
+  📌 明天进入阶段二：真题冲刺！今天是知识点学习的最后一天，务必搞懂流程图再做题！
+</div>
+
+</body>
+</html>
