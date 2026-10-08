@@ -149,6 +149,7 @@ const App = {
   moduleMap: {},
   db: null,
   dbMode: 'pending', // sqlite | localstorage
+  dbWarn: '',
   local: { attempts: [], mastery: {}, feynman: [], sessions: [] },
   examDate: new Date('2026-10-24T09:00:00'),
   currentTab: 'dash',
@@ -201,9 +202,23 @@ const App = {
   },
 
   /* ============ 数据库 ============ */
+  // 安全加载 sql.js：CDN 挂了或没联网时 initSqlJs 会抛 ReferenceError，.catch() 拦不住，必须 typeof 先卡
+  async loadSqlJs() {
+    if (typeof window.initSqlJs !== 'function') {
+      console.warn('initSqlJs 未加载（CDN 不可达），降级 localStorage');
+      return null;
+    }
+    try {
+      return await window.initSqlJs({ locateFile: f => 'https://unpkg.com/sql.js@1.10.3/dist/' + f });
+    } catch (e) {
+      console.warn('sql.js 初始化失败', e);
+      return null;
+    }
+  },
+
   async initDb() {
-    const SQL = await initSqlJs({ locateFile: f=> 'https://unpkg.com/sql.js@1.10.3/dist/'+f }).catch(()=>null);
-    if(!SQL) { this.dbMode='localstorage'; this.loadLocal(); return; }
+    const SQL = await this.loadSqlJs();
+    if(!SQL) { this.dbMode='localstorage'; this.loadLocal(); this.dbWarn='sql.js 未能加载，已降级为浏览器 localStorage 存储。想恢复 SQLite：换网络或手动把 sql-wasm.js/.wasm 放到 web-app/vendor/ 并在 index.html 里引本地路径。'; return; }
     try {
       const buf = await fetch('db/exam.sqlite').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
       this.db = buf ? new SQL.Database(buf) : new SQL.Database();
@@ -295,7 +310,8 @@ const App = {
       const f = inp.files[0]; if(!f) return;
       if(this.dbMode==='sqlite') {
         const buf = await f.arrayBuffer();
-        const SQL = await initSqlJs({locateFile:n=>'https://unpkg.com/sql.js@1.10.3/dist/'+n});
+        const SQL = await this.loadSqlJs();
+        if(!SQL) { alert('sql.js 未加载,无法导入 sqlite'); return; }
         if(this.db) this.db.close();
         this.db = new SQL.Database(new Uint8Array(buf));
       } else {
@@ -330,7 +346,8 @@ const App = {
     const pendCnt = this.pending.filter(q=>q.review==='pending').length;
     const bdg = document.getElementById('pendBadge');
     if(bdg) { bdg.textContent = pendCnt; bdg.classList.toggle('hidden', pendCnt===0); }
-    document.getElementById('topStatus').innerHTML =
+    const warn = this.dbWarn ? '<div class="stat-chip" style="border-color:#ffb400;color:#ffb400">⚠ '+this.dbWarn+'</div>' : '';
+    document.getElementById('topStatus').innerHTML = warn +
       '<div class="stat-chip '+(days<=3?'danger':days<=7?'warn':'')+'">距考试<strong>'+days+' 天</strong></div>'+
       '<div class="stat-chip">已审题量<strong>'+this.approvedCount()+'</strong></div>'+
       '<div class="stat-chip">总正确率<strong>'+totalRate+'%</strong></div>'+
