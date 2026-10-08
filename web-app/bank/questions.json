@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "3.1",
+    "version": "3.2",
     "review_rule": "每题必须有 review 字段：approved=已审可直接刷题使用；pending=待审(不在练习/仿真中出现)；rejected=已驳回",
     "sources": [
       "Day21-第1套真题模拟.md",
@@ -3560,6 +3560,2876 @@
       ],
       "analysis": "Day21 试题四：Console 备选池 + 华为交换机完整初始配置 cli-blank 9 空。",
       "source": "Day21-试题四"
+    },
+    {
+      "id": "G-P-CS-CACHE-001",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-CACHE",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "Cache 与主存之间数据交换的最小单位是（）。",
+      "options": [
+        "页",
+        "字节",
+        "位",
+        "块 block"
+      ],
+      "answer": "D",
+      "analysis": "Cache 按块(行)交换,块=行大小",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-CACHE-002",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-CACHE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "全相联映射的主要优点是（）。",
+      "options": [
+        "硬件简单",
+        "容量最大",
+        "冲突率低",
+        "速度最快"
+      ],
+      "answer": "C",
+      "analysis": "任意块可放任意行,冲突最低但比较器复杂",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-CACHE-003",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-CACHE",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "2 路组相联表示（）。",
+      "options": [
+        "每组 2 个 Cache 行",
+        "总共 2 行",
+        "2 个组",
+        "每行 2 字节"
+      ],
+      "answer": "A",
+      "analysis": "k 路组相联=每组 k 行",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-CACHE-004",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-CACHE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "TLB 快表的作用是（）。",
+      "options": [
+        "替代主存",
+        "存放全部页表",
+        "缓存指令",
+        "缓存活跃页表项加速地址转换"
+      ],
+      "answer": "D",
+      "analysis": "TLB=页表高速缓存,命中省一次访存",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-CACHE-005",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-CACHE",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "LRU 页面置换算法基于（）。",
+      "options": [
+        "最近最久未使用",
+        "频率计数",
+        "随机",
+        "先进先出"
+      ],
+      "answer": "A",
+      "analysis": "LRU=淘汰最长时间未访问的页",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-MEM-006",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-MEM",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "断电后仍保留数据的是（）。",
+      "options": [
+        "ROM/Flash",
+        "SRAM",
+        "DRAM",
+        "Cache"
+      ],
+      "answer": "A",
+      "analysis": "ROM/Flash 非易失;SRAM/DRAM 易失",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-MEM-007",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-MEM",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "DRAM 相比 SRAM 的特点是（）。",
+      "options": [
+        "无需刷新",
+        "成本更高",
+        "速度更快",
+        "集成度高但需刷新"
+      ],
+      "answer": "D",
+      "analysis": "DRAM=1T1C 电容存电荷,密但漏电需刷新",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-MEM-008",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-MEM",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "SSD 的核心存储介质是（）。",
+      "options": [
+        "NAND Flash",
+        "DRAM",
+        "相变材料",
+        "磁盘"
+      ],
+      "answer": "A",
+      "analysis": "主流 SSD 用 NAND Flash",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-MEM-009",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-MEM",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "Flash 擦除的最小单位是（）。",
+      "options": [
+        "页 page",
+        "块 block",
+        "扇区 sector",
+        "位 bit"
+      ],
+      "answer": "B",
+      "analysis": "Flash 读/写按页,擦除按块",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-MEM-010",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-MEM",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "ECC 内存的额外能力是（）。",
+      "options": [
+        "检测并纠正单位错误",
+        "更快",
+        "更大",
+        "更便宜"
+      ],
+      "answer": "A",
+      "analysis": "ECC 加校验位可检+纠 1 位",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-OS-PROC-011",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-OS-PROC",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "进程从运行态转阻塞态的原因是（）。",
+      "options": [
+        "时间片用完",
+        "父进程创建",
+        "等待 I/O 或事件",
+        "被调度器选中"
+      ],
+      "answer": "C",
+      "analysis": "主动等事件→阻塞;被动让出→就绪",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-OS-PROC-012",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-OS-PROC",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "死锁的四个必要条件不包括（）。",
+      "options": [
+        "可抢占",
+        "互斥",
+        "循环等待",
+        "请求与保持"
+      ],
+      "answer": "A",
+      "analysis": "四必要:互斥+不可抢占+请求保持+循环等待",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-OS-PROC-013",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-OS-PROC",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "FCFS 调度算法的缺点是（）。",
+      "options": [
+        "需要优先级",
+        "短作业等长作业(护航效应)",
+        "饿死长作业",
+        "无法实现"
+      ],
+      "answer": "B",
+      "analysis": "先来先服务对短作业不利",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-OS-PROC-014",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-OS-PROC",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "时间片轮转 RR 主要适用于（）系统。",
+      "options": [
+        "批处理",
+        "实时",
+        "分时",
+        "数据库"
+      ],
+      "answer": "C",
+      "analysis": "RR 保证响应时间,分时系统典型",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SE-LIFE-015",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SE-LIFE",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "瀑布模型的主要缺点是（）。",
+      "options": [
+        "需求变更困难",
+        "文档少",
+        "无法测试",
+        "不适合大项目"
+      ],
+      "answer": "A",
+      "analysis": "瀑布线性阶段,需求前期锁定,后期变更代价大",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SE-LIFE-016",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SE-LIFE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "螺旋模型相比瀑布增加了（）。",
+      "options": [
+        "测试",
+        "风险分析",
+        "编码",
+        "设计"
+      ],
+      "answer": "B",
+      "analysis": "螺旋=瀑布+原型+风险分析,适合大型高风险项目",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SE-LIFE-017",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SE-LIFE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "敏捷宣言价值观不包括（）。",
+      "options": [
+        "响应变化高于遵循计划",
+        "个体互动高于过程工具",
+        "客户协作高于合同谈判",
+        "详尽文档高于可工作软件"
+      ],
+      "answer": "D",
+      "analysis": "敏捷:可工作软件>详尽文档",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SE-LIFE-018",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SE-LIFE",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "增量模型的特点是（）。",
+      "options": [
+        "分批交付可用增量",
+        "一次全部交付",
+        "完全原型",
+        "无需求阶段"
+      ],
+      "answer": "A",
+      "analysis": "每迭代交付一个可用功能子集",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SE-LIFE-019",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SE-LIFE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "V 模型主要强调（）。",
+      "options": [
+        "测试与开发阶段一一对应",
+        "对象建模",
+        "快速迭代",
+        "风险驱动"
+      ],
+      "answer": "A",
+      "analysis": "V 模型每开发阶段对应一个测试级别",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-TCPIP-020",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-TCPIP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "TCP/IP 四层自下而上第 2 层是（）。",
+      "options": [
+        "应用层",
+        "传输层",
+        "网际层",
+        "网络接口层"
+      ],
+      "answer": "C",
+      "analysis": "接口/网际/传输/应用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-TCPIP-021",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-TCPIP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "TCP/IP 中对应 OSI 1-2 层的是（）。",
+      "options": [
+        "应用层",
+        "网络接口层",
+        "网际层",
+        "传输层"
+      ],
+      "answer": "B",
+      "analysis": "网络接口层合并 OSI 1-2",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-TCPIP-022",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-TCPIP",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "下列属于 TCP/IP 应用层的是（）。",
+      "options": [
+        "HTTP",
+        "IP",
+        "Ethernet",
+        "TCP"
+      ],
+      "answer": "A",
+      "analysis": "HTTP/DNS/SMTP 应用层",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-TCPIP-023",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-TCPIP",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "网际层核心协议是（）。",
+      "options": [
+        "IP",
+        "TCP",
+        "UDP",
+        "HTTP"
+      ],
+      "answer": "A",
+      "analysis": "IP+ICMP+ARP+IGMP",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-TCPIP-024",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-TCPIP",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "ARP 位于 TCP/IP 模型的（）。",
+      "options": [
+        "网络接口层",
+        "网际层",
+        "传输层",
+        "应用层"
+      ],
+      "answer": "B",
+      "analysis": "ARP 归网络层(3)虽用二层帧",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-MOD-025",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-MOD",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "QAM16 每个码元携带（）bit。",
+      "options": [
+        "4",
+        "2",
+        "8",
+        "16"
+      ],
+      "answer": "A",
+      "analysis": "log₂16=4",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-MOD-026",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-MOD",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "PCM 电话语音采样频率是（）。",
+      "options": [
+        "8kHz",
+        "44.1kHz",
+        "4kHz",
+        "16kHz"
+      ],
+      "answer": "A",
+      "analysis": "语音带宽 4kHz,奈氏 2×4k=8kHz",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-MOD-027",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-MOD",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "ASK/FSK/PSK 分别用（）表示信息。",
+      "options": [
+        "三者都不同",
+        "相位/幅度/频率",
+        "频率/相位/幅度",
+        "幅度/频率/相位"
+      ],
+      "answer": "D",
+      "analysis": "幅移/频移/相移键控",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-PPP-028",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-PPP",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "PPP 协议工作在 OSI 的（）。",
+      "options": [
+        "传输层",
+        "物理层",
+        "网络层",
+        "数据链路层"
+      ],
+      "answer": "D",
+      "analysis": "PPP=点对点二层协议",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-PPP-029",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-PPP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "PAP 与 CHAP 的区别是（）。",
+      "options": [
+        "CHAP 三次+MD5,PAP 二次明文",
+        "CHAP 明文",
+        "等价",
+        "PAP 更安全"
+      ],
+      "answer": "A",
+      "analysis": "CHAP 挑战-应答防重放",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-PPP-030",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-PPP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "PPP 中 LCP 负责（）。",
+      "options": [
+        "路由",
+        "数据加密",
+        "网络层协议",
+        "链路建立/维护/终止"
+      ],
+      "answer": "D",
+      "analysis": "LCP=链路控制,NCP=网络控制",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-PPP-031",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-PPP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "PPPoE 常用于（）。",
+      "options": [
+        "光纤物理层",
+        "以太网承载 PPP,宽带拨号",
+        "卫星通信",
+        "同步广域"
+      ],
+      "answer": "B",
+      "analysis": "PPPoE=ADSL/光纤入户典型",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-PPP-032",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-PPP",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "PPP 帧 Protocol 字段作用（）。",
+      "options": [
+        "校验",
+        "标识载荷网络层协议类型",
+        "定界",
+        "序列号"
+      ],
+      "answer": "B",
+      "analysis": "0x0021 IP/0xC023 LCP/0x8021 IPCP",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-SWITCH-033",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-SWITCH",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "电路交换典型代表是（）。",
+      "options": [
+        "以太网",
+        "帧中继",
+        "传统电话 PSTN",
+        "IP 网"
+      ],
+      "answer": "C",
+      "analysis": "独占通路,通话前建立",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-WAN-SWITCH-034",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-WAN-SWITCH",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "ATM 交换采用（）。",
+      "options": [
+        "固定 53 字节信元",
+        "可变长分组",
+        "帧",
+        "比特流"
+      ],
+      "answer": "A",
+      "analysis": "ATM 信元 5 头+48 载荷",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-IP-LAW-035",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-IP-LAW",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "《网络安全法》施行时间是（）。",
+      "options": [
+        "2014-01-01",
+        "2021-09-01",
+        "2017-06-01",
+        "2016-11-07"
+      ],
+      "answer": "C",
+      "analysis": "2016.11.7 通过,2017.6.1 施行",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-IP-LAW-036",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-IP-LAW",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "《数据安全法》三分类不包括（）。",
+      "options": [
+        "核心数据",
+        "个人数据",
+        "一般数据",
+        "重要数据"
+      ],
+      "answer": "B",
+      "analysis": "一般/重要/核心;个人由个保法管",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CS-CACHE-001",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-CS-CACHE",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "Cache 与主存之间数据交换的最小单位是（）。",
+      "options": [
+        "块 block",
+        "字节",
+        "位",
+        "页"
+      ],
+      "answer": "A",
+      "analysis": "Cache 按块(行)交换,块=行大小",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-TCPIP-002",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-TCPIP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "TCP/IP 四层自下而上第 2 层是（）。",
+      "options": [
+        "网际层",
+        "网络接口层",
+        "传输层",
+        "应用层"
+      ],
+      "answer": "A",
+      "analysis": "接口/网际/传输/应用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-TCPIP-003",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-TCPIP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "TCP/IP 中对应 OSI 1-2 层的是（）。",
+      "options": [
+        "网络接口层",
+        "应用层",
+        "网际层",
+        "传输层"
+      ],
+      "answer": "A",
+      "analysis": "网络接口层合并 OSI 1-2",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-ARCH-TCPIP-004",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-ARCH-TCPIP",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "下列属于 TCP/IP 应用层的是（）。",
+      "options": [
+        "HTTP",
+        "IP",
+        "TCP",
+        "Ethernet"
+      ],
+      "answer": "A",
+      "analysis": "HTTP/DNS/SMTP 应用层",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-SHANNON-005",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-SHANNON",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "带宽 4kHz,信噪比 30dB(S/N=1000)，香农极限约（）kbps。",
+      "options": [
+        "64",
+        "39.8",
+        "32",
+        "16"
+      ],
+      "answer": "B",
+      "analysis": "C=4000×log₂(1001)≈39.8kbps",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-SHANNON-006",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-SHANNON",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "奈氏公式 C=2W·log₂M，其中 M 表示（）。",
+      "options": [
+        "时延",
+        "带宽",
+        "码元的状态数/电平数",
+        "噪声"
+      ],
+      "answer": "C",
+      "analysis": "M 是符号离散级数，如 QAM16 的 16",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-SHANNON-007",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-SHANNON",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "无噪声带宽 8kHz，采用 4 电平传输，数据速率是（）kbps。",
+      "options": [
+        "8",
+        "16",
+        "64",
+        "32"
+      ],
+      "answer": "D",
+      "analysis": "C=2×8000×log₂4=32kbps",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-SHANNON-008",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-SHANNON",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "信噪比 20dB 对应的 S/N 线性值是（）。",
+      "options": [
+        "20",
+        "10000",
+        "100",
+        "1000"
+      ],
+      "answer": "C",
+      "analysis": "S/N=10^(20/10)=100",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-SHANNON-009",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-SHANNON",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "波特率 2400Bd 采用 QAM16，比特率是（）bps。",
+      "options": [
+        "4800",
+        "9600",
+        "2400",
+        "19200"
+      ],
+      "answer": "B",
+      "analysis": "2400×log₂16=2400×4=9600",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-SHANNON-010",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-SHANNON",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "香农公式给出的意义是（）。",
+      "options": [
+        "传播时延",
+        "符号率上限",
+        "实际吞吐量",
+        "有噪信道的理论最大比特率上限"
+      ],
+      "answer": "D",
+      "analysis": "香农是极限，实际达不到",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-SHANNON-011",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-SHANNON",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "电话语音 8kHz 采样 13bit 编码，PCM 码率约（）kbps。",
+      "options": [
+        "32",
+        "56",
+        "128",
+        "64"
+      ],
+      "answer": "D",
+      "analysis": "8000×8=64kbps(E1 TDM 时隙)",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-COMM-SHANNON-012",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-COMM-SHANNON",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "若要求信道速率翻倍，下列最省带宽的做法是（）。",
+      "options": [
+        "加倍带宽",
+        "减小 MTU",
+        "增加码元状态数 M",
+        "降低噪声"
+      ],
+      "answer": "C",
+      "analysis": "奈氏 C=2W·log₂M，加大 M 比 W 更经济",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-NAT-013",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-NAT",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "内网 10.0.0.0/24 数百台共享 1 个公网 IP 上网，使用的是（）。",
+      "options": [
+        "NAPT",
+        "静态 NAT",
+        "动态 NAT",
+        "NAT Server"
+      ],
+      "answer": "A",
+      "analysis": "NAPT 端口复用=多对一",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-NAT-014",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-NAT",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "NAT 转换表 5 元组不包含（）。",
+      "options": [
+        "源端口",
+        "源 MAC",
+        "目的 IP",
+        "源 IP"
+      ],
+      "answer": "B",
+      "analysis": "NAT 只关心三/四层",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-NAT-015",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-NAT",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "对外发布内网 192.168.1.10:80 供公网访问，用（）。",
+      "options": [
+        "NAT Server（静态反向）",
+        "Easy IP",
+        "NAPT",
+        "动态 NAT"
+      ],
+      "answer": "A",
+      "analysis": "NAT Server=外网主动访问内网服务器",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-NAT-016",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-NAT",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "动态 NAT 与 NAPT 的核心差别（）。",
+      "options": [
+        "动态仍 1:1，NAPT 端口复用多对一",
+        "动态用组播",
+        "NAPT 需要公网 ippool",
+        "完全等价"
+      ],
+      "answer": "A",
+      "analysis": "池大小=动态并发上限",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-NAT-017",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-NAT",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "接口动态获公网 IP 时共享上网通常用（）。",
+      "options": [
+        "静态 NAT",
+        "NAT 多实例",
+        "NAT Server",
+        "Easy IP(nat outbound 不带地址组)"
+      ],
+      "answer": "D",
+      "analysis": "PPPoE 拨号典型",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-NAT-018",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-NAT",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "NAT 最主要的问题（）。",
+      "options": [
+        "加密缺失",
+        "降低速度",
+        "破坏端到端+外网无法主动连入",
+        "丢包率上升"
+      ],
+      "answer": "C",
+      "analysis": "NAT 让内部服务不可达",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-NAT-019",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-NAT",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "华为查看当前 NAT 转换表命令（）。",
+      "options": [
+        "display nat session all",
+        "display nat translation",
+        "display nat table",
+        "show nat translations"
+      ],
+      "answer": "A",
+      "analysis": "华为风格",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NET-NAT-020",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NET-NAT",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "下列 NAT 类型允许一台内网主机固定映射一个公网 IP 是（）。",
+      "options": [
+        "静态 NAT",
+        "动态 NAT",
+        "NAPT",
+        "Easy IP"
+      ],
+      "answer": "A",
+      "analysis": "静态=永久 1:1",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-SIGN-021",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-SIGN",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "数字签名主要提供（）。",
+      "options": [
+        "机密性",
+        "完整性+源认证+不可否认",
+        "可用性",
+        "抗 DDoS"
+      ],
+      "answer": "B",
+      "analysis": "签名不加密数据本身",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-SIGN-022",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-SIGN",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "RSA 签名过程用（）加密摘要。",
+      "options": [
+        "对称密钥",
+        "发送方公钥",
+        "接收方私钥",
+        "发送方私钥"
+      ],
+      "answer": "D",
+      "analysis": "私钥签，公钥验",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-SIGN-023",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-SIGN",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "MD5 摘要长度（）位。",
+      "options": [
+        "160",
+        "128",
+        "512",
+        "256"
+      ],
+      "answer": "B",
+      "analysis": "MD5=128,SHA-1=160,SHA-256=256",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-SIGN-024",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-SIGN",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "SHA-256 摘要长度（）位。",
+      "options": [
+        "256",
+        "160",
+        "512",
+        "128"
+      ],
+      "answer": "A",
+      "analysis": "名字即长度",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-SIGN-025",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-SIGN",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "HMAC 与数字签名的最大差别（）。",
+      "options": [
+        "HMAC 更慢",
+        "HMAC 无法提供不可否认（共享密钥）",
+        "签名只用哈希",
+        "HMAC 更强"
+      ],
+      "answer": "B",
+      "analysis": "双方都能算→不不可否认",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-SIGN-026",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-SIGN",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "下列不属于哈希函数要求的是（）。",
+      "options": [
+        "可逆",
+        "抗碰撞",
+        "单向",
+        "定长输出"
+      ],
+      "answer": "A",
+      "analysis": "哈希要求单向不可逆",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-SIGN-027",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-SIGN",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "报文摘要+非对称加密组合常用于（）。",
+      "options": [
+        "MAC",
+        "数字签名",
+        "校验和",
+        "对称密钥分发"
+      ],
+      "answer": "B",
+      "analysis": "签名=摘要+私钥加密",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-SIGN-028",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-SIGN",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "SHA-1 输出（）位。",
+      "options": [
+        "512",
+        "160",
+        "128",
+        "256"
+      ],
+      "answer": "B",
+      "analysis": "SHA-1=160；已不安全",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-PKI-029",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-PKI",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "PKI 中负责审核身份+提交申请给 CA 的是（）。",
+      "options": [
+        "CA",
+        "RA",
+        "OCSP",
+        "CRL"
+      ],
+      "answer": "B",
+      "analysis": "RA=Registration Authority",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-PKI-030",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-PKI",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "X.509 数字证书不包含（）。",
+      "options": [
+        "公钥",
+        "CA 签名",
+        "持有者私钥",
+        "有效期"
+      ],
+      "answer": "C",
+      "analysis": "证书=公钥+身份+CA 签名",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-PKI-031",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-PKI",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "CRL 的缺点是（）。",
+      "options": [
+        "不能吊销",
+        "在线查询慢",
+        "无法验证",
+        "列表大+更新滞后"
+      ],
+      "answer": "D",
+      "analysis": "定期发布，实时性差",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-PKI-032",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-PKI",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "OCSP 相比 CRL 优点（）。",
+      "options": [
+        "加密更强",
+        "在线实时查询吊销状态",
+        "离线更快",
+        "不需要网络"
+      ],
+      "answer": "B",
+      "analysis": "在线状态协议",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-PKI-033",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-PKI",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "信任链根 CA 的证书特点是（）。",
+      "options": [
+        "含私钥",
+        "自签名",
+        "由上级签发",
+        "不需要签名"
+      ],
+      "answer": "B",
+      "analysis": "根自签，逐级验签到终端",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-PKI-034",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-PKI",
+      "difficulty": 1,
+      "conceptType": "非G字典",
+      "stem": "下列不属于 PKI 组件的是（）。",
+      "options": [
+        "防火墙",
+        "CA",
+        "CRL",
+        "RA"
+      ],
+      "answer": "A",
+      "analysis": "防火墙不属 PKI",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-PKI-035",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-PKI",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "证书吊销的典型原因不包括（）。",
+      "options": [
+        "证书过期",
+        "员工离职",
+        "私钥泄露",
+        "证书持有人换电脑"
+      ],
+      "answer": "D",
+      "analysis": "正常换机不需吊销",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-PKI-036",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-PKI",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "X.509 证书版本号 v3 增加的字段主要是（）。",
+      "options": [
+        "扩展字段（Key Usage/Alternative Name 等）",
+        "公钥",
+        "签名算法",
+        "序列号"
+      ],
+      "answer": "A",
+      "analysis": "v1 基础，v3 加扩展",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-ATTACK-037",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-ATTACK",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "SYN Flood 攻击利用 TCP 的（）。",
+      "options": [
+        "三次握手半开队列耗尽",
+        "四次挥手",
+        "滑动窗口",
+        "Nagle 算法"
+      ],
+      "answer": "A",
+      "analysis": "只发 SYN 不回 ACK",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-ATTACK-038",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-ATTACK",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "DNS 反射放大攻击利用（）。",
+      "options": [
+        "缓存污染",
+        "DNS 应答远大于请求+开放递归解析器",
+        "DNS 加密缺失",
+        "区域传送"
+      ],
+      "answer": "B",
+      "analysis": "放大比可达 30-50 倍",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-ATTACK-039",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-ATTACK",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "SQL 注入根本原因是（）。",
+      "options": [
+        "数据库慢",
+        "密码弱",
+        "未启 HTTPS",
+        "用户输入拼接进 SQL 语句"
+      ],
+      "answer": "D",
+      "analysis": "参数化查询根治",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-ATTACK-040",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-ATTACK",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "XSS 与 CSRF 的核心区别（）。",
+      "options": [
+        "XSS 塞脚本盗 cookie，CSRF 借登录伪造请求",
+        "完全相同",
+        "XSS 需登录",
+        "CSRF 只 GET"
+      ],
+      "answer": "A",
+      "analysis": "跨站脚本 vs 跨站请求伪造",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-ATTACK-041",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-ATTACK",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "APT 攻击的特征（）。",
+      "options": [
+        "长期潜伏+定向+多阶段",
+        "一次爆发",
+        "广播洪水",
+        "病毒扩散"
+      ],
+      "answer": "A",
+      "analysis": "Advanced Persistent Threat",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-ATTACK-042",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-ATTACK",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "防 ARP 欺骗最有效（）。",
+      "options": [
+        "DHCP Snooping 单独",
+        "VLAN 划分",
+        "STP",
+        "DAI 动态 ARP 检测+IPSG"
+      ],
+      "answer": "D",
+      "analysis": "Snooping 提供绑定表，DAI 校验",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-ATTACK-043",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-ATTACK",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "勒索软件混合加密中，非对称主要用于（）。",
+      "options": [
+        "保护对称密钥（数据本身用对称）",
+        "签名",
+        "哈希",
+        "压缩"
+      ],
+      "answer": "A",
+      "analysis": "对称加密数据，非对称加密对称密钥",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-SEC-ATTACK-044",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-SEC-ATTACK",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "社会工程学攻击主要利用（）。",
+      "options": [
+        "软件漏洞",
+        "协议缺陷",
+        "硬件故障",
+        "人的心理弱点"
+      ],
+      "answer": "D",
+      "analysis": "钓鱼/ pretexting 都靠人",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-FAULT-045",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-FAULT",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "网络故障排查自底向上第一步检查（）。",
+      "options": [
+        "ACL",
+        "路由表",
+        "物理层（线缆/接口状态）",
+        "应用"
+      ],
+      "answer": "C",
+      "analysis": "OSI 从下往上",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-FAULT-046",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-FAULT",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "display interface 主要看（）。",
+      "options": [
+        "接口物理/协议状态、错包、速率",
+        "路由表",
+        "ARP",
+        "MAC 表"
+      ],
+      "answer": "A",
+      "analysis": "接口层排查首选",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-FAULT-047",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-FAULT",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "Ping 通网关但 Ping 不通公网，最可能（）。",
+      "options": [
+        "网卡坏",
+        "出口路由/NAT/ACL 问题",
+        "网线松",
+        "DNS 挂了"
+      ],
+      "answer": "B",
+      "analysis": "网关通=二层通，公网不通=三层/边界",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-FAULT-048",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-FAULT",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "Tracert 到某跳 * 星号表示（）。",
+      "options": [
+        "网络断开",
+        "防火墙全封",
+        "该跳不回 ICMP TTL 超时",
+        "目标故障"
+      ],
+      "answer": "C",
+      "analysis": "单跳不回不代表全断",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-FAULT-049",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-FAULT",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "换 DNS 后网站可访问 IP 直连也可，最可能（）。",
+      "options": [
+        "DNS 被劫持或解析故障",
+        "网卡故障",
+        "ARP 欺骗",
+        "MTU 问题"
+      ],
+      "answer": "A",
+      "analysis": "DNS 症状典型",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-FAULT-050",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-FAULT",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "display current-configuration 用于（）。",
+      "options": [
+        "比较版本",
+        "查当前生效配置",
+        "清空",
+        "保存配置"
+      ],
+      "answer": "B",
+      "analysis": "排错常配合 | include 过滤",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-FAULT-051",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-FAULT",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "替换/交叉测试属于哪种排错方法（）。",
+      "options": [
+        "替换法/部件对换",
+        "对比法",
+        "分段法",
+        "分层法"
+      ],
+      "answer": "A",
+      "analysis": "硬件故障常用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-MGMT-FAULT-052",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-MGMT-FAULT",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "OSPF 邻居卡在 ExStart 首要怀疑（）。",
+      "options": [
+        "Router ID 冲突",
+        "网段没宣告",
+        "区域不匹配",
+        "认证失败",
+        "MTU 不匹配"
+      ],
+      "answer": "E",
+      "analysis": "ExStart 后 Exchange 需要 DD 分片",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-WIFI6-053",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-WIFI6",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "Wi-Fi 6 的 IEEE 标准号是（）。",
+      "options": [
+        "802.11be",
+        "802.11ad",
+        "802.11ac",
+        "802.11ax"
+      ],
+      "answer": "D",
+      "analysis": "ax=Wi-Fi 6；ac=Wi-Fi 5；be=Wi-Fi 7",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-WIFI6-054",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-WIFI6",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "Wi-Fi 6 的 OFDMA 主要解决（）。",
+      "options": [
+        "多用户并发+小带宽业务占整信道",
+        "漫游",
+        "覆盖",
+        "加密"
+      ],
+      "answer": "A",
+      "analysis": "子载波分 RU 服务多站",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-WIFI6-055",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-WIFI6",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "BSS Coloring 用于（）。",
+      "options": [
+        "加密",
+        "识别邻近 BSS 降低同频干扰",
+        "省电",
+        "QoS"
+      ],
+      "answer": "B",
+      "analysis": "色标区分自己/邻居 BSS",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-WIFI6-056",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-WIFI6",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "Wi-Fi 6 相比 Wi-Fi 5 新增支持（）方向的 MU-MIMO。",
+      "options": [
+        "双工",
+        "广播",
+        "下行",
+        "上行"
+      ],
+      "answer": "D",
+      "analysis": "Wi-Fi 5 只支持下行",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-WIFI6-057",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-WIFI6",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "Wi-Fi 6 调制最高可达（）。",
+      "options": [
+        "1024-QAM",
+        "4096-QAM",
+        "64-QAM",
+        "256-QAM"
+      ],
+      "answer": "A",
+      "analysis": "4096-QAM 是 Wi-Fi 7",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-WIFI6-058",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-WIFI6",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "TWT 目标唤醒时间主要（）。",
+      "options": [
+        "扩覆盖",
+        "省电（协商唤醒时刻）",
+        "提速",
+        "抗干扰"
+      ],
+      "answer": "B",
+      "analysis": "延长休眠周期",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-WIFI6-059",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-WIFI6",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "Wi-Fi 7 (802.11be) 关键技术（）。",
+      "options": [
+        "MLO 多链路聚合+320MHz+4096-QAM",
+        "仅 OFDM",
+        "不支持 MU-MIMO",
+        "只 5GHz"
+      ],
+      "answer": "A",
+      "analysis": "比 6 更宽更快更稳",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-NEW-WIFI6-060",
+      "review": "approved",
+      "subject": 1,
+      "type": "choice",
+      "point": "P-NEW-WIFI6",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "Wi-Fi 6 理论峰值速率（160MHz+1024QAM 8×8）约（）Gbps。",
+      "options": [
+        "1.3",
+        "6.9",
+        "9.6",
+        "3.5"
+      ],
+      "answer": "C",
+      "analysis": "ac 3.5/6.9，ax 9.6",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-IP-061",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-IP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "需求 60 台主机的子网最少掩码是（）。",
+      "options": [
+        "/26",
+        "/25",
+        "/27",
+        "/28"
+      ],
+      "answer": "A",
+      "analysis": "2⁶-2=62 ≥60",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-IP-062",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-IP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "192.168.10.0/23 的可用主机数是（）。",
+      "options": [
+        "1022",
+        "510",
+        "512",
+        "254"
+      ],
+      "answer": "B",
+      "analysis": "2⁹-2=510",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-IP-063",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-IP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "将 172.16.0.0/16 划 8 个子网，掩码是（）。",
+      "options": [
+        "/21",
+        "/19",
+        "/18",
+        "/20"
+      ],
+      "answer": "B",
+      "analysis": "16+log₂8=19",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-IP-064",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-IP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "10.1.4.0/24 与 10.1.5.0/24 汇总（）。",
+      "options": [
+        "10.1.0.0/22",
+        "10.1.4.0/23",
+        "10.0.0.0/8",
+        "10.1.4.0/22"
+      ],
+      "answer": "B",
+      "analysis": "第 3 字节末位不同→/23",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-IP-065",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-IP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "某子网 192.168.1.128/26 的广播地址是（）。",
+      "options": [
+        "192.168.1.192",
+        "192.168.1.255",
+        "192.168.1.127",
+        "192.168.1.191"
+      ],
+      "answer": "D",
+      "analysis": "/26 步长 64，128-191 广播=.191",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-IP-066",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-IP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "VLSM 分配原则不包括（）。",
+      "options": [
+        "跳着分配便于记忆",
+        "从大到小",
+        "从 0 开始连续",
+        "不重叠"
+      ],
+      "answer": "A",
+      "analysis": "从大到小连续排",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-IP-067",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-IP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "为 6 台主机的点对点链路最经济的掩码（）。",
+      "options": [
+        "/29",
+        "/26",
+        "/28",
+        "/27"
+      ],
+      "answer": "A",
+      "analysis": "2³-2=6 刚好",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-IP-068",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-IP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "网络号 10.0.0.0/30 的可用主机（）。",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "2"
+      ],
+      "answer": "D",
+      "analysis": "/30 主机 2 位，2²-2=2",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-STP-069",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-STP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "华为交换机全局启用 STP 命令（）。",
+      "options": [
+        "stp enable",
+        "spanning-tree enable",
+        "stp on",
+        "spanning-tree"
+      ],
+      "answer": "A",
+      "analysis": "华为风格 stp enable",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-STP-070",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-STP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "将交换机设为根桥优先级最高（数值最小）命令（）。",
+      "options": [
+        "stp priority 0",
+        "stp root primary",
+        "stp cost 0",
+        "stp priority 4096"
+      ],
+      "answer": "A",
+      "analysis": "priority 越小越优",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-STP-071",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-STP",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "华为端口设为边缘端口命令（）。",
+      "options": [
+        "stp portfast",
+        "stp edged-port enable",
+        "portfast enable",
+        "stp boundary access"
+      ],
+      "answer": "B",
+      "analysis": "Cisco 用 spanning-tree portfast",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-STP-072",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-STP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "RSTP 相比 STP 少了哪两种状态（）。",
+      "options": [
+        "Listening 和 Learning",
+        "Blocking",
+        "Disabled",
+        "Forwarding"
+      ],
+      "answer": "A",
+      "analysis": "RSTP 只有 Discarding/learning/forwarding",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-STP-073",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-STP",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "MSTP 区域名+修订级别+版本号必须一致，配置命令（）。",
+      "options": [
+        "region-name/revision-level/digest-name",
+        "region-id",
+        "vlan-mapping",
+        "mst-instance"
+      ],
+      "answer": "A",
+      "analysis": "三致才同一 MST 域",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-STP-074",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-STP",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "把 VLAN 10 映射到 MST 实例 1 命令（）。",
+      "options": [
+        "instance 1 vlan 10",
+        "vlan 10 instance 1",
+        "map vlan 10 instance 1",
+        "mst 1 vlan 10"
+      ],
+      "answer": "A",
+      "analysis": "MSTP 实例映射",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-STP-075",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-STP",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "查看 STP 邻居状态命令（）。",
+      "options": [
+        "display stp brief",
+        "display stp neighbor",
+        "show stp neighbor",
+        "display stp peer"
+      ],
+      "answer": "A",
+      "analysis": "华为 style",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-STP-076",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-STP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "端口路径开销设置命令（）。",
+      "options": [
+        "stp cost 20000",
+        "stp priority",
+        "stp port priority",
+        "stp cost-value"
+      ],
+      "answer": "A",
+      "analysis": "cost 影响 RP 选优",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-BGP-077",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-BGP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "华为启动 BGP 进程 65001 并设 RID 命令（）。",
+      "options": [
+        "router-id 1.1.1.1",
+        "bgp as 65001",
+        "router bgp 65001",
+        "bgp 65001 → router-id 1.1.1.1"
+      ],
+      "answer": "D",
+      "analysis": "先 bgp AS，再 router-id",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-BGP-078",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-BGP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "配 eBGP 邻居 10.0.0.2 AS 65002 命令（）。",
+      "options": [
+        "neighbor 10.0.0.2 remote-as 65002",
+        "peer 10.0.0.2 as-number 65002",
+        "peer 10.0.0.2 as 65002",
+        "bgp peer 10.0.0.2 65002"
+      ],
+      "answer": "B",
+      "analysis": "华为风格",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-BGP-079",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-BGP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "BGP 宣告网段 10.1.0.0/16 命令（）。",
+      "options": [
+        "redistribute 10.1.0.0",
+        "network 10.1.0.0 255.255.0.0",
+        "route-policy 10.1.0.0",
+        "advertise 10.1.0.0/16"
+      ],
+      "answer": "B",
+      "analysis": "需在路由表已存在",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-BGP-080",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-BGP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "BGP 引入 OSPF 进程 1 命令（）。",
+      "options": [
+        "import-route ospf 1",
+        "redistribute ospf 1",
+        "aggregate ospf 1",
+        "import ospf 1"
+      ],
+      "answer": "A",
+      "analysis": "在 ipv4-family 下",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-BGP-081",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-BGP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "阻止 BGP 路由环路属性（）。",
+      "options": [
+        "Origin",
+        "MED",
+        "Local_Pref",
+        "AS_Path"
+      ],
+      "answer": "D",
+      "analysis": "含己 AS 号即丢",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-BGP-082",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-BGP",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "BGP ORIGIN 优先级由优到劣（）。",
+      "options": [
+        "等价",
+        "Incomplete > EGP > IGP",
+        "EGP > IGP > Incomplete",
+        "IGP > EGP > Incomplete"
+      ],
+      "answer": "D",
+      "analysis": "0/1/2",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-BGP-083",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-BGP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "BGP 建立邻居状态最终达（）。",
+      "options": [
+        "Established",
+        "Open",
+        "Keepalive",
+        "Active"
+      ],
+      "answer": "A",
+      "analysis": "BGP FSM Idle→Active→OpenSent→OpenConfirm→Estab",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-BGP-084",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-BGP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "BGP 保持 alive 的报文（）。",
+      "options": [
+        "Keepalive",
+        "Notification",
+        "Hello",
+        "Update"
+      ],
+      "answer": "A",
+      "analysis": "TCP 179 周期 Keepalive 默认 60s/180s hold",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-DHCP-085",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-DHCP",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "华为 DHCP 全局开启命令（）。",
+      "options": [
+        "dhcp enable",
+        "service dhcp",
+        "dhcp server enable",
+        "ip dhcp pool"
+      ],
+      "answer": "A",
+      "analysis": "先全局开，再接口/池",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-DHCP-086",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-DHCP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "DHCP 地址池配置网段+网关+DNS 命令顺序（）。",
+      "options": [
+        "ip pool p1 → network ... mask ... → gateway-list → dns-list",
+        "dhcp pool p1 / range / router / dns",
+        "pool create → ipprefix → gw → dns",
+        "ip dhcp pool / address / gw / dns"
+      ],
+      "answer": "A",
+      "analysis": "华为 ip pool",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-DHCP-087",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-DHCP",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "接口从全局池分配 IP 命令（）。",
+      "options": [
+        "dhcp select global",
+        "ip address dhcp",
+        "dhcp server global-pool",
+        "dhcp allocate global"
+      ],
+      "answer": "A",
+      "analysis": "SVLAN 常用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-DHCP-088",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-DHCP",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "单臂路由配置子接口的封装协议（）。",
+      "options": [
+        "802.1ad",
+        "isl encapsulation",
+        "dot1q termination vid <vlan-id>",
+        "q-in-q"
+      ],
+      "answer": "C",
+      "analysis": "VLAN 终结+子接口 IP",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-DHCP-089",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-DHCP",
+      "difficulty": 2,
+      "conceptType": "非G字典",
+      "stem": "三层交换做 VLAN 间路由的核心命令（）。",
+      "options": [
+        "vlan-route enable",
+        "ip routing enable",
+        "router-on bridging",
+        "interface vlanif <id> + ip address"
+      ],
+      "answer": "D",
+      "analysis": "华为 VLANIF 网关",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-DHCP-090",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-DHCP",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "DHCP 排除已用地址（）。",
+      "options": [
+        "no dhcp range",
+        "reserve ip",
+        "dhcp server ip-pool p1 → excluded-ip-address 192.168.1.1 192.168.1.10",
+        "ip dhcp excluded"
+      ],
+      "answer": "C",
+      "analysis": "避免与静态冲突",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-DHCP-091",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-DHCP",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "DHCP 中继的接口命令（）。",
+      "options": [
+        "dhcp server",
+        "dhcp enable",
+        "dhcp client",
+        "dhcp relay interface vlanif ... 或 ip relay address ..."
+      ],
+      "answer": "D",
+      "analysis": "跨网段中继到 DHCP 服务器",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-DHCP-092",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-DHCP",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "display dhcp server ip-in-use all 用于（）。",
+      "options": [
+        "查看池大小",
+        "查看租期",
+        "查看已分配地址",
+        "查看客户端配置"
+      ],
+      "answer": "C",
+      "analysis": "排错常用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-GRE-093",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-GRE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "华为 GRE 隧道接口模式（）。",
+      "options": [
+        "interface tunnel 0/0/1 → tunnel-protocol gre → source → destination",
+        "interface gre0",
+        "interface gr 0",
+        "tunnel-create"
+      ],
+      "answer": "A",
+      "analysis": "tunnel 接口通用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-GRE-094",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-GRE",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "GRE keepalive 命令（）。",
+      "options": [
+        "gre alive",
+        "tunnel keepalive enable",
+        "tunnel alive",
+        "gre heartbeat"
+      ],
+      "answer": "B",
+      "analysis": "防止对端不可达僵持",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-GRE-095",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-GRE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "GRE 相比 IPsec 优点（）。",
+      "options": [
+        "无需路由",
+        "天然可靠",
+        "加密更强",
+        "支持组播+多协议"
+      ],
+      "answer": "D",
+      "analysis": "IPsec 只加密单播 IP",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-GRE-096",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-GRE",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "MPLS L3VPN 区分多租户相同前缀（）。",
+      "options": [
+        "MAC",
+        "VLAN",
+        "RT",
+        "RD Route Distinguisher 前缀"
+      ],
+      "answer": "D",
+      "analysis": "RD 8B 使相同前缀唯一",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-GRE-097",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-GRE",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "MPLS L3VPN 跨 PE 导入导出控制（）。",
+      "options": [
+        "RD",
+        "Label",
+        "Route Target RT",
+        "LDP"
+      ],
+      "answer": "C",
+      "analysis": "BGP extended community 过滤",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-GRE-098",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-GRE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "VxLAN 相比 VLAN 主要解决（）。",
+      "options": [
+        "QoS",
+        "路由",
+        "加密",
+        "大规模多租户+跨机房二层"
+      ],
+      "answer": "D",
+      "analysis": "24bit VNID 1600 万段",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-GRE-099",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-GRE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "VxLAN 封装位置（）。",
+      "options": [
+        "IP in GRE",
+        "ETH in ETH",
+        "MAC in IP",
+        "MAC in UDP，端口 4789"
+      ],
+      "answer": "D",
+      "analysis": "VTEP 隧道穿三层",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-GRE-100",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-GRE",
+      "difficulty": 4,
+      "conceptType": "非G字典",
+      "stem": "MPLS LDP 会话建立依赖（）。",
+      "options": [
+        "DNS",
+        "OSPF AS",
+        "BGP",
+        "IGP 已收敛+Loopback 可达"
+      ],
+      "answer": "D",
+      "analysis": "LDP 走 TCP 646 靠 IGP 送达",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-SERVICE-101",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-SERVICE",
+      "difficulty": 1,
+      "conceptType": "G字典",
+      "stem": "Linux DNS 查询客户端命令（）。",
+      "options": [
+        "nslookup / dig",
+        "ping",
+        "traceroute",
+        "netstat"
+      ],
+      "answer": "A",
+      "analysis": "测试解析",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-SERVICE-102",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-SERVICE",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "BIND 主配置文件（）。",
+      "options": [
+        "/etc/named.conf",
+        "/etc/hosts",
+        "/etc/dhcpd.conf",
+        "/etc/resolv.conf"
+      ],
+      "answer": "A",
+      "analysis": "正向/反向 zone 定义",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-SERVICE-103",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-SERVICE",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "DHCP 服务器主配置文件（Linux）（）。",
+      "options": [
+        "/etc/dhcp/dhcpd.conf",
+        "/etc/named.conf",
+        "/etc/httpd.conf",
+        "/etc/hosts"
+      ],
+      "answer": "A",
+      "analysis": "subnet/range/option",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-SERVICE-104",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-SERVICE",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "vsftpd 匿名访问开关（）。",
+      "options": [
+        "anonymous_enable=YES",
+        "user_enable",
+        "guest_enable",
+        "ftp_anon"
+      ],
+      "answer": "A",
+      "analysis": "vsftpd.conf",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-SERVICE-105",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-SERVICE",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "Nginx 反向代理关键指令（）。",
+      "options": [
+        "proxy_pass",
+        "redirect",
+        "reverse",
+        "forward"
+      ],
+      "answer": "A",
+      "analysis": "upstream+proxy_pass",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-SERVICE-106",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-SERVICE",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "DNS 记录类型：邮件交换（）。",
+      "options": [
+        "MX",
+        "TXT",
+        "A",
+        "CNAME"
+      ],
+      "answer": "A",
+      "analysis": "指向邮件服务器",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-SERVICE-107",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-SERVICE",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "DNS 记录：域名别名（）。",
+      "options": [
+        "MX",
+        "PTR",
+        "A",
+        "CNAME"
+      ],
+      "answer": "D",
+      "analysis": "域名→域名",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-SERVICE-108",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-SERVICE",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "PTR 记录用于（）。",
+      "options": [
+        "密钥",
+        "服务定位",
+        "域名→IP",
+        "IP→域名反向解析"
+      ],
+      "answer": "D",
+      "analysis": "邮件反垃圾常用",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-AUTH-109",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-AUTH",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "华为 AAA 三种认证模式（）。",
+      "options": [
+        "radius 独立于 scheme",
+        "AAA 只支持 local",
+        "local/HWTACACS/RADIUS 全等价",
+        "AAA/-password/authentication-scheme none"
+      ],
+      "answer": "D",
+      "analysis": "scheme+authentication-scheme 绑定",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-AUTH-110",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-AUTH",
+      "difficulty": 3,
+      "conceptType": "非G字典",
+      "stem": "创建本地用户 + 密码+服务类型（）。",
+      "options": [
+        "add-user",
+        "create user",
+        "local-user u1 password cipher xx / local-user u1 service-type telnet ssh",
+        "user add"
+      ],
+      "answer": "C",
+      "analysis": "华为风格",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-AUTH-111",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-AUTH",
+      "difficulty": 2,
+      "conceptType": "G字典",
+      "stem": "管理员特权级别（）。",
+      "options": [
+        "level 15（最高）",
+        "level 1",
+        "level 5",
+        "level 0"
+      ],
+      "answer": "A",
+      "analysis": "0-15，15 最高",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-AUTH-112",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-AUTH",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "HWTACACS+ 认证默认端口（）。",
+      "options": [
+        "UDP 49",
+        "TCP 1812",
+        "UDP 1812",
+        "TCP 49"
+      ],
+      "answer": "D",
+      "analysis": "RADIUS UDP 1812/1645 常混",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-AUTH-113",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-AUTH",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "RADIUS 认证默认端口（）。",
+      "options": [
+        "UDP 1812（旧 1645）",
+        "TCP 49",
+        "UDP 49",
+        "TCP 1812"
+      ],
+      "answer": "A",
+      "analysis": "共享密钥",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-AUTH-114",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-AUTH",
+      "difficulty": 3,
+      "conceptType": "G字典",
+      "stem": "Console 用户界面认证模式（）。",
+      "options": [
+        "user-interface console 0 → authentication-mode aaa",
+        "user-interface aux 0",
+        "authentication login",
+        "line con 0"
+      ],
+      "answer": "A",
+      "analysis": "华为风格",
+      "source": "generated"
+    },
+    {
+      "id": "G-P-CASE-AUTH-115",
+      "review": "approved",
+      "subject": 2,
+      "type": "choice",
+      "point": "P-CASE-AUTH",
+      "difficulty": 4,
+      "conceptType": "G字典",
+      "stem": "SSH 服务器端 RSA 密钥生成命令（）。",
+      "options": [
+        "generate ssh key",
+        "crypto key generate",
+        "ssh enable",
+        "rsa local-key-pair create"
+      ],
+      "answer": "D",
+      "analysis": "华为设备生成主机密钥",
+      "source": "generated"
     }
   ]
 }
