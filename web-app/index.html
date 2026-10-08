@@ -679,8 +679,8 @@ const App = {
   renderQuizQ() {
     const q = this.quiz.pool[this.quiz.idx];
     if(!q) { this.renderQuizEnd(); return; }
-    const p = this.pointMap[q.point];
-    const mod = this.moduleMap[p.module];
+    const p = this.pointMap[q.point] || { name:q.point||'未分类', module:'', freq:'' };
+    const mod = this.moduleMap[p.module] || { name:'', subject:q.subject||1 };
     let body = `
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap">
         <div><h3>${this.quiz.label} · ${this.quiz.idx+1}/${this.quiz.pool.length}</h3>

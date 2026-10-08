@@ -11,3 +11,5 @@ node_modules/
 
 # Web-app: vendor/sql-wasm.js + sql-wasm.wasm 已入库，支持离线使用
 web-app/**/.cache/
+
+# Screenshots (from browser-use previews)

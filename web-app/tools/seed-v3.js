@@ -51,7 +51,7 @@ const SEEDS = [
   // ===== 科目二 · case-mother 演示（10 小问覆盖全 10 型）=====
   {
     id:'CASE-DEMO-10', review:'approved', subject:2, type:'case-mother',
-    point:'P-CASE-CFG', score:30,
+    point:'P-CASE-VLAN', score:30,
     background:'某企业新建 3 层园区网，核心 CS1/CS2 双机堆叠，接入 SW1-SW4，出口 AR1 做 NAPT。VLAN10=研发（60 主机），VLAN20=财务（25 主机），VLAN30=服务器（12 主机）。骨干万兆单模光纤跨建筑 300m，楼层 90m 内。VLAN 间走三层交换，接入到核心 Eth-Trunk 负载分担。',
     topologySvg:null,
     subquestions:[
