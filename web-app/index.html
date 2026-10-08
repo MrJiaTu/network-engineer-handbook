@@ -686,23 +686,29 @@ const App = {
         <div><h3>${this.quiz.label} · ${this.quiz.idx+1}/${this.quiz.pool.length}</h3>
           <div class="muted">${this.escHtml(mod.name)} → ${this.escHtml(p.name)} ${this.freqTag(p.freq)} ${this.conceptTag(q.conceptType)} 难度${q.difficulty}★</div></div>
         <div>已答 ${this.quiz.answered} 正确 ${this.quiz.correct} <span class="muted">(${this.quiz.answered?(this.quiz.correct/this.quiz.answered*100).toFixed(0):0}%)</span></div></div>
-      <div class="progress" style="margin:10px 0"><div style="width:${(this.quiz.idx/this.quiz.pool.length*100)}%"></div></div>
-      <div class="card"><h3>题干</h3><p style="white-space:pre-wrap;font-size:1.02em;line-height:1.6">${this.escHtml(q.stem)}</p></div>`;
-    if(q.type==='choice') {
+      <div class="progress" style="margin:10px 0"><div style="width:${(this.quiz.idx/this.quiz.pool.length*100)}%"></div></div>`;
+    // v3 新题型分派
+    const custom = this.buildQuestionBody ? this.buildQuestionBody(q) : null;
+    if (custom) { body += custom; }
+    else if(q.type==='choice') {
+      body += '<div class="card"><h3>题干</h3><p style="white-space:pre-wrap;font-size:1.02em;line-height:1.6">'+this.escHtml(q.stem)+'</p></div>';
       body += '<div class="card"><h3>选项</h3><ul class="opt-list" id="optList">';
       q.options.forEach((o,i)=>{ const L=String.fromCharCode(65+i); body += '<li class="opt-item" data-l="'+L+'" onclick="App.pickOpt(this)"><b>'+L+'.</b> '+this.escHtml(o)+'</li>'; });
       body += '</ul><div class="center"><button class="btn big" id="qSubmit" disabled onclick="App.submitQuizChoice()">提交</button></div><div id="qFeedback"></div></div>';
     } else if(q.type==='blank') {
+      body += '<div class="card"><h3>题干</h3><p style="white-space:pre-wrap;font-size:1.02em;line-height:1.6">'+this.escHtml(q.stem)+'</p></div>';
       body += '<div class="card"><h3>填空（逐行写命令/内容）</h3>';
       const blankCount = (q.stem.match(/（\d+）/g)||[]).length || (Array.isArray(q.answer)?q.answer.length:1);
       for(let i=0;i<blankCount;i++) body += '<input type="text" id="qBlank'+i+'" placeholder="('+(i+1)+')" style="margin:4px 0">';
       body += '<div class="center"><button class="btn big" onclick="App.submitQuizBlank()">提交</button></div><div id="qFeedback"></div></div>';
     } else {
+      body += '<div class="card"><h3>题干</h3><p style="white-space:pre-wrap;font-size:1.02em;line-height:1.6">'+this.escHtml(q.stem||'')+'</p></div>';
       body += '<div class="card"><h3>案例简答</h3><textarea id="qCaseAns" placeholder="写下你的答案要点..."></textarea><div class="center"><button class="btn big" onclick="App.submitQuizCase()">对照答案</button></div><div id="qFeedback"></div></div>';
     }
     body += '<div class="center"><button class="btn ghost" onclick="App.renderQuizHome()">返回</button></div>';
     document.getElementById('quizBody').innerHTML = body;
     this.quiz.qStartTs = Date.now();
+    this._scenarioAns = {};
   },
 
   pickOpt(el) { document.querySelectorAll('#optList .opt-item').forEach(x=>x.classList.remove('selected')); el.classList.add('selected'); document.getElementById('qSubmit').disabled = false; },
@@ -946,7 +952,8 @@ const App = {
       while(list.length<75){ const pool = s1Pool.filter(q=>!used.has(q.id)); if(!pool.length) break; const q=pool[Math.floor(Math.random()*pool.length)]; list.push(q); used.add(q.id); }
       list = list.slice(0,75);
     } else {
-      list = this.questions.items.filter(q=>q.subject===2 && q.review==='approved');
+      list = this.questions.items.filter(q=>q.subject===2 && q.review==='approved' && q.type==='case-mother');
+      if (!list.length) { alert('科二仿真目前仅支持 case-mother 题型，题库中还没已批案例题。先用 Quiz 专项突破或手动审核 CASE-DEMO-10/CASE-D21-1 后再试。'); this.renderSimHome(); return; }
     }
     this.sim = { active:true, subject:subj, list, answers:{}, idx:0, startTs:Date.now(), duration:120*60*1000 };
     this.sim.timerId = setInterval(()=>this.renderSimTimer(), 1000);
@@ -962,6 +969,15 @@ const App = {
 
   renderSimQ() {
     const q = this.sim.list[this.sim.idx];
+    if (this.sim.subject===2 && q.type==='case-mother') {
+      // 案例仿真：直接复用 _bCaseMother，但使用 sim.answers 暂存
+      document.getElementById('simBody').innerHTML = `
+        <div class="card"><h3>科目二 仿真 · 第 ${this.sim.idx+1}/${this.sim.list.length} 题 <span id="simTimer" class="timer" style="float:right"></span></h3></div>
+        ${this._bCaseMother(q)}
+        <div class="card"><h3>答题卡</h3><div class="answer-grid">${this.sim.list.map((x,i)=>{const st=(i===this.sim.idx?'current ':'')+(this.sim.answers[x.id]?'answered':'');return '<div class="ans-cell '+st+'" onclick="App.simJump('+i+')">'+(i+1)+'</div>';}).join('')}</div>
+          <div class="center"><button class="btn ghost" onclick="App.simPrev()">◀ 上一</button><button class="btn ghost" onclick="App.simNext()">下一 ▶</button><button class="btn warn" onclick="App.submitCaseMotherSim()">记录本题得分 并下一</button><button class="btn danger" onclick="if(confirm('交卷？'))App.finishSim()">交卷</button></div></div>`;
+      this.renderSimTimer(); return;
+    }
     document.getElementById('simBody').innerHTML = `
       <div class="card"><h3>科目${this.sim.subject} 仿真 · ${this.sim.idx+1}/${this.sim.list.length} <span id="simTimer" class="timer" style="float:right"></span></h3></div>
       <div class="card"><h3>题干</h3><p style="white-space:pre-wrap;font-size:1.05em;line-height:1.6">${this.escHtml(q.stem)}</p></div>
@@ -974,6 +990,15 @@ const App = {
   },
 
   simPick(qid, l) { this.sim.answers[qid]=l; this.renderSimQ(); },
+  submitCaseMotherSim() {
+    const q = this.sim.list[this.sim.idx];
+    // 从页面内 [data-n] 采集，走 _gradeSub 评分
+    let total=0,sum=0; const per={};
+    q.subquestions.forEach(sq=>{ sum+=sq.score; const els=Array.from(document.querySelectorAll('[data-n="'+sq.n+'"]')); const g=this._gradeSub(sq,els); per[sq.n]=Math.min(g.score,sq.score); total+=per[sq.n]; });
+    this.sim.answers[q.id]={score:total,sum,p:per};
+    if(this.sim.idx<this.sim.list.length-1){this.sim.idx++;}
+    this.renderSimQ();
+  },
   simJump(i) { this.sim.idx=i; this.renderSimQ(); },
   simNext() { if(this.sim.idx<this.sim.list.length-1){this.sim.idx++;this.renderSimQ();} },
   simPrev() { if(this.sim.idx>0){this.sim.idx--;this.renderSimQ();} },
@@ -981,22 +1006,41 @@ const App = {
   finishSim() {
     clearInterval(this.sim.timerId);
     const dur = Date.now()-this.sim.startTs;
-    let c=0; this.sim.list.forEach(q=>{ if(this.sim.answers[q.id]===q.answer) c++; });
-    const sc = this.sim.subject===1? c : Math.round(c/this.sim.list.length*75);
-    const rate = (c/this.sim.list.length*100).toFixed(1);
+    let c=0, sumPossible=75, sumGot=0;
+    if (this.sim.subject===1) {
+      this.sim.list.forEach(q=>{ if(this.sim.answers[q.id]===q.answer) c++; });
+    } else {
+      // case-mother：每题 scores 累加，归一化到 75
+      this.sim.list.forEach(q=>{ const a=this.sim.answers[q.id]; if(a && typeof a==='object'){ sumGot+=a.score||0; sumPossible=Math.max(sumPossible,0); } });
+      const totalSum = this.sim.list.reduce((s,q)=>s+(this.sim.answers[q.id]&&this.sim.answers[q.id].sum||q.score||0),0) || 1;
+      sumPossible = totalSum;
+    }
+    const sc = this.sim.subject===1? c : Math.round(sumGot/sumPossible*75);
+    const rate = this.sim.subject===1 ? (c/this.sim.list.length*100).toFixed(1) : (sumGot/sumPossible*100).toFixed(1);
     const pass = sc>=45, good = sc>=65;
     this.sim.active=false;
-    const detail = this.sim.list.map(q=>{const p=this.pointMap[q.point]; const ok=this.sim.answers[q.id]===q.answer; return {q,p,ok,user:this.sim.answers[q.id]||'-'};});
+    const detail = this.sim.list.map(q=>{
+      const p=this.pointMap[q.point];
+      let ok, user;
+      if (this.sim.subject===1) { ok=this.sim.answers[q.id]===q.answer; user=this.sim.answers[q.id]||'-'; }
+      else { const a=this.sim.answers[q.id]; ok=a && a.score>=a.sum*0.6; user=a?(a.score.toFixed(1)+'/'+a.sum):'-'; }
+      return {q,p,ok,user};
+    });
     const errs = detail.filter(x=>!x.ok);
     document.getElementById('simBody').innerHTML = `
       <div class="feedback ${good?'ok':pass?'info':'bad'}"><h3>科${this.sim.subject}得分 ${sc}/75</h3>
-        <p>正确 ${c}/${this.sim.list.length}=${rate}% · 用时 ${(dur/60000).toFixed(1)} 分钟 · ${good?'✓ 达 65+ 目标':pass?'✓ 过 45 分及格线':'✗ 未过线'}</p></div>
-      <div class="card"><h3>错题 (${errs.length})</h3><table><thead><tr><th>题号</th><th>考点</th><th>频率</th><th>你的答</th><th>正确</th></tr></thead><tbody>
-      ${errs.slice(0,50).map(e=>'<tr><td>'+(this.sim.list.indexOf(e.q)+1)+'</td><td>'+this.escHtml(e.p.name)+'</td><td>'+this.freqTag(e.p.freq)+'</td><td>'+e.user+'</td><td>'+e.q.answer+'</td></tr>').join('')}
+        <p>得分率 ${rate}% · 用时 ${(dur/60000).toFixed(1)} 分钟 · ${good?'✓ 达 65+ 目标':pass?'✓ 过 45 分及格线':'✗ 未过线'}</p></div>
+      <div class="card"><h3>错题 (${errs.length})</h3><table><thead><tr><th>题号</th><th>考点</th><th>频率</th><th>你的得分/情</th></tr></thead><tbody>
+      ${errs.slice(0,50).map(e=>'<tr><td>'+(this.sim.list.indexOf(e.q)+1)+'</td><td>'+this.escHtml(e.p.name)+'</td><td>'+this.freqTag(e.p.freq)+'</td><td>'+e.user+'</td></tr>').join('')}
       </tbody></table></div>
       <div class="card"><h3>考点维度</h3>${this.simScoreByModule(detail)}</div>
       <div class="center"><button class="btn big" onclick="App.renderSimHome()">返回</button><button class="btn big warn" onclick="App.startQuizWeak()">针对本次错题刷薄弱</button></div>`;
-    this.sim.list.forEach(q=>{ const ok=this.sim.answers[q.id]===q.answer; this.recordAttempt(q.id, q.point, this.sim.answers[q.id]||'-', ok, dur/this.sim.list.length); });
+    this.sim.list.forEach(q=>{
+      let ok, user;
+      if (this.sim.subject===1) { ok=this.sim.answers[q.id]===q.answer; user=this.sim.answers[q.id]||'-'; }
+      else { const a=this.sim.answers[q.id]; ok=a&&a.score>=a.sum*0.6; user=a?a.score:'-'; }
+      this.recordAttempt(q.id, q.point, user, ok, dur/this.sim.list.length);
+    });
     this.renderTopStatus();
   },
 
@@ -1022,6 +1066,207 @@ const App = {
 
   startCfgAll() { const pool=this.questions.items.filter(q=>q.subject===2 && q.review==='approved').concat(this.pending.filter(q=>q.subject===2 && q.review==='approved')); this.startQuizSession(pool, '案例全套默写'); document.querySelector('[data-tab="quiz"]').click(); },
   startCfgModule(mid) { const pool=this.questions.items.concat(this.pending); const list=pool.filter(q=>{const p=this.pointMap[q.point]; return p && p.module===mid && q.review==='approved';}); if(!list.length){alert('该类别无已批题');return;} this.startQuizSession(list, this.moduleMap[mid].name+' 默写'); document.querySelector('[data-tab="quiz"]').click(); },
+
+  /* ================= v3 新题型分派 ================= */
+  buildQuestionBody(q) {
+    const t = q.type;
+    if (t==='scenario-choice') return this._bScenario(q);
+    if (t==='cloze-en') return this._bCloze(q);
+    if (t==='case-mother') return this._bCaseMother(q);
+    return null;
+  },
+
+  /* ---- scenario-choice ---- */
+  _bScenario(q) {
+    let h = '<div class="card"><h3>材料</h3><p style="white-space:pre-wrap">'+this.escHtml(q.material)+'</p></div>';
+    h += '<div class="card"><h3>小问（每空 1 分）</h3>';
+    q.blanks.forEach((b,bi)=>{
+      h += '<div style="margin:8px 0"><b>'+this.escHtml(b.label)+'</b><ul class="opt-list">';
+      b.options.forEach((o,i)=>{ const L=String.fromCharCode(65+i); h += '<li class="opt-item" data-l="'+L+'" onclick="App._pickScn(this,'+bi+')"><b>'+L+'.</b> '+this.escHtml(o)+'</li>'; });
+      h += '</ul></div>';
+    });
+    h += '<div class="center"><button class="btn big" onclick="App._subScn()">提交</button></div><div id="qFeedback"></div></div>';
+    return h;
+  },
+  _pickScn(el, bi) {
+    const ul = el.parentElement;
+    ul.querySelectorAll('.opt-item').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected');
+    this._scenarioAns = this._scenarioAns || {}; this._scenarioAns[bi] = el.dataset.l;
+  },
+  _subScn() {
+    const q = this.quiz.pool[this.quiz.idx]; const ans = this._scenarioAns||{};
+    let cnt=0; const det = q.blanks.map((b,i)=>{ const u=ans[i]||'-'; const ok=u===b.answer; if(ok) cnt++; return {label:b.label,u,exp:b.answer,ok}; });
+    const full = cnt===q.blanks.length;
+    this.recordAttempt(q.id,q.point,ans,full,Date.now()-this.quiz.qStartTs);
+    this.quiz.answered++; if(full) this.quiz.correct++;
+    let h = full?'<div class="feedback ok">✓ 全对 '+cnt+'/'+q.blanks.length+'</div>':'<div class="feedback bad">得分 '+cnt+'/'+q.blanks.length+'</div>';
+    h += '<div class="card"><h3>逐空对照</h3><table><thead><tr><th>问</th><th>你</th><th>正</th><th></th></tr></thead><tbody>';
+    det.forEach(d=> h += '<tr><td>'+this.escHtml(d.label)+'</td><td>'+d.u+'</td><td>'+d.exp+'</td><td>'+(d.ok?'✓':'✗')+'</td></tr>');
+    h += '</tbody></table><p><b>解析</b> '+this.escHtml(q.analysis||'')+'</p></div>';
+    h += '<div class="center"><button class="btn" onclick="App.nextQuizQ()">下一题 ▶</button></div>';
+    document.getElementById('qFeedback').innerHTML=h; this._scenarioAns={}; this.renderTopStatus();
+  },
+
+  /* ---- cloze-en ---- */
+  _bCloze(q) {
+    let h = '<div class="card"><h3>完形填空</h3><p style="line-height:1.8;font-size:1.05em">'+this.escHtml(q.passage).replace(/\((\d+)\)/g,'<b style="color:#00d4ff">($1)</b>')+'</p></div>';
+    h += '<div class="card"><h3>选项</h3>';
+    q.blanks.forEach((b,bi)=>{
+      h += '<div style="margin:6px 0"><b>('+b.n+')</b> ';
+      b.options.forEach((o,i)=>{ const L=String.fromCharCode(65+i); h += '<label style="margin-right:12px"><input type="radio" name="clz'+bi+'" value="'+L+'"> '+L+'. '+this.escHtml(o)+'</label>'; });
+      h += '</div>';
+    });
+    h += '<div class="center"><button class="btn big" onclick="App._subCloze()">提交</button></div><div id="qFeedback"></div></div>';
+    return h;
+  },
+  _subCloze() {
+    const q = this.quiz.pool[this.quiz.idx]; const ans={};
+    q.blanks.forEach((b,i)=>{ const r=document.querySelector('input[name="clz'+i+'"]:checked'); ans[i]=r?r.value:'-'; });
+    let cnt=0; q.blanks.forEach((b,i)=>{ if(ans[i]===b.answer) cnt++; });
+    const full = cnt===q.blanks.length;
+    this.recordAttempt(q.id,q.point,ans,full,Date.now()-this.quiz.qStartTs);
+    this.quiz.answered++; if(full) this.quiz.correct++;
+    let h = full?'<div class="feedback ok">✓ 全对 '+cnt+'/'+q.blanks.length+'</div>':'<div class="feedback bad">得分 '+cnt+'/'+q.blanks.length+'</div>';
+    h += '<div class="card"><h3>逐空</h3><table><thead><tr><th>#</th><th>你</th><th>正</th><th>正确项</th></tr></thead><tbody>';
+    q.blanks.forEach((b,i)=>{ h += '<tr><td>('+b.n+')</td><td>'+ans[i]+'</td><td>'+b.answer+'</td><td>'+b.options[b.answer.charCodeAt(0)-65]+'</td></tr>'; });
+    h += '</tbody></table><p>'+this.escHtml(q.analysis||'')+'</p></div>';
+    h += '<div class="center"><button class="btn" onclick="App.nextQuizQ()">下一题 ▶</button></div>';
+    document.getElementById('qFeedback').innerHTML=h; this.renderTopStatus();
+  },
+
+  /* ---- case-mother + 10 小问 ---- */
+  _bCaseMother(q) {
+    let h = '<div class="card"><h3>'+q.score+' 分案例 · '+this.escHtml(q.source||'')+'</h3><p style="white-space:pre-wrap">'+this.escHtml(q.background)+'</p>';
+    if(q.topologySvg && this.svgs[q.topologySvg]) h += '<div class="visual-box" style="margin-top:8px">'+this.svgs[q.topologySvg]+'</div>';
+    h += '</div>';
+    q.subquestions.forEach(sq=>{
+      h += '<div class="card"><h3>小问 '+sq.n+' · <span class="tag pt">'+sq.type+'</span> · '+sq.score+' 分</h3>';
+      h += this._bSub(sq);
+      h += '</div>';
+    });
+    h += '<div class="center"><button class="btn big" onclick="App._subCM()">提交全部</button></div><div id="qFeedback"></div>';
+    return h;
+  },
+  _bSub(sq) {
+    const t=sq.type, N=sq.n;
+    if (t==='cli-blank' || t==='param-blank') {
+      const code = sq.code || sq.template || '';
+      let h = '<p style="white-space:pre-wrap">'+this.escHtml(sq.prompt||'')+'</p><pre class="mono">'+this.escHtml(code)+'</pre>';
+      sq.blanks.forEach((b,bi)=>{ h += '<input type="text" data-n='+N+' data-i='+bi+' placeholder="('+(bi+1)+') '+(b.expected.length<40?'参考：'+this.escHtml(b.expected):'')+'" style="margin:3px 0" class="mono">'; });
+      return h;
+    }
+    if (t==='pool-choice') {
+      let h = '<p>'+this.escHtml(sq.prompt||'')+'</p><div class="muted" style="margin-bottom:6px">'+Object.entries(sq.pool).map(([k,v])=>'<span class="tag lf">'+k+'='+this.escHtml(v)+'</span>').join(' ')+'</div>';
+      sq.blanks.forEach((b,bi)=>{ h += '<div style="margin:4px 0">'+this.escHtml(b.label)+' <select data-n='+N+' data-i='+bi+'>'+Object.keys(sq.pool).map(k=>'<option value="'+k+'">'+k+'</option>').join('')+'</select></div>'; });
+      return h;
+    }
+    if (t==='calc') {
+      let h = '<p>'+this.escHtml(sq.given||sq.prompt||'')+'</p>';
+      if(sq.step) h += '<p class="muted">提示：'+sq.step.join(' → ')+'</p>';
+      h += '<input type="text" data-n='+N+' placeholder="你的答案">';
+      return h;
+    }
+    if (t==='essay' || t==='topology-q') {
+      let h = '<p>'+this.escHtml(sq.prompt||'')+'</p>';
+      if(sq.topologySvg && this.svgs[sq.topologySvg]) h += '<div class="visual-box" style="margin-bottom:8px">'+this.svgs[sq.topologySvg]+'</div>';
+      h += '<textarea data-n='+N+' placeholder="写下要点，一行一个或同一段均可…"></textarea>';
+      return h;
+    }
+    if (t==='errfix') {
+      return '<pre class="mono">'+this.escHtml(sq.code)+'</pre><p>共 '+sq.errors.length+' 处错，找出至少 '+sq.minFound+' 处：</p><textarea data-n='+N+' placeholder="行/位置 + 原因 + 改正"></textarea>';
+    }
+    if (t==='order') {
+      let h = '<p>'+this.escHtml(sq.prompt)+'</p>';
+      sq.shuffled.forEach((it,i)=>{ h += '<div style="margin:4px 0"><label>'+this.escHtml(it)+' <input type="number" min="1" max="'+sq.shuffled.length+'" data-n='+N+' data-i='+i+' style="width:60px;display:inline-block"></label></div>'; });
+      h += '<p class="muted">输入位次：1=第一个，2=第二个…</p>';
+      return h;
+    }
+    if (t==='compare') {
+      let h = '<p>填表：</p><table><thead><tr><th></th>'+sq.cols.map(c=>'<th>'+this.escHtml(c)+'</th>').join('')+'</tr></thead><tbody>';
+      sq.rows.forEach((r,ri)=>{ h += '<tr><th>'+this.escHtml(r)+'</th>'+sq.cols.map((_,ci)=>'<td><input data-n='+N+' data-r='+ri+' data-c='+ci+' style="width:100%"></td>').join('')+'</tr>'; });
+      h += '</tbody></table>';
+      return h;
+    }
+    if (t==='design') {
+      let h = '<p>'+this.escHtml(sq.requirement||'')+'</p>';
+      sq.fields.forEach((f,i)=>{ h += '<div style="margin:4px 0">'+this.escHtml(f.label)+' <input data-n='+N+' data-i='+i+'></div>'; });
+      return h;
+    }
+    return '<div class="feedback bad">未支持小问题型: '+t+'</div>';
+  },
+  _subCM() {
+    const q = this.quiz.pool[this.quiz.idx];
+    const scoreMap = {}; let total=0,sum=0;
+    q.subquestions.forEach(sq=>{
+      sum += sq.score;
+      const els = Array.from(document.querySelectorAll('[data-n="'+sq.n+'"]'));
+      const got = this._gradeSub(sq, els);
+      scoreMap[sq.n] = { score: Math.min(got.score, sq.score), note: got.note };
+      total += Math.min(got.score, sq.score);
+    });
+    const full = total >= sum - 0.001;
+    this.recordAttempt(q.id,q.point,scoreMap,full,Date.now()-this.quiz.qStartTs);
+    this.quiz.answered++; if(full) this.quiz.correct++;
+    let h = '<div class="feedback '+(full?'ok':'bad')+'"><h3>案例得分 '+total.toFixed(1)+' / '+sum+'</h3></div>';
+    h += '<div class="card"><h3>逐小问</h3><table><thead><tr><th>#</th><th>type</th><th>得分</th><th>评注</th></tr></thead><tbody>';
+    q.subquestions.forEach(sq=>{ const g=scoreMap[sq.n]; h += '<tr><td>'+sq.n+'</td><td>'+sq.type+'</td><td>'+g.score.toFixed(1)+'/'+sq.score+'</td><td>'+this.escHtml(g.note)+'</td></tr>'; });
+    h += '</tbody></table></div>';
+    h += '<div class="center"><button class="btn" onclick="App.nextQuizQ()">下一题 ▶</button></div>';
+    document.getElementById('qFeedback').innerHTML=h; this.renderTopStatus();
+  },
+  _gradeSub(sq, els) {
+    const t = sq.type;
+    const vals = els.filter(e=>e.tagName==='INPUT' && !e.dataset.r).map(e=>String(e.value).trim());
+    const norm = s => String(s||'').toLowerCase().replace(/\s+/g,' ').replace(/[，。；、]/g,'').trim();
+    if (t==='cli-blank' || t==='param-blank') {
+      let cnt=0;
+      sq.blanks.forEach((b,bi)=>{ const u=vals[bi]||''; const alts=[b.expected].concat(b.aliases||[]); if(alts.some(a=>norm(a)===norm(u))) cnt++; else if(u && norm(b.expected).startsWith(norm(u)) && u.length>3) cnt+=0.5; });
+      return { score: sq.score*cnt/sq.blanks.length, note: cnt+'/'+sq.blanks.length };
+    }
+    if (t==='pool-choice') {
+      let cnt=0; sq.blanks.forEach((b,bi)=>{ if(vals[bi]===b.expected) cnt++; });
+      return { score: sq.score*cnt/sq.blanks.length, note: cnt+'/'+sq.blanks.length };
+    }
+    if (t==='calc') {
+      const u = vals[0]||''; const ok = norm(u)===norm(sq.expected);
+      return { score: ok?sq.score:0, note: '答案 '+sq.expected+' 你：'+(u||'空') };
+    }
+    if (t==='essay' || t==='topology-q') {
+      const text = (els.find(e=>e.tagName==='TEXTAREA')||{}).value||''; const tl=text.toLowerCase();
+      const hit = sq.keywordGroups.filter(g=>g.some(k=>tl.includes(String(k).toLowerCase()))).length;
+      const need = sq.minGroups || Math.ceil(sq.keywordGroups.length*0.6);
+      const sc = Math.min(1, hit/need) * sq.score;
+      return { score: sc, note: '命中 '+hit+'/'+need+' 组关键词' };
+    }
+    if (t==='errfix') {
+      const text = (els.find(e=>e.tagName==='TEXTAREA')||{}).value||''; const tl=this._normLoc(text);
+      const found = sq.errors.filter(e=>tl.includes(this._normLoc(e.loc))).length;
+      return { score: Math.min(sq.score, sq.score*found/Math.max(1,sq.minFound)), note: '找到 '+found+'/'+sq.minFound };
+    }
+    if (t==='order') {
+      const userOrder = vals.map(v=>parseInt(v)-1);
+      let ok=0;
+      for (let i=0;i<sq.expectedOrder.length;i++) { const actualPos = userOrder[i]; if(actualPos === sq.expectedOrder.indexOf(i)) ok++; }
+      return { score: sq.score*ok/sq.expectedOrder.length, note: '位置正确 '+ok+'/'+sq.expectedOrder.length };
+    }
+    if (t==='compare') {
+      let cnt=0,tot=0;
+      sq.rows.forEach((r,ri)=>sq.cols.forEach((_,ci)=>{
+        tot++;
+        const el = els.find(e=>e.dataset.r==ri && e.dataset.c==ci);
+        const u = el?el.value:''; const exp = sq.expected[r][ci];
+        if(u && norm(exp).includes(norm(u)) && u.length>1) cnt++;
+      }));
+      return { score: sq.score*cnt/tot, note: cnt+'/'+tot };
+    }
+    if (t==='design') {
+      let cnt=0; sq.fields.forEach((f,i)=>{ if(norm(vals[i])===norm(f.expected)) cnt++; });
+      return { score: sq.score*cnt/sq.fields.length, note: cnt+'/'+sq.fields.length };
+    }
+    return { score: 0, note: '未定义评分' };
+  },
+  _normLoc(s){ return String(s).toLowerCase().replace(/\s+/g,'').replace(/[，。；、\"\"'']/g,''); },
 };
 
 window.addEventListener('DOMContentLoaded', ()=>App.init());

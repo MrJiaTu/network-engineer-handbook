@@ -31,6 +31,11 @@ web-app/
 2. 列出每考点距 ×1.5 保底的缺口 → 输出 audit-report.md
 3. `tools/fill-gaps.js` 按报告批量生成模板题，写入 **待审队列**（不直接进正式库）
 
+### 题型体系（v3。10-08 晚更新）
+**科一**：`choice` 四选一 · `scenario-choice` 材料+多小问 · `cloze-en` 英语完形 5 空
+**科二**：`case-mother` 容器（背景+拓扑+4-8 小问）+ 10 小问 type：cli-blank / param-blank / pool-choice / calc / essay / topology-q / errfix / order / compare / design
+完整 schema 见 `bank/SCHEMA.md`，seed 验证题：SC001 SC002 EN001 CASE-DEMO-10 CASE-D21-1。
+
 ### 题目审核流水线（用户强调“题目一样要审核”）
 - 每题带 `review: approved | pending | rejected` 字段
 - `questions.json` = 已审正式库（刷题/仿真只用 approved）
@@ -59,13 +64,19 @@ web-app/
 - ✅ 费曼 v2 语义点 + 误区 + SVG
 - ✅ Track 雷达图 + 考点矩阵 + 错题本
 - ✅ Loop SM-2 到期 + 高频强推
-- ✅ 仿真考试（科一 75 题 120 min · 科二 案例 120 min · 答题卡）
+- ✅ 仿真考试（科一 75 题 120 min · 科二 case-mother 120 min · 答题卡）
 - ✅ 案例配置默写训练器
 - ✅ audit-coverage.js 已跑通
 - ✅ fill-gaps.js + 审核 Review Tab 已就绪
-- ✅ 首批 36 题写入 `questions.pending.json`（10 个高频考点）
-- ⏳ 你审核首批 → 批准后合入 questions.json
-- ⏳ 后续分批：每批 30-50 题,你说“补 XX 考点”/“补下一批”我就写一批新卡
+- ✅ 首批 36 题写入 `questions.pending.json`（10 个高频考点）·已全部批准入库
+- ✅ sql.js 本地化（vendor/），完全离线可用
+- ✅ **v3 题型升级**：
+  - 科一 3 型：`choice` · `scenario-choice` · `cloze-en`
+  - 科二两级：`case-mother` 容器 + 10 小问 `cli-blank/param-blank/pool-choice/calc/essay/topology-q/errfix/order/compare/design`
+  - 5 道 seed 验证题入库：SC001 SC002 EN001 CASE-DEMO-10 CASE-D21-1（10 小问盖全 10 型）
+  - 完整 schema 见 `bank/SCHEMA.md`
+- ⏳ Day21 试题二/三/四 → case-mother 转化
+- ⏳ Day23-29 题库按新题型重新归类导入
 
 ## 用户反馈机制
 
