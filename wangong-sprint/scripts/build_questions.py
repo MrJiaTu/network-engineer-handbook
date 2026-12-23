@@ -197,9 +197,9 @@ def build_bank(root=ROOT, out_dir=None, write=True, bank_dir=None):
 
     if write:
         os.makedirs(out_dir, exist_ok=True)
-        with open(os.path.join(out_dir, 'questions.json'), 'w', encoding='utf-8') as f:
+        with open(os.path.join(out_dir, 'questions.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump({'meta': meta, 'items': items}, f, ensure_ascii=False, indent=1)
-        with open(os.path.join(out_dir, 'build_report.json'), 'w', encoding='utf-8') as f:
+        with open(os.path.join(out_dir, 'build_report.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(report, f, ensure_ascii=False, indent=1)
     return {'meta': meta, 'items': items, 'report': report}
 

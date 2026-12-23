@@ -124,14 +124,14 @@ try {
   await pageB.click('.overlay [data-ok]');
   await pageB.waitForFunction(() => document.querySelector('#reP1')?.value === '49' && document.querySelector('#reP2')?.value === '51', null, { timeout: 15000 });
 
-  // 反向：设备 B 修改考期 → 同步上传 → 设备 A 拉取后考期变化
-  await pageB.fill('#examDateInput', '2027-05-22T14:30');
+  // 反向：设备 B 修改考期为非默认日期 → 同步上传 → 设备 A 拉取后考期确实变化
+  await pageB.fill('#examDateInput', '2027-06-18T09:30');
   await pageB.click('[data-save-examdate]');
   await pageB.click('[data-sync-now]');
   await waitSynced(pageB);
 
   await pageA.click('[data-pull-now]');
-  await pageA.waitForFunction(() => (document.querySelector('#examDateInput')?.value || '').startsWith('2027-05-22'), null, { timeout: 15000 });
+  await pageA.waitForFunction(() => (document.querySelector('#examDateInput')?.value || '').startsWith('2027-06-18'), null, { timeout: 15000 });
 
   if (errsA.length || errsB.length) throw new Error('pageerror: ' + [...errsA, ...errsB].join('; '));
 

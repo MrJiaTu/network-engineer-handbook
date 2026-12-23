@@ -150,7 +150,7 @@ def build_diagnostic(root=ROOT, data_dir=None, write=True):
     )
     if write:
         os.makedirs(data_dir, exist_ok=True)
-        with open(os.path.join(data_dir, 'diagnostic.json'), 'w', encoding='utf-8') as f:
+        with open(os.path.join(data_dir, 'diagnostic.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
     return data
 

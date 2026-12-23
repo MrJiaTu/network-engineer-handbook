@@ -62,11 +62,11 @@ function graphSVG() {
     const c = moduleColor(m.id);
     return `<g class="g-node ${dim ? 'dim' : ''}" data-module="${m.id}" transform="translate(${x},${y})" tabindex="0" role="button" aria-label="${esc(m.name)}">
       <circle class="core" r="${r + 7}" fill="${c}" opacity=".055"/>
-      <circle class="core" r="${r}" fill="#0b192b" stroke="${c}" stroke-width="1.4" opacity=".96"/>
+      <circle class="core" r="${r}" style="fill:var(--graph-node)" stroke="${c}" stroke-width="1.4" opacity=".96"/>
       <circle r="${r - 5}" fill="none" stroke="${c}" stroke-width=".6" opacity=".28" stroke-dasharray="2 4"/>
-      <text y="3" style="font-size:${mobile ? 9 : (pts.length > 10 ? 10 : 9)}px;fill:${c};font-family:var(--mono)">${filtered.length || pts.length}</text>
-      <text y="${r + (mobile ? 13 : 15)}" style="font-size:${mobile ? 12 : 10.5}px;fill:#c5d7ea">${esc(m.short)}</text>
-      <circle cx="${r * .72}" cy="${-r * .72}" r="3.2" fill="${pct >= .8 ? '#3ce0b0' : pct > 0 ? '#ffb454' : '#274662'}"/>
+      <text y="3" style="font-size:${mobile ? 9 : (pts.length > 10 ? 10 : 9)}px;fill:var(--text);font-family:var(--mono);font-weight:600">${filtered.length || pts.length}</text>
+      <text y="${r + (mobile ? 13 : 15)}" style="font-size:${mobile ? 12 : 10.5}px;fill:var(--text)">${esc(m.short)}</text>
+      <circle cx="${r * .72}" cy="${-r * .72}" r="3.2" fill="${pct >= .8 ? 'var(--mint)' : pct > 0 ? 'var(--amber)' : 'var(--line-2)'}"/>
     </g>`;
   }).join('');
   return `<div class="graph-shell ${mobile ? 'mobile' : ''}">
@@ -75,10 +75,10 @@ function graphSVG() {
       ${edges}${circles}
     </svg>
     <div class="g-legend">
-      <span><i style="background:#3ce0b0"></i>80%+ 已掌握</span>
-      <span><i style="background:#ffb454"></i>有进展</span>
-      <span><i style="background:#274662"></i>未开始</span>
-      <span><i style="background:transparent;border:1px solid #5cc8ff"></i>模块 = 点击展开考点</span>
+      <span><i style="background:var(--mint)"></i>80%+ 已掌握</span>
+      <span><i style="background:var(--amber)"></i>有进展</span>
+      <span><i style="background:var(--line-2)"></i>未开始</span>
+      <span><i style="background:transparent;border:1px solid var(--cyan)"></i>模块 = 点击展开考点</span>
     </div>
   </div>`;
 }
@@ -183,7 +183,7 @@ function checklist() {
     </details>`;
   }).join('');
   return `<div class="checklist-head">
-    ${ring(counts.total ? counts.mastered / counts.total : 0, { size: 62, stroke: 5, color: '#3ce0b0', label: `${counts.mastered}`, sub: `/${counts.total}` })}
+    ${ring(counts.total ? counts.mastered / counts.total : 0, { size: 62, stroke: 5, color: 'var(--mint)', label: `${counts.mastered}`, sub: `/${counts.total}` })}
     <div style="flex:1;min-width:150px"><div class="small" style="color:var(--text)">清单掌握度</div><div class="tiny dim">已掌握 ${counts.mastered} · 模糊 ${counts.fuzzy} · 未掌握 ${counts.unknown} · 点状态块循环切换</div></div>
   </div>
   ${html || emptyState('当前筛选下没有考点')}`;
@@ -199,7 +199,7 @@ export function renderGraph(view, params = {}) {
   const results = query ? searchPoints(query) : [];
   view.innerHTML = `
     <div class="page-head">
-      <div><h1>知识图谱与清单</h1><p>16 个模块 / 92 个考点。颜色=频率，右下小点=掌握度；P0 是 4 天里优先拿的 30 个点。</p></div>
+      <div><h1>知识图谱与清单</h1><p>16 个模块 / 92 个考点。颜色=频率，右下小点=掌握度；P0 是优先突破的 30 个核心点。</p></div>
       <div class="seg">
         <button data-v="graph" class="${viewMode === 'graph' ? 'on' : ''}">${icon('graph',13)} 图谱</button>
         <button data-v="check" class="${viewMode === 'check' ? 'on' : ''}">${icon('list',13)} 清单</button>
@@ -224,7 +224,7 @@ export function renderGraph(view, params = {}) {
     </div>
     ${viewMode === 'graph' ? graphSVG() : checklist()}
     <div class="mt16 panel pad">
-      <div class="row between" style="margin-bottom:8px"><h3 style="font-size:12.5px">怎么用这张图</h3><span class="chip">4 天</span></div>
+      <div class="row between" style="margin-bottom:8px"><h3 style="font-size:12.5px">怎么用这张图</h3><span class="chip">阶段重点</span></div>
       <div class="grid g3" style="gap:8px">
         <div class="memo">${icon('target',15)}<div><b>先 P0</b><p>30 个 P0 覆盖高频和你的历史薄弱点，先把它们刷到 80%+。</p></div></div>
         <div class="memo">${icon('graph',15)}<div><b>看关联</b><p>OSPF → 静态路由 → 案例配置；VLAN → STP → 单臂路由。</p></div></div>

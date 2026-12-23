@@ -1,4 +1,6 @@
 // 数据装载
+import { DEFAULT_EXAM_ISO } from './core/study-plan.js';
+
 export const DB = {
   knowledge: null, modules: [], moduleMap: {}, points: [], pointMap: {}, moduleEdges: [],
   questions: [], qMap: {}, diag: null, plan: null, audio: [], cases: [],
@@ -37,7 +39,7 @@ export async function loadAll() {
   DB.points = data.knowledge.points || [];
   DB.pointMap = Object.fromEntries(DB.points.map(p => [p.id, p]));
   DB.moduleEdges = data.knowledge.moduleEdges || [];
-  DB.examTs = Date.parse(data.knowledge.meta?.examDate || '2026-10-24T14:30:00+08:00');
+  DB.examTs = Date.parse(data.knowledge.meta?.examDate || DEFAULT_EXAM_ISO);
 
   DB.questions = data.questions.items || [];
   DB.qMap = Object.fromEntries(DB.questions.map(q => [q.id, q]));

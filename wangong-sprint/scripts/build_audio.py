@@ -34,7 +34,7 @@ async def main():
     for ep in AUDIO:
         items.append(await gen(ep))
         await asyncio.sleep(0.5)
-    json.dump({'meta':{'voice':'云希（男声）','rate':'+6%','note':'原创备考讲解，配套文字稿；可离线下载。'},'items':items},open(os.path.join(ROOT,'data','audio.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+    json.dump({'meta':{'voice':'云希（男声）','rate':'+6%','note':'原创备考讲解，配套文字稿；可离线下载。'},'items':items},open(os.path.join(ROOT,'data','audio.json'),'w',encoding='utf-8',newline='\n'),ensure_ascii=False,indent=1)
     print('ALL DONE',sum(i['duration'] for i in items),'s')
 
 asyncio.run(main())

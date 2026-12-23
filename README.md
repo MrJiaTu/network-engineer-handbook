@@ -1,19 +1,21 @@
 ﻿# network-engineer-handbook
 
-网络工程师（软考中级）备考仓库，对齐 **2024 年审定大纲 / 第 6 版教程**口径。
+网络工程师（软考中级）备考仓库，对齐**现行《网络工程师考试大纲》（2024 年审定通过，2025 上半年起施行）与《网络工程师教程（第 6 版）》**口径。
 
 本仓库以模块化系统 [`wangong-sprint/`](./wangong-sprint/) 为当前主力工程；[`web-app/`](./web-app/) 为早期单文件答题系统，保留作离线单文件练习入口及其只读上游题库来源。
 
-> **考期与成绩口径**：默认基准考期 `2026-10-24` 已结束。主力系统到期后自动进入「考后复盘」视图（不会卡在“考试中”或强制抢救页），可在「同步与设置」修改下一次开考时间，并录入本人真实成绩。**系统不预填、不生成任何虚假考试分数或诊断记录。**
+> **考期与成绩口径**：默认目标考期为 **2027 年上半年**（暂定 `2027-05-22 14:30`，以软考办批次通告与准考证为准）。首页默认展示**备考倒计时 + 四阶段备考路线**；把考期改为过去日期（如 `2026-10-24T14:30`）会自动进入「考后复盘」视图并支持录入本人真实成绩。**系统不预填、不生成任何虚假考试分数或诊断记录。**
+
+> **为什么大纲标 2024 而不是 2026/2027**：中级「网络工程师」现行考纲是 **2024 年审定通过、2025 年上半年起正式启用**的版本，配套第 6 版教程，2026 年考试仍沿用；“2024”是审定年份而非启用年份。截至 2026-12-23，中国计算机技术职业资格网尚未发布中级网络工程师 2026/2027 新审定大纲（高级「网络规划设计师」2026 启用 2026 审定版新大纲属另一资格，勿混淆）。界面统一标注 `现行考纲 · 2025 起施行 · 第 6 版教程`，后续官方若发布新纲以官方通知为准。
 
 ## 访问与部署
 
-- **自有服务器主站**：`https://wg.jingzheji.cn/`
-  - 架构：自有域名子域（不影响根域现有站点）+ Caddy 自动 HTTPS + systemd 守护的本地同步后端（`server/sync-server.mjs` 复用同一份 `functions/handler.mjs`，数据以原子写入方式存于服务器本地文件，不依赖第三方云数据库）。
+- **自有服务器主站（已正式上线）**：<https://wg.jingzheji.cn/>
+  - 架构：自有域名子域（不影响根域「惊蛰记」及其他子域站点）+ 服务器现有 Caddy 自动 HTTPS（Admin API 热加载配置，零停机切换，主进程 PID 不变）+ systemd 守护的本地同步后端（`server/sync-server.mjs` 复用同一份 `functions/handler.mjs`，数据以原子写入方式存于服务器本地文件，不依赖第三方云数据库）。
+  - 发布与线上验收：版本目录原子切换 `current` 符号链接；部署后自动跑严格 TLS（证书链校验）+ 真 Chrome 线上验收（核对 PWA 新哈希缓存、同步健康检查 `ok:true`、音频 ASR 徽标、0 `pageerror`）。
   - 部署手册、安全护栏与回滚说明见 [`wangong-sprint/deploy/README.md`](./wangong-sprint/deploy/README.md)。
-- **Qoder Sites 已发布备份**：`https://wangong-sprint-rioekvfnrf3.qoder.zone/`
-  - 平台当前访问范围为公开随机后缀域名（未强制 Qoder 登录）。
-- **同步码即密码**：无论部署在自有服务器还是 Qoder Sites，任何持有同一 12 位同步码的人都能读写该码对应的学习进度。**请勿把个人同步码发在公开仓库、公开网页或群聊中。** 仓库只放代码与公开题库，不含任何真实个人学习进度数据。
+- **Qoder Sites 历史备份**：`https://wangong-sprint-rioekvfnrf3.qoder.zone/`（保留旧版界面与数据备份，不再默认推送更新；平台当前访问范围为公开随机后缀域名，未强制 Qoder 登录）。
+- **同步码即密码**：主站默认公开静态页面、同步靠 12 位同步码隔离；任何持有同一 12 位同步码的人都能读写该码对应的学习进度。**请勿把个人同步码发在公开仓库、公开网页或群聊中。** 仓库只放代码与公开题库，不含任何真实个人学习进度数据。需要整站密码门禁时可在本地 `.env` 配置 `WANGONG_SITE_PASSWORD`（bcrypt 哈希写入 Caddy Basic Auth）后重新部署。
 
 ## 两套系统怎么选
 
@@ -37,7 +39,7 @@
 │   ├── functions/                        云同步 Edge Function（index.ts / adapter.mjs / handler.mjs：code/rev 乐观锁、体积上限）
 │   ├── server/                           自托管同步后端 sync-server.mjs（零 npm 依赖、原子文件存储、按 IP 限流）
 │   ├── deploy/                           自有服务器部署器 deploy_remote.py、systemd unit、Caddy 模板与部署手册
-│   ├── tests/                            pytest（25 项）+ node:test（41 项）+ 真浏览器 E2E（14 项 + 自托管同步/Caddy 集成）
+│   ├── tests/                            pytest（28 项）+ node:test（45 项）+ 真浏览器 E2E（14 项 + 自托管同步/Caddy 集成 + 线上验收）
 │   ├── docs/                             设计与整改记录
 │   └── README.md                         完整口径说明、ASR 实测表、同步安全边界与运维命令
 ├── web-app/                              早期单文件答题系统（同时作为主力系统的上游题库，bank/ 数据保持只读引用）
@@ -50,7 +52,7 @@
 ├── archive/                              历史备考资料只读归档（不参与主力系统构建或运行）
 │   ├── README.md                         归档来源、清单与重复压缩包处置说明
 │   └── coze-pack-20260924/               2026-09-24 批次 Coze 备考包（原 _Coze_Drive_... 目录更名迁入，共 42 个文件）
-├── shots/                                README 预览截图（主力系统 4 张 + 早期系统历史截图 5 张）
+├── shots/                                README 预览截图（主力系统新版 5 张 + 早期系统历史截图 5 张）
 └── .gitignore                            忽略 .env*、dist/、work/、.venv、node_modules/、web-app/db/、根目录 *.zip 等
 ```
 
@@ -180,6 +182,13 @@ python -m http.server 8000
 
 构建幂等与坏题治理：按题目 ID 排序分四组做 sha256 种子槽位置换（干扰项相对顺序不变），同一输入重复构建产物字节完全一致；上游重复 ID `G-P-CS-CACHE-001` 保留首条、非四选项坏题 `G-P-MGMT-FAULT-052` 隔离，均如实写入 `data/build_report.json` 而不静默丢弃。
 
+## 2027 备考工作台与「工程蓝图」双主题设计
+
+- **默认目标 2027 上半年 + 四阶段路线**（`src/js/core/study-plan.js`，纯函数无副作用、按中国标准时间 UTC+8 日历日计算，不受设备时区影响）：距考期 `>120` 天「基础筑基」、`45–120` 天「强化突破」、`15–45` 天「真题案例」、`1–14` 天「考前收口」、到期后自动转「考后复盘」。首页左侧展示当前阶段任务清单与直达入口，右侧展示四阶段进度步进条；默认暂定考期带「暂定」徽标，修改考期后一键「恢复默认」即可回到暂定基准。
+- **「工程蓝图」双主题**：浅色「纸面蓝图」（雾蓝网格底 + 白色卡片 + 钴蓝主色）与深色「墨屏」（深海军蓝底 + 高对比青蓝点缀），全部色彩集中在 `src/app.css` 的 CSS 变量令牌层并按 WCAG AA 对比度调校；顶栏月亮/太阳按钮即时切换，偏好写入 `localStorage` 键 `wg-theme`（本机外观设置，不参与跨设备进度合并），`<head>` 内联脚本首屏前应用主题避免闪烁。
+- **考期与题库信息同源一致**：`scripts/build_knowledge.py` 写入 `meta.examDate = 2027-05-22T14:30:00+08:00`、`examName` 带「暂定考期」，`src/js/data.js` 从 `knowledge.meta.examDate` 读取默认时间戳；页脚题库口径为正式单选 **234** 道（科一 224 + 案例模块四选一 10）+ 材料/完形/案例母题，速记卡不进抽题池。
+- **跨平台可复现构建**：所有 `scripts/build_*.py` 的 JSON 写出统一指定 `newline='\n'`（Windows 文本模式默认 CRLF 已消除），规范源码统一 LF，因此 Windows 工作树与 Linux `git archive` 导出产出的 `data/*.json` 字节和 `dist/sw.js` 内容哈希缓存名（`wg-sprint-<hash12>`）完全一致。
+
 ## 核心正确性设计（为什么这套可信）
 
 - **跨设备合并不丢数据、不复活已删项**：`src/js/core/state-logic.js` 的 `mergeStates` 满足交换律、结合律、幂等；错题清除用最大时间戳墓碑（`wrongCleared`）防复活；SM-2 复习状态由答题事件流水按时间戳确定性重放，与合并顺序无关。
@@ -195,22 +204,27 @@ python -m http.server 8000
 
 | 测试层级 | 命令 / 脚本 | 实测结果 |
 |---|---|---|
-| Python 单元测试 | `.venv/Scripts/python.exe -m pytest tests/py/ -q` | **25 passed**（题库构建、站点构建、音频指标、上游路径、部署器纯函数与远端方法完整性） |
-| Node 单元测试 | `node --test tests/js/*.test.mjs` | **41 pass / 0 fail**（合并代数性质、SM-2 重放、闭卷保护、评分、同步 store、handler、SW vm、自托管服务符号链接启动） |
-| 主力前端真 Chrome E2E | `node tests/e2e/run_e2e.mjs` | **14/14 passed**，0 `pageerror`（含真 SW 首次安装 `loads === 1`、三路备份落盘一致性、XSS 转义、390px 移动端无横向溢出） |
-| 自托管双设备同步 E2E | `node tests/e2e/run_selfhost_sync_e2e.mjs` | **PASS**（两个独立浏览器上下文经自托管后端双向合并同步） |
+| Python 单元测试 | `.venv/Scripts/python.exe -m pytest tests/py/ -q` | **28 passed**（题库构建、站点构建、音频指标、上游路径、部署器纯函数与远端方法完整性、2027 默认考期与全量 JSON 无 CRLF 跨平台写出） |
+| Node 单元测试 | `node --test tests/js/*.test.mjs` | **45 pass / 0 fail**（合并代数性质、SM-2 重放、闭卷保护、评分、同步 store、handler、SW vm、自托管服务符号链接启动、`study-plan` 阶段边界矩阵与暂定考期判定） |
+| 主力前端真 Chrome E2E | `node tests/e2e/run_e2e.mjs` | **14/14 passed**，0 `pageerror`（默认 2027 倒计时与阶段卡、浅/深主题切换与刷新持久化、考期改期与恢复默认、真 SW 首次安装 `loads === 1`、三路备份落盘一致性、XSS 转义、390px 移动端浅色与深色无横向溢出） |
+| 自托管双设备同步 E2E | `node tests/e2e/run_selfhost_sync_e2e.mjs` | **PASS**（两个独立浏览器上下文经自托管后端双向合并同步；设备 B 改为非默认考期 `2027-06-18T09:30` 再回传 A，防止默认值造成的假阳性） |
 | 真实 Caddy 进程 E2E | `node tests/e2e/run_caddy_selfhost_e2e.mjs` | **PASS**（真实 Caddy 公开模式与 Basic Auth 模式下静态站与同步接口均通过真浏览器验收） |
-| 可复现构建 | 规范工程工作区与 `git archive` 导出副本分别运行 `scripts/build_all.py` | `data/*.json` 与 `dist` SW 内容哈希完全一致 |
+| 跨平台可复现构建 | 规范工程工作区与 `git archive` 导出副本分别运行 `scripts/build_all.py` | `data/*.json` 字节与 `dist/sw.js` SW 缓存哈希完全一致 |
+| 自有域名线上验收 | `tests/e2e/live_domain_verify.mjs`（由 `deploy_remote.py` 部署后自动执行） | 严格 TLS 证书校验下 `https://wg.jingzheji.cn/` 返回新版 SW 缓存哈希、同步 health `ok:true`、ASR 徽标正确、0 `pageerror`；同机根域「惊蛰记」回归 200 |
 
-## 界面预览（主力系统 `wangong-sprint`）
+## 界面预览（主力系统 `wangong-sprint` · 工程蓝图双主题）
 
-| 今日指挥台（考后复盘视图） | 知识图谱（16 模块 / 92 考点） |
+| 今日指挥台 · 浅色「纸面蓝图」（2027 备考视图） | 今日指挥台 · 深色「墨屏」 |
 |---|---|
-| ![今日指挥台](./shots/sprint-home.png) | ![知识图谱](./shots/sprint-graph.png) |
+| ![今日指挥台 · 浅色](./shots/sprint-home.png) | ![今日指挥台 · 深色](./shots/sprint-home-dark.png) |
 
-| 音频讲解（ASR 偏差如实标注） | 刷题与错题（均衡打乱选项） |
+| 知识图谱（16 模块 / 92 考点） | 刷题与错题（均衡打乱选项） |
 |---|---|
-| ![音频讲解](./shots/sprint-audio.png) | ![刷题与错题](./shots/sprint-practice.png) |
+| ![知识图谱](./shots/sprint-graph.png) | ![刷题与错题](./shots/sprint-practice.png) |
+
+| 音频讲解（ASR 偏差如实标注） |
+|---|
+| ![音频讲解](./shots/sprint-audio.png) |
 
 <details>
 <summary>早期单文件系统 <code>web-app/</code> 历史截图（点击展开）</summary>
@@ -238,6 +252,7 @@ python -m http.server 8000
 - **去除重复二进制压缩包**：根目录原同名 `.zip`（约 16.4 MB）与解压目录 42 个文件路径完全一致（统一 CRLF/LF 后字节一致），移出版本控制，避免公开仓库重复存放两份相同内容。
 - **主力工程干净入库**：`wangong-sprint/` 由开发主工程 `git archive HEAD` 导出，不包含 `dist/`、`.venv/`、`work/`、`.env` 等本地产物或凭证；开发期在本仓库内可直接运行构建与全部单元测试。
 - **文档版本定位**：为 `web-app/STATUS.md`、`web-app/GUIDE.md` 添加版本定位说明，`web-app/tools/import-questions.js` 中的示例路径同步更新为归档后的新路径；`web-app/bank/` 题库数据文件保持原样未改。
+- **2027 上半年切换、网站重设计与自有域名上线**：默认目标考期改为 2027 上半年（暂定 `2027-05-22 14:30`，支持恢复默认与考后复盘切换），新增 `src/js/core/study-plan.js` 四阶段路线；全站重构为「纸面蓝图 / 墨屏」双主题并统一标注 `现行考纲 · 2025 起施行 · 第 6 版教程`；所有构建脚本 JSON 固定 LF 写出保证跨平台字节级可复现；主力工程经 `git archive HEAD` 重新导出，`shots/` 界面预览更新为新版浅色/深色实拍。
 
 ## 文档索引
 

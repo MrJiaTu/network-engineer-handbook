@@ -1,14 +1,16 @@
 # 网工冲刺台 · 网络工程师（中级）备考系统
 
-主目标地址（自有服务器）：https://wg.jingzheji.cn/ （部署方式见「部署到自有服务器」；旧 Qoder Sites 地址 `https://wangong-sprint-rioekvfnrf3.qoder.zone/` 为已发布备份版本）
+主站地址（自有服务器，已上线并通过严格 TLS + 真 Chrome 线上验收）：**https://wg.jingzheji.cn/** （部署方式见「部署到自有服务器」；旧 Qoder Sites 地址 `https://wangong-sprint-rioekvfnrf3.qoder.zone/` 仅作历史备份版本）
 
-> **访问范围提醒（2026-12-23 云端实测）**：`get_site` 返回该站当前平台 `access_mode` 为 `public`（带随机后缀域名，`auth_integration_status: not_required`，不强制 Qoder 登录）。同步数据真正的保护是 **12 位同步码保密 + 服务端乐观锁**。本项目本次未擅自修改站点访问范围；若要改成强制登录私有访问，需在 Qoder 站点设置中由你确认操作。
+> **访问范围说明**：主站默认未开启 Basic Auth（`WANGONG_SITE_PASSWORD` 留空即公开可访问静态页），跨设备同步数据真正的保护是 **12 位同步码保密 + 服务端乐观锁 + 同步接口限流**。如需整站密码门禁，在 `.env` 设置 `WANGONG_SITE_PASSWORD` 后重新执行部署即可（本地 bcrypt 哈希后写入 Caddy 配置）。旧 Qoder 站平台侧 `access_mode` 为 `public`，本项目未擅自修改。
 
 ## 当前状态与定位
 
-- 默认基准考期为 `2026-10-24T14:30:00+08:00`（2024 审定大纲、第 6 版教程口径）。截至 2026-12-23 该考期已过：首页默认进入**考后复盘视图**（显示“考期已过”，不会永远卡在“考试中”或强制停留在抢救页），可在「同步与设置」修改下一次开考时间。
+- **默认目标考期**：`2027-05-22T14:30:00+08:00`（**2027 上半年暂定考期**，以软考办批次通告与准考证为准；`src/js/core/study-plan.js` 中 `DEFAULT_EXAM_ISO` 与 `scripts/build_knowledge.py` 同步维护）。首页默认进入**备考工作台视图**（大倒计时 + 四阶段路线「基础筑基 → 强化突破 → 真题案例 → 考前收口」按剩余天数自动切换 + 当前阶段任务清单）。在「同步与设置」修改考期（含「恢复默认」回到暂定考期）后顶栏、首页与路线立即重算。
+- **考后复盘与真实成绩保留**：若把考期设为已过去的日期（例如 `2026-10-24T14:30`），首页自动切为**考后复盘视图**（显示“考期已过”，不会永远卡在“考试中”或强制停留在抢救页）。真实成绩在「同步与设置 → 考后真实成绩与复盘」（或首页考后卡片按钮）录入：两科 0–75 分校验（越界拒绝保存、不覆盖已存成绩），45/75 判双科过线，自动保存到本地、纳入导出备份与同步合并。**工具不会替用户编造或预填任何真实考试分数。**
+- **现行考纲口径**：采用《网络工程师考试大纲》（**2024 年审定通过，2025 上半年起施行**，2026 年继续沿用）与《网络工程师教程（第 6 版）》。“2024”是审定年份而非启用年份；官方尚未发布中级网工 2026/2027 新审定大纲（高级「网络规划设计师」2026 换新纲是另一资格）。界面统一标注 `现行考纲 · 2025 起施行 · 第 6 版教程`，避免误解为过期大纲。
+- **「工程蓝图」双主题**：浅色「纸面蓝图」（默认）与深色「墨屏」双主题，全部颜色走 `src/app.css` CSS 变量令牌（对比度按 AA 调校）；顶栏 `#themeToggle` 一键切换并记忆在 `localStorage` 键 `wg-theme`（本机外观偏好，不进入同步合并状态），`src/index.html` `<head>` 内联脚本首屏前写入 `data-theme` 防闪烁，`<meta name="theme-color">` 与 PWA `manifest.webmanifest` 同步适配。
 - 抢救模式需要 `settings.rescueMode === true` 且当前时间未超过生效考期才会自动接管首页；也可在设置页手动开关。
-- 考后真实成绩在「同步与设置 → 考后真实成绩与复盘」（或首页考后卡片按钮）录入：两科 0–75 分校验（越界拒绝保存、不覆盖已存成绩），45/75 判双科过线，自动保存到本地、纳入导出备份与云同步合并。**工具不会替用户编造或预填任何真实考试分数。**
 - 在 Qoder Desktop 内嵌预览面板（iframe）中打开时，页面顶部会显示提醒条：预览容器的数据可能只留在本容器、下载/云同步受限。请用 Chrome/Edge 直接打开站点使用同步与导出。
 
 ## 功能与数据口径（真实数字）
@@ -74,7 +76,8 @@
 
 同步后端安全边界（如实说明）：
 
-- 后端是 `functions/index.ts` → `adapter.mjs` → `handler.mjs`（Qoder Sites Edge Function + Supabase 表 `study_state`，字段 `code/state/rev/updated_at`）。
+- **主站当前后端**：自有服务器 `server/sync-server.mjs`（直接复用 `functions/handler.mjs` 校验与合并协议 + 本地 JSON 原子写文件 `/var/lib/wangong-sync/study_state.json` + 按 IP 限流 + `rev` 乐观锁），由 systemd `wangong-sync.service` 以低权限用户 `wangong` 运行，只监听 `127.0.0.1:8787`，不直接暴露公网端口，由 Caddy 将同源 `/functions/*` 反代过去。
+- 旧 Qoder 备份站后端：`functions/index.ts` → `adapter.mjs` → `handler.mjs`（Qoder Sites Edge Function + Supabase 表 `study_state`）。
 - 持有同一 12 位同步码的人即可读写该码对应记录（匿名函数凭证由平台网关注入），所以**同步码等同访问密码，不要公开发送或贴进公开网页**。换码前本机会自动留合并前快照。
 - 服务端限制：合法码 `^[A-Z0-9]{8,16}$`、状态体积上限 450,000 字符（客户端 440,000 先拦截）、`rev` 乐观锁防并发覆盖、响应 `cache-control: no-store`。
 - 所有用户输入（备注、简答、命令填空）渲染到 HTML 前都经 `esc()` 转义；E2E 用 `<img src=x onerror=...>` 实测备注、考后成绩和科二作答结果页均无脚本执行。
@@ -125,8 +128,8 @@ wangong-sprint/
   deploy/               # 自有 Caddy 服务器部署器、systemd unit、Caddy 站点块模板与手册（deploy/README.md）
   scripts/              # 数据与站点构建脚本（Python）
   tests/
-    py/                 # pytest：题库构建、站点构建、音频指标、上游路径、部署纯函数（25 项）
-    js/*.test.mjs       # node:test：评分、状态合并、模拟组卷、store 同步、handler、SW vm、自托管服务（41 项）
+    py/                 # pytest：题库构建、站点构建、音频指标、上游路径、部署纯函数、2027 考期与跨平台 LF（28 项）
+    js/*.test.mjs       # node:test：评分、状态合并、模拟组卷、store 同步、handler、SW vm、自托管服务、备考阶段路线（45 项）
     e2e/run_e2e.mjs     # 真 Chrome + playwright-core 端到端（14 项）
     e2e/run_selfhost_sync_e2e.mjs  # 自托管同步后端 + 两个独立浏览器上下文双向同步 E2E
     e2e/run_caddy_selfhost_e2e.mjs # 真实 Caddy 进程（公开 + Basic Auth）+ 同步后端 + 真浏览器 E2E（需 CADDY_BIN 或 work/caddy/caddy）
@@ -139,7 +142,7 @@ Python 依赖只用 `.venv/Scripts/python.exe`（已装 `edge-tts`、`faster-whi
 常用命令（在 `wangong-sprint/` 下执行）：
 
 ```bash
-# 1) 全链路构建（不重跑 TTS；两轮输出字节级一致）
+# 1) 全链路构建（不重跑 TTS；JSON 固定 LF 写出，Windows 工作树与 git archive 导出字节级一致）
 .venv/Scripts/python.exe scripts/build_all.py
 
 # 2) 单元测试
@@ -161,11 +164,12 @@ node tests/e2e/run_caddy_selfhost_e2e.mjs
 
 ## 部署到自有服务器（默认主路径）
 
-自有服务器与域名已切换为主托管目标（Qoder Sites 保留已有版本作备份，不再默认推送更新）。完整步骤、安全护栏与回滚见 [deploy/README.md](deploy/README.md)。
+自有服务器与域名已切换为主托管目标并**已正式上线**（`https://wg.jingzheji.cn/`；Qoder Sites 保留旧版本作备份，不再默认推送更新）。完整步骤、安全护栏与回滚见 [deploy/README.md](deploy/README.md)。
 
-- **目标架构**：自有域名子域（默认 `wg.jingzheji.cn`，不碰根域现有「惊蛰记」站点）+ 服务器现有 Caddy 自动 HTTPS + systemd 守护的本地同步后端（`server/sync-server.mjs` 直接复用 `functions/handler.mjs`，数据落服务器本地文件 `/var/lib/wangong-sync/study_state.json`，不依赖 Qoder/Supabase）。
+- **目标架构**：`wg.jingzheji.cn`（不碰根域现有「惊蛰记」站点及其他子域）+ 服务器现有 `jingzhe-caddy` 自动 HTTPS + systemd 守护的本地同步后端（`server/sync-server.mjs` 直接复用 `functions/handler.mjs`，数据落服务器本地文件 `/var/lib/wangong-sync/study_state.json`，不依赖 Qoder/Supabase）。
 - **前端零改动**：前端 `store.js` 调用同源相对路径 `/functions/v1/app`，Caddy 把 `/functions/*` 反代到本机 `127.0.0.1:8787` 即可自动开启跨设备云同步。
-- **凭证纪律**：部署凭证只写本机 `.env`（已 gitignore，仓库提供无密钥模板 `.env.example`）；SSH 私钥放在仓库外 `~/.ssh/`；Basic Auth 密码在本地做 bcrypt 哈希后才写入远端配置。
+- **零停机发布护栏**：不动系统自带 `/usr/bin/node`（另装 `/opt/wangong-node22`）；Caddy 配置先在 `/etc` 旁路候选文件用 `caddy validate` 离线校验，备份后原子替换磁盘文件，再调本机 Admin API `127.0.0.1:2019/load` 热加载（**绝不 restart `jingzhe-web.service`**），校验 Caddy 主进程 PID 不变、原有全部 `host` 站点集合不减少、根域「惊蛰记」回归 200，任一失败自动回滚配置；静态目录用 `current` 符号链接原子切换版本目录。
+- **凭证纪律**：部署凭证只写本机 `.env`（已 gitignore，仓库提供无密钥模板 `.env.example`）；SSH 私钥放在仓库外 `~/.ssh/`（不在命令行参数里传密码）；Basic Auth 密码在本地做 bcrypt 哈希后才写入远端配置。
 - **命令**（先装 `.venv` 内 `paramiko`）：
 
 ```bash
@@ -184,7 +188,8 @@ node tests/e2e/run_caddy_selfhost_e2e.mjs
 
 ## 已验证证据与已知限制
 
-- 单元测试：Python `pytest` **25 项**通过；Node `node --test tests/js/*.test.mjs` **41 项**通过（含 `mergeStates` 交换/结合/幂等、闭卷最佳不覆盖、看答案后不重新闭卷不计闭卷、墓碑不复活、SM-2 重放、handler 409/413/POST load、SW vm 缓存行为、自托管文件存储与符号链接启动、部署器纯函数与远端方法完整性）。
-- 真浏览器 E2E 14 项全部通过、0 `pageerror`；覆盖：考期修改与刷新持久化、考后成绩录入与越界拒绝与 XSS 转义、错题与书签墓碑、案例闭卷防覆盖防作弊、科一倒计时/刷新续考/手动与到时自动交卷、科二严格评分渲染、三路备份落盘与剪贴板、配置诊断 peeked 隔离、iframe `#envBanner` 跳转、音频 ASR 徽标尺寸布局、真 SW 内容哈希缓存注册（首次安装 `loads === 1`）、390px 移动端无横向溢出。另有自托管双设备同步 E2E 与真实 Caddy 进程（含 Basic Auth）E2E。
+- 单元测试：Python `pytest` **28 项**通过；Node `node --test tests/js/*.test.mjs` **45 项**通过（含 `mergeStates` 交换/结合/幂等、闭卷最佳不覆盖、看答案后不重新闭卷不计闭卷、墓碑不复活、SM-2 重放、handler 409/413/POST load、SW vm 缓存行为、自托管文件存储与符号链接启动、部署器纯函数与远端方法完整性、`study-plan` 四阶段边界矩阵与暂定考期判定、2027 默认考期与全量 `data/*.json` 无 CRLF、构建后 `git status` 数据目录无抖动）。
+- 真浏览器 E2E **14/14** 全部通过、0 `pageerror`；覆盖：默认 2027 备考首页（倒计时、暂定徽标、阶段路线卡、浅色默认与深色切换/刷新持久化）、考期修改与刷新持久化及恢复默认、考后成绩录入与越界拒绝与 XSS 转义、错题与书签墓碑、案例闭卷防覆盖防作弊、科一倒计时/刷新续考/手动与到时自动交卷、科二严格评分渲染、三路备份落盘与剪贴板、配置诊断 peeked 隔离、iframe `#envBanner` 跳转、音频 ASR 徽标尺寸布局、真 SW 内容哈希缓存注册（首次安装 `loads === 1`）、390px 移动端浅色与深色无横向溢出。
+- 集成与线上验收：自托管双设备同步 E2E（设备 B 改为非默认考期 `2027-06-18T09:30` 再回传设备 A，杜绝默认值造成的假阳性）；真实 Caddy 进程 E2E（公开 + Basic Auth 两种模式全过）；跨平台可复现验证（`git archive` LF 导出与工作树分别执行 `build_all.py`，`dist/sw.js` 缓存哈希与所有 JSON 字节完全一致）；线上严格 TLS（证书链校验开启，IP 直连 + SNI）+ 真 Chrome 验收脚本 `tests/e2e/live_domain_verify.mjs`（核对 SW 缓存名为本次构建哈希、同步 health 为 `ok:true`、音频 ASR 徽标、0 `pageerror`）。
 - 本地 Git：开发主仓库在 `wangong-sprint/`（本地分支 `main`），**不直接推任何远端**；公开仓库 `network-engineer-handbook` 通过 `git archive HEAD` 干净导出到其 `wangong-sprint/` 子目录，上游 `web-app/bank/` 题库数据保持只读未改。`dist/` 不入 git，由 `scripts/build_site.py` 生成。
 - 模拟计时基于本机时钟 `Date.now()`（改本机时钟会影响本地练习计时）；音频首次播放需联网（离线只保证已缓存页面、题库、图谱、案例数据）；模拟考科一材料与完形题篇数受限于当前题库（2 篇材料 + 1 篇完形全入卷），科二固定 4 母题二刷受记忆影响，模拟分不等于正式分数。

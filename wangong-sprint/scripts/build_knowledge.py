@@ -96,8 +96,8 @@ print('points',len(points),'missing',missing,'extra',sorted(extra))
 assert not missing, missing
 
 meta=dict(
- examDate="2026-10-24T14:30:00+08:00",
- examName="2026年下半年 网络工程师（中级）",
+ examDate="2027-05-22T14:30:00+08:00",
+ examName="2027年上半年 网络工程师（中级）（暂定考期）",
  syllabus="《网络工程师考试大纲》（2024年审定）",
  textbook="《网络工程师教程》（第6版）",
  book={"title":"深入浅出计算机网络（高军等，清华大学出版社）","pages":434,
@@ -107,6 +107,7 @@ meta=dict(
 )
 out=dict(meta=meta, modules=MODULES, moduleEdges=MODULE_EDGES, points=points)
 os.makedirs(os.path.join(ROOT,'data'),exist_ok=True)
-json.dump(out,open(os.path.join(ROOT,'data','knowledge.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+with open(os.path.join(ROOT,'data','knowledge.json'),'w',encoding='utf-8',newline='\n') as f:
+    json.dump(out,f,ensure_ascii=False,indent=1)
 print('written', os.path.getsize(os.path.join(ROOT,'data','knowledge.json')))
 print('P0',sum(1 for p in points if p['priority']=='P0'),'weak',sum(1 for p in points if p['historyWeak']))

@@ -36,7 +36,7 @@ export function renderCases(view) {
     <span class="chip ${closedPassCount >= 6 ? 'ok' : 'high'}">闭卷达标 ${closedPassCount}/${items.length} 套</span>
   </div>
   <div class="grid g3 mb16">
-    <div class="panel pad" style="display:flex;align-items:center;gap:12px">${ring(items.length ? closedPassCount / items.length : 0, { size: 62, stroke: 5, color: '#3ce0b0', label: `${closedPassCount}`, sub: `/${items.length}` })}<div><b style="font-size:12px">闭卷 ≥80% 套数</b><p class="tiny dim">基础 6 套 + 加练 3 套</p></div></div>
+    <div class="panel pad" style="display:flex;align-items:center;gap:12px">${ring(items.length ? closedPassCount / items.length : 0, { size: 62, stroke: 5, color: 'var(--mint)', label: `${closedPassCount}`, sub: `/${items.length}` })}<div><b style="font-size:12px">闭卷 ≥80% 套数</b><p class="tiny dim">基础 6 套 + 加练 3 套</p></div></div>
     <div class="panel pad"><b style="font-size:12px">最佳命中合计</b><div class="mt8">${bar(totalTokens ? bestTokens / totalTokens : 0, levelOf(totalTokens ? bestTokens / totalTokens : 0).cls)}</div><p class="tiny dim mt4">${bestTokens} / ${totalTokens} 个 token</p></div>
     <div class="panel pad"><b style="font-size:12px">科二底线</b><p class="tiny dim mt4">75 分制，45 分过线。配置与案例按点给分，闭卷提取能力优先。</p></div>
   </div>

@@ -115,7 +115,7 @@ export function renderMe(view, params = {}) {
         <button class="btn btn-primary btn-sm" data-save-examdate>保存考期</button>
         <button class="btn btn-ghost btn-sm" data-reset-examdate>恢复默认</button>
       </div>
-      <p class="tiny dim" style="margin:4px 0 8px">留空默认考期按钮恢复为 ${toLocalInputValue(DB.examTs).replace('T', ' ')}。修改后顶栏倒计时、首页和抢救入口立即按新日期计算。</p>
+      <p class="tiny dim" style="margin:4px 0 8px">默认目标为 <b>2027 上半年</b>：${toLocalInputValue(DB.examTs).replace('T', ' ')}（<b>暂定</b>，官方日期与具体场次以软考办批次通告和准考证为准）。「恢复默认」即回到该暂定考期；修改后顶栏倒计时、首页与备考阶段路线立即重算。</p>
       <div class="settings-row"><span><b style="font-size:11px">每 30 分钟同步</b><p>页面开着时定时上传</p></span><span class="switch"><input type="checkbox" id="periodicSync" ${S.state.settings.periodicSync !== false ? 'checked' : ''}><span></span></span></div>
       <div class="settings-row"><span><b style="font-size:11px">科二抢救模式</b><p>考试开始前手动开启，首屏聚焦闭卷默写</p></span><span class="switch"><input type="checkbox" id="rescueToggle" ${S.state.settings.rescueMode ? 'checked' : ''}><span></span></span></div>
       <div class="settings-row"><span><b style="font-size:11px">音频语速</b><p>影响全局播放器</p></span><select class="input" id="rateSelect" style="width:96px;padding:6px 8px;font-size:11px">${[0.8, 1, 1.25, 1.5].map(r => `<option value="${r}" ${Number(S.state.settings.rate) === r ? 'selected' : ''}>${r.toFixed(1)}×</option>`).join('')}</select></div>
@@ -147,7 +147,7 @@ export function renderMe(view, params = {}) {
       <div class="about-text">
         <p><b style="color:var(--text)">网络工程师（中级）· 计算机化考试</b><br>当前生效考期：${esc(toLocalInputValue(examTs).replace('T', ' '))}</p>
         <p class="mt8">科一《基础知识》75 道单选、75 分；科二《应用技术》案例题、75 分；各 45 分过线，单科成绩不保留。连考安排与时长以当次官方准考证/考试通知为准。</p>
-        <p class="mt8">大纲：《网络工程师考试大纲》（2024 年审定）；教材：《网络工程师教程》（第 6 版）。</p>
+        <p class="mt8">现行考纲与教材：《网络工程师考试大纲》（<b>2024 年审定通过，自 2025 年上半年起施行，2026 年仍沿用此版</b>）与《网络工程师教程》（第 6 版）。“2024”是审定年份，不是过期年份；官方目前未发布中级网工 2026/2027 新审定大纲。2027 上半年具体考试日期以官方通告为准。</p>
       </div>
     </div>
     <div class="panel pad">

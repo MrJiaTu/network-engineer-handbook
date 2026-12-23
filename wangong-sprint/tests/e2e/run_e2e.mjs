@@ -122,17 +122,34 @@ async function main() {
   };
   await seedOffline();
 
-  await run('1. 默认首页非抢救模式、过期考期如实显示且不出 eternal 考试中', async () => {
+  await run('1. 默认首页为 2027 上目标备考视图、现行考纲标签与深浅主题切换持久化', async () => {
     await page.goto(base + '/#/home', { waitUntil: 'networkidle' });
     await page.waitForSelector('#app:not([hidden])');
     await page.waitForSelector('#topCountdown b');
     const bodyCls = await page.evaluate(() => document.body.className);
     if (bodyCls.includes('rescue-mode')) throw new Error('默认不应进入抢救模式');
     const topTxt = await page.locator('#topCountdown').innerText();
-    if (!topTxt.includes('考期已过') && !topTxt.includes('天')) throw new Error('顶栏考期显示异常: ' + topTxt);
-    // 默认考期 2026-10-24 已过 → 必须显示考期已过
-    if (!topTxt.includes('考期已过')) throw new Error('过期默认考期未显示“考期已过”: ' + topTxt);
-    await page.screenshot({ path: `${SHOTS}/01-home-past-exam.png`, fullPage: true });
+    if (!topTxt.includes('天') || topTxt.includes('考期已过')) throw new Error('2027 默认目标考期应显示倒计时天数而非考期已过: ' + topTxt);
+    const heroTxt = await page.locator('#view .hero').innerText();
+    if (!heroTxt.includes('2027') || !heroTxt.includes('暂定')) throw new Error('首页 hero 未标明 2027 与暂定考期: ' + heroTxt.slice(0, 120));
+    if (!(await page.locator('[data-phase-card]').count())) throw new Error('缺少按剩余天数计算的备考阶段卡 [data-phase-card]');
+    const disc = await page.locator('.side-disc').innerText();
+    if (!disc.includes('现行考纲')) throw new Error('侧栏未标明现行考纲: ' + disc);
+    const theme0 = await page.evaluate(() => document.documentElement.dataset.theme || 'light');
+    if (theme0 !== 'light') throw new Error('默认主题应为浅色 light: ' + theme0);
+    await page.click('#themeToggle');
+    await page.waitForTimeout(120);
+    const theme1 = await page.evaluate(() => document.documentElement.dataset.theme);
+    if (theme1 !== 'dark') throw new Error('点击主题按钮后未切到深色: ' + theme1);
+    await page.screenshot({ path: `${SHOTS}/01-home-2027-dark.png`, fullPage: false });
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForSelector('#app:not([hidden])');
+    const theme2 = await page.evaluate(() => document.documentElement.dataset.theme);
+    if (theme2 !== 'dark') throw new Error('深色主题刷新后未保持: ' + theme2);
+    await page.click('#themeToggle');
+    await page.waitForTimeout(150);
+    if ((await page.evaluate(() => document.documentElement.dataset.theme)) !== 'light') throw new Error('切回浅色失败');
+    await page.screenshot({ path: `${SHOTS}/01-home-2027-light.png`, fullPage: true });
   });
 
   await run('2. 修改未来考期 → 顶栏倒计时与首页联动，刷新后持久化；改回历史考期', async () => {
@@ -185,6 +202,16 @@ async function main() {
     const xss = await page.evaluate(() => window.__xssRe || 0);
     if (xss) throw new Error('XSS 脚本被执行了');
     await page.screenshot({ path: `${SHOTS}/02-home-real-exam.png`, fullPage: true });
+
+    // 恢复默认 2027 上目标考期，保证后续页面处于未来备考状态
+    await page.click('.side-nav a[data-nav="me"]');
+    await page.waitForSelector('[data-reset-examdate]');
+    await page.click('[data-reset-examdate]');
+    await page.waitForTimeout(200);
+    await page.click('.side-nav a[data-nav="home"]');
+    await page.waitForSelector('#view .hero');
+    const topAfterReset = await page.locator('#topCountdown').innerText();
+    if (!topAfterReset.includes('天')) throw new Error('恢复默认考期后未回到 2027 倒计时: ' + topAfterReset);
   });
 
   await run('4. 刷题：答错进错题、bookmarkWrong 书签不伪造答题流水、清除错题墓碑', async () => {
@@ -496,6 +523,18 @@ async function main() {
         if (over > 1) throw new Error(`移动端 ${route} 横向溢出 ${over}px`);
       }
       await mp.goto(base + '/#/home', { waitUntil: 'networkidle' });
+      await mp.waitForSelector('#app:not([hidden])');
+      await mp.click('#themeToggle');
+      await mp.waitForTimeout(200);
+      for (const route of ['home', 'practice', 'audio', 'me']) {
+        await mp.goto(base + '/#/' + route, { waitUntil: 'networkidle' });
+        await mp.waitForTimeout(200);
+        const overDark = await mp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        if (overDark > 1) throw new Error(`深色移动端 ${route} 横向溢出 ${overDark}px`);
+      }
+      await mp.goto(base + '/#/home', { waitUntil: 'networkidle' });
+      await mp.click('#themeToggle');
+      await mp.waitForTimeout(200);
       await mp.screenshot({ path: `${SHOTS}/06-mobile-home.png` });
       await mp.goto(base + '/#/exam', { waitUntil: 'networkidle' });
       await mp.waitForSelector('[data-start="p1"]');

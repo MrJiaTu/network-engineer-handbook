@@ -37,6 +37,14 @@ try {
   await page.waitForSelector('#app:not([hidden])', { timeout: 20000 });
   const footBank = await page.locator('#siteFootBank').innerText();
   assert.match(footBank, /234/);
+  const heroText = await page.locator('.hero').innerText();
+  assert.ok(heroText.includes('2027') && heroText.includes('暂定'), `unexpected hero copy: ${heroText.slice(0, 140)}`);
+  await page.waitForSelector('#themeToggle', { timeout: 10000 });
+  const themeBefore = await page.evaluate(() => document.documentElement.dataset.theme);
+  await page.click('#themeToggle');
+  const themeAfter = await page.evaluate(() => document.documentElement.dataset.theme);
+  assert.notEqual(themeAfter, themeBefore, 'theme toggle did not switch data-theme');
+  await page.click('#themeToggle');
 
   const fn = await page.evaluate(async () => {
     const h = await fetch('/functions/v1/app?action=health');
@@ -68,8 +76,12 @@ try {
   await page.waitForSelector('#app:not([hidden])', { timeout: 20000 });
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${shotDir}/domain-live-home.png`, fullPage: false });
+  await page.click('#themeToggle');
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: `${shotDir}/domain-live-home-dark.png`, fullPage: false });
+  await page.click('#themeToggle');
 
-  console.log(JSON.stringify({ ok: true, url: BASE, footBank: footBank.slice(0, 40), swKeys: swInfo.keys, pageErrors }, null, 2));
+  console.log(JSON.stringify({ ok: true, url: BASE, footBank: footBank.slice(0, 40), themeChecked: true, swKeys: swInfo.keys, pageErrors }, null, 2));
 } finally {
   await browser.close();
 }

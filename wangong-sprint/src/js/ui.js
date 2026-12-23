@@ -64,16 +64,16 @@ export function statusMeta(status) {
   }[status] || { label: '未掌握', cls: 'unknown', chip: 'unknown', icon: 'circle' };
 }
 export function levelOf(score) {
-  if (score >= 0.8) return { cls: 'ok', color: '#3ce0b0' };
-  if (score >= 0.6) return { cls: 'mid', color: '#ffb454' };
-  return { cls: 'low', color: '#ff7272' };
+  if (score >= 0.8) return { cls: 'ok', color: 'var(--mint)' };
+  if (score >= 0.6) return { cls: 'mid', color: 'var(--amber)' };
+  return { cls: 'low', color: 'var(--red)' };
 }
 export function scoreBand(percent) {
   const p = percent * 100;
-  if (p >= 66) return { label: '稳过区', color: '#3ce0b0', desc: '科一有较大概率 45+，继续保高频、补案例。' };
-  if (p >= 56) return { label: '临界偏稳', color: '#b9f26b', desc: '离 45 分不远，最后几天把 P0 和案例默写补上。' };
-  if (p >= 45) return { label: '危险区', color: '#ffb454', desc: '基础题能拿一部分，薄弱模块会拖分；只攻 P0。' };
-  return { label: '高风险区', color: '#ff7272', desc: '先按 45 分保底：高频 + 6 大案例套路，不铺新内容。' };
+  if (p >= 66) return { label: '稳过区', color: 'var(--mint)', desc: '科一有较大概率 45+，继续保高频、补案例。' };
+  if (p >= 56) return { label: '临界偏稳', color: 'var(--cyan)', desc: '离 45 分不远，把 P0 高频和案例默写再收紧一轮。' };
+  if (p >= 45) return { label: '危险区', color: 'var(--amber)', desc: '基础题能拿一部分，薄弱模块会拖分；优先攻 P0 高频。' };
+  return { label: '高风险区', color: 'var(--red)', desc: '先按 45 分保底：高频题 + 案例套路闭卷，逐项补齐短板。' };
 }
 
 const I = {
@@ -209,14 +209,14 @@ export function confirmDialog({ title = '确认', body = '', okText = '确定', 
   });
 }
 
-export function ring(percent, { size = 92, stroke = 7, color = '#3ce0b0', label = '', sub = '', track = '#14263d' } = {}) {
+export function ring(percent, { size = 92, stroke = 7, color = 'var(--mint)', label = '', sub = '', track = 'var(--ring-track)' } = {}) {
   const p = clamp(Number(percent) || 0, 0, 1);
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   return `<div class="ring" style="width:${size}px;height:${size}px">
     <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${track}" stroke-width="${stroke}"/>
-      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}" style="transition:stroke-dashoffset .7s ease"/>
+      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" style="stroke:${track}" stroke-width="${stroke}"/>
+      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" style="stroke:${color};transition:stroke-dashoffset .7s ease" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}"/>
     </svg>
     <div class="ring-txt"><b style="color:${color}">${label}</b><span>${sub}</span></div>
   </div>`;

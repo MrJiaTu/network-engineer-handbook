@@ -41,5 +41,6 @@ for c in diag['config']:
     c=dict(c); c['level']=levels.get(c['id'],'基础6套'); items.append(c)
 items+=extra
 meta=dict(title="科二案例默写", note="华为 VRP 语法；答案不唯一，token 只检查关键命令。考试以题干要求为准。", total=len(items))
-json.dump(dict(meta=meta,items=items),open(os.path.join(ROOT,'data','cases.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+with open(os.path.join(ROOT,'data','cases.json'),'w',encoding='utf-8',newline='\n') as f:
+    json.dump(dict(meta=meta,items=items),f,ensure_ascii=False,indent=1)
 print('cases',len(items),'tokens',sum(len(c['tokens']) for c in items))

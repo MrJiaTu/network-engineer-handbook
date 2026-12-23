@@ -5,6 +5,7 @@ import {
   startPeriodicSync, ensureCode, effectiveExamTs, shouldUseRescue,
 } from './store.js';
 import { $, $$, esc, icon, hydrateIcons, countdownParts, toast, closeSheet } from './ui.js';
+import { isProvisionalExamDate, studyPhase } from './core/study-plan.js';
 import { initPlayer } from './player.js';
 import { go } from './nav.js';
 import { renderHome } from './pages/home.js';
@@ -38,13 +39,34 @@ function fmtExamShort(ts) {
   return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
+const THEME_KEY = 'wg-theme';
+const THEME_BG = { light: '#F4F6F9', dark: '#0D131E' };
+
+function getTheme() {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+
+function applyTheme(t) {
+  const theme = t === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem(THEME_KEY, theme); } catch {}
+  const meta = $('#metaThemeColor');
+  if (meta) meta.setAttribute('content', THEME_BG[theme]);
+  const btn = $('#themeToggle');
+  if (btn) {
+    const label = theme === 'dark' ? '切换到浅色主题' : '切换到深色主题';
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+  }
+}
+
 function metaFor(route) {
   const daysLeft = Math.ceil((currentExamTs() - Date.now()) / 86400000);
   const s1Mcq = DB.mcq.filter(q => q.subject !== 2).length;
   switch (route) {
     case 'home': {
       if (useRescueNow()) return ['科二抢救', '闭卷提取优先 · 只写不逛'];
-      return ['今日指挥台', daysLeft > 0 ? `距考试 ${daysLeft} 天 · 按证据推进` : '考后复盘与日常积累'];
+      return ['今日指挥台', daysLeft > 0 ? `当前阶段：${studyPhase(daysLeft).name}` : '考后复盘与日常积累'];
     }
     case 'graph': return ['知识图谱', `${DB.modules.length} 模块 · ${DB.points.length} 考点`];
     case 'diagnostic': return ['水平诊断', '正式单选抽样 · 科二配置单独限时测'];
@@ -80,16 +102,17 @@ function updateCountdown() {
   const sideLabel = $('#sideExamLabel');
   const sideSub = $('#sideExamSub');
   const duringExam = diff <= 0 && Math.abs(diff) < 4 * 3600 * 1000;
+  const prov = isProvisionalExamDate(ts);
   if (top) {
-    top.innerHTML = diff > 0 ? `<b>${c.days}天${c.hours}时</b><span>距考试</span>` : (duringExam ? `<b>考试中</b><span>加油</span>` : `<b>考期已过</b><span>设置新考期</span>`);
-    top.title = diff > 0 ? '点击修改考期' : '点击前往设置下一次考期或录入真实成绩';
+    top.innerHTML = diff > 0 ? `<b>${c.days}天${c.hours}时</b><span>距目标</span>` : (duringExam ? `<b>考试中</b><span>加油</span>` : `<b>考期已过</b><span>设置新考期</span>`);
+    top.title = diff > 0 ? (prov ? '暂定目标考期（以官方通告与准考证为准），点击修改' : '点击修改目标考期') : '点击前往设置下一次考期或录入真实成绩';
   }
   if (side) side.textContent = diff > 0 ? `${c.days} 天 ${c.hours} 时` : (duringExam ? '考试中' : '考期已过');
-  if (sideLabel) sideLabel.textContent = diff > 0 ? '距考试' : '考期状态';
-  if (sideSub) sideSub.textContent = `${fmtExamShort(ts)} · 两科连考`;
+  if (sideLabel) sideLabel.textContent = diff > 0 ? (prov ? '目标倒计时 · 暂定' : '目标倒计时') : '考期状态';
+  if (sideSub) sideSub.textContent = `${fmtExamShort(ts)}${prov ? '（暂定）' : ''}`;
 
   const footExam = $('#siteFootExam');
-  if (footExam) footExam.textContent = `考期 ${fmtExamShort(ts)}`;
+  if (footExam) footExam.textContent = `目标考期 ${fmtExamShort(ts)}${prov ? '（暂定）' : ''} · 现行考纲（2025 起施行）`;
   const footBank = $('#siteFootBank');
   if (footBank) footBank.textContent = `题库：正式单选 ${DB.mcq.length} 道（科一 ${DB.mcq.filter(q => q.subject !== 2).length} 道，选项均衡打乱）+ 材料/完形/案例母题；速记卡不进刷题与模拟。`;
 }
@@ -177,6 +200,7 @@ function registerSW() {
 }
 
 async function boot() {
+  applyTheme(getTheme());
   hydrateIcons();
   try {
     await loadAll();
@@ -202,6 +226,8 @@ async function boot() {
       }
     });
     $('#topCountdown')?.addEventListener('click', () => go('me'));
+    $('#topCountdown')?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go('me'); } });
+    $('#themeToggle')?.addEventListener('click', () => applyTheme(getTheme() === 'dark' ? 'light' : 'dark'));
 
     document.addEventListener('click', e => {
       const syncBtn = e.target.closest('#syncPill[data-sync-now]');
