@@ -125,10 +125,11 @@ wangong-sprint/
   deploy/               # 自有 Caddy 服务器部署器、systemd unit、Caddy 站点块模板与手册（deploy/README.md）
   scripts/              # 数据与站点构建脚本（Python）
   tests/
-    py/                 # pytest：题库构建、站点构建、音频指标、上游路径、部署纯函数（18 项）
+    py/                 # pytest：题库构建、站点构建、音频指标、上游路径、部署纯函数（21 项）
     js/*.test.mjs       # node:test：评分、状态合并、模拟组卷、store 同步、handler、SW vm、自托管服务（40 项）
     e2e/run_e2e.mjs     # 真 Chrome + playwright-core 端到端（14 项）
     e2e/run_selfhost_sync_e2e.mjs  # 自托管同步后端 + 两个独立浏览器上下文双向同步 E2E
+    e2e/run_caddy_selfhost_e2e.mjs # 真实 Caddy 进程（公开 + Basic Auth）+ 同步后端 + 真浏览器 E2E（需 CADDY_BIN 或 work/caddy/caddy）
   dist/                 # 构建输出（.gitignore 忽略，部署 webDirectory="dist"）
   .venv/                # Python 虚拟环境（依赖只装这里，不全局 pip install）
 ```
@@ -154,6 +155,8 @@ node tests/e2e/run_e2e.mjs
 # 5) 自托管同步后端测试与双设备端到端（使用临时目录测试库，跑完即删）
 node --test tests/js/selfhost-server.test.mjs
 node tests/e2e/run_selfhost_sync_e2e.mjs
+# 可选：本地下载 Caddy 到 work/caddy/ 后运行真实 Caddy 进程集成测试（含 Basic Auth 模式）
+node tests/e2e/run_caddy_selfhost_e2e.mjs
 ```
 
 ## 部署到自有服务器（默认主路径）

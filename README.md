@@ -14,7 +14,7 @@
 ├── wangong-sprint/                         【主力】模块化网工冲刺台（src/ 源码、scripts/ 构建、tests/ 测试、functions/ 云同步、data/ 数据产物、public/ 音频与图标）
 │   ├── src/                                前端源码（index.html / app.css / sw.js 模板 / js/core/*.js / js/pages/*.js）
 │   ├── scripts/                            Python 构建管线（build_all.py 单一入口、题库均衡幂等构建、SW 哈希版本化）
-│   ├── tests/                              pytest（18）+ node:test（40）+ Playwright 真 Chrome E2E（14）+ 自托管双设备同步 E2E
+│   ├── tests/                              pytest（21）+ node:test（40）+ Playwright 真 Chrome E2E（14）+ 自托管双设备同步与真实 Caddy 进程 E2E
 │   ├── functions/                          同步 Edge Function（code/rev 乐观锁、体积上限、仅操作 study_state 表）
 │   ├── server/                             自有服务器自托管同步后端（复用 handler.mjs + 本地原子文件存储 + 限流）
 │   ├── deploy/                             Caddy/systemd 安全部署脚本与手册（不覆盖根域现有站点，失败自动回滚）

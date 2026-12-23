@@ -72,3 +72,62 @@ def test_upsert_marked_block_domain_variant_conflict_detected():
     manual = 'wg.jingzheji.cn, www.wg.jingzheji.cn {\n\tfile_server\n}\n'
     with pytest.raises(RuntimeError):
         dr.upsert_marked_block(manual, b1, 'wg.jingzheji.cn')
+
+
+def _sample_adapted_routes():
+    return [
+        {
+            'match': [{'host': ['wg.jingzheji.cn']}],
+            'handle': [{'handler': 'subroute', 'routes': [{'handle': [{'handler': 'file_server'}]}]}],
+        }
+    ]
+
+
+def test_merge_caddy_json_config_prepends_host_scoped_routes_idempotently():
+    orig = {
+        'apps': {
+            'http': {
+                'servers': {
+                    'srv0': {
+                        'listen': [':443'],
+                        'routes': [
+                            {'@id': 'wangong-sprint-route-9', 'match': [{'host': ['wg.jingzheji.cn']}], 'handle': [{'handler': 'static_response', 'body': 'old'}]},
+                            {'match': [{'host': ['jingzheji.cn']}], 'handle': [{'handler': 'file_server', 'root': '/srv/zhou'}]},
+                            {'handle': [{'handler': 'static_response', 'body': 'catchall'}]},
+                        ],
+                    },
+                    'srv1': {'listen': [':80'], 'routes': [{'handle': [{'handler': 'static_response'}]}]},
+                }
+            }
+        }
+    }
+    routes = _sample_adapted_routes()
+    merged1 = dr.merge_caddy_json_config(orig, routes, 'wg.jingzheji.cn')
+    merged2 = dr.merge_caddy_json_config(merged1, routes, 'wg.jingzheji.cn')
+    assert merged1 == merged2
+    assert orig['apps']['http']['servers']['srv0']['routes'][0]['handle'][0]['body'] == 'old'  # 原 dict 不被修改
+
+    r0 = merged1['apps']['http']['servers']['srv0']['routes']
+    assert r0[0].get('@id') == 'wangong-sprint-route-0'
+    assert r0[0]['match'] == [{'host': ['wg.jingzheji.cn']}]
+    # 其余原有路由（包括旧的手动标记 @id 非本命名格式的保留，属于本命名格式的已清掉）仍在且顺序不变
+    assert r0[1]['match'] == [{'host': ['jingzheji.cn']}]
+    assert r0[2]['handle'][0]['body'] == 'catchall'
+    assert merged1['apps']['http']['servers']['srv1'] == orig['apps']['http']['servers']['srv1']
+
+
+def test_merge_caddy_json_config_creates_server_when_no_443_exists():
+    merged = dr.merge_caddy_json_config({'apps': {'http': {'servers': {}}}}, _sample_adapted_routes(), 'wg.jingzheji.cn')
+    servers = merged['apps']['http']['servers']
+    found = [s for s in servers.values() if ':443' in s.get('listen', [])]
+    assert len(found) == 1
+    assert found[0]['routes'][0]['match'] == [{'host': ['wg.jingzheji.cn']}]
+
+    with pytest.raises(ValueError):
+        dr.merge_caddy_json_config({}, [], 'wg.jingzheji.cn')
+
+
+def test_caddy_validate_native_json_never_uses_adapter_json_flag():
+    # 实测 Caddy v2.11：原生 JSON 没有名为 json 的 adapter，--adapter json 报 unrecognized config adapter: json
+    src = MOD_PATH.read_text(encoding='utf-8')
+    assert '--adapter json' not in src

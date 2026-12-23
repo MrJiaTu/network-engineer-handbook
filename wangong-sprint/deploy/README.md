@@ -39,7 +39,7 @@ cp .env.example .env
 ### 安全护栏（脚本强制行为）
 
 - 部署前用阿里 DoH 查真实 A 记录，若未指向目标服务器 IP，**在改动服务器之前直接拒绝执行**。
-- Caddyfile 若已存在同名非本脚本管理的 `wg.jingzheji.cn` 块，拒绝覆盖；若 Caddy 使用 JSON 配置而非 Caddyfile，停下并提示，不硬改 JSON。
+- Caddyfile 若已存在同名非本脚本管理的 `wg.jingzheji.cn` 块，拒绝覆盖；若 Caddy 使用 JSON 配置（`.json`）且 Admin API 可达，脚本用 `caddy adapt` 把站点块编译成带精确 `host` 匹配的 `@id` 路由插入现有 `:443` server 最前，再走 **Caddy Admin API `/load` 原子校验热更新**（Caddy 若判定配置非法会保留旧运行配置，脚本随即恢复磁盘备份与运行态），并原子回写磁盘 JSON 保证重启后保留；若 Admin API 未开放则走原生 `caddy validate --config`（不带 `--adapter`，已用真 Caddy 二进制实测）+ `reload` 失败回滚。
 - 改 Caddy 配置前备份 `Caddyfile.bak-wangong-<时间戳>`；覆盖后先跑 `caddy validate`，校验或 `reload` 任一失败自动恢复备份（**线上站点不会被坏配置带崩**）。
 - 每次重启 `wangong-sync` 前先备份 `study_state.json` 为 `study_state.json.bak-<时间戳>`。
 - 上线后自动做回归验证：现有根站 `https://jingzheji.cn/` 必须仍返回 200 且含「惊蛰记」，否则报错。
