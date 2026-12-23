@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+work/
+*.log
+*.out
+test-results/
+.env
+.env.*
+!.env.example
+*.qoder.site

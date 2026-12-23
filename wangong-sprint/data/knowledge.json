@@ -1,0 +1,2513 @@
+{
+ "meta": {
+  "examDate": "2026-10-24T14:30:00+08:00",
+  "examName": "2026年下半年 网络工程师（中级）",
+  "syllabus": "《网络工程师考试大纲》（2024年审定）",
+  "textbook": "《网络工程师教程》（第6版）",
+  "book": {
+   "title": "深入浅出计算机网络（高军等，清华大学出版社）",
+   "pages": 434,
+   "note": "书覆盖第1~7章网络原理；配置、管理、法规、英语按考纲与题库补齐。"
+  },
+  "note": "模块题量为约数，按 2024 审定大纲与历年分布估算，用于分配复习精力，不是官方承诺。",
+  "totalPoints": 92
+ },
+ "modules": [
+  {
+   "id": "M-CS",
+   "name": "计算机系统知识",
+   "short": "计算机",
+   "subject": 1,
+   "examRange": "约9~12题",
+   "color": "#8EA2FF",
+   "group": "公共基础",
+   "desc": "进制/流水线/Cache/可靠性/操作系统/软件工程"
+  },
+  {
+   "id": "M-SE",
+   "name": "系统开发和运行",
+   "short": "系统开发",
+   "subject": 1,
+   "examRange": "约2~4题",
+   "color": "#A78BFA",
+   "group": "公共基础",
+   "desc": "生命周期/开发模型/内聚耦合/项目管理"
+  },
+  {
+   "id": "M-IP",
+   "name": "知识产权与法规",
+   "short": "法规",
+   "subject": 1,
+   "examRange": "约2题",
+   "color": "#F472B6",
+   "group": "公共基础",
+   "desc": "著作权/专利/商标/网络安全法/等保"
+  },
+  {
+   "id": "M-ARCH",
+   "name": "网络体系结构",
+   "short": "体系结构",
+   "subject": 1,
+   "examRange": "约2题",
+   "color": "#38BDF8",
+   "group": "网络原理",
+   "desc": "OSI/TCP-IP/封装/性能指标"
+  },
+  {
+   "id": "M-COMM",
+   "name": "数据通信基础",
+   "short": "数据通信",
+   "subject": 1,
+   "examRange": "约4~6题",
+   "color": "#22D3EE",
+   "group": "网络原理",
+   "desc": "奈氏/香农/编码调制/复用/差错控制"
+  },
+  {
+   "id": "M-WAN",
+   "name": "广域网与接入网",
+   "short": "广域接入",
+   "subject": 1,
+   "examRange": "约2~3题",
+   "color": "#2DD4BF",
+   "group": "网络原理",
+   "desc": "PPP/HDLC/SDH/PON/xDSL/交换方式"
+  },
+  {
+   "id": "M-LAN",
+   "name": "局域网技术",
+   "short": "局域网",
+   "subject": 1,
+   "examRange": "约6~10题",
+   "color": "#34D399",
+   "group": "网络原理",
+   "desc": "以太网/交换机/VLAN/STP/WLAN/布线"
+  },
+  {
+   "id": "M-NET",
+   "name": "网络互联与因特网",
+   "short": "网络互联",
+   "subject": 1,
+   "examRange": "约20~25题",
+   "color": "#A3E635",
+   "group": "网络原理",
+   "desc": "IP/子网/路由/OSPF/BGP/ACL/NAT/TCP/IPv6"
+  },
+  {
+   "id": "M-SEC",
+   "name": "网络安全",
+   "short": "网络安全",
+   "subject": 1,
+   "examRange": "约5~8题",
+   "color": "#FB923C",
+   "group": "安全与管理",
+   "desc": "密码/国密/签名/PKI/IPSec/防火墙/攻击"
+  },
+  {
+   "id": "M-MGMT",
+   "name": "网络管理与规划",
+   "short": "管理规划",
+   "subject": 1,
+   "examRange": "约5~8题",
+   "color": "#FACC15",
+   "group": "安全与管理",
+   "desc": "Linux/SNMP/RAID/存储/排障/规划设计"
+  },
+  {
+   "id": "M-NEW",
+   "name": "网络新技术",
+   "short": "新技术",
+   "subject": 1,
+   "examRange": "约6~8题",
+   "color": "#F87171",
+   "group": "安全与管理",
+   "desc": "5G/SDN/NFV/零信任/Wi-Fi6/云/IoT"
+  },
+  {
+   "id": "M-ENG",
+   "name": "计算机专业英语",
+   "short": "英语",
+   "subject": 1,
+   "examRange": "约5题",
+   "color": "#C084FC",
+   "group": "安全与管理",
+   "desc": "网络与安全术语/完形填空"
+  },
+  {
+   "id": "M-CASE-DESIGN",
+   "name": "网络系统分析与设计",
+   "short": "规划设计",
+   "subject": 2,
+   "examRange": "约20分",
+   "color": "#60A5FA",
+   "group": "科二案例",
+   "desc": "拓扑设计/IP规划/介质/多出口/验收"
+  },
+  {
+   "id": "M-CASE-CFG",
+   "name": "网络设备配置",
+   "short": "设备配置",
+   "subject": 2,
+   "examRange": "约25分",
+   "color": "#4ADE80",
+   "group": "科二案例",
+   "desc": "VLAN/STP/静态/OSPF/BGP/ACL/NAT/DHCP"
+  },
+  {
+   "id": "M-CASE-SRV",
+   "name": "网络服务器配置",
+   "short": "服务器",
+   "subject": 2,
+   "examRange": "约10分",
+   "color": "#FBBF24",
+   "group": "科二案例",
+   "desc": "Linux/Nginx/DNS/DHCP/FTP"
+  },
+  {
+   "id": "M-CASE-SEC",
+   "name": "网络安全配置",
+   "short": "安全配置",
+   "subject": 2,
+   "examRange": "约20分",
+   "color": "#F97316",
+   "group": "科二案例",
+   "desc": "AAA/VPN/防火墙/攻击防护"
+  }
+ ],
+ "moduleEdges": [
+  [
+   "M-CS",
+   "M-ARCH"
+  ],
+  [
+   "M-SE",
+   "M-ARCH"
+  ],
+  [
+   "M-IP",
+   "M-SEC"
+  ],
+  [
+   "M-ARCH",
+   "M-COMM"
+  ],
+  [
+   "M-COMM",
+   "M-LAN"
+  ],
+  [
+   "M-ARCH",
+   "M-NET"
+  ],
+  [
+   "M-WAN",
+   "M-NET"
+  ],
+  [
+   "M-LAN",
+   "M-NET"
+  ],
+  [
+   "M-NET",
+   "M-SEC"
+  ],
+  [
+   "M-NET",
+   "M-MGMT"
+  ],
+  [
+   "M-NEW",
+   "M-NET"
+  ],
+  [
+   "M-NEW",
+   "M-SEC"
+  ],
+  [
+   "M-NEW",
+   "M-MGMT"
+  ],
+  [
+   "M-ENG",
+   "M-NET"
+  ],
+  [
+   "M-CASE-DESIGN",
+   "M-NET"
+  ],
+  [
+   "M-CASE-DESIGN",
+   "M-LAN"
+  ],
+  [
+   "M-CASE-CFG",
+   "M-LAN"
+  ],
+  [
+   "M-CASE-CFG",
+   "M-NET"
+  ],
+  [
+   "M-CASE-SRV",
+   "M-MGMT"
+  ],
+  [
+   "M-CASE-SEC",
+   "M-SEC"
+  ]
+ ],
+ "points": [
+  {
+   "id": "P-CS-HW",
+   "module": "M-CS",
+   "moduleName": "计算机系统知识",
+   "name": "计算机硬件（进制/原反补码/指令系统）",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "补码把减法变加法；n 位补码范围 -2^(n-1) ~ 2^(n-1)-1，0 只有一种表示。",
+   "keys": [
+    "原码/反码/补码：正数三者相同，负数反码按位取反，补码再加 1。",
+    "移码只把补码最高位取反，常用于浮点阶码，便于比较大小。",
+    "CISC 指令多、寻址复杂；RISC 指令少、定长、流水线友好。"
+   ],
+   "trap": "补码 -128 没有对应的原码/反码；溢出判断看符号位进位与最高位进位是否一致。",
+   "mnemonic": "正同负反补加一；移码只翻符号位。",
+   "book": "第1章 计算机基础（跨考纲补充）",
+   "rel": [
+    "P-CS-CACHE",
+    "P-CS-PIPE"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-CS-PIPE",
+   "module": "M-CS",
+   "moduleName": "计算机系统知识",
+   "name": "流水线技术",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "流水线周期取最慢一段；执行 n 条指令约需 (k+n-1)×周期。",
+   "keys": [
+    "流水线时间 = 首条完整时间 + (n-1)×瓶颈段时长；理想情况下 ≈ (k+n-1)×max。",
+    "吞吐率 TP = n / T；加速比 = 串行时间 / 流水时间，上限为段数 k。",
+    "流水线冲突：结构冲突、数据冲突、控制冲突；用停顿/旁路/预测缓解。"
+   ],
+   "trap": "题目给的是各段相等才可直接 (k+n-1)×Δt；不等时必须用最长段。",
+   "mnemonic": "周期看最长，条数减一乘周期，再加一个完整首条。",
+   "book": "第1章 计算机基础（跨考纲补充）",
+   "rel": [
+    "P-CS-CACHE"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-CS-CACHE",
+   "module": "M-CS",
+   "moduleName": "计算机系统知识",
+   "name": "Cache与主存编址",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "Cache 与主存按“块/行”交换；地址位数决定寻址空间。",
+   "keys": [
+    "局部性原理：时间局部性（刚用过还用）+ 空间局部性（邻近也用）。",
+    "平均访问时间 = 命中率×Cache 时间 + 未命中率×主存时间。",
+    "编址容量 = 地址单元数 × 每单元位数；地址范围末-首+1。"
+   ],
+   "trap": "32 位地址总线最大寻址 2^32 B = 4 GB；按字编址时容量要乘字长。",
+   "mnemonic": "Cache 论块，主存论字节；地址范围先算个数。",
+   "book": "第1章 计算机基础（跨考纲补充）",
+   "rel": [
+    "P-CS-MEM",
+    "P-CS-PIPE"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-CS-MEM",
+   "module": "M-CS",
+   "moduleName": "计算机系统知识",
+   "name": "存储设备RAM/ROM/SSD",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "DRAM 用电容、需刷新；SRAM 用触发器、快而贵；SSD 无机械、有擦写寿命。",
+   "keys": [
+    "RAM 断电丢失；ROM 只读/可擦写；Flash 介于两者之间。",
+    "SSD 关键指标：IOPS、顺序/随机读写、磨损均衡、TRIM。",
+    "存储层次：寄存器→Cache→主存→SSD/磁盘→磁带，越近越快越贵。"
+   ],
+   "trap": "SSD 不是“永久保存”就一定可靠；仍需备份，且写放大影响寿命。",
+   "mnemonic": "DRAM 要刷新，SRAM 不刷新；SSD 怕写多。",
+   "book": "第1章 计算机基础（跨考纲补充）",
+   "rel": [
+    "P-CS-CACHE",
+    "P-MGMT-STORAGE"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-CS-RAS",
+   "module": "M-CS",
+   "moduleName": "计算机系统知识",
+   "name": "可靠性计算（串并联）",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "串联可靠度相乘、失效率相加；并联可靠度 = 1-∏(1-Ri)。",
+   "keys": [
+    "串联：R=R1×R2×…；MTBF=1/(λ1+λ2+…)。",
+    "并联：R=1-(1-R1)(1-R2)…；两部件并联远高于单个。",
+    "混联先算局部串/并联，再整体相乘。"
+   ],
+   "trap": "“平均故障间隔”MTBF 与“平均修复时间”MTTR 不同；可用性=MTBF/(MTBF+MTTR)。",
+   "mnemonic": "串联乘可靠、加失效率；并联先算都坏的概率。",
+   "book": "第1章 计算机基础（跨考纲补充）",
+   "rel": [
+    "P-CS-MEM"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-OS-PROC",
+   "module": "M-CS",
+   "moduleName": "计算机系统知识",
+   "name": "进程管理/调度/死锁",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "进程三态：就绪、运行、阻塞；死锁四条件：互斥、不可抢占、请求保持、循环等待。",
+   "keys": [
+    "运行→阻塞：主动等待 I/O/事件；运行→就绪：时间片到/被抢占；阻塞→就绪：事件发生。",
+    "调度：FCFS、SJF、优先级、时间片轮转、多级反馈队列。",
+    "死锁处理：预防（破坏四条件）、避免（银行家算法）、检测与解除。"
+   ],
+   "trap": "挂起态属于七态模型，不是三态；死锁四条件少了“不可抢占”最常见。",
+   "mnemonic": "就绪等 CPU，阻塞等事件；死锁四件套：互斥、不抢、占有、成环。",
+   "book": "第1章 操作系统（跨考纲补充）",
+   "rel": [
+    "P-OS-MEM"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-OS-MEM",
+   "module": "M-CS",
+   "moduleName": "计算机系统知识",
+   "name": "存储管理（分页/虚拟内存）",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "分页按固定页、分段按逻辑段、段页式先分段再分页；虚拟内存靠局部性。",
+   "keys": [
+    "页面置换：OPT 最优但不可实现、LRU 最近最少使用、FIFO 有 Belady 异常。",
+    "页表记录页号→物理块号；快表 TLB 加速；缺页中断由 OS 处理。",
+    "抖动：分配页框不足，频繁换入换出，CPU 利用率骤降。"
+   ],
+   "trap": "分页对用户透明、分段对用户可见；FIFO 不一定比 LRU 差，但可能出现 Belady。",
+   "mnemonic": "页固定、段逻辑；置换看未来用 OPT，看过去用 LRU。",
+   "book": "第1章 操作系统（跨考纲补充）",
+   "rel": [
+    "P-OS-PROC"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-OS-FILE",
+   "module": "M-CS",
+   "moduleName": "计算机系统知识",
+   "name": "文件与设备管理",
+   "freq": "低频",
+   "star": 1,
+   "priority": "P2",
+   "historyWeak": false,
+   "one": "文件管理管目录、索引、空闲空间；设备管理管缓冲、SPOOLing 和驱动。",
+   "keys": [
+    "目录：单级/两级/树形/图形；索引节点存元数据。",
+    "空闲空间：位示图、空闲链表、成组链接。",
+    "SPOOLing 用磁盘把独占设备虚拟成共享设备（打印队列）。"
+   ],
+   "trap": "位示图一位对应一个盘块，不是一个字；文件名与文件内容分开存。",
+   "mnemonic": "目录管名字，索引管位置，位示图管空闲。",
+   "book": "第1章 操作系统（跨考纲补充）",
+   "rel": [
+    "P-OS-MEM"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-SE-LIFE",
+   "module": "M-SE",
+   "moduleName": "系统开发和运行",
+   "name": "软件生命周期与开发模型",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "瀑布线性、原型迭代、螺旋加风险分析、敏捷小步快跑。",
+   "keys": [
+    "瀑布：阶段清晰、文档全，但需求变更代价大。",
+    "螺旋：瀑布+原型+风险分析，适合大型高风险项目。",
+    "敏捷：可工作软件高于详尽文档，响应变化高于遵循计划。"
+   ],
+   "trap": "螺旋模型的关键新增是“风险分析”，不是“快速交付”；V 模型强调测试与开发阶段对应。",
+   "mnemonic": "瀑布怕改，螺旋怕不评估风险，敏捷怕没反馈。",
+   "book": "考纲·系统开发（书外）",
+   "rel": [
+    "P-SE-ARCH"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-SE-ARCH",
+   "module": "M-SE",
+   "moduleName": "系统开发和运行",
+   "name": "模块化/封装/内聚耦合",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "高内聚、低耦合；模块独立性看内聚与耦合两个维度。",
+   "keys": [
+    "内聚从低到高：偶然→逻辑→时间→过程→通信→顺序→功能。",
+    "耦合从高到低：内容→公共→外部→控制→标记→数据。",
+    "信息隐藏：模块只暴露必要接口，隐藏实现细节。"
+   ],
+   "trap": "“高内聚”不是“高耦合”；功能内聚最高、内容耦合最差。",
+   "mnemonic": "内聚越高越好，耦合越低越好；功能内聚、数据耦合是目标。",
+   "book": "考纲·系统开发（书外）",
+   "rel": [
+    "P-SE-LIFE"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-SE-PM",
+   "module": "M-SE",
+   "moduleName": "系统开发和运行",
+   "name": "项目管理（进度/成本/质量）",
+   "freq": "低频",
+   "star": 1,
+   "priority": "P2",
+   "historyWeak": false,
+   "one": "关键路径决定最短工期；关键路径上的总时差为 0。",
+   "keys": [
+    "PERT 三点估算：(乐观+4×最可能+悲观)/6。",
+    "甘特图看进度，PERT 网络图看依赖与关键路径。",
+    "质量成本：预防、评估、内部失败、外部失败。"
+   ],
+   "trap": "关键路径可能不止一条；压缩工期要压关键路径，且注意次关键路径变关键。",
+   "mnemonic": "关键路径不等人，总时差为零；压工期先压关键。",
+   "book": "考纲·项目管理（书外）",
+   "rel": [
+    "P-SE-LIFE"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-IP-CR",
+   "module": "M-IP",
+   "moduleName": "知识产权与法规",
+   "name": "著作权/商标/专利",
+   "freq": "低频",
+   "star": 1,
+   "priority": "P2",
+   "historyWeak": false,
+   "one": "著作权自动产生；专利需申请、强调新颖性；商标可续展。",
+   "keys": [
+    "著作权保护表达，不保护思想；软件著作权自开发完成自动产生。",
+    "发明专利 20 年、实用新型 10 年、外观设计 15 年（均自申请日起）。",
+    "商标注册有效期 10 年，可无限续展；商业秘密靠保密而非登记。"
+   ],
+   "trap": "持有盗版软件但不知情，一般不承担侵权责任，提供者承担；物权不属于知识产权。",
+   "mnemonic": "作权自动、专利要审、商标续展；保护表达不保护想法。",
+   "book": "考纲·知识产权（书外）",
+   "rel": [
+    "P-IP-LAW"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-IP-LAW",
+   "module": "M-IP",
+   "moduleName": "知识产权与法规",
+   "name": "网络安全法/数据安全法/密码法",
+   "freq": "低频",
+   "star": 1,
+   "priority": "P2",
+   "historyWeak": false,
+   "one": "《网络安全法》管网络运行安全，《数据安全法》管数据分类分级，《密码法》管商用密码。",
+   "keys": [
+    "网络安全等级保护：定级、备案、建设整改、等级测评、监督检查。",
+    "个人信息保护：告知同意、最小必要、境内存储与出境评估。",
+    "关键信息基础设施运营者承担更高安全保护义务。"
+   ],
+   "trap": "等保不是“一次性认证”，而是持续循环；密码法不是只管制国家秘密。",
+   "mnemonic": "网安管运行，数安管分级，密码管算法；个保要同意。",
+   "book": "考纲·法律法规（书外）",
+   "rel": [
+    "P-IP-CR",
+    "P-SEC-DJPB"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-ARCH-OSI",
+   "module": "M-ARCH",
+   "moduleName": "网络体系结构",
+   "name": "OSI七层模型",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "OSI 七层：物、数、网、传、会、表、应；每层只跟对等层对话。",
+   "keys": [
+    "PDU：物理层比特、链路层帧、网络层分组、传输层段、应用层报文。",
+    "设备：中继器/集线器一层，交换机/网桥二层，路由器三层，网关高层。",
+    "封装：从上到下加首部；解封装反之。"
+   ],
+   "trap": "交换机不“路由”，但三层交换机可路由；集线器共享冲突域，交换机隔离冲突域。",
+   "mnemonic": "物数网传会表应；比特帧包段报文。",
+   "book": "第1章 1.6 网络体系结构",
+   "rel": [
+    "P-ARCH-TCPIP",
+    "P-LAN-SW",
+    "P-NET-IPV4"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-ARCH-TCPIP",
+   "module": "M-ARCH",
+   "moduleName": "网络体系结构",
+   "name": "TCP/IP四层体系",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "TCP/IP 四层：网络接口、网际、传输、应用；实际工程常讲五层。",
+   "keys": [
+    "网际层：IP、ICMP、ARP、路由协议；传输层：TCP/UDP；应用层：HTTP/DNS 等。",
+    "OSI 是理论参考模型，TCP/IP 是事实标准。",
+    "沙漏结构：IP 细腰，上层应用与下层链路可多样。"
+   ],
+   "trap": "ARP 在 TCP/IP 中常归网际层或链路层，考试按“网际层”更常见；不要与 HTTP 混层。",
+   "mnemonic": "接口、网际、传输、应用；IP 是细腰。",
+   "book": "第1章 1.6 网络体系结构",
+   "rel": [
+    "P-ARCH-OSI",
+    "P-NET-APP"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-ARCH-PERF",
+   "module": "M-ARCH",
+   "moduleName": "网络体系结构",
+   "name": "网络性能参数（带宽/延迟/吞吐）",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "时延 = 发送时延 + 传播时延 + 处理时延 + 排队时延；带宽是“每秒最多”。",
+   "keys": [
+    "发送时延=数据长度/发送速率；传播时延=距离/信号速度。",
+    "时延带宽积 = 带宽 × 传播时延，表示“管道中能装多少比特”。",
+    "吞吐量是实际速率，受瓶颈链路限制；利用率过高会排队。"
+   ],
+   "trap": "带宽大不代表时延小；光纤传播速度约 2×10^8 m/s，不是光速 3×10^8。",
+   "mnemonic": "发送看包长，传播看距离；带宽积是管道容量。",
+   "book": "第1章 1.5 性能指标",
+   "rel": [
+    "P-COMM-SHANNON",
+    "P-NET-QOS"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-COMM-SHANNON",
+   "module": "M-COMM",
+   "moduleName": "数据通信基础",
+   "name": "奈奎斯特/香农公式",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": true,
+   "one": "奈氏看带宽和电平数，香农看带宽和信噪比；30 dB 对应 S/N=1000。",
+   "keys": [
+    "奈氏：C=2W·log2(M)（无噪声、M 为电平数）。",
+    "香农：C=W·log2(1+S/N)（有噪声，单位 bps）。",
+    "dB=10·log10(S/N)；30dB→1000，20dB→100，10dB→10。"
+   ],
+   "trap": "两个公式不能混用：给信噪比用香农，给电平数用奈氏；W 单位 Hz，结果 bps。",
+   "mnemonic": "奈氏数电平，香农看信噪；30 分贝一千倍。",
+   "book": "第2章 2.5 信道极限容量",
+   "rel": [
+    "P-COMM-MOD",
+    "P-ARCH-PERF"
+   ],
+   "audio": "a08"
+  },
+  {
+   "id": "P-COMM-MOD",
+   "module": "M-COMM",
+   "moduleName": "数据通信基础",
+   "name": "调制与编码（数字-数字/数字-模拟）",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "数字→数字用编码，数字→模拟用调制；曼彻斯特编码自带时钟。",
+   "keys": [
+    "编码：NRZ、曼彻斯特、差分曼彻斯特、4B/5B。",
+    "调制：ASK 幅移、FSK 频移、PSK 相移、QAM 幅相联合。",
+    "波特率与比特率：R=b×log2(M)，b 为每码元比特数。"
+   ],
+   "trap": "曼彻斯特编码效率 50%，但能自同步；QAM 阶数越高，速率越高但抗噪越差。",
+   "mnemonic": "编码改波形，调制上载波；QAM 幅相一起用。",
+   "book": "第2章 2.4 编码与调制",
+   "rel": [
+    "P-COMM-SHANNON",
+    "P-COMM-MUX"
+   ],
+   "audio": "a08"
+  },
+  {
+   "id": "P-COMM-MUX",
+   "module": "M-COMM",
+   "moduleName": "数据通信基础",
+   "name": "复用技术FDM/TDM/WDM/CDMA",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": true,
+   "one": "FDM 分频、TDM 分时、WDM 分波长、CDMA 分码；光纤用 WDM。",
+   "keys": [
+    "FDM 同时不同频；TDM 同频不同时；统计 TDM 按需分配时隙。",
+    "WDM/DWDM 在一根光纤里传多个波长。",
+    "CDMA 用正交码区分用户，抗干扰、保密性好。"
+   ],
+   "trap": "TDM 与 FDM 可叠加使用；WDM 本质是光纤上的频分复用。",
+   "mnemonic": "频分同时、时分轮流、波分多色、码分不同码。",
+   "book": "第2章 2.6 信道复用",
+   "rel": [
+    "P-COMM-MOD",
+    "P-WAN-SONET"
+   ],
+   "audio": "a08"
+  },
+  {
+   "id": "P-COMM-ECC",
+   "module": "M-COMM",
+   "moduleName": "数据通信基础",
+   "name": "差错控制（奇偶/海明/CRC）",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": true,
+   "one": "奇偶校验只检错，海明码可纠 1 位，CRC 用多项式除法检错。",
+   "keys": [
+    "海明码：2^r ≥ k+r+1，r 为监督位；能纠 1 位、检 2 位。",
+    "CRC：信息位补 r 个 0，模 2 除以生成多项式，余数作校验位。",
+    "校验只能降低出错概率，不能保证 100% 可靠。"
+   ],
+   "trap": "海明码监督位公式别写成 2^r≥k+r；CRC 的“余数”位数等于生成多项式最高次幂。",
+   "mnemonic": "海明纠一位，CRC 看余数，奇偶只查错。",
+   "book": "第3章 3.2 差错控制",
+   "rel": [
+    "P-LAN-ETH",
+    "P-NET-TCP"
+   ],
+   "audio": "a08"
+  },
+  {
+   "id": "P-WAN-PPP",
+   "module": "M-WAN",
+   "moduleName": "广域网与接入网",
+   "name": "PPP协议 PAP/CHAP",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "PPP 是点对点二层协议；LCP 建链，NCP 配网络层，PAP 明文、CHAP 挑战应答。",
+   "keys": [
+    "PPP 帧：Flag 7E、Address FF、Control 03、Protocol、Data、FCS。",
+    "PAP 两次握手、明文；CHAP 三次握手、MD5 挑战，防重放。",
+    "PPP 支持认证、压缩、多链路捆绑，不提供可靠传输。"
+   ],
+   "trap": "PPP 不是“可靠传输协议”；它只负责点对点链路封装，可靠性交给上层。",
+   "mnemonic": "LCP 谈链路，NCP 谈网络；PAP 两下明文，CHAP 三下挑战。",
+   "book": "第3章 3.3 PPP 协议",
+   "rel": [
+    "P-WAN-SONET",
+    "P-CASE-STATIC"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-WAN-SONET",
+   "module": "M-WAN",
+   "moduleName": "广域网与接入网",
+   "name": "SONET/SDH/PON/xDSL",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "SONET/SDH 是光纤同步传输体系；PON 是无源光网络；xDSL 走电话线。",
+   "keys": [
+    "SDH 速率 STM-1=155.52 Mbps、STM-4=622.08 Mbps、STM-16=2.5 Gbps。",
+    "PON：OLT（局端）—ODN（无源分光器）—ONU（用户），EPON/GPON。",
+    "xDSL：ADSL 上下行不对称，VDSL 更高速但距离短。"
+   ],
+   "trap": "PON 的“无源”指分光器无需供电，不是整个网络无电源；SDH 是传输网不是接入网。",
+   "mnemonic": "SDH 骨干、PON 接入、xDSL 电话线；OLT 对 ONU。",
+   "book": "第2章 物理层/广域网（书外补充）",
+   "rel": [
+    "P-COMM-MUX",
+    "P-WAN-SWITCH"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-WAN-SWITCH",
+   "module": "M-WAN",
+   "moduleName": "广域网与接入网",
+   "name": "交换类型（电路/分组/信元）",
+   "freq": "低频",
+   "star": 1,
+   "priority": "P2",
+   "historyWeak": false,
+   "one": "电路交换独占通路、分组交换存储转发、信元交换固定 53 字节。",
+   "keys": [
+    "电路交换：建立→通信→释放，时延小但资源独占。",
+    "分组交换：统计复用、灵活，但可能排队/乱序。",
+    "ATM 信元 53B（5B 头+48B 数据），按 VPI/VCI 转发。"
+   ],
+   "trap": "分组交换不保证带宽；电路交换适合实时语音，分组交换适合突发数据。",
+   "mnemonic": "电路占线、分组排队、信元固定 53。",
+   "book": "第1章 1.3 交换方式",
+   "rel": [
+    "P-WAN-PPP",
+    "P-ARCH-PERF"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-LAN-ETH",
+   "module": "M-LAN",
+   "moduleName": "局域网技术",
+   "name": "以太网CSMA/CD与帧格式",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "以太网用 CSMA/CD：先听后发、边发边听、冲突退避；最小帧 64B。",
+   "keys": [
+    "MAC 帧：目的 MAC(6)+源 MAC(6)+类型(2)+数据(46~1500)+FCS(4)。",
+    "冲突域用交换机隔离，广播域用 VLAN/路由器隔离。",
+    "10BASE-T 双绞线 100m；100BASE-TX 100m；1000BASE-T 100m。"
+   ],
+   "trap": "最小帧 64B 是为了碰撞检测；帧长不含前导码。交换机全双工端口不跑 CSMA/CD。",
+   "mnemonic": "先听再发，冲突退避；64 字节保碰撞检测。",
+   "book": "第3章 3.4~3.6 以太网",
+   "rel": [
+    "P-LAN-SW",
+    "P-LAN-VLAN",
+    "P-COMM-ECC"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-LAN-SW",
+   "module": "M-LAN",
+   "moduleName": "局域网技术",
+   "name": "交换机原理/MAC表/堆叠级联",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "交换机按 MAC 表转发：未知单播/广播泛洪，已知单播定向转发。",
+   "keys": [
+    "学习源 MAC→端口；转发看目的 MAC；老化时间默认 300s。",
+    "堆叠把多台交换机逻辑合一；级联用普通端口互联。",
+    "端口安全：限制 MAC 数量、sticky 绑定、违例 shutdown/protect/restrict。"
+   ],
+   "trap": "交换机隔离冲突域但不隔离广播域；集线器两者都不隔离。",
+   "mnemonic": "源 MAC 学习，目的 MAC 转发；未知就泛洪。",
+   "book": "第3章 3.7 交换机",
+   "rel": [
+    "P-LAN-ETH",
+    "P-LAN-VLAN",
+    "P-LAN-STP"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-LAN-STP",
+   "module": "M-LAN",
+   "moduleName": "局域网技术",
+   "name": "STP/RSTP/MSTP",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "STP 选根桥：优先级+MAC 最小；选根端口：到根路径成本最小；阻塞冗余口防环。",
+   "keys": [
+    "BID=优先级(默认 32768)+MAC；优先级越小越优先。",
+    "端口状态：Blocking→Listening→Learning→Forwarding；RSTP 有 Discarding/Learning/Forwarding。",
+    "RSTP 边缘端口直接 Forwarding，P/A 握手快速收敛；MSTP 多实例负载分担。"
+   ],
+   "trap": "根桥不是“性能最好”的交换机，而是 BID 最小；优先级 0 才最小（可配 0/4096 倍数）。",
+   "mnemonic": "根桥选小，根端口选近；边缘端口不等延，P/A 握手秒收敛。",
+   "book": "第3章 3.4/3.9（书外补充 STP 细节）",
+   "rel": [
+    "P-LAN-VLAN",
+    "P-LAN-SW",
+    "P-CASE-STP"
+   ],
+   "audio": "a03"
+  },
+  {
+   "id": "P-LAN-VLAN",
+   "module": "M-LAN",
+   "moduleName": "局域网技术",
+   "name": "VLAN原理与802.1Q",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "VLAN 隔离广播域；Access 收无标签帧打 PVID，Trunk 靠 802.1Q 标签区分 VLAN。",
+   "keys": [
+    "Access 口：收无标签→打 PVID，发无标签；只属于一个 VLAN。",
+    "Trunk 口：收无标签→打 PVID；收有标签且在 allow-pass→保留；不在→丢弃；Native VLAN 发无标签。",
+    "VLAN 间通信必须三层：单臂路由或三层交换机 SVI。"
+   ],
+   "trap": "Trunk 不是“只传 VLAN 1”；Native VLAN 默认 VLAN 1，两端必须一致。",
+   "mnemonic": "Access 打一个，Trunk 认标签；Native 不打标签，两端要一致。",
+   "book": "第3章 3.4.4/3.4.5 VLAN",
+   "rel": [
+    "P-LAN-STP",
+    "P-LAN-SW",
+    "P-CASE-VLAN",
+    "P-CASE-DHCP"
+   ],
+   "audio": "a03"
+  },
+  {
+   "id": "P-LAN-WIFI",
+   "module": "M-LAN",
+   "moduleName": "局域网技术",
+   "name": "Wi-Fi 802.11a/b/g/n/ac/ax/be",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "802.11 用 CSMA/CA；2.4G 覆盖广、5G 干扰少；Wi-Fi 6 引入 OFDMA/MU-MIMO/BSS 着色。",
+   "keys": [
+    "802.11a 5G/54M、b 2.4G/11M、g 2.4G/54M、n 2.4/5G、ac 5G、ax(Wi-Fi6)、be(Wi-Fi7)。",
+    "2.4G 常用信道 1/6/11 互不重叠；5G 信道更多。",
+    "安全：WEP 不安全、WPA/WPA2（AES-CCMP）、WPA3（SAE）。"
+   ],
+   "trap": "Wi-Fi 用 CSMA/CA 不是 CSMA/CD；隐藏终端靠 RTS/CTS 缓解。",
+   "mnemonic": "无线先约后发（CA）；2.4G 隔三选 1/6/11；Wi-Fi6 靠 OFDMA。",
+   "book": "第3章 3.9 802.11 无线局域网",
+   "rel": [
+    "P-LAN-ETH",
+    "P-NEW-WIFI6",
+    "P-CASE-WLAN"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-LAN-CABLING",
+   "module": "M-LAN",
+   "moduleName": "局域网技术",
+   "name": "综合布线/传输介质",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "双绞线 100m、多模光纤几百米、单模光纤几公里；568B 线序橙白橙绿白蓝蓝白绿棕白棕。",
+   "keys": [
+    "Cat5e 1Gbps/100m，Cat6 10Gbps/55m，Cat6a 10Gbps/100m。",
+    "多模 850/1300nm，单模 1310/1550nm；单模传输更远。",
+    "光纤接头：LC/SC/ST/FC；综合布线六大子系统。"
+   ],
+   "trap": "光纤不受电磁干扰，但弯折半径过小会损耗；双绞线距离上限 100m 是信道长度。",
+   "mnemonic": "双绞一百米，多模几百米，单模几公里；568B 橙白橙绿白蓝。",
+   "book": "第2章 2.2 传输介质",
+   "rel": [
+    "P-LAN-ETH",
+    "P-WAN-SONET"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-NET-IPV4",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "IPv4地址/分类/私有地址",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": false,
+   "one": "IPv4 32 位，点分十进制；A/B/C 类首字节范围，私有地址三段，127 回环。",
+   "keys": [
+    "私有地址：10.0.0.0/8、172.16.0.0/12、192.168.0.0/16；169.254 是链路本地。",
+    "特殊地址：0.0.0.0 本机/默认路由，255.255.255.255 受限广播，127.0.0.1 回环。",
+    "掩码连续 1；网络号 = IP AND 掩码；主机号全 0 网络地址、全 1 广播地址。"
+   ],
+   "trap": "169.254.0.0/16 不是 RFC1918 私有地址；A 类 127 不是公网。",
+   "mnemonic": "10 大、172 中、192 小；169.254 自动配。",
+   "book": "第4章 4.2 IPv4",
+   "rel": [
+    "P-NET-SUBNET",
+    "P-NET-ARP",
+    "P-CASE-IP"
+   ],
+   "audio": "a01"
+  },
+  {
+   "id": "P-NET-SUBNET",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "子网划分/VLSM/CIDR",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": false,
+   "one": "子网划分先算块大小=256-掩码末字节；网络地址取块起点，广播=下块起点-1。",
+   "keys": [
+    "/n 主机位 h=32-n，可用主机=2^h-2（/31 点对点、/32 主机特殊）。",
+    "VLSM 从需求大的子网开始分；CIDR 路由聚合取公共前缀。",
+    "快速算：掩码 255.255.255.192=/26，块 64，子网 0/64/128/192。"
+   ],
+   "trap": "别把网络地址/广播地址当可用；/26 的 .123 属于 .64 子网，广播 .127。",
+   "mnemonic": "块大小 256 减末字节；网络向下、广播上一块减一。",
+   "book": "第4章 4.2.3 IP 地址规划",
+   "rel": [
+    "P-NET-IPV4",
+    "P-NET-ROUTE-BASIC",
+    "P-CASE-IP"
+   ],
+   "audio": "a01"
+  },
+  {
+   "id": "P-NET-ARP",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "ARP协议",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "ARP 用广播问“谁是这个 IP”，目标单播回 MAC；结果存 ARP 缓存。",
+   "keys": [
+    "同网段直接 ARP 目的主机；跨网段 ARP 网关 MAC。",
+    "免费 ARP 检测地址冲突/通告变更；代理 ARP 帮跨网段应答。",
+    "ARP 无认证，易被 ARP 欺骗；可用静态绑定/DAI 防护。"
+   ],
+   "trap": "ARP 请求是广播、应答是单播；ARP 只解析 IPv4，IPv6 用 NDP。",
+   "mnemonic": "广播问、单播答；跨网段问网关。",
+   "book": "第4章 4.2.4 地址解析",
+   "rel": [
+    "P-NET-IPV4",
+    "P-LAN-ETH",
+    "P-SEC-ATTACK"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-NET-ICMP",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "ICMP/Ping/Traceroute",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "ICMP 是网络层控制报文；ping 用 Echo Request/Reply，traceroute 靠 TTL 逐跳超时。",
+   "keys": [
+    "类型：0 Echo Reply、3 不可达、5 重定向、8 Echo Request、11 超时。",
+    "ping 测连通性；tracert/traceroute 测路径；MTU 发现靠 ICMP 分片需求。",
+    "ICMP 无端口，封装在 IP 内；常被防火墙限制。"
+   ],
+   "trap": "traceroute 在 Windows 用 ICMP，Linux 默认 UDP 高端口；TTL 每跳减 1。",
+   "mnemonic": "ping 8/0，超时 11，不可达 3；TTL 归零就报错。",
+   "book": "第4章 4.5 网际控制报文协议",
+   "rel": [
+    "P-NET-IPV4",
+    "P-NET-IPV6",
+    "P-MGMT-FAULT"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-NET-ICMPV6",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "ICMPv6（新增）",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "IPv6 用 ICMPv6 的 NDP 完成地址解析、路由发现、邻居发现；不再用 ARP。",
+   "keys": [
+    "RS/RA 路由器发现；NS/NA 邻居请求/通告（替代 ARP）；Redirect 重定向。",
+    "地址自动配置 SLAAC 依赖 RA 前缀；DAD 重复地址检测用 NS。",
+    "ICMPv6 类型 133~137 是 NDP 核心。"
+   ],
+   "trap": "IPv6 没有广播，用组播；NDP 的 NS 用请求节点组播地址。",
+   "mnemonic": "IPv6 没 ARP，邻居发现靠 ICMPv6；RS/RA 找路由，NS/NA 找邻居。",
+   "book": "第4章 4.9 IPv6",
+   "rel": [
+    "P-NET-IPV6",
+    "P-NET-ICMP"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-NET-IPV6",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "IPv6地址与过渡技术",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "IPv6 128 位、冒号十六进制、双冒号只能出现一次；地址类型单播/组播/任播。",
+   "keys": [
+    "地址：2000::/3 全球单播，FE80::/10 链路本地，FF00::/8 组播，::1 回环，:: 未指定。",
+    "首部固定 40B，去掉校验和/分片（扩展首部），无广播。",
+    "过渡：双栈、6to4/ISATAP 隧道、NAT64/DNS64。"
+   ],
+   "trap": "双冒号只能压缩一处；IPv6 首部没有校验和，分片由源端做。",
+   "mnemonic": "128 位、8 组、双冒号一次；FE80 链路本地，FF 组播。",
+   "book": "第4章 4.9 IPv6",
+   "rel": [
+    "P-NET-ICMPV6",
+    "P-CASE-IPV6"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-NET-TCP",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "TCP三次握手/四次挥手/滑动窗口",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": false,
+   "one": "TCP 面向连接、可靠字节流；三次握手建连、四次挥手释放，2MSL 等老报文消亡。",
+   "keys": [
+    "握手：SYN→SYN+ACK→ACK；挥手：FIN→ACK→FIN→ACK。",
+    "滑动窗口做流量控制；拥塞控制：慢启动、拥塞避免、快重传、快恢复。",
+    "序号/确认号按字节；SYN/FIN 各占一个序号；TIME_WAIT 持续 2MSL。"
+   ],
+   "trap": "流量控制是接收方窗口，拥塞控制是网络状态；三次握手不是“两次就够”。",
+   "mnemonic": "三次握手 SYN/SYN-ACK/ACK；四次挥手 FIN/ACK/FIN/ACK；2MSL 等两倍。",
+   "book": "第5章 5.3 TCP",
+   "rel": [
+    "P-NET-UDP",
+    "P-NET-APP",
+    "P-SEC-ATTACK"
+   ],
+   "audio": "a07"
+  },
+  {
+   "id": "P-NET-UDP",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "UDP协议",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "UDP 无连接、不可靠、首部 8B；适合 DNS、DHCP、视频、语音、QUIC 底层。",
+   "keys": [
+    "首部：源端口、目的端口、长度、校验和，各 2B。",
+    "无重传/拥塞控制，时延小、开销小；可靠性由应用层补。",
+    "UDP 可广播/组播；TCP 只能单播。"
+   ],
+   "trap": "UDP 不是“没有校验和”，校验和可选但存在；DNS 大响应会转 TCP 53。",
+   "mnemonic": "UDP 八字头，快但不保证；DNS/DHCP/音视频爱用它。",
+   "book": "第5章 5.2 UDP",
+   "rel": [
+    "P-NET-TCP",
+    "P-NET-APP",
+    "P-NET-QOS"
+   ],
+   "audio": "a07"
+  },
+  {
+   "id": "P-NET-QOS",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "QoS服务质量",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "QoS 四件事：分类、标记、排队/调度、整形/监管；DiffServ 在边界打 DSCP。",
+   "keys": [
+    "分类标记：L2 CoS/PCP，L3 DSCP/TOS；信任边界决定是否重标记。",
+    "排队：PQ、WFQ、CBWFQ、LLQ；拥塞管理；整形 shaping 缓存，监管 policing 丢弃。",
+    "IntServ 资源预留（RSVP），DiffServ 按类聚合，扩展性更好。"
+   ],
+   "trap": "QoS 不能增加总带宽，只能在拥塞时分配；整形是“缓”，监管是“丢”。",
+   "mnemonic": "先分类再标记，拥塞排队，超额整形/监管；DiffServ 可扩展。",
+   "book": "第4章 4.2.6（书外补充 QoS）",
+   "rel": [
+    "P-ARCH-PERF",
+    "P-NET-MPLS"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-NET-MPLS",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "MPLS标签交换/LSP（新增）",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "MPLS 用 20 位标签转发，LER 压/弹标签，LSR 交换标签；LSP 是标签交换路径。",
+   "keys": [
+    "标签栈：压入 push、交换 swap、弹出 pop；标签 20b、EXP 3b、S 1b、TTL 8b。",
+    "LER 在边缘分类/打标签，LSR 核心只查标签，速度快。",
+    "MPLS VPN：VRF 隔离、RD 区分、RT 控制导入导出。"
+   ],
+   "trap": "MPLS 不是“取代 IP”，而是标签转发；标签只在本地有意义，逐跳交换。",
+   "mnemonic": "边缘压、核心换、出口弹；20 位标签，LSP 一条路。",
+   "book": "第4章 4.10（书外补充 MPLS）",
+   "rel": [
+    "P-NET-QOS",
+    "P-CASE-GRE"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-NET-ROUTE-BASIC",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "路由基础/静态路由",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": false,
+   "one": "路由选最长匹配，再比管理距离/优先级，最后比度量值；静态路由适合小网和默认路由。",
+   "keys": [
+    "路由表：目的网段/掩码、下一跳/出接口、度量、优先级。",
+    "华为优先级：直连 0、静态 60、OSPF 10、RIP 100、BGP 255（数值小优先）。",
+    "默认路由 0.0.0.0/0；浮动静态路由靠改优先级备份。"
+   ],
+   "trap": "最长匹配优先于管理距离；“下一跳可达”是静态路由生效前提。",
+   "mnemonic": "先最长、再优先级、后度量；直连 0 静态 60 OSPF 10。",
+   "book": "第4章 4.3 静态路由",
+   "rel": [
+    "P-NET-RIP",
+    "P-NET-OSPF",
+    "P-CASE-STATIC"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-NET-RIP",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "RIP协议",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "RIP 距离矢量，按跳数，最大 15 跳；30s 更新，UDP 520，防环靠水平分割/毒性逆转。",
+   "keys": [
+    "RIPv1 有类、广播；RIPv2 无类、组播 224.0.0.9、支持 VLSM/认证。",
+    "度量=跳数，16 不可达；收敛慢，适合小型网络。",
+    "定时器：更新 30s、失效 180s、抑制 180s、刷新 240s。"
+   ],
+   "trap": "RIP 最大 15 跳不是 16；16 表示不可达。管理距离/优先级不是度量。",
+   "mnemonic": "RIP 数跳，15 就到头，16 算不可达；30 秒一广播。",
+   "book": "第4章 4.4.3 路由信息协议",
+   "rel": [
+    "P-NET-ROUTE-BASIC",
+    "P-NET-OSPF"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-NET-OSPF",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "OSPF（邻居状态/LSA/DR-BDR）",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "OSPF 链路状态，协议号 89，Hello 10s/Dead 40s（广播网），按区域分层，SPF 算最短路径。",
+   "keys": [
+    "邻居 7 态：Down→Init→2-Way→ExStart→Exchange→Loading→Full。",
+    "Hello/Dead：广播网和点对点 10/40；NBMA 和点对多点 30/120。",
+    "DR/BDR：优先级大优先，优先级 0 不参选；只与 DR/BDR 建 Full。",
+    "LSA：Type1 路由器、Type2 网络、Type3 ABR 汇总、Type4 ASBR、Type5 外部、Type7 NSSA。",
+    "Cost=参考带宽/接口带宽，默认 100Mbps 参考；Router ID 唯一。"
+   ],
+   "trap": "Hello/Dead 必须匹配；2-Way 不是邻接；Type3 由 ABR、Type5 由 ASBR。",
+   "mnemonic": "死是活的 4 倍；5 出 3 转；2-Way 只是认识，Full 才是真爱；优先级 0 弃权。",
+   "book": "第4章 4.4.4 开放最短路径优先",
+   "rel": [
+    "P-NET-ROUTE-BASIC",
+    "P-CASE-OSPF",
+    "P-CASE-BFD"
+   ],
+   "audio": "a02"
+  },
+  {
+   "id": "P-NET-BGP",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "BGP协议（iBGP/eBGP/属性）",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "BGP 是路径矢量、AS 间路由，TCP 179；iBGP 同 AS，eBGP 异 AS，靠属性选路。",
+   "keys": [
+    "属性：Origin、AS_PATH、Next_Hop、Local_Preference、MED、Community。",
+    "选路顺序（简化）：权重→LocalPref→本地始发→AS_PATH 短→Origin→MED→eBGP→Router ID。",
+    "iBGP 需要全互联或路由反射器/联盟；eBGP 默认 TTL=1。"
+   ],
+   "trap": "BGP 不按带宽选路，AS_PATH 短优先；iBGP 不会自动传给其他 iBGP 邻居。",
+   "mnemonic": "BGP 看路径不看快慢；LocalPref 管出、MED 管入；TCP 179。",
+   "book": "第4章 4.4.5 边界网关协议",
+   "rel": [
+    "P-NET-ROUTE-BASIC",
+    "P-NET-OSPF",
+    "P-CASE-BGP"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-NET-ACL",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "ACL访问控制列表",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "ACL 自上而下匹配，命中即停，末尾隐含 deny；华为基本 2000-2999 只看源，高级 3000-3999 看五元组。",
+   "keys": [
+    "通配符掩码 0 表示必须匹配，1 表示忽略；反掩码=255.255.255.255-子网掩码。",
+    "方向：入方向尽早过滤，出方向注意已有连接；ACL 可被 NAT/路由策略引用。",
+    "高级 ACL 可匹配协议、源/目的 IP、端口、TCP 标志、时间。"
+   ],
+   "trap": "ACL 不是防火墙策略，默认拒绝；反掩码不是子网掩码；规则顺序决定结果。",
+   "mnemonic": "2 千基本 3 千高；从上往下，命中即停，末尾全拒。",
+   "book": "第4章（书外补充 ACL）",
+   "rel": [
+    "P-NET-NAT",
+    "P-SEC-FW",
+    "P-CASE-ACL"
+   ],
+   "audio": "a04"
+  },
+  {
+   "id": "P-NET-NAT",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "NAT/NAPT",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "NAT 改 IP，NAPT 再改端口实现多对一；NAT Server 做外网访问内网服务器的反向映射。",
+   "keys": [
+    "静态 NAT 一对一；动态 NAT 从地址池分配；NAPT 端口复用。",
+    "NAT 转换表含源/目的 IP、端口、协议；不转换 MAC。",
+    "NAT Server：公网 IP:端口 ↔ 内网服务器 IP:端口。"
+   ],
+   "trap": "NAPT 是“多对一”，NAT Server 是“外到内”；NAT 会破坏端到端，需 ALG 处理。",
+   "mnemonic": "NAPT 多个口，NAT 一个头；Server 反过来，外网进内网。",
+   "book": "第4章 4.6 网络地址转换",
+   "rel": [
+    "P-NET-ACL",
+    "P-CASE-NAT",
+    "P-CASE-FW"
+   ],
+   "audio": "a04"
+  },
+  {
+   "id": "P-NET-APP",
+   "module": "M-NET",
+   "moduleName": "网络互联与因特网",
+   "name": "应用层协议HTTP/DNS/DHCP/FTP/SMTP/Telnet",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": false,
+   "one": "记端口：DNS 53、DHCP 67/68、HTTP 80、HTTPS 443、FTP 20/21、SMTP 25、POP3 110、IMAP 143、Telnet 23、SSH 22。",
+   "keys": [
+    "DNS 递归查询客户端→本地 DNS，迭代查询本地 DNS→根/顶级/权威。",
+    "DHCP DORA：Discover→Offer→Request→Ack；租期续约。",
+    "HTTP 无状态，Cookie/Session 补状态；FTP 主动/被动模式。"
+   ],
+   "trap": "DHCP 客户端 68、服务器 67；FTP 控制 21、数据 20（主动）；DNS 区域传送用 TCP 53。",
+   "mnemonic": "DNS 53、DHCP 67/68、HTTP 80/443、FTP 21/20、邮件 25/110/143。",
+   "book": "第6章 应用层",
+   "rel": [
+    "P-NET-TCP",
+    "P-NET-UDP",
+    "P-CASE-DHCP",
+    "P-CASE-SERVICE"
+   ],
+   "audio": "a07"
+  },
+  {
+   "id": "P-SEC-CRYPTO",
+   "module": "M-SEC",
+   "moduleName": "网络安全",
+   "name": "对称/非对称加密（DES/AES/RSA）",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": true,
+   "one": "对称加密快、密钥分发难；非对称加密慢、可签名/密钥交换；实际用混合加密。",
+   "keys": [
+    "对称：DES(56 位)、3DES、AES(128/192/256)、SM4。",
+    "非对称：RSA（大数分解）、ECC（椭圆曲线）、DH 密钥交换、SM2。",
+    "混合：用非对称传对称会话密钥，再用对称加密数据（TLS 就是）。"
+   ],
+   "trap": "非对称加密不是“更安全所以全用它”，它慢；数字签名用私钥签、公钥验。",
+   "mnemonic": "对称快、非对称巧；会话密钥用对称，分发用非对称。",
+   "book": "第7章 7.2 密码学",
+   "rel": [
+    "P-SEC-SM",
+    "P-SEC-SIGN",
+    "P-SEC-IPSEC"
+   ],
+   "audio": "a05"
+  },
+  {
+   "id": "P-SEC-SM",
+   "module": "M-SEC",
+   "moduleName": "网络安全",
+   "name": "国密SM2/SM3/SM4（新增）",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "国密：SM2 非对称（签名/密钥交换）、SM3 摘要（256 位）、SM4 对称分组（128 位）。",
+   "keys": [
+    "SM2 基于椭圆曲线，等效 ECDSA/ECDH；用于签名、密钥交换。",
+    "SM3 输出 256 位，等效 SHA-256；用于完整性/签名摘要。",
+    "SM4 分组和密钥均 128 位，等效 AES-128；用于数据加密。",
+    "SM9 是标识密码（基于身份），常用于邮件/云。"
+   ],
+   "trap": "SM2 不是哈希；SM3 不是加密；SM4 不是非对称。2 双 3 散 4 对齐。",
+   "mnemonic": "2 双（非对称签名）、3 散（摘要）、4 对齐（对称 128）；SM9 按身份。",
+   "book": "第7章（书外新增国密）",
+   "rel": [
+    "P-SEC-CRYPTO",
+    "P-SEC-SIGN",
+    "P-SEC-PKI"
+   ],
+   "audio": "a05"
+  },
+  {
+   "id": "P-SEC-SIGN",
+   "module": "M-SEC",
+   "moduleName": "网络安全",
+   "name": "数字签名/报文摘要MD5/SHA",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": true,
+   "one": "数字签名=先哈希再用私钥签；验证用公钥。保证完整性、身份认证、不可否认，不保证机密性。",
+   "keys": [
+    "流程：报文→Hash→私钥加密摘要→附在报文后；收方公钥解密摘要并比对。",
+    "MD5 128 位已不安全；SHA-1 不安全；SHA-256/SM3 常用。",
+    "数字信封：对称密钥用接收方公钥加密，数据用对称密钥加密。"
+   ],
+   "trap": "签名不加密报文本身；哈希不是加密，不能还原原文；签名和加密方向相反。",
+   "mnemonic": "私钥签名、公钥验证；先摘要后签名；签名保完整不保机密。",
+   "book": "第7章 7.3 数字签名",
+   "rel": [
+    "P-SEC-CRYPTO",
+    "P-SEC-PKI",
+    "P-SEC-SM"
+   ],
+   "audio": "a05"
+  },
+  {
+   "id": "P-SEC-PKI",
+   "module": "M-SEC",
+   "moduleName": "网络安全",
+   "name": "PKI/CA数字证书",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": true,
+   "one": "PKI 用 CA 签发数字证书，把公钥和身份绑定；证书链信任根 CA。",
+   "keys": [
+    "CA 签发/吊销证书，RA 审核身份，仓库存证书/CRL；OCSP 在线查状态。",
+    "证书含主体、公钥、有效期、签发者、序列号、签名。",
+    "信任链：终端→中间 CA→根 CA；根 CA 自签名并预置在信任库。"
+   ],
+   "trap": "证书不保密数据，只证明公钥归属；CRL 是吊销列表，OCSP 是在线查询。",
+   "mnemonic": "CA 担保公钥，证书链到根；吊销看 CRL/OCSP。",
+   "book": "第7章 7.5 密钥分发/PKI",
+   "rel": [
+    "P-SEC-SIGN",
+    "P-SEC-IPSEC",
+    "P-CASE-AUTH"
+   ],
+   "audio": "a05"
+  },
+  {
+   "id": "P-SEC-ATTACK",
+   "module": "M-SEC",
+   "moduleName": "网络安全",
+   "name": "攻击类型DDoS/SQLi/XSS/病毒",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "DDoS 耗资源、SQLi 拼 SQL、XSS 注脚本、CSRF 借身份；病毒/蠕虫/木马传播方式不同。",
+   "keys": [
+    "SYN Flood 利用半开连接队列；UDP/ICMP 反射放大；CC 攻击耗应用层。",
+    "SQL 注入根因是输入拼接，参数化查询根治；XSS 输出转义/CSP；CSRF 用 Token/同源校验。",
+    "ARP 欺骗、DNS 劫持、钓鱼、社会工程；蠕虫自动传播，木马远程控制。"
+   ],
+   "trap": "XSS 是客户端执行脚本，SQLi 是服务端数据库；DDoS 不等于入侵。",
+   "mnemonic": "流量打瘫、注入改库、脚本偷 Cookie；参数化、转义、Token。",
+   "book": "第7章 7.9 网络攻击",
+   "rel": [
+    "P-SEC-IDS",
+    "P-SEC-FW",
+    "P-NET-TCP"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-SEC-IDS",
+   "module": "M-SEC",
+   "moduleName": "网络安全",
+   "name": "IDS/IPS/WAF/堡垒机/漏洞扫描（新增）",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": true,
+   "one": "IDS 只检测告警，IPS 串联阻断，WAF 专防 Web；堡垒机管运维审计，漏扫找漏洞。",
+   "keys": [
+    "IDS 部署镜像/旁路，IPS 在线串联；误报/漏报权衡。",
+    "WAF 防 SQLi/XSS/CC，工作在应用层；堡垒机做账号/权限/审计。",
+    "漏洞扫描发现已知漏洞，不等于利用；蜜罐诱捕攻击者。"
+   ],
+   "trap": "IDS 不阻断流量，IPS 才阻断；WAF 不是防火墙的全部。",
+   "mnemonic": "IDS 看、IPS 拦、WAF 护 Web；堡垒机审计，漏扫体检。",
+   "book": "第7章 7.8 防火墙/IDS",
+   "rel": [
+    "P-SEC-ATTACK",
+    "P-SEC-FW",
+    "P-CASE-ATTACK"
+   ],
+   "audio": "a06"
+  },
+  {
+   "id": "P-SEC-IPSEC",
+   "module": "M-SEC",
+   "moduleName": "网络安全",
+   "name": "IPSec/SSL-TLS/VPN",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "IPSec 工作在网络层，AH(51) 只认证不加密，ESP(50) 加密+认证；IKE 用 UDP 500/4500。",
+   "keys": [
+    "传输模式保护端到端，隧道模式保护网关到网关（VPN 常用）。",
+    "SA 由 SPI+目的 IP+协议标识；IKE 两阶段：ISAKMP SA、IPSec SA。",
+    "SSL/TLS 在传输层之上，HTTPS 443；SSH 22。"
+   ],
+   "trap": "AH 不加密；ESP 可加密；NAT 穿越用 NAT-T 4500。IPSec 不是应用层协议。",
+   "mnemonic": "AH 认证、ESP 加密；传输护端、隧道护网关；IKE 500，NAT-T 4500。",
+   "book": "第7章 7.7.3 IPSec",
+   "rel": [
+    "P-SEC-CRYPTO",
+    "P-SEC-FW",
+    "P-CASE-VPN"
+   ],
+   "audio": "a06"
+  },
+  {
+   "id": "P-SEC-FW",
+   "module": "M-SEC",
+   "moduleName": "网络安全",
+   "name": "防火墙（包过滤/状态检测/应用层）",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "包过滤看三四层，状态检测看会话，应用层代理看内容；安全区域默认 Trust 85、Untrust 5、DMZ 50。",
+   "keys": [
+    "包过滤：五元组；状态检测：连接表，回包自动放行。",
+    "应用层防火墙/代理：深度检测，性能开销大。",
+    "策略：源/目的区域、地址、服务、动作；默认拒绝；NAT 与策略配合。"
+   ],
+   "trap": "状态检测不是“包过滤的升级版”那么简单，它维护会话；DMZ 放对外服务器。",
+   "mnemonic": "包过滤看头、状态看表、应用看内容；Trust 85、Untrust 5、DMZ 50。",
+   "book": "第7章 7.8 防火墙",
+   "rel": [
+    "P-NET-ACL",
+    "P-SEC-IPSEC",
+    "P-CASE-FW"
+   ],
+   "audio": "a06"
+  },
+  {
+   "id": "P-SEC-DJPB",
+   "module": "M-SEC",
+   "moduleName": "网络安全",
+   "name": "等级保护制度",
+   "freq": "低频",
+   "star": 1,
+   "priority": "P2",
+   "historyWeak": false,
+   "one": "等级保护分五级，流程：定级→备案→建设整改→等级测评→监督检查。",
+   "keys": [
+    "一级自主保护、二级指导保护、三级监督保护、四级强制保护、五级专控保护。",
+    "三级以上每年测评，二级建议测评；关键信息基础设施重点保护。",
+    "等保 2.0 扩展云计算/移动互联/物联网/工控。"
+   ],
+   "trap": "等保不是一次性认证；定级对象是“系统”不是“单位”。",
+   "mnemonic": "定备建测监；一自二指三监四强五专。",
+   "book": "考纲·网络安全（书外）",
+   "rel": [
+    "P-IP-LAW",
+    "P-SEC-FW"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-MGMT-LINUX",
+   "module": "M-MGMT",
+   "moduleName": "网络管理与规划",
+   "name": "Linux网管命令与目录结构",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": false,
+   "one": "grep 搜内容、find 找文件、df 看磁盘、du 看目录、ps/top 看进程、netstat/ss 看端口。",
+   "keys": [
+    "权限 rwx=421；chmod 755、chown；目录必须有 x 才能进入。",
+    "目录：/etc 配置、/var 日志、/home 用户、/bin 命令、/dev 设备、/proc 内核。",
+    "服务：systemctl start/stop/status/enable；日志 journalctl、/var/log。"
+   ],
+   "trap": "grep 搜文件内容，find 按名字/属性找文件；df 看文件系统，du 看目录占用。",
+   "mnemonic": "grep 内容、find 文件、df 磁盘、du 目录；配置在 etc，日志在 var。",
+   "book": "考纲·网络管理（书外）",
+   "rel": [
+    "P-CASE-LINUX",
+    "P-MGMT-FAULT"
+   ],
+   "audio": "a09"
+  },
+  {
+   "id": "P-MGMT-SNMP",
+   "module": "M-MGMT",
+   "moduleName": "网络管理与规划",
+   "name": "SNMP协议与FCAPS模型",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": false,
+   "one": "SNMP 管理/代理/MIB；Get/Set 用 UDP 161，Trap 用 UDP 162；v3 增加认证与加密。",
+   "keys": [
+    "OID 标识 MIB 对象；GetRequest/GetNext/Set/Trap/Inform。",
+    "v1/v2c 用 community 明文；v3 用 USM（认证+加密）。",
+    "FCAPS：故障、配置、计费、性能、安全。"
+   ],
+   "trap": "Trap 是设备主动上报，Inform 需要确认；SNMP 基于 UDP，不是 TCP。",
+   "mnemonic": "161 读写、162 告警；v3 才安全；FCAPS 五管理。",
+   "book": "考纲·网络管理（书外）",
+   "rel": [
+    "P-MGMT-FAULT",
+    "P-MGMT-PLAN"
+   ],
+   "audio": "a09"
+  },
+  {
+   "id": "P-MGMT-RAID",
+   "module": "M-MGMT",
+   "moduleName": "网络管理与规划",
+   "name": "RAID 0/1/5/6/10",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": false,
+   "one": "RAID0 条带无冗余、RAID1 镜像 50%、RAID5 一块校验、RAID6 两块校验、RAID10 先镜像再条带。",
+   "keys": [
+    "RAID5 最少 3 块，容量 (n-1)×单盘，允许坏 1 块。",
+    "RAID6 最少 4 块，容量 (n-2)×单盘，允许坏 2 块。",
+    "RAID10 至少 4 块，利用率 50%，读写性能好。"
+   ],
+   "trap": "RAID 不是备份；RAID0 利用率 100% 但无冗余；RAID5 写惩罚。",
+   "mnemonic": "0 条带、1 镜像、5 一块校验、6 两块、10 先镜后条。",
+   "book": "考纲·网络存储（书外）",
+   "rel": [
+    "P-MGMT-STORAGE",
+    "P-CS-MEM"
+   ],
+   "audio": "a09"
+  },
+  {
+   "id": "P-MGMT-STORAGE",
+   "module": "M-MGMT",
+   "moduleName": "网络管理与规划",
+   "name": "网络存储NAS/SAN/分布式",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "DAS 直连、NAS 文件级（NFS/SMB）、SAN 块级（FC/iSCSI）；分布式存储靠副本/纠删码。",
+   "keys": [
+    "NAS 走以太网，文件共享；SAN 走 FC/iSCSI，块设备。",
+    "RAID 在本地/阵列，分布式存储跨节点；副本数 3 常见。",
+    "备份 3-2-1：3 份、2 种介质、1 份异地。"
+   ],
+   "trap": "NAS 是文件级不是块级；SAN 不是“网络附加存储”的缩写，是存储区域网络。",
+   "mnemonic": "DAS 直连、NAS 文件、SAN 块；备份 3-2-1。",
+   "book": "考纲·网络存储（书外）",
+   "rel": [
+    "P-MGMT-RAID",
+    "P-NEW-CLOUD"
+   ],
+   "audio": "a09"
+  },
+  {
+   "id": "P-MGMT-FAULT",
+   "module": "M-MGMT",
+   "moduleName": "网络管理与规划",
+   "name": "网络故障排除方法",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "排障从物理层往上：链路/端口→VLAN/Trunk→IP/掩码/网关→路由→DNS/应用；先易后难、先近后远。",
+   "keys": [
+    "命令：ping、tracert、ipconfig/ifconfig、arp -a、netstat/ss、display 系列。",
+    "分段定位：替换法、对比法、抓包；变更前备份，变更后验证。",
+    "常见：VLAN 未放行、网关错、路由缺失、ACL 拦截、NAT 未配、DNS 错。"
+   ],
+   "trap": "ping 不通不一定是网络层，可能 ACL/防火墙；tracert 中断处不一定是故障点。",
+   "mnemonic": "从下往上、从近到远、先查链路再查路由；一改一验。",
+   "book": "考纲·网络管理（书外）",
+   "rel": [
+    "P-MGMT-LINUX",
+    "P-NET-ICMP",
+    "P-CASE-STATIC"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-MGMT-PLAN",
+   "module": "M-MGMT",
+   "moduleName": "网络管理与规划",
+   "name": "网络规划设计流程",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "规划设计五步：需求分析→通信规范→逻辑设计→物理设计→实施验收；三层架构：核心/汇聚/接入。",
+   "keys": [
+    "需求：业务、流量、安全、可用性、扩展性、预算。",
+    "逻辑设计：拓扑、VLAN/IP、路由、安全策略；物理设计：设备选型、布线、机房。",
+    "可用性：冗余、双链路、VRRP/堆叠、链路聚合。"
+   ],
+   "trap": "先逻辑后物理；核心层不做复杂策略，策略放汇聚/边界。",
+   "mnemonic": "需通逻物实施；核心快、汇聚策略、接入多。",
+   "book": "考纲·网络规划（书外）",
+   "rel": [
+    "P-CASE-DESIGN",
+    "P-MGMT-FAULT"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-NEW-5G",
+   "module": "M-NEW",
+   "moduleName": "网络新技术",
+   "name": "4G/5G关键技术OFDM/MIMO/切片",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "5G 三场景 eMBB/uRLLC/mMTC；关键技术 OFDMA、大规模 MIMO、网络切片、SA/NSA。",
+   "keys": [
+    "eMBB 大带宽（4K/VR）、uRLLC 低时延（车联网/工业）、mMTC 大连接（物联网）。",
+    "网络切片在一张物理网切多个逻辑网；SA 独立组网、NSA 非独立。",
+    "边缘计算 MEC 把算力下沉，降低时延。"
+   ],
+   "trap": "OFDMA 不是 5G 独有（4G 也用）；网络切片不是“SIM 卡切片”。",
+   "mnemonic": "大低多：eMBB 大带宽、uRLLC 低时延、mMTC 多连接；切片靠 SDN/NFV。",
+   "book": "考纲·网络新技术（书外）",
+   "rel": [
+    "P-NEW-SDN",
+    "P-NEW-NFV",
+    "P-NEW-IOT"
+   ],
+   "audio": "a09"
+  },
+  {
+   "id": "P-NEW-SDN",
+   "module": "M-NEW",
+   "moduleName": "网络新技术",
+   "name": "SDN控制面数据面分离/OpenFlow",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "SDN 控制面与数据面分离，控制器集中下发策略；北向 REST，南向 OpenFlow。",
+   "keys": [
+    "三层：应用层（业务）、控制层（控制器）、基础设施层（交换机）。",
+    "OpenFlow 定义流表、匹配域、动作；控制器↔交换机。",
+    "优点：全局视图、自动化、灵活；风险：控制器单点、东西向安全。"
+   ],
+   "trap": "北向接口是控制器给应用，南向是控制器给设备；OpenFlow 是南向。",
+   "mnemonic": "控转分离，控制器大脑；北向 REST 给应用，南向 OpenFlow 管设备。",
+   "book": "第4章 4.10 SDN",
+   "rel": [
+    "P-NEW-NFV",
+    "P-NEW-CLOUD",
+    "P-CASE-GRE"
+   ],
+   "audio": "a09"
+  },
+  {
+   "id": "P-NEW-NFV",
+   "module": "M-NEW",
+   "moduleName": "网络新技术",
+   "name": "NFV网络功能虚拟化",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "NFV 把防火墙/路由器等功能软件化，跑在通用服务器上；与 SDN 互补但不同。",
+   "keys": [
+    "VNF 虚拟网络功能；MANO 管理与编排（NFVO/VNFM/VIM）。",
+    "NFV 解耦软硬件，SDN 解耦控制转发；常配合使用。",
+    "优势：灵活扩缩、降成本；挑战：性能、可靠性、运维复杂度。"
+   ],
+   "trap": "NFV 不等于 SDN；NFV 是功能虚拟化，SDN 是控制面集中。",
+   "mnemonic": "NFV 功能软件化，SDN 控制集中化；一个换硬件，一个换大脑。",
+   "book": "考纲·网络新技术（书外）",
+   "rel": [
+    "P-NEW-SDN",
+    "P-NEW-CLOUD"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-NEW-ZT",
+   "module": "M-NEW",
+   "moduleName": "网络新技术",
+   "name": "零信任架构（新增）",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "零信任：永不信任、始终验证；以身份为中心，最小权限、微隔离、持续评估。",
+   "keys": [
+    "三大支柱：身份、设备、权限；持续验证每次请求。",
+    "微隔离把东西向流量分段；SDP/ZTNA 隐藏资源。",
+    "不默认信任内网，也不默认信任外网。"
+   ],
+   "trap": "零信任不是“没有边界”，而是边界从网络移到身份/策略；不是单一产品。",
+   "mnemonic": "永不信任、始终验证；身份为中心，最小权限。",
+   "book": "考纲·网络新技术（书外）",
+   "rel": [
+    "P-SEC-FW",
+    "P-SEC-IDS",
+    "P-NEW-SDN"
+   ],
+   "audio": "a09"
+  },
+  {
+   "id": "P-NEW-WIFI6",
+   "module": "M-NEW",
+   "moduleName": "网络新技术",
+   "name": "Wi-Fi 6/7 OFDMA/MU-MIMO/BSS着色",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": true,
+   "one": "Wi-Fi 6(802.11ax) 关键：OFDMA、MU-MIMO、BSS Coloring、TWT、1024-QAM；6GHz 是 Wi-Fi 6E。",
+   "keys": [
+    "OFDMA 把信道分资源单元，多用户并行；MU-MIMO 多天线多用户。",
+    "BSS Coloring 降低同频干扰；TWT 省电。",
+    "Wi-Fi 7(802.11be) 增加 320MHz、4096-QAM、MLO 多链路。"
+   ],
+   "trap": "Wi-Fi 6 不是“5G 的 Wi-Fi 版”；OFDMA 是频域多用户，不是 OFDM 本身。",
+   "mnemonic": "Wi-Fi6 四件套：OFDMA、MU-MIMO、着色、TWT；6E 上 6GHz。",
+   "book": "第3章 3.9（书外补充 Wi-Fi6）",
+   "rel": [
+    "P-LAN-WIFI",
+    "P-NEW-5G"
+   ],
+   "audio": "a09"
+  },
+  {
+   "id": "P-NEW-CLOUD",
+   "module": "M-NEW",
+   "moduleName": "网络新技术",
+   "name": "云计算网络/VxLAN",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "云服务 IaaS/PaaS/SaaS；云网用 VPC 隔离、VXLAN 做 Overlay、SDN 做编排。",
+   "keys": [
+    "IaaS 给虚机/存储，PaaS 给运行环境，SaaS 给应用。",
+    "VXLAN：VNI 24 位，UDP 4789，VTEP 封装，解决 VLAN 4094 限制。",
+    "Overlay 在物理 Underlay 上建逻辑网络；EVPN 做控制面。"
+   ],
+   "trap": "VXLAN 是三层承载二层，不是二层协议；VNI 24 位不是 12 位。",
+   "mnemonic": "I 基础、P 平台、S 软件；VXLAN 大二层，VNI 24 位，端口 4789。",
+   "book": "考纲·网络新技术（书外）",
+   "rel": [
+    "P-NEW-SDN",
+    "P-CASE-GRE",
+    "P-MGMT-STORAGE"
+   ],
+   "audio": "a09"
+  },
+  {
+   "id": "P-NEW-IOT",
+   "module": "M-NEW",
+   "moduleName": "网络新技术",
+   "name": "物联网/区块链/大数据",
+   "freq": "低频",
+   "star": 1,
+   "priority": "P2",
+   "historyWeak": false,
+   "one": "物联网三层：感知、网络、应用；LPWAN 有 NB-IoT/LoRa；区块链去中心化、不可篡改。",
+   "keys": [
+    "感知层传感器/RFID，网络层 NB-IoT/LoRa/5G，应用层平台。",
+    "NB-IoT 蜂窝授权频谱、覆盖广；LoRa 非授权、自组网。",
+    "区块链：分布式账本、共识、哈希链、智能合约。"
+   ],
+   "trap": "物联网不等于互联网；区块链不等于比特币。",
+   "mnemonic": "感知、网络、应用；NB 蜂窝、LoRa 自组。",
+   "book": "考纲·网络新技术（书外）",
+   "rel": [
+    "P-NEW-5G",
+    "P-NEW-CLOUD"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-ENG-VOCAB",
+   "module": "M-ENG",
+   "moduleName": "计算机专业英语",
+   "name": "计算机专业英语术语",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "专业英语高频：subnet mask、default gateway、routing table、congestion、encryption、firewall、bandwidth、latency。",
+   "keys": [
+    "CND=Computer Network Defense 计算机网络防御；IDS/IPS、VPN、access control。",
+    "题干常考“同义替换”：protect against attacks、security awareness training。",
+    "先读题干找主谓宾，再看选项词性；不要逐词翻译。"
+   ],
+   "trap": "CND 不是“中国国防”；defense 是防御，attack 是攻击；firewall 不是“防火墙软件”only。",
+   "mnemonic": "网络防御 CND，访问控制 access control；先抓主谓宾。",
+   "book": "考纲·专业英语（书外）",
+   "rel": [
+    "P-NET-APP",
+    "P-SEC-FW"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-CASE-DESIGN",
+   "module": "M-CASE-DESIGN",
+   "moduleName": "网络系统分析与设计",
+   "name": "网络拓扑设计/三层架构/需求分析",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "科二设计题先读需求列约束，再画三层拓扑、分 VLAN/IP、定路由与安全边界，最后写设备选型与验收。",
+   "keys": [
+    "三层架构：核心（高速转发/冗余）、汇聚（策略/VLAN 终止）、接入（端口/POE）。",
+    "可靠性：双核心+VRRP/堆叠、双上行链路聚合、环网 STP/MSTP。",
+    "答题结构：需求→拓扑→地址规划表→路由/安全方案→设备清单→测试验收。"
+   ],
+   "trap": "不要一上来写命令；设计题先给“表格”（VLAN/网段/网关/用途），再写配置。",
+   "mnemonic": "需求先、拓扑后、表最值钱；核心快、汇聚策、接入多。",
+   "book": "考纲·应用技术（书外）",
+   "rel": [
+    "P-CASE-IP",
+    "P-CASE-VLAN",
+    "P-MGMT-PLAN"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-CASE-IP",
+   "module": "M-CASE-DESIGN",
+   "moduleName": "网络系统分析与设计",
+   "name": "IP规划/VLSM计算",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": false,
+   "one": "IP 规划按“先大后小”做 VLSM：每个 VLAN 留 20% 余量，互联链路用 /30，管理网单独段。",
+   "keys": [
+    "表格列：VLAN ID、用途、网段/掩码、网关、可用范围、广播。",
+    "VLSM：从最大需求开始分，避免重叠；汇总时取公共前缀。",
+    "NAT 内网用私有段；对外服务器放 DMZ 单独段。"
+   ],
+   "trap": "别把网关写成网络地址/广播地址；互联 /30 只有 2 个可用地址。",
+   "mnemonic": "先大后小、留余量；互联 /30，管理单独段。",
+   "book": "第4章 4.2.3 IP 地址规划",
+   "rel": [
+    "P-NET-SUBNET",
+    "P-CASE-DESIGN",
+    "P-CASE-NAT"
+   ],
+   "audio": "a01"
+  },
+  {
+   "id": "P-CASE-MEDIA",
+   "module": "M-CASE-DESIGN",
+   "moduleName": "网络系统分析与设计",
+   "name": "介质/链路聚合/堆叠/POE/布线/WiFi规划",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "链路聚合增带宽/冗余，堆叠扩端口/统一管理，POE 供 AP/摄像头，布线按距离选介质。",
+   "keys": [
+    "Eth-Trunk：mode manual 手工 / lacp 动态；两端模式与成员口一致。",
+    "堆叠：主/备/从，堆叠线缆，逻辑一台；级联用普通口。",
+    "POE：802.3af 15.4W、at 30W、bt 60/90W；网线 Cat5e 起。"
+   ],
+   "trap": "聚合两端配置必须一致；堆叠不是链路聚合；PoE 要看受电设备功率。",
+   "mnemonic": "聚合增带宽、堆叠当一台、PoE 一根线供电；百兆看五类，千兆看超五。",
+   "book": "第2/3章（书外补充工程）",
+   "rel": [
+    "P-LAN-CABLING",
+    "P-CASE-DESIGN"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-CASE-MULTI",
+   "module": "M-CASE-DESIGN",
+   "moduleName": "网络系统分析与设计",
+   "name": "多出口链路负载/网络测试",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "多出口用策略路由/负载分担：按源/目的/应用选路，主备用浮动静态/VRRP，测试用 ping/tracert/iperf。",
+   "keys": [
+    "策略路由 PBR：ACL 匹配流量→apply behavior 指定下一跳。",
+    "多出口 NAT：不同出口用不同地址池/ACL。",
+    "验收：连通性、时延、丢包、吞吐、切换时间。"
+   ],
+   "trap": "负载分担不是“带宽简单相加”；单条流仍走一条路径，需哈希。",
+   "mnemonic": "多出口先分类，再选路；主备看切换，负载看哈希。",
+   "book": "考纲·应用技术（书外）",
+   "rel": [
+    "P-CASE-STATIC",
+    "P-NET-QOS",
+    "P-MGMT-FAULT"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-CASE-VLAN",
+   "module": "M-CASE-CFG",
+   "moduleName": "网络设备配置",
+   "name": "VLAN配置+VLAN间路由",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "VLAN 配置四步：建 VLAN→端口 access 加 VLAN→Trunk 放行→VLANIF/单臂路由配网关。",
+   "keys": [
+    "access：port link-type access；port default vlan 10。",
+    "trunk：port link-type trunk；port trunk allow-pass vlan 10 20；native 默认 1。",
+    "三层：interface Vlanif10 + ip address；或路由器子接口 dot1q termination vid 10。"
+   ],
+   "trap": "Trunk 不放行 VLAN 10，VLANIF 也不通；access 口接交换机应改 trunk。",
+   "mnemonic": "建、加、放、配网关；Access 打一个，Trunk 放一串。",
+   "book": "第3章 VLAN（书外命令）",
+   "rel": [
+    "P-LAN-VLAN",
+    "P-CASE-DHCP",
+    "P-CASE-STP"
+   ],
+   "audio": "a03"
+  },
+  {
+   "id": "P-CASE-STP",
+   "module": "M-CASE-CFG",
+   "moduleName": "网络设备配置",
+   "name": "STP/RSTP配置",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "STP 配置：选模式→根桥 primary/secondary→边缘端口→BPDU 保护；排障看端口角色/状态。",
+   "keys": [
+    "stp mode stp/rstp/mstp；stp root primary/secondary。",
+    "边缘端口：stp edged-port enable；BPDU 保护：stp bpdu-protection。",
+    "MSTP：stp region-configuration→region-name→instance vlan→active region-configuration。"
+   ],
+   "trap": "边缘端口收到 BPDU 会失去边缘属性；根桥优先级要是 4096 的倍数。",
+   "mnemonic": "定模式、选根桥、边缘口、BPDU 保护；MSTP 先建域再激活。",
+   "book": "第3章 STP（书外命令）",
+   "rel": [
+    "P-LAN-STP",
+    "P-CASE-VLAN"
+   ],
+   "audio": "a03"
+  },
+  {
+   "id": "P-CASE-STATIC",
+   "module": "M-CASE-CFG",
+   "moduleName": "网络设备配置",
+   "name": "静态路由配置",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": false,
+   "one": "静态路由：ip route-static 目的网段 掩码 下一跳/出接口；默认路由 0.0.0.0 0.0.0.0。",
+   "keys": [
+    "浮动静态：加 preference 值大于主路由，做主备。",
+    "路由汇总：ip route-static 汇总网段 掩码 下一跳。",
+    "排障：display ip routing-table、ping 下一跳、检查出接口。"
+   ],
+   "trap": "下一跳必须可达；出接口为以太网时建议写下一跳，避免 ARP 代理问题。",
+   "mnemonic": "目标、掩码、下一跳；默认全零，备份改优先级。",
+   "book": "第4章 4.3 静态路由",
+   "rel": [
+    "P-NET-ROUTE-BASIC",
+    "P-CASE-OSPF",
+    "P-CASE-MULTI"
+   ],
+   "audio": "a10"
+  },
+  {
+   "id": "P-CASE-OSPF",
+   "module": "M-CASE-CFG",
+   "moduleName": "网络设备配置",
+   "name": "OSPF配置（区域/DR-BDR）",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "OSPF：ospf 进程 router-id→area 0→network 反掩码宣告；ABR 连多区域，ASBR 引入外部。",
+   "keys": [
+    "ospf 1 router-id 1.1.1.1；area 0；network 10.0.0.0 0.0.0.255。",
+    "静默接口 silent-interface；认证 authentication-mode md5；开销 cost。",
+    "引入：import-route static/direct；NSSA：nssa。"
+   ],
+   "trap": "network 用反掩码不是子网掩码；Router ID 必须唯一；Hello/Dead 要一致。",
+   "mnemonic": "起进程、定 RID、进区域、反掩码宣告；5 出 3 转。",
+   "book": "第4章 4.4.4 OSPF",
+   "rel": [
+    "P-NET-OSPF",
+    "P-CASE-BFD",
+    "P-CASE-BGP"
+   ],
+   "audio": "a02"
+  },
+  {
+   "id": "P-CASE-BGP",
+   "module": "M-CASE-CFG",
+   "moduleName": "网络设备配置",
+   "name": "BGP配置/路由引入",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "BGP：bgp AS→router-id→peer 对端 AS→network 宣告；iBGP 全互联/反射器，eBGP 直连。",
+   "keys": [
+    "bgp 65001；peer 10.0.0.2 as-number 65002；network 192.168.10.0 24。",
+    "更新源/下一跳：peer connect-interface、peer next-hop-local。",
+    "选路属性：LocalPref 本地优先、MED 影响入向、AS_PATH 短优先。"
+   ],
+   "trap": "iBGP 邻居不自动转发路由；eBGP 默认 TTL=1，非直连需 multihop。",
+   "mnemonic": "起 AS、指邻居、宣告网段；LocalPref 管出，MED 管入。",
+   "book": "第4章 4.4.5 BGP",
+   "rel": [
+    "P-NET-BGP",
+    "P-CASE-OSPF"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-CASE-ACL",
+   "module": "M-CASE-CFG",
+   "moduleName": "网络设备配置",
+   "name": "ACL配置",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "ACL：acl number 3000→rule 顺序 动作 协议 源 通配 目的 通配 端口→接口 traffic-filter 方向。",
+   "keys": [
+    "基本 2000-2999 只匹配源 IP；高级 3000-3999 匹配五元组。",
+    "rule 5 deny tcp source 192.168.1.0 0.0.0.255 destination 10.0.0.10 0 destination-port eq 80。",
+    "末尾隐含 deny；先放行必要流量，再拒绝。"
+   ],
+   "trap": "反掩码 0.0.0.255 表示整个 /24；方向写反等于没配；ACL 不生效先看调用。",
+   "mnemonic": "2 千基本 3 千高；规则从上往下，末尾全拒；接口+方向别忘。",
+   "book": "第4章 ACL（书外命令）",
+   "rel": [
+    "P-NET-ACL",
+    "P-CASE-NAT",
+    "P-CASE-FW"
+   ],
+   "audio": "a04"
+  },
+  {
+   "id": "P-CASE-NAT",
+   "module": "M-CASE-CFG",
+   "moduleName": "网络设备配置",
+   "name": "NAT/NAPT/Server配置",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "源 NAT：ACL 匹配内网→接口 nat outbound；NAT Server：nat server protocol tcp global 公网 端口 inside 内网 端口。",
+   "keys": [
+    "acl 2000；rule permit source 192.168.1.0 0.0.0.255；interface g0/0/1；nat outbound 2000。",
+    "NAPT 默认端口复用；no-pat 不做端口转换（地址池够时）。",
+    "NAT Server 用于外网访问内网 Web/FTP；配合安全策略放行。"
+   ],
+   "trap": "NAT 只改 IP/端口，不改 MAC；NAT Server 方向是 global→inside。",
+   "mnemonic": "内到外用 outbound，外到内用 server；ACL 先放行，接口再调用。",
+   "book": "第4章 4.6 NAT",
+   "rel": [
+    "P-NET-NAT",
+    "P-CASE-ACL",
+    "P-CASE-FW"
+   ],
+   "audio": "a04"
+  },
+  {
+   "id": "P-CASE-BFD",
+   "module": "M-CASE-CFG",
+   "moduleName": "网络设备配置",
+   "name": "BFD/VRRP/策略路由",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "BFD 毫秒级检测，常与静态路由/OSPF/VRRP 联动；VRRP 做网关冗余，PBR 做策略选路。",
+   "keys": [
+    "bfd 1 bind peer-ip 对端 source-ip 本端；discriminator local/remote；commit。",
+    "VRRP：vrrp vrid 10 virtual-ip 网关；priority 大者为 Master；preempt 延迟。",
+    "PBR：traffic classifier/behavior/policy→接口 apply。"
+   ],
+   "trap": "VRRP 虚拟 IP 不能与真实接口 IP 相同；BFD 两边 discriminator 要对调。",
+   "mnemonic": "BFD 快检测、VRRP 保网关、PBR 指路径；本地远端标识要对调。",
+   "book": "考纲·应用技术（书外）",
+   "rel": [
+    "P-NET-OSPF",
+    "P-CASE-STATIC"
+   ],
+   "audio": "a02"
+  },
+  {
+   "id": "P-CASE-DHCP",
+   "module": "M-CASE-CFG",
+   "moduleName": "网络设备配置",
+   "name": "DHCP/单臂路由/三层交换",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": false,
+   "one": "DHCP：全局地址池→VLANIF 选 global；单臂路由子接口 dot1q；三层交换用 VLANIF。",
+   "keys": [
+    "dhcp enable；ip pool vlan10；network 192.168.10.0 mask 255.255.255.0；gateway-list；dns-list。",
+    "interface Vlanif10；dhcp select global。",
+    "单臂：interface g0/0/0.10；dot1q termination vid 10；arp broadcast enable。"
+   ],
+   "trap": "DHCP 服务器要与客户端同网段或有 relay（dhcp relay server-ip）；地址池网关别写错。",
+   "mnemonic": "开 DHCP、建池、配网关 DNS、VLANIF 选 global；单臂要终结 VLAN。",
+   "book": "第6章 DHCP（书外命令）",
+   "rel": [
+    "P-CASE-VLAN",
+    "P-NET-APP",
+    "P-CASE-SERVICE"
+   ],
+   "audio": "a10"
+  },
+  {
+   "id": "P-CASE-IPV6",
+   "module": "M-CASE-CFG",
+   "moduleName": "网络设备配置",
+   "name": "IPv6配置",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "IPv6：全局开 ipv6→接口 ipv6 enable/address→静态路由 ipv6 route-static；SLAAC 靠 RA。",
+   "keys": [
+    "interface g0/0/1；ipv6 enable；ipv6 address 2001:db8:1::1/64。",
+    "ipv6 route-static :: 0 2001:db8::2；ipv6 route-static 2001:db8:2:: 64 下一跳。",
+    "DHCPv6：dhcpv6 pool；interface；dhcpv6 server pool。"
+   ],
+   "trap": "IPv6 默认路由是 ::/0；邻居发现用 ICMPv6，不写 ARP。",
+   "mnemonic": "先开 ipv6，再配地址，最后路由；默认 ::/0。",
+   "book": "第4章 4.9 IPv6",
+   "rel": [
+    "P-NET-IPV6",
+    "P-NET-ICMPV6"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-CASE-WLAN",
+   "module": "M-CASE-CFG",
+   "moduleName": "网络设备配置",
+   "name": "WLAN配置",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "AC 旁挂/直连：建 security-profile、ssid-profile、vap-profile→绑定 AP 组→CAPWAP 源接口→AP 上线。",
+   "keys": [
+    "security wpa2 psk pass-phrase 密码 aes；ssid test-wifi。",
+    "vap-profile：service-vlan vlan-id 100；绑定 ssid/security。",
+    "capwap source interface Vlanif100；ap auth-mode no-auth/mac-auth。"
+   ],
+   "trap": "AP 与 AC 三层可达才能上线；VLAN 未放行管理网会卡在 AP 上线阶段。",
+   "mnemonic": "三 profile（安全/SSID/VAP）→绑 AP 组→CAPWAP 源→AP 上线。",
+   "book": "第3章 3.9 WLAN（书外命令）",
+   "rel": [
+    "P-LAN-WIFI",
+    "P-NEW-WIFI6",
+    "P-CASE-VLAN"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-CASE-GRE",
+   "module": "M-CASE-CFG",
+   "moduleName": "网络设备配置",
+   "name": "GRE/MPLS-VPN/VxLAN（新增）",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "GRE：建 Tunnel 接口→tunnel-protocol gre→source/destination→配隧道 IP；VXLAN 用 NVE+VNI。",
+   "keys": [
+    "interface Tunnel0/0/1；tunnel-protocol gre；source 10.0.0.1；destination 20.0.0.1；ip address 172.16.0.1 30。",
+    "VXLAN：bridge-domain 10；vxlan vni 10010；interface nve1；source；vni head-end peer-list。",
+    "MPLS VPN：VRF+RD+RT，PE-CE 跑 OSPF/BGP。"
+   ],
+   "trap": "GRE 本身不加密，需配合 IPSec；隧道源/目的要路由可达。",
+   "mnemonic": "GRE 建隧道，IPSec 加锁；VXLAN 用 VNI，NVE 指对端。",
+   "book": "考纲·应用技术（书外）",
+   "rel": [
+    "P-NET-MPLS",
+    "P-SEC-IPSEC",
+    "P-NEW-CLOUD"
+   ],
+   "audio": "a10"
+  },
+  {
+   "id": "P-CASE-LINUX",
+   "module": "M-CASE-SRV",
+   "moduleName": "网络服务器配置",
+   "name": "Linux服务器配置",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "Linux 服务题：查配置→改配置文件→systemctl restart→ss/netstat 验证→firewall 放行。",
+   "keys": [
+    "网络：ip addr、ip route、nmcli；端口：ss -lntp；日志：journalctl -u。",
+    "权限：chmod/chown；防火墙 firewalld/ufw；SELinux。",
+    "DNS /etc/named.conf；DHCP /etc/dhcp/dhcpd.conf；FTP /etc/vsftpd。"
+   ],
+   "trap": "改完配置不 reload/restart 不生效；防火墙没放行端口是常见“服务正常但访问不了”。",
+   "mnemonic": "改配置、重服务、查端口、放防火墙；日志先看 journalctl。",
+   "book": "考纲·服务器配置（书外）",
+   "rel": [
+    "P-MGMT-LINUX",
+    "P-CASE-SERVICE",
+    "P-CASE-NGINX"
+   ],
+   "audio": "a10"
+  },
+  {
+   "id": "P-CASE-NGINX",
+   "module": "M-CASE-SRV",
+   "moduleName": "网络服务器配置",
+   "name": "Nginx/UOS（新增）",
+   "freq": "中频",
+   "star": 2,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "Nginx 反向代理：server{listen 80; server_name; location / {proxy_pass http://后端;}}；改完 nginx -t 再 reload。",
+   "keys": [
+    "静态站点：root /usr/share/nginx/html；index index.html。",
+    "反向代理：proxy_set_header Host $host；X-Real-IP。",
+    "HTTPS：listen 443 ssl；ssl_certificate；ssl_certificate_key。"
+   ],
+   "trap": "nginx -t 通过才 reload；proxy_pass 末尾斜杠影响路径拼接。",
+   "mnemonic": "server/location/proxy_pass；先测语法再 reload。",
+   "book": "考纲·服务器配置（书外）",
+   "rel": [
+    "P-CASE-LINUX",
+    "P-CASE-SERVICE"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-CASE-SERVICE",
+   "module": "M-CASE-SRV",
+   "moduleName": "网络服务器配置",
+   "name": "DNS/DHCP/FTP服务器配置",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": false,
+   "one": "DNS 正/反向区域+记录；DHCP 地址池+选项；FTP 用户/权限/被动模式；都要放行端口。",
+   "keys": [
+    "DNS：zone \"example.com\" IN { type master; file; }; A/AAAA/CNAME/MX/PTR。",
+    "DHCP：subnet、range、option routers、option domain-name-servers。",
+    "FTP：21 控制、20 主动数据；被动模式需配置 pasv_min/max_port 并放行。"
+   ],
+   "trap": "DNS 区域文件序列号要递增；FTP 被动模式防火墙要放行高端口范围。",
+   "mnemonic": "DNS 建区写记录，DHCP 建池发选项，FTP 控数两端口；服务后放行。",
+   "book": "第6章 应用层（书外命令）",
+   "rel": [
+    "P-NET-APP",
+    "P-CASE-LINUX",
+    "P-CASE-DHCP"
+   ],
+   "audio": "a10"
+  },
+  {
+   "id": "P-CASE-AUTH",
+   "module": "M-CASE-SEC",
+   "moduleName": "网络安全配置",
+   "name": "认证方式与AAA部署",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": true,
+   "one": "AAA：本地用户/级别/服务类型；RADIUS 模板指认证计费服务器；802.1X 做端口准入。",
+   "keys": [
+    "aaa；local-user admin password cipher 密码；privilege level 15；service-type ssh http。",
+    "radius-server template；radius-server authentication 10.0.0.100 1812。",
+    "802.1X：dot1x enable；authentication-profile 绑定。"
+   ],
+   "trap": "本地用户服务类型没开 ssh/telnet 就登录不了；RADIUS 共享密钥两端一致。",
+   "mnemonic": "建用户、给级别、开服务；RADIUS 指服务器，802.1X 管准入。",
+   "book": "考纲·安全配置（书外）",
+   "rel": [
+    "P-SEC-PKI",
+    "P-CASE-FW",
+    "P-SEC-IDS"
+   ],
+   "audio": ""
+  },
+  {
+   "id": "P-CASE-VPN",
+   "module": "M-CASE-SEC",
+   "moduleName": "网络安全配置",
+   "name": "VPN配置（GRE/MPLS-VPN/VxLAN）",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "IPSec VPN：ACL 定义感兴趣流→IKE 提议/peer→IPSec 提议→策略应用到公网口；GRE over IPSec 可跑组播。",
+   "keys": [
+    "acl 3000 匹配内网互访；ike proposal/peer；ipsec proposal；ipsec policy。",
+    "接口：ipsec policy map1；NAT 与 IPSec 注意顺序/例外。",
+    "SSL VPN 用 443，适合移动办公；L2TP over IPSec 适合拨号。"
+   ],
+   "trap": "感兴趣流 ACL 写反/漏网段是 VPN 不通首因；NAT 会先转换导致 IPSec 匹配失败。",
+   "mnemonic": "ACL 圈流量、IKE 谈密钥、IPSec 保数据、策略上接口。",
+   "book": "第7章 IPSec",
+   "rel": [
+    "P-SEC-IPSEC",
+    "P-CASE-GRE",
+    "P-CASE-FW"
+   ],
+   "audio": "a06"
+  },
+  {
+   "id": "P-CASE-FW",
+   "module": "M-CASE-SEC",
+   "moduleName": "网络安全配置",
+   "name": "防火墙安全策略配置",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P0",
+   "historyWeak": true,
+   "one": "防火墙：划区域→加接口→安全策略（源/目的区域+地址+服务+动作）→NAT→验证；默认拒绝。",
+   "keys": [
+    "firewall zone trust；add interface g0/0/1；untrust/dmz 同理。",
+    "security-policy；rule name；source-zone/destination-zone；destination-address；service；action permit。",
+    "服务器映射：nat server；安全策略放行外→DMZ。"
+   ],
+   "trap": "策略顺序从上到下；只配 NAT 不放行策略不通；区域优先级影响默认行为。",
+   "mnemonic": "划区、加口、写策略、做 NAT；先放行再拒绝，最后验证。",
+   "book": "第7章 7.8 防火墙",
+   "rel": [
+    "P-SEC-FW",
+    "P-CASE-NAT",
+    "P-CASE-ATTACK"
+   ],
+   "audio": "a06"
+  },
+  {
+   "id": "P-CASE-ATTACK",
+   "module": "M-CASE-SEC",
+   "moduleName": "网络安全配置",
+   "name": "病毒/攻击防治/安全设备部署",
+   "freq": "高频",
+   "star": 3,
+   "priority": "P1",
+   "historyWeak": true,
+   "one": "防护组合：端口安全/802.1X 防私接、DHCP Snooping+DAI 防欺骗、IPS/WAF 防攻击、漏扫+补丁。",
+   "keys": [
+    "交换机：port-security enable；sticky MAC；违例 protect/restrict/shutdown。",
+    "DHCP Snooping 信任口接 DHCP 服务器；DAI 绑定表防 ARP 欺骗。",
+    "边界：IPS、WAF、黑名单、限速/清洗；主机：补丁、杀毒、最小权限。"
+   ],
+   "trap": "只装防火墙不等于安全；ARP 欺骗在二层，需要 DAI；DDoS 要清洗/限速。",
+   "mnemonic": "二层防私接欺骗，三层防扫描攻击，应用层 WAF；补丁+最小权限。",
+   "book": "第7章 7.9 攻击与防护",
+   "rel": [
+    "P-SEC-ATTACK",
+    "P-SEC-IDS",
+    "P-CASE-FW"
+   ],
+   "audio": ""
+  }
+ ]
+}

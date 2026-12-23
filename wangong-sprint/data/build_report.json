@@ -1,0 +1,50 @@
+{
+ "meta": {
+  "count": 739,
+  "mcq": 234,
+  "mcqSubject1": 224,
+  "card": 482,
+  "cards": 482,
+  "scenario": 2,
+  "cloze": 1,
+  "case": 5,
+  "drill": 15,
+  "quarantined": 1,
+  "note": "正式单选 234 道（其中科一 224 道），选项按组均衡打乱；速记卡 482 张不进刷题/诊断/模拟；隔离坏题 1 道。"
+ },
+ "mcqAnswerDist": {
+  "A": 58,
+  "B": 59,
+  "C": 59,
+  "D": 58
+ },
+ "mcqByModule": {
+  "M-ARCH": 9,
+  "M-CASE-CFG": 7,
+  "M-CASE-DESIGN": 1,
+  "M-CASE-SEC": 2,
+  "M-COMM": 7,
+  "M-CS": 14,
+  "M-ENG": 5,
+  "M-IP": 6,
+  "M-LAN": 23,
+  "M-MGMT": 23,
+  "M-NET": 76,
+  "M-NEW": 25,
+  "M-SE": 6,
+  "M-SEC": 24,
+  "M-WAN": 6
+ },
+ "quarantined": [
+  {
+   "id": "G-P-MGMT-FAULT-052",
+   "reason": "options_not_4"
+  }
+ ],
+ "duplicateUpstreamDropped": [
+  {
+   "id": "G-P-CS-CACHE-001",
+   "reason": "duplicate_upstream_id_keep_first"
+  }
+ ]
+}

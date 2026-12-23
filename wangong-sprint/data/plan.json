@@ -1,0 +1,114 @@
+{
+ "meta": {
+  "examDate": "2026-10-24T14:30:00+08:00",
+  "examEnd": "2026-10-24T18:30:00+08:00",
+  "examTitle": "2026 下半年 · 网络工程师（中级）",
+  "locationHint": "湖北考区，具体考点以准考证为准",
+  "strategy": "两科同次 45+。最后 4 天不铺新内容：P0 高频 + 6 大案例套路 + 错题。",
+  "minimumLine": "每天最低 20 分钟：做 12 题或默写 1 套配置。断一天不补，第二天照常。"
+ },
+ "days": [
+  {
+   "date": "2026-10-20", "d": "D-4", "weekday": "周二", "theme": "先摸底，别假努力",
+   "focus": ["真实水平", "高频定位"],
+   "minimum": [
+    {"label": "做 12 题快速摸底（约 10 分钟）", "route": "diagnostic", "mode": "quick", "minutes": 10},
+    {"label": "看诊断报告，圈出 3 个最弱考点", "route": "diagnostic", "minutes": 5},
+    {"label": "听 a05 密码学与国密（通勤/睡前）", "route": "audio", "audio": "a05", "minutes": 5}
+   ],
+   "recommended": [
+    {"label": "36 题完整诊断（约 28 分钟）", "route": "diagnostic", "mode": "full", "minutes": 28},
+    {"label": "按处方刷 20 题高频", "route": "practice", "mode": "high", "minutes": 20},
+    {"label": "看图谱：网络安全 + VLAN/STP + OSPF", "route": "graph", "minutes": 15},
+    {"label": "默写 VLAN + Trunk 配置各 1 遍", "route": "cases", "minutes": 15}
+   ],
+   "audio": ["a05", "a01"],
+   "warning": "不要先刷 100 题。先知道哪 3 个模块在漏分，再把时间压上去。"
+  },
+  {
+   "date": "2026-10-21", "d": "D-3", "weekday": "周三", "theme": "六大薄弱点，先补三个",
+   "focus": ["网络安全", "VLAN/STP", "OSPF"],
+   "minimum": [
+    {"label": "背网络安全口诀：2双3散4对齐 + AH/ESP + Trust 85/5/50", "minutes": 8},
+    {"label": "刷 15 题：网络安全 + VLAN/STP", "route": "practice", "mode": "weak", "minutes": 15},
+    {"label": "听 a03 VLAN/STP", "route": "audio", "audio": "a03", "minutes": 4}
+   ],
+   "recommended": [
+    {"label": "网络安全 20 题 + 错题复述", "route": "practice", "mode": "weak", "minutes": 20},
+    {"label": "OSPF 邻居/LSA 图过一遍", "route": "graph", "point": "P-NET-OSPF", "minutes": 15},
+    {"label": "默写 OSPF + ACL 配置各 1 遍", "route": "cases", "minutes": 20},
+    {"label": "听 a06 防火墙/IPSec", "route": "audio", "audio": "a06", "minutes": 5}
+   ],
+   "audio": ["a03", "a06"],
+   "warning": "你的 5 月记录：网络安全 0%、VLAN/STP 33%、OSPF 0%。这三块是今天唯一的优先级。"
+  },
+  {
+   "date": "2026-10-22", "d": "D-2", "weekday": "周四", "theme": "计算题和案例，必须动手",
+   "focus": ["子网", "ACL/NAT", "科二套路"],
+   "minimum": [
+    {"label": "子网速算 8 题：块大小 = 256 - 掩码末字节", "route": "practice", "mode": "point", "point": "P-NET-SUBNET", "minutes": 12},
+    {"label": "默写 ACL + NAPT 命令各 1 遍", "route": "cases", "minutes": 15},
+    {"label": "听 a04 ACL/NAT", "route": "audio", "audio": "a04", "minutes": 4}
+   ],
+   "recommended": [
+    {"label": "高频 25 题（子网/OSPF/ACL/NAT）", "route": "practice", "mode": "high", "minutes": 25},
+    {"label": "科二配置诊断 6 题（限时 12 分钟）", "route": "diagnostic", "mode": "config", "minutes": 12},
+    {"label": "6 大套路各默写 1 遍（VLAN/Trunk/静态/OSPF/ACL/NAPT）", "route": "cases", "minutes": 30},
+    {"label": "听 a02 OSPF + a10 科二套路", "route": "audio", "audio": "a02", "minutes": 9}
+   ],
+   "audio": ["a02", "a04", "a10"],
+   "warning": "案例题不会写命令，科一考再高也可能单科不过。今天必须打字默写，不要只看。"
+  },
+  {
+   "date": "2026-10-23", "d": "D-1", "weekday": "周五", "theme": "收口：错题、默写、机考界面",
+   "focus": ["错题", "六大套路", "考场准备"],
+   "minimum": [
+    {"label": "错题重刷 15 题", "route": "practice", "mode": "wrong", "minutes": 15},
+    {"label": "6 大口诀快速过一遍（图谱 → 高频）", "route": "graph", "minutes": 10},
+    {"label": "检查准考证、身份证、考点路线", "minutes": 10}
+   ],
+   "recommended": [
+    {"label": "官方机考模拟平台 20 分钟（17:00 关闭）", "minutes": 20},
+    {"label": "6 大套路最后默写 1 遍", "route": "cases", "minutes": 25},
+    {"label": "错题 + 高频未掌握 20 题", "route": "practice", "mode": "wrong", "minutes": 20},
+    {"label": "听 a11 考前最后一课", "route": "audio", "audio": "a11", "minutes": 4},
+    {"label": "22:30 前睡，下午场需要清醒", "minutes": 0}
+   ],
+   "audio": ["a11"],
+   "warning": "今天不刷新资料、不做新套卷。机考模拟平台 10/23 17:00 关闭，别拖到晚上。"
+  }
+ ],
+ "examDay": {
+  "date": "2026-10-24", "weekday": "周六",
+  "timeline": [
+   {"time": "12:30", "label": "午饭七分饱，少喝水；再看一遍 6 大套路关键词"},
+   {"time": "13:30", "label": "到达考点，核对考场号/座位号；手机关机上交"},
+   {"time": "14:00", "label": "进入考场，登录系统，试键盘/鼠标"},
+   {"time": "14:30", "label": "科一开始：75 题，先易后难，标记不确定题"},
+   {"time": "16:10", "label": "科一收口：检查答题卡/未答题，最多留 10 分钟"},
+   {"time": "16:30", "label": "科二开始：4 道案例，先写会的，命令按点写"},
+   {"time": "18:00", "label": "检查是否有空题；不会的也写关键词"},
+   {"time": "18:30", "label": "交卷，不对答案，回家休息"}
+  ],
+  "bring": ["准考证（打印 2 份）", "有效身份证件", "黑色签字笔（以考场规则为准）", "水（少量）", "考点路线/联系人"],
+  "forbidden": ["手机/智能手表", "自带计算器（以考场规则为准）", "任何纸质资料", "迟到超过规定时间（以准考证为准）"]
+ },
+ "overlooked": [
+  {"title": "两科必须同次 45+", "detail": "软考单科成绩不保留。只刷科一，是最常见的翻车方式。", "action": "今天起每天至少默写 1 套案例配置。"},
+  {"title": "科二是机考主观题", "detail": "要打字写命令，可能还要画拓扑/填表。只看不写，考场会卡住。", "action": "10/23 17:00 前用官方模拟平台熟悉界面。"},
+  {"title": "准考证与考点", "detail": "10/19 起陆续开放打印；湖北考区以准考证为准。下午 14:30 开考。", "action": "今天打印 2 份，查好路线，按 13:30 到场倒推出门时间。"},
+  {"title": "题库答案位置偏 A", "detail": "原仓库 604 道单选里 A 占 221 道。直接刷会虚高。", "action": "本站在生成数据时已确定性打乱选项；不要背字母，背知识点。"},
+  {"title": "AI 题可能有争议", "detail": "627 道题是生成+审核的，个别答案/解析未必严谨。", "action": "遇到争议以 2024 审定大纲、第 6 版教程和真题为准，别跟一道题较劲。"},
+  {"title": "送分题别放弃", "detail": "知识产权约 2 题、专业英语约 5 题、新技术约 7 题。", "action": "考前各花 15 分钟过关键词，英语先抓主谓宾。"},
+  {"title": "计算器与草稿纸", "detail": "机考一般不允许自带计算器/资料，具体以考场规则为准。", "action": "子网/香农/海明必须练到心算或手算，不依赖工具。"},
+  {"title": "下午场生物钟", "detail": "14:30—18:30 连考 4 小时，是一天中最容易困的时段。", "action": "10/22、10/23 晚上别熬；10/24 午饭后少量咖啡（按个人习惯）。"},
+  {"title": "不要临考换资料", "detail": "最后 4 天开新书/新视频，只会增加焦虑，覆盖不了。", "action": "只跑：诊断处方 + 错题 + 6 大套路 + 高频口诀。"},
+  {"title": "真实水平不能靠感觉", "detail": "你说“看懂了”不等于能选对/写对。", "action": "用三证交叉：诊断正确率、错题复现率、案例默写完整度。"}
+ ],
+ "sources": [
+  {"label": "2026 下半年网络工程师考试时间（10/24 14:30—18:30，两科连考）", "url": "https://www.hqwx.com/web_news/html/2026-10/17902331819662.html"},
+  {"label": "2026 网络工程师考试大纲（2024 年审定）与第 6 版教材", "url": "https://m.cnitpm.com/bkzn/wg.html"},
+  {"label": "考试科目/题型/45 分合格线", "url": "https://www.cnitpm.com/pm1/188175iecxa4as7r.html"},
+  {"label": "你的题库仓库（627 题 / 92 考点 / 71 概念）", "url": "https://github.com/MrJiaTu/network-engineer-handbook"}
+ ]
+}

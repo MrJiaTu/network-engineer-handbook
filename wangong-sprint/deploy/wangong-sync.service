@@ -1,0 +1,27 @@
+[Unit]
+Description=wangong-sprint self-hosted sync backend (study_state)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wangong
+Group=wangong
+WorkingDirectory=/var/lib/wangong-sync
+Environment=SYNC_HOST=127.0.0.1
+Environment=SYNC_PORT=8787
+Environment=SYNC_DATA_FILE=/var/lib/wangong-sync/study_state.json
+Environment=SYNC_RATE_MAX=120
+Environment=SYNC_RATE_WINDOW_MS=60000
+ExecStart=__NODE_BIN__ /opt/wangong-sprint/current/server/sync-server.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/wangong-sync
+ProtectHome=true
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

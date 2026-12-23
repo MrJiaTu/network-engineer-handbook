@@ -1,12 +1,24 @@
 ﻿# network-engineer-handbook
 
-> **2026 年网络工程师（软考中级）备考系统** · 考试日 **2026-10-24**
-> 单文件 HTML SPA + SQLite(WASM) + 题库审核流水线 + 13 种题型 + 费曼语义评分
+> **网络工程师（软考中级）备考仓库**（2024 审定大纲 / 第 6 版教程口径）
+> 本仓库现包含两套系统：
+> - **`wangong-sprint/`（当前主力系统）**：模块化 ES Modules「网工冲刺台」，含 92 考点图谱、题库均衡打乱与坏题隔离、科二案例闭卷防覆盖、真倒计时模拟考与严格评分、考后真实成绩复盘、可配置考试日期、CRDT 式跨设备合并同步（支持 Qoder Edge Function，也支持自有服务器本地同步后端）、三路可靠备份、内容哈希 PWA 缓存，以及经本地 ASR 实测验收的音频页。主托管目标为自有腾讯云服务器 Caddy 子域 `https://wg.jingzheji.cn/`（自托管部署见 `wangong-sprint/deploy/README.md`；Qoder Sites 旧发布地址 `https://wangong-sprint-rioekvfnrf3.qoder.zone/` 作备份）。
+> - **`web-app/`（原系统，保留未改动）**：单文件 HTML SPA + SQLite(WASM) + 题库审核流水线 + 13 种题型 + 费曼语义评分。同时作为 `wangong-sprint/` 构建时的上游题库来源（只读引用 `web-app/bank/questions.json` 与 `coverage.json`）。
+
+> 考期说明：默认基准考期 `2026-10-24` 已结束。`wangong-sprint/` 到期后自动进入考后复盘视图（不会卡在“考试中”或强制抢救页），可在「同步与设置」修改下一次开考时间并录入真实成绩（工具不预填、不伪造分数）。
 
 ## 项目结构
 
 ```
 .
+├── wangong-sprint/                         【主力】模块化网工冲刺台（src/ 源码、scripts/ 构建、tests/ 测试、functions/ 云同步、data/ 数据产物、public/ 音频与图标）
+│   ├── src/                                前端源码（index.html / app.css / sw.js 模板 / js/core/*.js / js/pages/*.js）
+│   ├── scripts/                            Python 构建管线（build_all.py 单一入口、题库均衡幂等构建、SW 哈希版本化）
+│   ├── tests/                              pytest（18）+ node:test（40）+ Playwright 真 Chrome E2E（14）+ 自托管双设备同步 E2E
+│   ├── functions/                          同步 Edge Function（code/rev 乐观锁、体积上限、仅操作 study_state 表）
+│   ├── server/                             自有服务器自托管同步后端（复用 handler.mjs + 本地原子文件存储 + 限流）
+│   ├── deploy/                             Caddy/systemd 安全部署脚本与手册（不覆盖根域现有站点，失败自动回滚）
+│   └── README.md                           完整口径说明、ASR 实测表、同步安全边界与命令手册
 ├── _Coze_Drive_..._网工规划包_20260924/   从 Coze 迁出的 43 份原始备考包（Day1-Day29 笔记 + 4 套真题 + HTML 模拟器）
 ├── web-app/                                答题交互系统
 │   ├── index.html                          单文件 SPA · 8 Tab
@@ -35,7 +47,30 @@
 └── shots/                                  UI 预览截图
 ```
 
-## 快速开始
+## `wangong-sprint/` 快速开始（主力系统）
+
+上游题库路径自动解析（`scripts/upstream_paths.py`）：在本仓库目录布局下自动找到同级的 `../web-app/bank/`，无需改配置；也可用 `build_bank(..., bank_dir=...)` 显式指定。
+
+```bash
+cd wangong-sprint
+python -m venv .venv
+# Windows Git Bash：依赖只装进 .venv（构建数据本身仅需标准库 + pytest；TTS/ASR 重跑才需 edge-tts / faster-whisper）
+.venv/Scripts/python.exe -m pip install pytest
+
+# 1) 全链路构建（读 ../web-app/bank + scripts/curated_*.json → data/ → dist/；不重跑 TTS）
+.venv/Scripts/python.exe scripts/build_all.py
+
+# 2) 单元测试（不依赖 .venv 之外的全局包）
+.venv/Scripts/python.exe -m pytest tests/py/ -q
+node --test tests/js/*.test.mjs
+
+# 3) 本地预览构建产物（自动降级本地模式，不连云端同步）
+.venv/Scripts/python.exe -m http.server 8080 --directory dist
+```
+
+真浏览器 E2E（`tests/e2e/run_e2e.mjs`）需要本机 Chrome 与 `playwright-core`（默认读 `PLAYWRIGHT_CORE_PATH` 环境变量或 `work/pw/node_modules/playwright-core`）。`dist/`、`.venv/`、`work/`、`.env*`、`*.qoder.site` 均已 gitignore，不入库。
+
+## `web-app/` 快速开始（原单文件系统）
 
 ```bash
 git clone https://github.com/MrJiaTu/network-engineer-handbook.git

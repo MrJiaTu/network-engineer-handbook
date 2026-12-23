@@ -13,3 +13,13 @@ node_modules/
 web-app/**/.cache/
 
 # Screenshots (from browser-use previews)
+
+# Secrets
+.env
+.env.*
+
+# wangong-sprint local artifacts
+wangong-sprint/.venv/
+wangong-sprint/work/
+wangong-sprint/dist/
+*.qoder.site
