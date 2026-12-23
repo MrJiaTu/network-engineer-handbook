@@ -46,6 +46,15 @@ try {
   assert.notEqual(themeAfter, themeBefore, 'theme toggle did not switch data-theme');
   await page.click('#themeToggle');
 
+  const sideCheck = await page.evaluate(() => {
+    const card = document.querySelector('.side-count');
+    const box = card.getBoundingClientRect();
+    const strong = document.querySelector('#sideCountdown').getBoundingClientRect();
+    const brand = document.querySelector('.brand').getBoundingClientRect();
+    return { cardH: box.height, strongInside: strong.top >= box.top - 1 && strong.bottom <= box.bottom + 1, brandInside: brand.top >= 0 && brand.bottom <= innerHeight };
+  });
+  assert.ok(sideCheck.cardH >= 70 && sideCheck.strongInside && sideCheck.brandInside, `sidebar layout broken at ${page.viewportSize()?.width}x${page.viewportSize()?.height}: ${JSON.stringify(sideCheck)}`);
+
   const fn = await page.evaluate(async () => {
     const h = await fetch('/functions/v1/app?action=health');
     return { status: h.status, json: await h.json() };
@@ -57,6 +66,8 @@ try {
   await page.waitForSelector('[data-audio-row="b01"]', { timeout: 20000 });
   const b01 = await page.locator('[data-audio-row="b01"]').innerText();
   assert.match(b01, /ASR 1\.97%/);
+  await page.waitForTimeout(250);
+  assert.equal(await page.locator('.side-nav a.active').getAttribute('data-nav'), 'audio');
 
   const swInfo = await page.evaluate(async () => {
     const reg = await navigator.serviceWorker.ready;
@@ -74,7 +85,8 @@ try {
   // 等新 SW 稳定控制后再截一张首页/设置页证明页面已完全渲染
   await page.goto(`${BASE}/#/home`, { waitUntil: 'networkidle', timeout: 60000 });
   await page.waitForSelector('#app:not([hidden])', { timeout: 20000 });
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(400);
+  assert.equal(await page.locator('.side-nav a.active').getAttribute('data-nav'), 'home');
   await page.screenshot({ path: `${shotDir}/domain-live-home.png`, fullPage: false });
   await page.click('#themeToggle');
   await page.waitForTimeout(300);

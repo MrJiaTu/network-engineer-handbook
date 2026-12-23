@@ -1374,6 +1374,25 @@ body.rescue-mode .side-nav .nav-group-label{display:none}
   .weak-item .wt b{font-size:11.5px}
   .readiness-main{gap:12px}
 }
+/* 矮屏笔记本侧栏防挤压：子项不收缩，短视口用紧凑节奏并允许侧栏内部滚动 */
+.sidebar{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;backdrop-filter:none}
+.sidebar::-webkit-scrollbar{display:none}
+.sidebar > *{flex-shrink:0}
+.ps-txt small{white-space:nowrap;font-size:9.5px}
+
+@media(max-height:840px){
+  .sidebar{padding:14px 14px 12px;gap:12px}
+  .brand{padding:0 6px}
+  .brand-mark{width:34px;height:34px;border-radius:10px}
+  .brand-mark svg{width:30px;height:30px}
+  .side-count{padding:9px 12px}
+  .side-count strong{font-size:20px;margin:2px 0 1px}
+  .nav-group-label{padding:6px 12px 3px;font-size:10px}
+  .side-nav a{min-height:34px;padding:6px 12px;font-size:13px}
+  .side-foot{gap:8px}
+  .side-progress{padding-top:10px}
+  .side-disc{font-size:10px;line-height:1.5}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }

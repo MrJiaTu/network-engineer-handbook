@@ -206,7 +206,7 @@ python -m http.server 8000
 |---|---|---|
 | Python 单元测试 | `.venv/Scripts/python.exe -m pytest tests/py/ -q` | **28 passed**（题库构建、站点构建、音频指标、上游路径、部署器纯函数与远端方法完整性、2027 默认考期与全量 JSON 无 CRLF 跨平台写出） |
 | Node 单元测试 | `node --test tests/js/*.test.mjs` | **45 pass / 0 fail**（合并代数性质、SM-2 重放、闭卷保护、评分、同步 store、handler、SW vm、自托管服务符号链接启动、`study-plan` 阶段边界矩阵与暂定考期判定） |
-| 主力前端真 Chrome E2E | `node tests/e2e/run_e2e.mjs` | **14/14 passed**，0 `pageerror`（默认 2027 倒计时与阶段卡、浅/深主题切换与刷新持久化、考期改期与恢复默认、真 SW 首次安装 `loads === 1`、三路备份落盘一致性、XSS 转义、390px 移动端浅色与深色无横向溢出） |
+| 主力前端真 Chrome E2E | `node tests/e2e/run_e2e.mjs` | **14/14 passed**，0 `pageerror`（默认 2027 倒计时与阶段卡、浅/深主题切换与刷新持久化、考期改期与恢复默认、真 SW 首次安装 `loads === 1`、三路备份落盘一致性、XSS 转义、390px 移动端浅色与深色无横向溢出、1366×680 矮屏笔记本侧栏完整不挤压） |
 | 自托管双设备同步 E2E | `node tests/e2e/run_selfhost_sync_e2e.mjs` | **PASS**（两个独立浏览器上下文经自托管后端双向合并同步；设备 B 改为非默认考期 `2027-06-18T09:30` 再回传 A，防止默认值造成的假阳性） |
 | 真实 Caddy 进程 E2E | `node tests/e2e/run_caddy_selfhost_e2e.mjs` | **PASS**（真实 Caddy 公开模式与 Basic Auth 模式下静态站与同步接口均通过真浏览器验收） |
 | 跨平台可复现构建 | 规范工程工作区与 `git archive` 导出副本分别运行 `scripts/build_all.py` | `data/*.json` 字节与 `dist/sw.js` SW 缓存哈希完全一致 |

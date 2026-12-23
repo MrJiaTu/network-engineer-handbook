@@ -547,6 +547,24 @@ async function main() {
     } finally {
       await mctx.close();
     }
+
+    const dctx = await browser.newContext({ viewport: { width: 1366, height: 680 }, serviceWorkers: 'block' });
+    try {
+      const dp = await dctx.newPage();
+      await dp.goto(base + '/#/home', { waitUntil: 'networkidle' });
+      await dp.waitForSelector('#app:not([hidden])');
+      await dp.waitForTimeout(200);
+      const sideFit = await dp.evaluate(() => {
+        const card = document.querySelector('.side-count').getBoundingClientRect();
+        const strong = document.querySelector('#sideCountdown').getBoundingClientRect();
+        const foot = document.querySelector('.side-foot').getBoundingClientRect();
+        return { cardH: Math.round(card.height), strongInside: strong.top >= card.top - 1 && strong.bottom <= card.bottom + 1, footInside: foot.bottom <= innerHeight + 1 };
+      });
+      if (!(sideFit.cardH >= 68 && sideFit.strongInside && sideFit.footInside)) throw new Error('1366x680 矮屏侧栏挤压/裁切: ' + JSON.stringify(sideFit));
+      await dp.screenshot({ path: `${SHOTS}/08-laptop-680-home.png` });
+    } finally {
+      await dctx.close();
+    }
   });
 
   await browser.close();
