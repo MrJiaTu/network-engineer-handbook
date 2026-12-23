@@ -131,3 +131,47 @@ def test_caddy_validate_native_json_never_uses_adapter_json_flag():
     # 实测 Caddy v2.11：原生 JSON 没有名为 json 的 adapter，--adapter json 报 unrecognized config adapter: json
     src = MOD_PATH.read_text(encoding='utf-8')
     assert '--adapter json' not in src
+
+
+def test_parse_caddy_runtime_custom_binary_unit_and_conf():
+    ss_text = (
+        'State Recv-Q Send-Q Local Address:Port Peer Address:Port Process\n'
+        'LISTEN 0 4096 *:80 *:* users:(("jingzhe-caddy",pid=3981110,fd=13))\n'
+        'LISTEN 0 4096 *:443 *:* users:(("jingzhe-caddy",pid=3981110,fd=11))\n'
+    )
+    procs = {
+        '3981110': {
+            'cmdline': '/usr/local/bin/jingzhe-caddy run --adapter caddyfile --config /etc/jingzhe.Caddyfile ',
+            'cgroup': '0::/system.slice/jingzhe-web.service\n',
+        }
+    }
+    info = dr.parse_caddy_runtime(ss_text, procs, default_admin='127.0.0.1:2019')
+    assert info['pid'] == 3981110
+    assert info['unit'] == 'jingzhe-web.service'
+    assert info['bin'] == '/usr/local/bin/jingzhe-caddy'
+    assert info['conf'] == '/etc/jingzhe.Caddyfile'
+    assert info['adapter'] == 'caddyfile'
+    assert info['is_json'] is False
+    assert info['admin_base'] == 'http://127.0.0.1:2019'
+
+
+def test_parse_caddy_runtime_fallback_when_no_ss_match():
+    info = dr.parse_caddy_runtime('', {}, default_admin='127.0.0.1:2019')
+    assert info['unit'] == 'caddy.service'
+    assert info['conf'] == '/etc/caddy/Caddyfile'
+    assert info['bin'] == 'caddy'
+
+
+def test_parse_caddy_runtime_json_and_custom_admin():
+    ss_text = 'LISTEN 0 4096 *:443 *:* users:(("caddy",pid=2222,fd=5))\n'
+    procs = {'2222': {'cmdline': '/usr/bin/caddy run --config /etc/caddy/caddy.json --admin 127.0.0.1:2020', 'cgroup': '0::/system.slice/caddy.service'}}
+    info = dr.parse_caddy_runtime(ss_text, procs, default_admin='127.0.0.1:2019')
+    assert info['is_json'] is True
+    assert info['adapter'] == 'json'
+    assert info['admin_base'] == 'http://127.0.0.1:2020'
+
+
+def test_remote_class_has_all_required_sftp_methods():
+    for m in ('exec', 'root_exec', 'sftp_put_file', 'put_text_as_root', 'put_atomic_as_root', 'sftp_write_text', 'sftp_read_text'):
+        assert hasattr(dr.Remote, m), f'Remote missing method {m}'
+    assert dr.posix_dirname('/etc/jingzhe.Caddyfile') == '/etc'

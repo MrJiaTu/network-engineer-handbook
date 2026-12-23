@@ -12,7 +12,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
 const DIST = path.join(ROOT, 'dist');
 const require = createRequire(import.meta.url);
-const pwPath = process.env.PLAYWRIGHT_CORE_PATH || path.join(ROOT, 'work', 'pw', 'node_modules', 'playwright-core');
+const defaultPw = path.join(ROOT, 'work', 'pw', 'node_modules', 'playwright-core');
+const pwPath = process.env.PLAYWRIGHT_CORE_PATH || (fs.existsSync(defaultPw) ? defaultPw : 'playwright-core');
 const { chromium } = require(pwPath);
 
 const MIME = {
@@ -90,7 +91,7 @@ try {
   staticSrv = server;
   const base = `http://127.0.0.1:${port}`;
 
-  browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+  browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
 
   const ctxA = await browser.newContext({ serviceWorkers: 'block' });
   const pageA = await ctxA.newPage();

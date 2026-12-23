@@ -4,7 +4,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { handleStudy } from '../functions/handler.mjs';
 
 const MAX_STREAM_BYTES = 454000;
@@ -219,7 +219,14 @@ export function startSyncServer(opts = {}) {
   };
 }
 
-const isMain = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+const isMain = (() => {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+})();
 if (isMain) {
   const host = process.env.SYNC_HOST || '127.0.0.1';
   const port = Number(process.env.SYNC_PORT || 8787);

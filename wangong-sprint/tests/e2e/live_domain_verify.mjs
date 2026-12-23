@@ -2,9 +2,14 @@
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(import.meta.url);
-const pwPath = process.env.PLAYWRIGHT_CORE_PATH || 'work/pw/node_modules/playwright-core';
+const defaultPw = path.join(ROOT, 'work/pw/node_modules/playwright-core');
+const pwPath = process.env.PLAYWRIGHT_CORE_PATH || (fs.existsSync(defaultPw) ? defaultPw : 'playwright-core');
 const { chromium } = require(pwPath);
 
 const BASE = process.env.LIVE_URL.replace(/\/$/, '');
@@ -14,7 +19,7 @@ const AUTH_USER = process.env.LIVE_AUTH_USER || '';
 const AUTH_PASS = process.env.LIVE_AUTH_PASSWORD || '';
 
 const browser = await chromium.launch({
-  executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  executablePath: process.env.CHROME_BIN || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   headless: true,
   args: ['--no-proxy-server', `--host-resolver-rules=MAP ${new URL(BASE).hostname} ${IP}, EXCLUDE localhost`],
 });
@@ -54,7 +59,7 @@ try {
   assert.ok(swInfo.keys.includes(EXPECT_HASH), `caches=${JSON.stringify(swInfo.keys)} expected=${EXPECT_HASH}`);
   assert.deepEqual(pageErrors, []);
 
-  const shotDir = 'C:/Users/22825/AppData/Local/Temp/wg-shots';
+  const shotDir = process.env.WG_SHOT_DIR || path.join(os.tmpdir(), 'wg-shots');
   fs.mkdirSync(shotDir, { recursive: true });
   await page.screenshot({ path: `${shotDir}/domain-live-audio.png`, fullPage: false });
 

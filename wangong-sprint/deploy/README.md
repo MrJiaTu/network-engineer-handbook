@@ -1,6 +1,6 @@
 # 自有服务器部署手册（Caddy + systemd + 本地同步后端）
 
-适用环境：腾讯云轻量应用服务器 Ubuntu（本服务器 `123.207.183.43`，已运行 **Caddy**，根域 `jingzheji.cn` 跑「惊蛰记」个人站，`lab.jingzheji.cn` 跑星系站）。**本方案完全不改动根站与其他子站的 Caddy 块**。
+适用环境：腾讯云轻量应用服务器 Ubuntu（本服务器 `123.207.183.43`）。已实测本机反向代理不是默认 `caddy.service`，而是自定义单元 **`jingzhe-web.service`**（`DynamicUser=yes`）、二进制 **`/usr/local/bin/jingzhe-caddy`**、配置 **`/etc/jingzhe.Caddyfile`**、Admin API **`http://127.0.0.1:2019`**，托管「惊蛰记」根站与十余个子站。**脚本通过 443 监听进程自动反推真实 unit/bin/conf/admin（通用 Caddy 安装同样适用），绝不写死 `/etc/caddy/Caddyfile` 或 `systemctl reload caddy`。** 本方案完全不改动根站与其他子站的站点块。
 
 ## 架构与目录
 
@@ -24,10 +24,14 @@
 # 1) 把 .env.example 复制为 .env 并填入连接方式（.env 已 gitignore）
 cp .env.example .env
 
-# 2) 只读盘点服务器（不修改任何文件）
+# 2) 只读盘点服务器（自动反推实际监听 443 的 Caddy 进程，支持自定义二进制/单元名）
 .venv/Scripts/python.exe deploy/deploy_remote.py --check
 
-# 3) 一键构建、上传、部署并做严格 TLS + 真浏览器线上验收
+# 2.5) 可选预部署：只装独立 Node、切换 release 并启动仅监听 127.0.0.1:8787 的回环同步后端，
+#      并用服务器真 Caddy 二进制离线 validate 合并后的完整配置（不动正式 Caddy 文件，DNS 未就绪也能跑）
+.venv/Scripts/python.exe deploy/deploy_remote.py --prestage
+
+# 3) 一键构建、上传、部署并做严格 TLS + 真浏览器线上验收（要求 DNS A 记录已指向服务器）
 .venv/Scripts/python.exe deploy/deploy_remote.py --deploy
 ```
 
@@ -40,7 +44,7 @@ cp .env.example .env
 
 - 部署前用阿里 DoH 查真实 A 记录，若未指向目标服务器 IP，**在改动服务器之前直接拒绝执行**。
 - Caddyfile 若已存在同名非本脚本管理的 `wg.jingzheji.cn` 块，拒绝覆盖；若 Caddy 使用 JSON 配置（`.json`）且 Admin API 可达，脚本用 `caddy adapt` 把站点块编译成带精确 `host` 匹配的 `@id` 路由插入现有 `:443` server 最前，再走 **Caddy Admin API `/load` 原子校验热更新**（Caddy 若判定配置非法会保留旧运行配置，脚本随即恢复磁盘备份与运行态），并原子回写磁盘 JSON 保证重启后保留；若 Admin API 未开放则走原生 `caddy validate --config`（不带 `--adapter`，已用真 Caddy 二进制实测）+ `reload` 失败回滚。
-- 改 Caddy 配置前备份 `Caddyfile.bak-wangong-<时间戳>`；覆盖后先跑 `caddy validate`，校验或 `reload` 任一失败自动恢复备份（**线上站点不会被坏配置带崩**）。
+- 改 Caddy 配置前备份 `<实际配置文件>.bak-wangong-<时间戳>`；先在 `/etc` 同目录生成 `.wg-candidate-*` 候选文件用服务器真二进制（隔离临时 HOME）`validate` 离线校验，通过后才原子替换磁盘文件；应用运行态优先走 **Admin API `/load`**（Caddy 在运行进程内原子校验，非法则保留旧运行配置），零停机、**不重启 `jingzhe-web.service`**，并硬性比对热加载前后的全部 `host` 路由集合与 443 监听进程 PID 不变，任一异常自动恢复磁盘备份（**其余子站不会被打断或丢路由**）。
 - 每次重启 `wangong-sync` 前先备份 `study_state.json` 为 `study_state.json.bak-<时间戳>`。
 - 上线后自动做回归验证：现有根站 `https://jingzheji.cn/` 必须仍返回 200 且含「惊蛰记」，否则报错。
 

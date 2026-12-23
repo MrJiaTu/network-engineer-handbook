@@ -1,25 +1,35 @@
-# OS
+# OS / Editor
 .DS_Store
 Thumbs.db
-
-# Editor
 .vscode/
 .idea/
 
-# Node (if tools scripts run locally)
+# 密钥与本地环境配置（模板 .env.example 例外允许入库）
+.env
+.env.*
+!.env.example
+*.qoder.site
+
+# Python / 测试缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node 依赖
 node_modules/
+
+# 构建产物与临时工作目录
+dist/
+work/
+*.log
+*.out
+test-results/
+
+# 个人本地运行数据库（不入库，避免公开个人学习记录）
+web-app/db/
+
+# 根目录大型压缩包（归档内容直接以文件夹管理，避免重复二进制）
+/*.zip
 
 # Web-app: vendor/sql-wasm.js + sql-wasm.wasm 已入库，支持离线使用
 web-app/**/.cache/
-
-# Screenshots (from browser-use previews)
-
-# Secrets
-.env
-.env.*
-
-# wangong-sprint local artifacts
-wangong-sprint/.venv/
-wangong-sprint/work/
-wangong-sprint/dist/
-*.qoder.site

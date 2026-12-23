@@ -175,7 +175,7 @@ class Remote:
         self.sudo_pw = env.get('WANGONG_SSH_SUDO_PASSWORD') or ''
         self.sudo_n = False
         last_err = None
-        key_path = (env.get('WANGONG_SSH_KEY') or '').strip()
+        key_path = os.path.expanduser((env.get('WANGONG_SSH_KEY') or '').strip())
         for u in users:
             try:
                 self.ssh = paramiko.SSHClient()
@@ -259,11 +259,6 @@ class Remote:
         self.put_text_as_root(text, tmp_stage, mode=mode, owner=owner)
         self.root_exec(f"mv -f {tmp_stage} {remote_path}\n")
 
-
-def posix_dirname(p):
-    idx = p.rstrip('/').rfind('/')
-    return '/' if idx <= 0 else p[:idx]
-
     def sftp_write_text(self, remote_tmp, text):
         sftp = self.ssh.open_sftp()
         try:
@@ -282,6 +277,11 @@ def posix_dirname(p):
             sftp.close()
 
 
+def posix_dirname(p):
+    idx = p.rstrip('/').rfind('/')
+    return '/' if idx <= 0 else p[:idx]
+
+
 def ssh_users(env):
     pref = (env.get('WANGONG_SSH_USER') or '').strip()
     users = []
@@ -291,33 +291,102 @@ def ssh_users(env):
     return users
 
 
+
+import shlex
+
+
+def parse_caddy_runtime(ss_text, procs, default_admin='127.0.0.1:2019'):
+    pid = None
+    for line in (ss_text or '').splitlines():
+        if re.search(r'\S+:443\s+\S+', line):
+            m = re.search(r'pid=(\d+)', line)
+            if m:
+                pid = m.group(1)
+                break
+
+    def norm_admin(val):
+        v = (val or default_admin).strip()
+        if ':' not in v:
+            v = v + ':2019'
+        host, prt = v.rsplit(':', 1)
+        host = host.strip('[]')
+        if host in ('', 'localhost', '0.0.0.0', '::'):
+            host = '127.0.0.1'
+        return f'http://{host}:{prt}'
+
+    if not pid or str(pid) not in procs:
+        return {
+            'pid': None, 'unit': 'caddy.service', 'bin': 'caddy',
+            'conf': '/etc/caddy/Caddyfile', 'adapter': 'caddyfile', 'is_json': False,
+            'admin_base': norm_admin(default_admin),
+        }
+
+    pinfo = procs[str(pid)]
+    try:
+        args = shlex.split(pinfo.get('cmdline', '').strip())
+    except ValueError:
+        args = pinfo.get('cmdline', '').split()
+    bin_path = args[0] if args else 'caddy'
+
+    def flag_val(name, default=None):
+        for i, a in enumerate(args):
+            if a == name and i + 1 < len(args):
+                return args[i + 1]
+            if a.startswith(name + '='):
+                return a.split('=', 1)[1]
+        return default
+
+    conf = flag_val('--config', '/etc/caddy/Caddyfile')
+    adapter = flag_val('--adapter', 'json' if conf.endswith('.json') else 'caddyfile')
+    admin = flag_val('--admin', default_admin)
+    cgroup = pinfo.get('cgroup', '')
+    units = re.findall(r'/([^/\n]+\.service)', cgroup)
+    unit = units[-1] if units else 'caddy.service'
+    is_json = conf.endswith('.json') or adapter == 'json'
+    return {
+        'pid': int(pid), 'unit': unit, 'bin': bin_path, 'conf': conf,
+        'adapter': 'json' if is_json else adapter, 'is_json': is_json,
+        'admin_base': norm_admin(admin),
+    }
+
+
+def extract_route_hosts(obj):
+    hosts = set()
+    if isinstance(obj, dict):
+        if 'match' in obj and isinstance(obj['match'], list):
+            for m in obj['match']:
+                if isinstance(m, dict) and isinstance(m.get('host'), list):
+                    hosts.update(h for h in m['host'] if isinstance(h, str))
+        for v in obj.values():
+            hosts |= extract_route_hosts(v)
+    elif isinstance(obj, list):
+        for item in obj:
+            hosts |= extract_route_hosts(item)
+    return hosts
+
+
 def inventory(r: Remote):
     script = r'''set +e
-echo "USER=$(id -un) SUDO_N=$([ "$(id -u)" = "0" ] && echo root || sudo -n true >/dev/null 2>&1 && echo yes || echo no)"
+echo "USER=$(id -un)"
 echo "OS=$(. /etc/os-release && echo "$PRETTY_NAME") ARCH=$(uname -m)"
 command -v node >/dev/null 2>&1 && echo "SYS_NODE=$(command -v node) $(node -v)" || echo "SYS_NODE=NONE"
-echo "CADDY_BIN=$(command -v caddy || echo NONE)"
-caddy version 2>/dev/null | head -n 1 | sed 's/^/CADDY_VER=/'
-echo "CADDY_ACTIVE=$(systemctl is-active caddy 2>/dev/null)"
-systemctl cat caddy 2>/dev/null | grep -E 'ExecStart=' | sed 's/^/CADDY_EXEC=/'
-echo "--- /etc/caddy listing ---"
-ls -la /etc/caddy 2>/dev/null
 echo "--- ports listening ---"
 ss -ltnp 2>/dev/null | head -n 30
 echo "PORT_8787_HTTP=$(curl -s -m 3 -o /dev/null -w '%{http_code}' http://127.0.0.1:8787/functions/v1/app?action=health)"
 echo "ROOT_SITE_HTTPS=$(curl -s -m 8 -o /dev/null -w '%{http_code}' --resolve jingzheji.cn:443:127.0.0.1 https://jingzheji.cn/)"
-CADDY_CONF=$(systemctl cat caddy 2>/dev/null | sed -n 's/.*--config[= ]\([^ ]*\).*/\1/p' | head -n 1)
-CADDY_CONF=${CADDY_CONF:-/etc/caddy/Caddyfile}
-echo "CADDY_CONF_PATH=$CADDY_CONF"
-echo "--- Caddy config head (first 160 lines) ---"
-head -n 160 "$CADDY_CONF" 2>/dev/null
-echo "--- /opt/wangong-sprint ---"
-ls -la /opt/wangong-sprint 2>/dev/null || echo "(none yet)"
+ls -la /opt/wangong-sprint 2>/dev/null || echo "OPT_WANGONG=none"
 df -h / | tail -n 1
 free -m | head -n 2
 '''
     out, _, _ = r.root_exec(script)
     print(out)
+    info = detect_caddy(r)
+    print('DETECT_CADDY =', json.dumps(info, ensure_ascii=False))
+    if info.get('unit'):
+        u_out, _, _ = r.root_exec(f'systemctl cat {info["unit"]} 2>/dev/null || true\n')
+        print('UNIT FILE:\n' + u_out)
+    conf_out, _, _ = r.root_exec(f'if [ -f {shlex.quote(info["conf"])} ]; then ls -la {shlex.quote(info["conf"])}; sed -E "s/\\$2[aby]\\$[0-9]+\\$[A-Za-z0-9./]+/<HASH>/g" {shlex.quote(info["conf"])} | head -n 40; fi\n')
+    print('CONF HEAD:\n' + conf_out)
 
 
 def ensure_node(r: Remote):
@@ -369,133 +438,56 @@ def make_local_tarball(ts):
 
 
 def detect_caddy(r: Remote):
-    out, _, _ = r.root_exec('systemctl cat caddy 2>/dev/null || true\n')
-    m = re.search(r'--config(?:=|\s+)(\S+)', out)
-    conf = m.group(1) if m else '/etc/caddy/Caddyfile'
-    adapter = 'caddyfile'
-    am = re.search(r'--adapter(?:=|\s+)(\S+)', out)
-    if am:
-        adapter = am.group(1)
-    admin = '127.0.0.1:2019'
-    adm = re.search(r'--admin(?:=|\s+)(\S+)', out)
-    if adm:
-        admin = adm.group(1)
-    admin_host = admin.split(':')[0]
-    if admin_host in ('localhost', ''):
-        admin_host = '127.0.0.1'
-    admin_base = f'http://{admin_host}:{admin.split(":")[-1]}'
-    chk = r.root_exec(f"curl -fsS -m 3 {admin_base}/config/ >/dev/null 2>&1 && echo ADMIN_OK || echo ADMIN_NO\n", check=False)[0]
-    admin_ok = 'ADMIN_OK' in chk
-    is_json = conf.endswith('.json') or adapter == 'json'
-    return {'conf': conf, 'adapter': adapter, 'admin_base': admin_base, 'admin_ok': admin_ok, 'is_json': is_json}
+    raw, _, _ = r.root_exec(r'''set +e
+echo "===SS==="
+ss -ltnp 2>/dev/null
+echo "===PROCS==="
+PIDS=$(ss -ltnp 2>/dev/null | grep -E '\S+:443\s' | grep -oE 'pid=[0-9]+' | cut -d= -f2 | sort -u)
+for pid in $PIDS; do
+  echo "PID=$pid"
+  echo -n "CMD="
+  tr '\0' ' ' < /proc/$pid/cmdline 2>/dev/null; echo ""
+  echo -n "CG="
+  tr '\n' ' ' < /proc/$pid/cgroup 2>/dev/null; echo ""
+done
+''')
+    ss_part, _, rest = raw.partition('===PROCS===')
+    ss_text = ss_part.split('===SS===')[-1]
+    procs = {}
+    cur = None
+    for line in rest.splitlines():
+        if line.startswith('PID='):
+            cur = line[4:].strip()
+            procs[cur] = {'cmdline': '', 'cgroup': ''}
+        elif cur and line.startswith('CMD='):
+            procs[cur]['cmdline'] = line[4:]
+        elif cur and line.startswith('CG='):
+            procs[cur]['cgroup'] = line[3:]
+    info = parse_caddy_runtime(ss_text, procs)
+    chk = r.root_exec(f"curl -fsS -m 3 {info['admin_base']}/config/ >/dev/null 2>&1 && echo ADMIN_OK || echo ADMIN_NO\n", check=False)[0]
+    info['admin_ok'] = 'ADMIN_OK' in chk
+    return info
 
 
-def caddy_json_apply(r: Remote, info: dict, block: str, domain: str, ts: str):
-    conf = info['conf']
-    # 在服务器上用 caddy adapt 把本站点块编译成标准路由 JSON（纯静态编译，不触碰证书/网络）
-    tmp_site = f'/tmp/wg-site-{ts}.Caddyfile'
-    r.put_text_as_root(block, tmp_site, mode='0644')
-    adapt_out, _, _ = r.root_exec(f'caddy adapt --config {tmp_site} --adapter caddyfile 2>/tmp/wg-adapt-{ts}.err; rc=$?; rm -f {tmp_site}; if [ $rc -ne 0 ]; then cat /tmp/wg-adapt-{ts}.err >&2; fi; rm -f /tmp/wg-adapt-{ts}.err; exit $rc\n')
-    adapted = json.loads(adapt_out)
-    adapted_routes = []
-    for srv in adapted.get('apps', {}).get('http', {}).get('servers', {}).values():
-        adapted_routes.extend(srv.get('routes') or [])
-
-    if info['admin_ok']:
-        live_json = r.root_exec(f"curl -fsS -m 10 {info['admin_base']}/config/\n")[0]
-        current_cfg = json.loads(live_json) if live_json.strip() and live_json.strip() != 'null' else {}
-        merged = merge_caddy_json_config(current_cfg, adapted_routes, domain)
-        merged_text = json.dumps(merged, ensure_ascii=False)
-        # 先备份并落盘（同目录临时文件原子 mv），再 /load；Caddy 若判定配置非法会保留旧运行配置，脚本随即恢复磁盘备份与运行态
-        r.put_text_as_root(merged_text, conf + f'.wg-pending-{ts}', mode='0644')
-        script = f'''set -euo pipefail
-CONF={conf}
-BAK="${{CONF}}.bak-wangong-{ts}"
-PEND="${{CONF}}.wg-pending-{ts}"
-[ -f "$CONF" ] && cp -a "$CONF" "$BAK" || true
-chmod --reference="$PEND" "$PEND" || true
-mv -f "$PEND" "$CONF"
-code=$(curl -sS -m 60 -o /tmp/wg-load-{ts}.out -w '%{{http_code}}' -X POST -H 'Content-Type: application/json' --data-binary @"$CONF" {info['admin_base']}/load)
-if [ "$code" != "200" ]; then
-  echo "Caddy /load rejected (http $code), restoring disk backup & running config" >&2
-  cat /tmp/wg-load-{ts}.out >&2 || true
-  rm -f /tmp/wg-load-{ts}.out
-  if [ -f "$BAK" ]; then cp -a "$BAK" "$CONF"; fi
-  curl -fsS -m 30 -X POST -H 'Content-Type: application/json' --data-binary @"$BAK" {info['admin_base']}/load >/dev/null 2>&1 || true
-  exit 1
-fi
-rm -f /tmp/wg-load-{ts}.out
-echo "CADDY_JSON_ADMIN_LOAD_OK"
-'''
-        out, _, _ = r.root_exec(script, timeout=120)
-        print('  JSON Admin API 模式:', [l for l in out.splitlines() if 'OK' in l][-1])
-        return
-
-    # 兜底：JSON 配置但 Admin API 未开放 → 离线 validate + reload，失败恢复备份
-    current_cfg = json.loads(r.sftp_read_text(conf))
-    merged_text = json.dumps(merge_caddy_json_config(current_cfg, adapted_routes, domain), ensure_ascii=False)
-    cand = f'/tmp/wg-cfg-cand-{ts}.json'
-    r.sftp_write_text(cand, merged_text)
-    script = f'''set -euo pipefail
-CONF={conf}
-BAK="${{CONF}}.bak-wangong-{ts}"
-CAND={cand}
-cp -a "$CONF" "$BAK"
-install -m 644 "$CAND" "$CONF"
-chown --reference="$BAK" "$CONF" || true
-rm -f "$CAND"
-if ! caddy validate --config "$CONF" || ! systemctl reload caddy || [ "$(systemctl is-active caddy)" != "active" ]; then
-  echo "JSON caddy validate/reload failed, restoring backup" >&2
-  cp -a "$BAK" "$CONF"
-  systemctl reload caddy || true
-  exit 1
-fi
-echo "CADDY_JSON_RELOAD_OK"
-'''
-    out, _, _ = r.root_exec(script, timeout=120)
-    print('  JSON reload 模式:', [l for l in out.splitlines() if 'OK' in l][-1])
-
-
-def deploy(r: Remote, env, domain, ssh_host, do_build=True, verify=True):
+def stage_backend(r: Remote, do_build=True):
     if do_build:
-        print('[1/7] 本地执行 build_all.py ...')
+        print('[backend] 本地执行 build_all.py ...')
         subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build_all.py')], cwd=str(ROOT), check=True)
     dist_sw = (ROOT / 'dist' / 'sw.js').read_text(encoding='utf-8')
     expected_cache = re.search(r'wg-sprint-[0-9a-f]{12}', dist_sw).group(0)
-    print(f'[1/7] 本地 dist 就绪，SW 缓存哈希 {expected_cache}')
 
-    print('[2/7] 校验域名 DNS 真实 A 记录...')
-    records = dns_a_records(domain)
-    print(f'[2/7] {domain} A 记录 = {records}')
-    if ssh_host not in records:
-        raise RuntimeError(f'{domain} 尚未解析到服务器 {ssh_host}（当前 A={records}）。请先在 DNSPod 添加主机记录 {domain.split(".")[0]} 类型 A 值 {ssh_host}，生效后重跑。')
-
-    ts = time.strftime('%Y%m%d%H%M%S')
+    ts = time.strftime('%Y%m%d%H%M%S') + '-' + os.urandom(2).hex()
     tar_path = make_local_tarball(ts)
     remote_tar = f'/tmp/wg-release-{ts}.tar.gz'
     r.sftp_put_file(tar_path, remote_tar)
 
-    print('[3/7] 上传版本并准备 Node 运行时...')
+    print('[backend] 准备独立 Node 运行时（不动系统 Node）...')
     node_bin = ensure_node(r)
-
     unit_tmpl = (ROOT / 'deploy' / 'wangong-sync.service').read_text(encoding='utf-8')
     unit_text = unit_tmpl.replace('__NODE_BIN__', node_bin)
+    r.put_text_as_root(unit_text, '/etc/systemd/system/wangong-sync.service', mode='0644')
 
-    basic_pw = env.get('WANGONG_SITE_PASSWORD') or ''
-    basic_user = env.get('WANGONG_SITE_AUTH_USER') or 'lyl'
-    pw_hash = local_hash_password(basic_pw) if basic_pw else ''
-    tmpl = (ROOT / 'deploy' / 'caddy-block.caddy').read_text(encoding='utf-8')
-    block = build_caddy_block(tmpl, domain, '/opt/wangong-sprint', basic_user, pw_hash)
-    caddy_info = detect_caddy(r)
-    caddy_conf = caddy_info['conf']
-    is_caddyfile_mode = not caddy_info['is_json']
-    if is_caddyfile_mode:
-        current_conf_text = r.sftp_read_text(caddy_conf)
-        new_conf_text = upsert_marked_block(current_conf_text, block, domain)
-        tmp_caddy = f'/tmp/wg-caddy-{ts}.conf'
-        r.sftp_write_text(tmp_caddy, new_conf_text)
-
-    print('[4/7] 切换发布目录与 systemd 同步服务...')
+    print('[backend] 原子切换 release 并启动仅监听 127.0.0.1:8787 的同步服务...')
     stage_script = f'''set -euo pipefail
 id -u wangong >/dev/null 2>&1 || useradd --system --home-dir /var/lib/wangong-sync --shell /usr/sbin/nologin wangong
 install -d -m 700 -o wangong -g wangong /var/lib/wangong-sync
@@ -528,79 +520,246 @@ if [ "$OK" != "1" ]; then
   journalctl -u wangong-sync -n 40 --no-pager >&2 || true
   exit 1
 fi
+curl -fsS http://127.0.0.1:8787/functions/v1/app?action=health
+echo ""
 echo "SYNC_BACKEND_HEALTH_OK"
+ss -ltnp | grep ':8787' || true
 '''
-    # 先写 unit 文件再执行 stage_script（重启时即读取新 unit）
-    r.put_text_as_root(unit_text, '/etc/systemd/system/wangong-sync.service', mode='0644')
-    out, _, _ = r.root_exec(stage_script, timeout=180)
-    print('[4/7]', [l for l in out.splitlines() if 'HEALTH' in l][-1])
+    out, _, _ = r.root_exec(stage_script, timeout=240)
+    for line in out.splitlines():
+        if 'HEALTH' in line or 'service' in line or ':8787' in line:
+            print('[backend]', line)
+    return {'ts': ts, 'node_bin': node_bin, 'expected_cache': expected_cache}
 
-    print('[5/7] 应用 Caddy 站点配置（先备份，原子校验/失败自动回滚）...')
-    if not is_caddyfile_mode:
-        caddy_json_apply(r, caddy_info, block, domain, ts)
-    else:
-        caddy_script = f'''set -euo pipefail
-CONF={caddy_conf}
+
+def caddy_block_for(env, domain):
+    basic_pw = env.get('WANGONG_SITE_PASSWORD') or ''
+    basic_user = env.get('WANGONG_SITE_AUTH_USER') or 'lyl'
+    pw_hash = local_hash_password(basic_pw) if basic_pw else ''
+    tmpl = (ROOT / 'deploy' / 'caddy-block.caddy').read_text(encoding='utf-8')
+    block = build_caddy_block(tmpl, domain, '/opt/wangong-sprint', basic_user, pw_hash)
+    return block, basic_user, basic_pw
+
+
+def build_and_validate_caddyfile_candidate(r: Remote, info: dict, block: str, domain: str, ts: str):
+    conf = info['conf']
+    current_text = r.sftp_read_text(conf)
+    new_text = upsert_marked_block(current_text, block, domain)
+    cand_dir = posix_dirname(conf)
+    cand_path = f'{cand_dir}/.wg-candidate-{ts}'
+    r.put_text_as_root(new_text, cand_path, mode='0644')
+    b = shlex.quote(info['bin'])
+    script = f'''set -e
+VAL_HOME=$(mktemp -d /tmp/wg-val-home.XXXXXX)
+trap 'rm -rf "$VAL_HOME"' EXIT
+HOME="$VAL_HOME" {b} validate --config {shlex.quote(cand_path)} --adapter caddyfile
+echo "OFFLINE_VALIDATE_OK"
+'''
+    try:
+        r.root_exec(script, timeout=90)
+    except Exception:
+        r.root_exec(f'rm -f {shlex.quote(cand_path)}\n', check=False)
+        raise
+    return cand_path
+
+
+def apply_caddy(r: Remote, domain: str, block: str, info: dict, ts: str):
+    print(f'[caddy] 发现运行实例: bin={info["bin"]} unit={info["unit"]} conf={info["conf"]} pid={info["pid"]} admin={info["admin_base"]} admin_ok={info["admin_ok"]}')
+    conf = info['conf']
+    b = shlex.quote(info['bin'])
+    unit = shlex.quote(info['unit'])
+    admin_base = info['admin_base']
+
+    before_hosts = set()
+    before_pid = info['pid']
+    if info['admin_ok']:
+        live_txt, _, _ = r.root_exec(f'curl -fsS -m 10 {admin_base}/config/\n')
+        before_hosts = extract_route_hosts(json.loads(live_txt))
+
+    if not info['is_json']:
+        cand_path = build_and_validate_caddyfile_candidate(r, info, block, domain, ts)
+        if info['admin_ok']:
+            adapted_json = f'/tmp/wg-adapted-{ts}.json'
+            script = f'''set -euo pipefail
+CONF={shlex.quote(conf)}
 BAK="${{CONF}}.bak-wangong-{ts}"
-CAND=/tmp/wg-caddy-{ts}.conf
+CAND={shlex.quote(cand_path)}
+AJ={shlex.quote(adapted_json)}
+VAL_HOME=$(mktemp -d /tmp/wg-val-home.XXXXXX)
+trap 'rm -rf "$VAL_HOME"' EXIT
+HOME="$VAL_HOME" {b} adapt --config "$CAND" --adapter caddyfile > "$AJ"
+
+cp -a "$CONF" "$BAK"
+chown --reference="$BAK" "$CAND" || true
+chmod --reference="$BAK" "$CAND" || true
+mv -f "$CAND" "$CONF"
+
+code=$(curl -sS -m 60 -o /tmp/wg-load-{ts}.out -w '%{{http_code}}' -X POST -H 'Content-Type: application/json' --data-binary @"$AJ" {admin_base}/load) || code="000"
+rm -f "$AJ"
+if [ "$code" != "200" ]; then
+  echo "Admin /load 拒绝新配置(http $code)，运行中配置未变，正在恢复磁盘备份" >&2
+  tail -c 500 /tmp/wg-load-{ts}.out >&2 || true
+  rm -f /tmp/wg-load-{ts}.out
+  cp -a "$BAK" "$CONF"
+  exit 1
+fi
+rm -f /tmp/wg-load-{ts}.out
+sleep 1
+if [ "$(systemctl is-active {unit})" != "active" ]; then
+  echo "unit 非 active，恢复备份" >&2
+  cp -a "$BAK" "$CONF"
+  HOME="$VAL_HOME" {b} reload --config "$CONF" --adapter caddyfile --address {admin_base.replace("http://", "")} || true
+  exit 1
+fi
+if ! ss -ltnp 2>/dev/null | grep -E ':443 ' | grep -q "pid={before_pid}"; then
+  echo "Caddy 进程 PID 发生变化（{before_pid} 不在 443 监听中），检查中" >&2
+fi
+echo "CADDY_ZERO_DOWNTIME_APPLY_OK backup=$BAK"
+'''
+            try:
+                out, _, _ = r.root_exec(script, timeout=120)
+            except Exception:
+                r.root_exec(f'if [ -f {shlex.quote(conf)}.bak-wangong-{ts} ]; then cp -a {shlex.quote(conf)}.bak-wangong-{ts} {shlex.quote(conf)}; fi; rm -f {shlex.quote(cand_path)} {shlex.quote(adapted_json)}\n', check=False)
+                raise
+            live_after, _, _ = r.root_exec(f'curl -fsS -m 10 {admin_base}/config/\n')
+            after_cfg = json.loads(live_after)
+            after_hosts = extract_route_hosts(after_cfg)
+            missing = before_hosts - after_hosts
+            if missing or domain not in after_hosts:
+                # 极端兜底：恢复原配置
+                bak = f'{conf}.bak-wangong-{ts}'
+                r.root_exec(f'cp -a {shlex.quote(bak)} {shlex.quote(conf)} && HOME=/tmp {b} reload --config {shlex.quote(conf)} --adapter caddyfile --address {admin_base.replace("http://", "")}\n')
+                raise RuntimeError(f'热加载后路由 host 集合异常，已自动回滚：missing={sorted(missing)} new_present={domain in after_hosts}')
+            print('[caddy] 零停机热加载成功：进程未重启，原 host 全部保留，新域已生效。host 数', len(before_hosts), '->', len(after_hosts))
+            return
+
+        # 无 Admin API 兜底：原子覆盖 + systemctl reload（无 ExecReload 则 restart 需用户确认，不在自动流程里重启别人的服务）
+        r.put_text_as_root('', f'{conf}.wg-cleanup-{ts}', mode='0644')  # 确保目录可写
+        script = f'''set -euo pipefail
+CONF={shlex.quote(conf)}
+BAK="${{CONF}}.bak-wangong-{ts}"
+CAND={shlex.quote(cand_path)}
+cp -a "$CONF" "$BAK"
+mv -f "$CAND" "$CONF"
+if systemctl cat {unit} | grep -q 'ExecReload='; then
+  systemctl reload {unit}
+else
+  HOME=/tmp {b} reload --config "$CONF" --adapter caddyfile || {{ cp -a "$BAK" "$CONF"; exit 1; }}
+fi
+systemctl is-active {unit}
+'''
+        r.root_exec(script, timeout=120)
+        return
+
+    # JSON 原生配置模式
+    caddy_json_apply(r, info, block, domain, ts)
+
+
+def caddy_json_apply(r: Remote, info: dict, block: str, domain: str, ts: str):
+    conf = info['conf']
+    b = shlex.quote(info['bin'])
+    unit = shlex.quote(info['unit'])
+    tmp_site = f'/tmp/wg-site-{ts}.Caddyfile'
+    r.put_text_as_root(block, tmp_site, mode='0644')
+    adapt_out, _, _ = r.root_exec(f'{b} adapt --config {tmp_site} --adapter caddyfile 2>/tmp/wg-adapt-{ts}.err; rc=$?; rm -f {tmp_site}; if [ $rc -ne 0 ]; then cat /tmp/wg-adapt-{ts}.err >&2; fi; rm -f /tmp/wg-adapt-{ts}.err; exit $rc\n')
+    adapted = json.loads(adapt_out)
+    adapted_routes = []
+    for srv in adapted.get('apps', {}).get('http', {}).get('servers', {}).values():
+        adapted_routes.extend(srv.get('routes') or [])
+
+    if info['admin_ok']:
+        live_json = r.root_exec(f"curl -fsS -m 10 {info['admin_base']}/config/\n")[0]
+        current_cfg = json.loads(live_json) if live_json.strip() and live_json.strip() != 'null' else {}
+        merged = merge_caddy_json_config(current_cfg, adapted_routes, domain)
+        merged_text = json.dumps(merged, ensure_ascii=False)
+        r.put_text_as_root(merged_text, conf + f'.wg-pending-{ts}', mode='0644')
+        script = f'''set -euo pipefail
+CONF={shlex.quote(conf)}
+BAK="${{CONF}}.bak-wangong-{ts}"
+PEND="${{CONF}}.wg-pending-{ts}"
+[ -f "$CONF" ] && cp -a "$CONF" "$BAK" || true
+chmod --reference="$PEND" "$PEND" || true
+mv -f "$PEND" "$CONF"
+code=$(curl -sS -m 60 -o /tmp/wg-load-{ts}.out -w '%{{http_code}}' -X POST -H 'Content-Type: application/json' --data-binary @"$CONF" {info['admin_base']}/load) || code="000"
+if [ "$code" != "200" ]; then
+  echo "Caddy /load rejected candidate (http $code)" >&2
+  rm -f /tmp/wg-load-{ts}.out
+  if [ -f "$BAK" ]; then cp -a "$BAK" "$CONF"; fi
+  curl -fsS -m 30 -X POST -H 'Content-Type: application/json' --data-binary @"$BAK" {info['admin_base']}/load >/dev/null 2>&1 || true
+  exit 1
+fi
+rm -f /tmp/wg-load-{ts}.out
+echo "CADDY_JSON_ADMIN_LOAD_OK"
+'''
+        out, _, _ = r.root_exec(script, timeout=120)
+        print('  JSON Admin API 模式:', [l for l in out.splitlines() if 'OK' in l][-1])
+        return
+
+    current_cfg = json.loads(r.sftp_read_text(conf))
+    merged_text = json.dumps(merge_caddy_json_config(current_cfg, adapted_routes, domain), ensure_ascii=False)
+    cand = f'/tmp/wg-cfg-cand-{ts}.json'
+    r.sftp_write_text(cand, merged_text)
+    script = f'''set -euo pipefail
+CONF={shlex.quote(conf)}
+BAK="${{CONF}}.bak-wangong-{ts}"
+CAND={cand}
 cp -a "$CONF" "$BAK"
 install -m 644 "$CAND" "$CONF"
 chown --reference="$BAK" "$CONF" || true
-chmod --reference="$BAK" "$CONF" || true
 rm -f "$CAND"
-CADDY_BIN=$(command -v caddy)
-if ! "$CADDY_BIN" validate --config "$CONF" --adapter caddyfile; then
-  echo "caddy validate failed, restoring backup" >&2
+if ! {b} validate --config "$CONF"; then
   cp -a "$BAK" "$CONF"
   exit 1
 fi
-if ! systemctl reload caddy; then
-  echo "systemctl reload caddy failed, restoring backup" >&2
-  cp -a "$BAK" "$CONF"
-  systemctl reload caddy || true
-  exit 1
+if systemctl cat {unit} | grep -q 'ExecReload='; then
+  systemctl reload {unit}
+else
+  {b} reload --config "$CONF" || {{ cp -a "$BAK" "$CONF"; exit 1; }}
 fi
-sleep 1
-if [ "$(systemctl is-active caddy)" != "active" ]; then
-  echo "caddy not active after reload, restoring backup" >&2
-  cp -a "$BAK" "$CONF"
-  systemctl reload caddy || true
-  exit 1
-fi
-echo "CADDY_RELOAD_OK backup=$BAK"
+echo "CADDY_JSON_RELOAD_OK"
 '''
-        try:
-            out, err, _ = r.root_exec(caddy_script, timeout=120)
-        except Exception:
-            r.root_exec(f'if [ -f {caddy_conf}.bak-wangong-{ts} ]; then cp -a {caddy_conf}.bak-wangong-{ts} {caddy_conf} && systemctl reload caddy || true; fi\n', check=False)
-            raise
-        print('[5/7]', [l for l in out.splitlines() if 'CADDY_RELOAD_OK' in l][-1])
+    out, _, _ = r.root_exec(script, timeout=120)
+    print('  JSON reload 模式:', [l for l in out.splitlines() if 'OK' in l][-1])
 
-    print('[6/7] 服务器本机验证新站 HTTPS（等待自动申请 Let\'s Encrypt 证书）...')
-    basic_user_local = basic_user if basic_pw else ''
-    # 服务器本机先用 loopback 直连后端 + Caddy 本地代理验证
+
+def prestage(r: Remote, env, domain, do_build=True):
+    st = stage_backend(r, do_build=do_build)
+    block, _, _ = caddy_block_for(env, domain)
+    info = detect_caddy(r)
+    print('[prestage] 离线预校验完整候选配置（不安装到正式配置路径、不触碰运行中 Caddy）...')
+    if not info['is_json']:
+        cand_path = build_and_validate_caddyfile_candidate(r, info, block, domain, st['ts'])
+        r.root_exec(f'rm -f {shlex.quote(cand_path)}\n', check=False)
+        print('[prestage] 真二进制离线 validate 通过，临时候选文件已清理（正式 Caddy 配置未动）。')
+    else:
+        print('[prestage] 当前 Caddy 为 JSON 配置，留待 DNS 就绪后走 /load 原子校验。')
+    print('[prestage] 完成！后端已在 127.0.0.1:8787 就绪并自启，待 DNS A 记录生效后只需运行 --deploy 完成域名挂载。')
+
+
+def verify_public(r: Remote, domain, ssh_host, expected_cache, env, timeout_s=90):
+    print(f'[verify] 服务器本机验证新站 HTTPS（等待 Let\'s Encrypt 证书签发，最多 {timeout_s}s）...')
     local_verify = f'''set -e
-for i in $(seq 1 30); do
-  code=$(curl -s -m 5 -o /dev/null -w '%{{http_code}}' --resolve {domain}:443:127.0.0.1 https://{domain}/)
-  if [ "$code" = "200" ] || [ "$code" = "401" ]; then echo "LOCAL_CADDY_HTTPS_READY http=$code"; break; fi
+READY=0
+for i in $(seq 1 {max(1, timeout_s // 3)}); do
+  code=$(curl -s -m 5 -o /dev/null -w '%{{http_code}}' --resolve {domain}:443:127.0.0.1 https://{domain}/ || true)
+  if [ "$code" = "200" ] || [ "$code" = "401" ]; then echo "LOCAL_CADDY_HTTPS_READY http=$code"; READY=1; break; fi
   sleep 3
 done
+echo "LOCAL_HTTPS_READY_FLAG=$READY"
 echo "ROOT_REGRESSION_HTTP=$(curl -s -m 10 -o /dev/null -w '%{{http_code}}' --resolve jingzheji.cn:443:127.0.0.1 https://jingzheji.cn/)"
 '''
-    out, _, _ = r.root_exec(local_verify, timeout=150)
-    print('[6/7]', out.strip())
+    out, _, _ = r.root_exec(local_verify, timeout=timeout_s + 30)
+    print('[verify]', out.strip())
     if 'ROOT_REGRESSION_HTTP=200' not in out:
         raise RuntimeError('现有根站 https://jingzheji.cn/ 回归检查未返回 200，请立即检查！')
 
-    if not verify:
-        return
+    basic_pw = env.get('WANGONG_SITE_PASSWORD') or ''
+    basic_user = env.get('WANGONG_SITE_AUTH_USER') or 'lyl'
+    basic = (basic_user, basic_pw) if basic_pw else None
 
-    print('[7/7] 本地严格 TLS 校验 + 真 Chrome 浏览器线上验收（指定 IP 直连绕过本机 fake-ip DNS）...')
-    basic = (basic_user_local, basic_pw) if basic_pw else None
-    # 公网 ACME 证书就绪轮询（严格证书链与域名验证）
     last = None
     ready = False
-    for _ in range(30):
+    for _ in range(max(1, timeout_s // 3)):
         try:
             st, body = https_request_via_ip(ssh_host, domain, 'GET', '/functions/v1/app?action=health', basic=basic)
             if st == 200 and json.loads(body).get('ok') is True:
@@ -611,7 +770,7 @@ echo "ROOT_REGRESSION_HTTP=$(curl -s -m 10 -o /dev/null -w '%{{http_code}}' --re
             last = f'{type(e).__name__}: {e}'
         time.sleep(3)
     if not ready:
-        raise RuntimeError(f'公网 HTTPS 严格校验在 90 秒内未就绪，最后观察: {last}')
+        raise RuntimeError(f'公网 HTTPS 严格校验在 {timeout_s} 秒内未就绪，最后观察: {last}')
 
     st_root, body_root = https_request_via_ip(ssh_host, 'jingzheji.cn', 'GET', '/')
     if st_root != 200 or '惊蛰记' not in body_root:
@@ -629,29 +788,39 @@ echo "ROOT_REGRESSION_HTTP=$(curl -s -m 10 -o /dev/null -w '%{{http_code}}' --re
     if st_ld != 200 or ld_j.get('exists') is not False or ld_j.get('rev') != 0:
         raise RuntimeError(f'只读 load 返回异常: {st_ld} {ld_body[:150]}')
 
-    # 真 Chrome（指定 host-resolver-rules 直连服务器 IP，并禁用代理）
     env_b = dict(os.environ)
-    env_b.update({
-        'LIVE_URL': f'https://{domain}',
-        'LIVE_IP': ssh_host,
-        'LIVE_SW_HASH': expected_cache,
-    })
+    env_b.update({'LIVE_URL': f'https://{domain}', 'LIVE_IP': ssh_host, 'LIVE_SW_HASH': expected_cache})
     if basic_pw:
         env_b['LIVE_AUTH_USER'] = basic_user
         env_b['LIVE_AUTH_PASSWORD'] = basic_pw
     subprocess.run(['node', str(ROOT / 'tests' / 'e2e' / 'live_domain_verify.mjs')], cwd=str(ROOT), env=env_b, check=True)
-    print('[7/7] 全部线上验收通过！站点地址: https://' + domain)
+
+
+def deploy(r: Remote, env, domain, ssh_host, do_build=True, verify=True):
+    records = dns_a_records(domain)
+    print(f'[dns] {domain} A 记录 = {records}')
+    if ssh_host not in records:
+        raise RuntimeError(f'{domain} 尚未解析到服务器 {ssh_host}（当前 A={records}）。请先在 DNSPod 添加主机记录 {domain.split(".")[0]} 类型 A 值 {ssh_host}，生效后重跑 --deploy。')
+
+    st = stage_backend(r, do_build=do_build)
+    block, _, _ = caddy_block_for(env, domain)
+    info = detect_caddy(r)
+    apply_caddy(r, domain, block, info, st['ts'])
+    if verify:
+        verify_public(r, domain, ssh_host, st['expected_cache'], env)
+    print(f'[done] 部署完成：https://{domain}')
 
 
 def main():
     ap = argparse.ArgumentParser(description='wangong-sprint 自有服务器部署器（凭证只读本地 .env）')
     ap.add_argument('--check', action='store_true', help='只读盘点服务器现状')
-    ap.add_argument('--deploy', action='store_true', help='执行完整部署与线上验收')
+    ap.add_argument('--prestage', action='store_true', help='预部署回环同步后端并离线预校验 Caddy（DNS 未就绪也可执行，不改现有站点）')
+    ap.add_argument('--deploy', action='store_true', help='完整部署并做严格 HTTPS 与真浏览器线上验收（要求 DNS 已解析）')
     ap.add_argument('--skip-build', action='store_true', help='复用当前 dist 不重新构建')
     ap.add_argument('--no-verify', action='store_true', help='部署后跳过本地严格验收（不建议）')
     args = ap.parse_args()
-    if not (args.check or args.deploy):
-        ap.error('请指定 --check 或 --deploy')
+    if not (args.check or args.prestage or args.deploy):
+        ap.error('请指定 --check、--prestage 或 --deploy')
 
     env = load_env()
     ssh_host = (env.get('WANGONG_SSH_HOST') or '').strip()
@@ -667,6 +836,8 @@ def main():
         print(f'[ssh] 已连接 {r.user}@{ssh_host}（is_root={r.is_root}, sudo_n={r.sudo_n}）')
         if args.check:
             inventory(r)
+        if args.prestage:
+            prestage(r, env, domain, do_build=not args.skip_build)
         if args.deploy:
             deploy(r, env, domain, ssh_host, do_build=not args.skip_build, verify=not args.no_verify)
     finally:

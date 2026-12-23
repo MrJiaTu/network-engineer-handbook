@@ -1,13 +1,14 @@
 // 真实浏览器端到端验收（Chrome + playwright-core，拦截 service worker 避免旧缓存干扰）
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const DIST = path.join(ROOT, 'dist');
-const SHOTS = 'C:/Users/22825/AppData/Local/Temp/wg-shots';
+const SHOTS = process.env.WG_SHOT_DIR || path.join(os.tmpdir(), 'wg-shots');
 fs.mkdirSync(SHOTS, { recursive: true });
 
 const require = createRequire(import.meta.url);
@@ -84,7 +85,7 @@ async function freshExamIntro(page, base) {
 async function main() {
   const { server, base } = await startServer();
   const browser = await chromium.launch({
-    executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    executablePath: process.env.CHROME_BIN || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
     headless: true,
   });
   const pageErrors = [];

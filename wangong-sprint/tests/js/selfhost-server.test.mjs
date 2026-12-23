@@ -168,3 +168,42 @@ test('CLI 子进程模式：从环境变量读取端口与数据文件并响应�
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('CLI 通过 current 目录软链接路径启动（systemd ExecStart 指向 current 的场景）也能进入监听', async () => {
+  const { spawn } = await import('node:child_process');
+  const dir = tmpDir();
+  const relServerDir = path.join(dir, 'releases', 'r1', 'server');
+  const linkRoot = path.join(dir, 'current');
+  fs.mkdirSync(relServerDir, { recursive: true });
+  fs.copyFileSync(path.resolve('server', 'sync-server.mjs'), path.join(relServerDir, 'sync-server.mjs'));
+  fs.mkdirSync(path.join(dir, 'releases', 'r1', 'functions'), { recursive: true });
+  fs.copyFileSync(path.resolve('functions', 'handler.mjs'), path.join(dir, 'releases', 'r1', 'functions', 'handler.mjs'));
+  fs.symlinkSync(path.join(dir, 'releases', 'r1'), linkRoot, process.platform === 'win32' ? 'junction' : 'dir');
+
+  const probe = startSyncServer({ host: '127.0.0.1', port: 0, dataFile: path.join(dir, 'probe.json') });
+  const freePort = await new Promise((res) => probe.server.once('listening', () => res(probe.server.address().port)));
+  await new Promise((res) => probe.close(res));
+
+  const viaLink = path.join(linkRoot, 'server', 'sync-server.mjs');
+  const proc = spawn(process.execPath, [viaLink], {
+    env: { ...process.env, SYNC_HOST: '127.0.0.1', SYNC_PORT: String(freePort), SYNC_DATA_FILE: path.join(dir, 'study_state.json') },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  let out = '';
+  let err = '';
+  proc.stdout.on('data', d => { out += d.toString(); });
+  proc.stderr.on('data', d => { err += d.toString(); });
+  try {
+    let up = false;
+    for (let i = 0; i < 30; i++) {
+      if (proc.exitCode !== null) break;
+      if (out.includes('listening on')) { up = true; break; }
+      await new Promise(r => setTimeout(r, 100));
+    }
+    assert.ok(up, `软链接启动未进入监听（提前退出 exitCode=${proc.exitCode}）stderr=${err} stdout=${out}`);
+  } finally {
+    try { proc.kill('SIGTERM'); } catch {}
+    await new Promise(r => { if (proc.exitCode !== null) return r(); proc.once('exit', r); setTimeout(r, 2000); });
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
+  }
+});

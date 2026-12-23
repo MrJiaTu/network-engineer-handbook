@@ -26,7 +26,7 @@
 | 案例母题 `case` | **5**（`CASE-D21-1..4` + 演示 `CASE-DEMO-10`） | 科二模拟固定 4 道母题（二刷受记忆影响）+ 1 个十类小问演示 |
 | 科二专项 drill `drill` | 15 | 留在数据层，不混入科一刷题池 |
 
-- 题库来源：上游 `../repo/web-app/bank/questions.json`（只读，未改动上游仓库）+ 精修 `scripts/curated_questions.json`（56 道）+ 核实补题 `scripts/curated_extra_2026_12.json`（58 道）。
+- 题库来源：上游 `web-app/bank/questions.json`（只读，未改动上游题库数据；`scripts/upstream_paths.py` 自动解析相邻 `../web-app/bank` 或 `../repo/web-app/bank`）+ 精修 `scripts/curated_questions.json`（56 道）+ 核实补题 `scripts/curated_extra_2026_12.json`（58 道）。
 - 上游重复 ID `G-P-CS-CACHE-001` 保留首条并记入报告；非 4 选项坏题 `G-P-MGMT-FAULT-052` 隔离并记入报告，不静默丢弃或放行。
 - 选项打乱是**确定性且幂等**的：按 ID 排序分四组，用 sha256 种子对目标 `ABCD` 槽位做均衡置换，干扰项保持相对顺序；重复构建同一文件字节完全一致。
 
@@ -125,8 +125,8 @@ wangong-sprint/
   deploy/               # 自有 Caddy 服务器部署器、systemd unit、Caddy 站点块模板与手册（deploy/README.md）
   scripts/              # 数据与站点构建脚本（Python）
   tests/
-    py/                 # pytest：题库构建、站点构建、音频指标、上游路径、部署纯函数（21 项）
-    js/*.test.mjs       # node:test：评分、状态合并、模拟组卷、store 同步、handler、SW vm、自托管服务（40 项）
+    py/                 # pytest：题库构建、站点构建、音频指标、上游路径、部署纯函数（25 项）
+    js/*.test.mjs       # node:test：评分、状态合并、模拟组卷、store 同步、handler、SW vm、自托管服务（41 项）
     e2e/run_e2e.mjs     # 真 Chrome + playwright-core 端到端（14 项）
     e2e/run_selfhost_sync_e2e.mjs  # 自托管同步后端 + 两个独立浏览器上下文双向同步 E2E
     e2e/run_caddy_selfhost_e2e.mjs # 真实 Caddy 进程（公开 + Basic Auth）+ 同步后端 + 真浏览器 E2E（需 CADDY_BIN 或 work/caddy/caddy）
@@ -134,7 +134,7 @@ wangong-sprint/
   .venv/                # Python 虚拟环境（依赖只装这里，不全局 pip install）
 ```
 
-Python 依赖只用 `.venv/Scripts/python.exe`（已装 `edge-tts`、`faster-whisper`、`pytest` 等；补依赖用 `uv pip install --python .venv/Scripts/python.exe ...`）。E2E 使用本机 `work/pw/node_modules/playwright-core`（开发期目录，已 gitignore）与 `C:/Program Files/Google/Chrome/Application/chrome.exe`。
+Python 依赖只用 `.venv/Scripts/python.exe`（已装 `edge-tts`、`faster-whisper`、`pytest` 等；补依赖用 `uv pip install --python .venv/Scripts/python.exe ...`）。E2E 默认使用 `work/pw/node_modules/playwright-core`（开发期目录，已 gitignore；不存在时回退到可解析的 `playwright-core` 包）与本机 Chrome，可用环境变量覆盖：`PLAYWRIGHT_CORE_PATH`（`playwright-core` 路径）、`CHROME_BIN`（Chrome/Chromium 可执行文件路径）、`WG_SHOT_DIR`（截图目录，默认系统临时目录下 `wg-shots/`）。
 
 常用命令（在 `wangong-sprint/` 下执行）：
 
@@ -184,7 +184,7 @@ node tests/e2e/run_caddy_selfhost_e2e.mjs
 
 ## 已验证证据与已知限制
 
-- 单元测试：Python `pytest` 14 项通过；Node `node --test tests/js/*.test.mjs` 36 项通过（含 `mergeStates` 交换/结合/幂等、闭卷最佳不覆盖、看答案后不重新闭卷不计闭卷、墓碑不复活、SM-2 重放、handler 409/413/POST load、SW vm 缓存行为）。
-- 真浏览器 E2E 14 项全部通过、0 `pageerror`；覆盖：考期修改与刷新持久化、考后成绩录入与越界拒绝与 XSS 转义、错题与书签墓碑、案例闭卷防覆盖防作弊、科一倒计时/刷新续考/手动与到时自动交卷、科二严格评分渲染、三路备份落盘与剪贴板、配置诊断 peeked 隔离、iframe `#envBanner` 跳转、音频 ASR 徽标尺寸布局、真 SW 内容哈希缓存注册、390px 移动端无横向溢出。
-- 本地 Git：仓库在 `wangong-sprint/`（本地分支 `main`），**未配置也不推任何远端**；上游 `../repo/` 保持只读未改。`dist/` 不入 git，由 `scripts/build_site.py` 生成。
+- 单元测试：Python `pytest` **25 项**通过；Node `node --test tests/js/*.test.mjs` **41 项**通过（含 `mergeStates` 交换/结合/幂等、闭卷最佳不覆盖、看答案后不重新闭卷不计闭卷、墓碑不复活、SM-2 重放、handler 409/413/POST load、SW vm 缓存行为、自托管文件存储与符号链接启动、部署器纯函数与远端方法完整性）。
+- 真浏览器 E2E 14 项全部通过、0 `pageerror`；覆盖：考期修改与刷新持久化、考后成绩录入与越界拒绝与 XSS 转义、错题与书签墓碑、案例闭卷防覆盖防作弊、科一倒计时/刷新续考/手动与到时自动交卷、科二严格评分渲染、三路备份落盘与剪贴板、配置诊断 peeked 隔离、iframe `#envBanner` 跳转、音频 ASR 徽标尺寸布局、真 SW 内容哈希缓存注册（首次安装 `loads === 1`）、390px 移动端无横向溢出。另有自托管双设备同步 E2E 与真实 Caddy 进程（含 Basic Auth）E2E。
+- 本地 Git：开发主仓库在 `wangong-sprint/`（本地分支 `main`），**不直接推任何远端**；公开仓库 `network-engineer-handbook` 通过 `git archive HEAD` 干净导出到其 `wangong-sprint/` 子目录，上游 `web-app/bank/` 题库数据保持只读未改。`dist/` 不入 git，由 `scripts/build_site.py` 生成。
 - 模拟计时基于本机时钟 `Date.now()`（改本机时钟会影响本地练习计时）；音频首次播放需联网（离线只保证已缓存页面、题库、图谱、案例数据）；模拟考科一材料与完形题篇数受限于当前题库（2 篇材料 + 1 篇完形全入卷），科二固定 4 母题二刷受记忆影响，模拟分不等于正式分数。

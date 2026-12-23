@@ -3,7 +3,7 @@
  * import-questions.js · Markdown 真题 → questions.json
  *
  * 用法：node tools/import-questions.js <md文件路径> [考点提示]
- * 例：node tools/import-questions.js ../_Coze_Drive_.../真题冲刺/Day23-第2套真题模拟.md
+ * 例：node tools/import-questions.js ../archive/coze-pack-20260924/01_考纲复习资料/真题冲刺/Day23-第2套真题模拟.md
  *
  * 解析规则：
  *   匹配 **Q\d+.** 题面 (A. … B. … C. … D. …) 段落

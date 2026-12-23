@@ -13,7 +13,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
 const DIST = path.join(ROOT, 'dist');
 const require = createRequire(import.meta.url);
-const pwPath = process.env.PLAYWRIGHT_CORE_PATH || path.join(ROOT, 'work', 'pw', 'node_modules', 'playwright-core');
+const defaultPw = path.join(ROOT, 'work', 'pw', 'node_modules', 'playwright-core');
+const pwPath = process.env.PLAYWRIGHT_CORE_PATH || (fs.existsSync(defaultPw) ? defaultPw : 'playwright-core');
 const { chromium } = require(pwPath);
 
 function findCaddy() {
@@ -151,7 +152,7 @@ try {
   const jHealth = await rHealth.json();
   if (rHealth.status !== 200 || jHealth.ok !== true) throw new Error('caddy proxy health failed: ' + rHealth.status + JSON.stringify(jHealth));
 
-  browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+  browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
   const ctx1 = await browser.newContext({ serviceWorkers: 'allow' });
   const pg1 = await ctx1.newPage();
   const errs1 = [];

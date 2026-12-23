@@ -15,7 +15,7 @@
 - localStorage 主键保持 `wg-sprint-state-v1`，云端表 `study_state` 与 handler 的 `action=load/save` 契约向后兼容（新增 `POST action=load`）。
 - 合并函数必须是纯函数（内部禁止 `Date.now()` / `Math.random()`），对任意设备合并顺序满足交换律、结合律、幂等。
 - 所有命令 token 正则在匹配时必须加边界 `(?<![A-Za-z0-9])...(?![A-Za-z0-9])`，防止 `vlan 10` 误中 `vlan 100`。
-- 截图输出到 ASCII 临时路径（`C:/Users/22825/AppData/Local/Temp/wg-shots/`），避免中文路径写盘失败；功能 E2E 禁用 Service Worker，另做构建产物 SW 检查。
+- 截图输出到 ASCII 临时路径（`<系统临时目录>/wg-shots/`），避免中文路径写盘失败；功能 E2E 禁用 Service Worker，另做构建产物 SW 检查。
 - 音频新口径样集唯一硬验收：ASR 回读字数偏差 ≤3%，且禁用选择题自测与串场废话；旧音频如实展示实测 ASR 偏差，不伪造“已验收”。
 
 ---
@@ -116,7 +116,7 @@
    - 案例闭卷写 ≥80% 过关 → 打开模板练一次 → 闭卷过关保留
    - 全真模拟显示倒计时（非正计时）、作答刷新后答案与剩余时间恢复、任意页点交卷出结果
    - 导出在禁用 `showSaveFilePicker` 时有可见文本框兜底与复制按钮
-2. 截图输出到 `C:/Users/22825/AppData/Local/Temp/wg-shots/*.png` 并用 Read 目检首页、模拟考、考后复盘、音频页版面无串字/无 JS 报错（收集 `pageerror` 与 console error 断言为 0）。
+2. 截图输出到 `<系统临时目录>/wg-shots/*.png` 并用 Read 目检首页、模拟考、考后复盘、音频页版面无串字/无 JS 报错（收集 `pageerror` 与 console error 断言为 0）。
 3. 跑 `sites:sites-hosting` 技能流程 `prepare_site → publish_site` 更新现有站点（siteId `01a15873-9ed4-7745-9e26-fabed067bd42`），核验发布状态与线上元数据，最后 `UpdateGoal complete`。
 
 ---
