@@ -1,0 +1,510 @@
+{
+  "groups": [
+    {
+      "id": "n01",
+      "title": "IP地址、路由选路与TCP可靠传输",
+      "points": [
+        "P-NET-IPV4",
+        "P-NET-ROUTE-BASIC",
+        "P-NET-TCP",
+        "P-NET-APP"
+      ],
+      "pointNames": [
+        "IPv4地址/分类/私有地址",
+        "路由基础/静态路由",
+        "TCP三次握手/四次挥手/滑动窗口",
+        "应用层协议HTTP/DNS/DHCP/FTP/SMTP/Telnet"
+      ],
+      "priorities": [
+        "P0",
+        "P0",
+        "P0",
+        "P0"
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "子网规划与VLAN原理配置",
+      "points": [
+        "P-NET-SUBNET",
+        "P-CASE-IP",
+        "P-LAN-VLAN",
+        "P-CASE-VLAN"
+      ],
+      "pointNames": [
+        "子网划分/VLSM/CIDR",
+        "IP规划/VLSM计算",
+        "VLAN原理与802.1Q",
+        "VLAN配置+VLAN间路由"
+      ],
+      "priorities": [
+        "P0",
+        "P0",
+        "P0",
+        "P0"
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "生成树与OSPF原理配置",
+      "points": [
+        "P-LAN-STP",
+        "P-CASE-STP",
+        "P-NET-OSPF",
+        "P-CASE-OSPF"
+      ],
+      "pointNames": [
+        "STP/RSTP/MSTP",
+        "STP/RSTP配置",
+        "OSPF（邻居状态/LSA/DR-BDR）",
+        "OSPF配置（区域/DR-BDR）"
+      ],
+      "priorities": [
+        "P0",
+        "P0",
+        "P0",
+        "P0"
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "ACL与NAT原理配置",
+      "points": [
+        "P-NET-ACL",
+        "P-CASE-ACL",
+        "P-NET-NAT",
+        "P-CASE-NAT"
+      ],
+      "pointNames": [
+        "ACL访问控制列表",
+        "ACL配置",
+        "NAT/NAPT",
+        "NAT/NAPT/Server配置"
+      ],
+      "priorities": [
+        "P0",
+        "P0",
+        "P0",
+        "P0"
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "攻击防护与防火墙配置",
+      "points": [
+        "P-SEC-ATTACK",
+        "P-SEC-IDS",
+        "P-SEC-FW",
+        "P-CASE-FW"
+      ],
+      "pointNames": [
+        "攻击类型DDoS/SQLi/XSS/病毒",
+        "IDS/IPS/WAF/堡垒机/漏洞扫描（新增）",
+        "防火墙（包过滤/状态检测/应用层）",
+        "防火墙安全策略配置"
+      ],
+      "priorities": [
+        "P0",
+        "P1",
+        "P0",
+        "P0"
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "IPSec VPN、国密与零信任接入",
+      "points": [
+        "P-SEC-IPSEC",
+        "P-CASE-VPN",
+        "P-SEC-SM",
+        "P-NEW-ZT"
+      ],
+      "pointNames": [
+        "IPSec/SSL-TLS/VPN",
+        "VPN配置（GRE/MPLS-VPN/VxLAN）",
+        "国密SM2/SM3/SM4（新增）",
+        "零信任架构（新增）"
+      ],
+      "priorities": [
+        "P0",
+        "P0",
+        "P0",
+        "P0"
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "Linux网管、SNMP与RAID存储",
+      "points": [
+        "P-MGMT-LINUX",
+        "P-MGMT-SNMP",
+        "P-MGMT-RAID",
+        "P-MGMT-STORAGE"
+      ],
+      "pointNames": [
+        "Linux网管命令与目录结构",
+        "SNMP协议与FCAPS模型",
+        "RAID 0/1/5/6/10",
+        "网络存储NAS/SAN/分布式"
+      ],
+      "priorities": [
+        "P0",
+        "P0",
+        "P0",
+        "P1"
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "静态/DHCP配置与SDN/5G",
+      "points": [
+        "P-CASE-STATIC",
+        "P-CASE-DHCP",
+        "P-NEW-SDN",
+        "P-NEW-5G"
+      ],
+      "pointNames": [
+        "静态路由配置",
+        "DHCP/单臂路由/三层交换",
+        "SDN控制面数据面分离/OpenFlow",
+        "4G/5G关键技术OFDM/MIMO/切片"
+      ],
+      "priorities": [
+        "P0",
+        "P0",
+        "P0",
+        "P0"
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "硬件组成、流水线与存储层次",
+      "points": [
+        "P-CS-HW",
+        "P-CS-PIPE",
+        "P-CS-CACHE",
+        "P-CS-MEM"
+      ],
+      "pointNames": [
+        "计算机硬件（进制/原反补码/指令系统）",
+        "流水线技术",
+        "Cache与主存编址",
+        "存储设备RAM/ROM/SSD"
+      ],
+      "priorities": [
+        "P1",
+        "P1",
+        "P1",
+        "P1"
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "可靠性计算与操作系统核心",
+      "points": [
+        "P-CS-RAS",
+        "P-OS-PROC",
+        "P-OS-MEM",
+        "P-OS-FILE"
+      ],
+      "pointNames": [
+        "可靠性计算（串并联）",
+        "进程管理/调度/死锁",
+        "存储管理（分页/虚拟内存）",
+        "文件与设备管理"
+      ],
+      "priorities": [
+        "P1",
+        "P1",
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "网络体系结构与内聚耦合",
+      "points": [
+        "P-ARCH-OSI",
+        "P-ARCH-TCPIP",
+        "P-ARCH-PERF",
+        "P-SE-ARCH"
+      ],
+      "pointNames": [
+        "OSI七层模型",
+        "TCP/IP四层体系",
+        "网络性能参数（带宽/延迟/吞吐）",
+        "模块化/封装/内聚耦合"
+      ],
+      "priorities": [
+        "P1",
+        "P1",
+        "P1",
+        "P1"
+      ]
+    },
+    {
+      "id": "n12",
+      "title": "软件工程、项目管理与法规",
+      "points": [
+        "P-SE-LIFE",
+        "P-SE-PM",
+        "P-IP-CR",
+        "P-IP-LAW"
+      ],
+      "pointNames": [
+        "软件生命周期与开发模型",
+        "项目管理（进度/成本/质量）",
+        "著作权/商标/专利",
+        "网络安全法/数据安全法/密码法"
+      ],
+      "priorities": [
+        "P1",
+        "P2",
+        "P2",
+        "P2"
+      ]
+    },
+    {
+      "id": "n13",
+      "title": "奈氏香农、调制复用与差错控制",
+      "points": [
+        "P-COMM-SHANNON",
+        "P-COMM-MOD",
+        "P-COMM-MUX",
+        "P-COMM-ECC"
+      ],
+      "pointNames": [
+        "奈奎斯特/香农公式",
+        "调制与编码（数字-数字/数字-模拟）",
+        "复用技术FDM/TDM/WDM/CDMA",
+        "差错控制（奇偶/海明/CRC）"
+      ],
+      "priorities": [
+        "P1",
+        "P1",
+        "P1",
+        "P1"
+      ]
+    },
+    {
+      "id": "n14",
+      "title": "以太网、交换机与无线布线",
+      "points": [
+        "P-LAN-ETH",
+        "P-LAN-SW",
+        "P-LAN-WIFI",
+        "P-LAN-CABLING"
+      ],
+      "pointNames": [
+        "以太网CSMA/CD与帧格式",
+        "交换机原理/MAC表/堆叠级联",
+        "Wi-Fi 802.11a/b/g/n/ac/ax/be",
+        "综合布线/传输介质"
+      ],
+      "priorities": [
+        "P1",
+        "P1",
+        "P1",
+        "P1"
+      ]
+    },
+    {
+      "id": "n15",
+      "title": "广域接入、PPP与MPLS交换",
+      "points": [
+        "P-WAN-PPP",
+        "P-WAN-SONET",
+        "P-WAN-SWITCH",
+        "P-NET-MPLS"
+      ],
+      "pointNames": [
+        "PPP协议 PAP/CHAP",
+        "SONET/SDH/PON/xDSL",
+        "交换类型（电路/分组/信元）",
+        "MPLS标签交换/LSP（新增）"
+      ],
+      "priorities": [
+        "P1",
+        "P1",
+        "P2",
+        "P1"
+      ]
+    },
+    {
+      "id": "n16",
+      "title": "ARP、ICMP与IPv6过渡",
+      "points": [
+        "P-NET-ARP",
+        "P-NET-ICMP",
+        "P-NET-ICMPV6",
+        "P-NET-IPV6"
+      ],
+      "pointNames": [
+        "ARP协议",
+        "ICMP/Ping/Traceroute",
+        "ICMPv6（新增）",
+        "IPv6地址与过渡技术"
+      ],
+      "priorities": [
+        "P1",
+        "P1",
+        "P1",
+        "P1"
+      ]
+    },
+    {
+      "id": "n17",
+      "title": "RIP/BGP路由与UDP/QoS",
+      "points": [
+        "P-NET-UDP",
+        "P-NET-QOS",
+        "P-NET-RIP",
+        "P-NET-BGP"
+      ],
+      "pointNames": [
+        "UDP协议",
+        "QoS服务质量",
+        "RIP协议",
+        "BGP协议（iBGP/eBGP/属性）"
+      ],
+      "priorities": [
+        "P1",
+        "P1",
+        "P1",
+        "P1"
+      ]
+    },
+    {
+      "id": "n18",
+      "title": "密码学、PKI证书与等级保护",
+      "points": [
+        "P-SEC-CRYPTO",
+        "P-SEC-SIGN",
+        "P-SEC-PKI",
+        "P-SEC-DJPB"
+      ],
+      "pointNames": [
+        "对称/非对称加密（DES/AES/RSA）",
+        "数字签名/报文摘要MD5/SHA",
+        "PKI/CA数字证书",
+        "等级保护制度"
+      ],
+      "priorities": [
+        "P1",
+        "P1",
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "id": "n19",
+      "title": "NFV、云计算、Wi-Fi6与物联网",
+      "points": [
+        "P-NEW-NFV",
+        "P-NEW-CLOUD",
+        "P-NEW-WIFI6",
+        "P-NEW-IOT"
+      ],
+      "pointNames": [
+        "NFV网络功能虚拟化",
+        "云计算网络/VxLAN",
+        "Wi-Fi 6/7 OFDMA/MU-MIMO/BSS着色",
+        "物联网/区块链/大数据"
+      ],
+      "priorities": [
+        "P1",
+        "P1",
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "id": "n20",
+      "title": "拓扑、介质与多出口规划设计",
+      "points": [
+        "P-CASE-DESIGN",
+        "P-CASE-MEDIA",
+        "P-CASE-MULTI",
+        "P-MGMT-PLAN"
+      ],
+      "pointNames": [
+        "网络拓扑设计/三层架构/需求分析",
+        "介质/链路聚合/堆叠/POE/布线/WiFi规划",
+        "多出口链路负载/网络测试",
+        "网络规划设计流程"
+      ],
+      "priorities": [
+        "P1",
+        "P1",
+        "P1",
+        "P1"
+      ]
+    },
+    {
+      "id": "n21",
+      "title": "BGP、IPv6、WLAN与GRE配置",
+      "points": [
+        "P-CASE-BGP",
+        "P-CASE-IPV6",
+        "P-CASE-WLAN",
+        "P-CASE-GRE"
+      ],
+      "pointNames": [
+        "BGP配置/路由引入",
+        "IPv6配置",
+        "WLAN配置",
+        "GRE/MPLS-VPN/VxLAN（新增）"
+      ],
+      "priorities": [
+        "P1",
+        "P1",
+        "P1",
+        "P1"
+      ]
+    },
+    {
+      "id": "n22",
+      "title": "Linux/Nginx/DNS服务与高可用配置",
+      "points": [
+        "P-CASE-LINUX",
+        "P-CASE-NGINX",
+        "P-CASE-SERVICE",
+        "P-CASE-BFD"
+      ],
+      "pointNames": [
+        "Linux服务器配置",
+        "Nginx/UOS（新增）",
+        "DNS/DHCP/FTP服务器配置",
+        "BFD/VRRP/策略路由"
+      ],
+      "priorities": [
+        "P1",
+        "P1",
+        "P1",
+        "P1"
+      ]
+    },
+    {
+      "id": "n23",
+      "title": "AAA与攻击部署、排障与专业英语",
+      "points": [
+        "P-CASE-AUTH",
+        "P-CASE-ATTACK",
+        "P-MGMT-FAULT",
+        "P-ENG-VOCAB"
+      ],
+      "pointNames": [
+        "认证方式与AAA部署",
+        "病毒/攻击防治/安全设备部署",
+        "网络故障排除方法",
+        "计算机专业英语术语"
+      ],
+      "priorities": [
+        "P1",
+        "P1",
+        "P1",
+        "P1"
+      ]
+    }
+  ]
+}

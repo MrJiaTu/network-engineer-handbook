@@ -279,7 +279,7 @@
     "P-CS-CACHE",
     "P-CS-PIPE"
    ],
-   "audio": ""
+   "audio": "n09"
   },
   {
    "id": "P-CS-PIPE",
@@ -302,7 +302,7 @@
    "rel": [
     "P-CS-CACHE"
    ],
-   "audio": ""
+   "audio": "n09"
   },
   {
    "id": "P-CS-CACHE",
@@ -326,7 +326,7 @@
     "P-CS-MEM",
     "P-CS-PIPE"
    ],
-   "audio": ""
+   "audio": "n09"
   },
   {
    "id": "P-CS-MEM",
@@ -350,7 +350,7 @@
     "P-CS-CACHE",
     "P-MGMT-STORAGE"
    ],
-   "audio": ""
+   "audio": "n09"
   },
   {
    "id": "P-CS-RAS",
@@ -373,7 +373,7 @@
    "rel": [
     "P-CS-MEM"
    ],
-   "audio": ""
+   "audio": "n10"
   },
   {
    "id": "P-OS-PROC",
@@ -396,7 +396,7 @@
    "rel": [
     "P-OS-MEM"
    ],
-   "audio": ""
+   "audio": "n10"
   },
   {
    "id": "P-OS-MEM",
@@ -419,7 +419,7 @@
    "rel": [
     "P-OS-PROC"
    ],
-   "audio": ""
+   "audio": "n10"
   },
   {
    "id": "P-OS-FILE",
@@ -442,7 +442,7 @@
    "rel": [
     "P-OS-MEM"
    ],
-   "audio": ""
+   "audio": "n10"
   },
   {
    "id": "P-SE-LIFE",
@@ -465,7 +465,7 @@
    "rel": [
     "P-SE-ARCH"
    ],
-   "audio": ""
+   "audio": "n12"
   },
   {
    "id": "P-SE-ARCH",
@@ -488,7 +488,7 @@
    "rel": [
     "P-SE-LIFE"
    ],
-   "audio": ""
+   "audio": "n11"
   },
   {
    "id": "P-SE-PM",
@@ -511,7 +511,7 @@
    "rel": [
     "P-SE-LIFE"
    ],
-   "audio": ""
+   "audio": "n12"
   },
   {
    "id": "P-IP-CR",
@@ -534,7 +534,7 @@
    "rel": [
     "P-IP-LAW"
    ],
-   "audio": ""
+   "audio": "n12"
   },
   {
    "id": "P-IP-LAW",
@@ -558,7 +558,7 @@
     "P-IP-CR",
     "P-SEC-DJPB"
    ],
-   "audio": ""
+   "audio": "n12"
   },
   {
    "id": "P-ARCH-OSI",
@@ -583,7 +583,7 @@
     "P-LAN-SW",
     "P-NET-IPV4"
    ],
-   "audio": ""
+   "audio": "n11"
   },
   {
    "id": "P-ARCH-TCPIP",
@@ -607,7 +607,7 @@
     "P-ARCH-OSI",
     "P-NET-APP"
    ],
-   "audio": ""
+   "audio": "n11"
   },
   {
    "id": "P-ARCH-PERF",
@@ -631,7 +631,7 @@
     "P-COMM-SHANNON",
     "P-NET-QOS"
    ],
-   "audio": ""
+   "audio": "n11"
   },
   {
    "id": "P-COMM-SHANNON",
@@ -655,7 +655,7 @@
     "P-COMM-MOD",
     "P-ARCH-PERF"
    ],
-   "audio": "a08"
+   "audio": "n13"
   },
   {
    "id": "P-COMM-MOD",
@@ -679,7 +679,7 @@
     "P-COMM-SHANNON",
     "P-COMM-MUX"
    ],
-   "audio": "a08"
+   "audio": "n13"
   },
   {
    "id": "P-COMM-MUX",
@@ -703,7 +703,7 @@
     "P-COMM-MOD",
     "P-WAN-SONET"
    ],
-   "audio": "a08"
+   "audio": "n13"
   },
   {
    "id": "P-COMM-ECC",
@@ -727,7 +727,7 @@
     "P-LAN-ETH",
     "P-NET-TCP"
    ],
-   "audio": "a08"
+   "audio": "n13"
   },
   {
    "id": "P-WAN-PPP",
@@ -751,7 +751,7 @@
     "P-WAN-SONET",
     "P-CASE-STATIC"
    ],
-   "audio": ""
+   "audio": "n15"
   },
   {
    "id": "P-WAN-SONET",
@@ -775,7 +775,7 @@
     "P-COMM-MUX",
     "P-WAN-SWITCH"
    ],
-   "audio": ""
+   "audio": "n15"
   },
   {
    "id": "P-WAN-SWITCH",
@@ -799,7 +799,7 @@
     "P-WAN-PPP",
     "P-ARCH-PERF"
    ],
-   "audio": ""
+   "audio": "n15"
   },
   {
    "id": "P-LAN-ETH",
@@ -824,7 +824,7 @@
     "P-LAN-VLAN",
     "P-COMM-ECC"
    ],
-   "audio": ""
+   "audio": "n14"
   },
   {
    "id": "P-LAN-SW",
@@ -849,7 +849,7 @@
     "P-LAN-VLAN",
     "P-LAN-STP"
    ],
-   "audio": ""
+   "audio": "n14"
   },
   {
    "id": "P-LAN-STP",
@@ -874,7 +874,7 @@
     "P-LAN-SW",
     "P-CASE-STP"
    ],
-   "audio": "a03"
+   "audio": "n03"
   },
   {
    "id": "P-LAN-VLAN",
@@ -900,7 +900,7 @@
     "P-CASE-VLAN",
     "P-CASE-DHCP"
    ],
-   "audio": "a03"
+   "audio": "n02"
   },
   {
    "id": "P-LAN-WIFI",
@@ -925,7 +925,7 @@
     "P-NEW-WIFI6",
     "P-CASE-WLAN"
    ],
-   "audio": ""
+   "audio": "n14"
   },
   {
    "id": "P-LAN-CABLING",
@@ -949,7 +949,7 @@
     "P-LAN-ETH",
     "P-WAN-SONET"
    ],
-   "audio": ""
+   "audio": "n14"
   },
   {
    "id": "P-NET-IPV4",
@@ -974,7 +974,7 @@
     "P-NET-ARP",
     "P-CASE-IP"
    ],
-   "audio": "a01"
+   "audio": "n01"
   },
   {
    "id": "P-NET-SUBNET",
@@ -999,7 +999,7 @@
     "P-NET-ROUTE-BASIC",
     "P-CASE-IP"
    ],
-   "audio": "a01"
+   "audio": "n02"
   },
   {
    "id": "P-NET-ARP",
@@ -1024,7 +1024,7 @@
     "P-LAN-ETH",
     "P-SEC-ATTACK"
    ],
-   "audio": ""
+   "audio": "n16"
   },
   {
    "id": "P-NET-ICMP",
@@ -1049,7 +1049,7 @@
     "P-NET-IPV6",
     "P-MGMT-FAULT"
    ],
-   "audio": ""
+   "audio": "n16"
   },
   {
    "id": "P-NET-ICMPV6",
@@ -1073,7 +1073,7 @@
     "P-NET-IPV6",
     "P-NET-ICMP"
    ],
-   "audio": ""
+   "audio": "n16"
   },
   {
    "id": "P-NET-IPV6",
@@ -1097,7 +1097,7 @@
     "P-NET-ICMPV6",
     "P-CASE-IPV6"
    ],
-   "audio": ""
+   "audio": "n16"
   },
   {
    "id": "P-NET-TCP",
@@ -1122,7 +1122,7 @@
     "P-NET-APP",
     "P-SEC-ATTACK"
    ],
-   "audio": "a07"
+   "audio": "n01"
   },
   {
    "id": "P-NET-UDP",
@@ -1147,7 +1147,7 @@
     "P-NET-APP",
     "P-NET-QOS"
    ],
-   "audio": "a07"
+   "audio": "n17"
   },
   {
    "id": "P-NET-QOS",
@@ -1171,7 +1171,7 @@
     "P-ARCH-PERF",
     "P-NET-MPLS"
    ],
-   "audio": ""
+   "audio": "n17"
   },
   {
    "id": "P-NET-MPLS",
@@ -1195,7 +1195,7 @@
     "P-NET-QOS",
     "P-CASE-GRE"
    ],
-   "audio": ""
+   "audio": "n15"
   },
   {
    "id": "P-NET-ROUTE-BASIC",
@@ -1220,7 +1220,7 @@
     "P-NET-OSPF",
     "P-CASE-STATIC"
    ],
-   "audio": ""
+   "audio": "n01"
   },
   {
    "id": "P-NET-RIP",
@@ -1244,7 +1244,7 @@
     "P-NET-ROUTE-BASIC",
     "P-NET-OSPF"
    ],
-   "audio": ""
+   "audio": "n17"
   },
   {
    "id": "P-NET-OSPF",
@@ -1271,7 +1271,7 @@
     "P-CASE-OSPF",
     "P-CASE-BFD"
    ],
-   "audio": "a02"
+   "audio": "n03"
   },
   {
    "id": "P-NET-BGP",
@@ -1296,7 +1296,7 @@
     "P-NET-OSPF",
     "P-CASE-BGP"
    ],
-   "audio": ""
+   "audio": "n17"
   },
   {
    "id": "P-NET-ACL",
@@ -1321,7 +1321,7 @@
     "P-SEC-FW",
     "P-CASE-ACL"
    ],
-   "audio": "a04"
+   "audio": "n04"
   },
   {
    "id": "P-NET-NAT",
@@ -1346,7 +1346,7 @@
     "P-CASE-NAT",
     "P-CASE-FW"
    ],
-   "audio": "a04"
+   "audio": "n04"
   },
   {
    "id": "P-NET-APP",
@@ -1372,7 +1372,7 @@
     "P-CASE-DHCP",
     "P-CASE-SERVICE"
    ],
-   "audio": "a07"
+   "audio": "n01"
   },
   {
    "id": "P-SEC-CRYPTO",
@@ -1397,7 +1397,7 @@
     "P-SEC-SIGN",
     "P-SEC-IPSEC"
    ],
-   "audio": "a05"
+   "audio": "n18"
   },
   {
    "id": "P-SEC-SM",
@@ -1423,7 +1423,7 @@
     "P-SEC-SIGN",
     "P-SEC-PKI"
    ],
-   "audio": "a05"
+   "audio": "n06"
   },
   {
    "id": "P-SEC-SIGN",
@@ -1448,7 +1448,7 @@
     "P-SEC-PKI",
     "P-SEC-SM"
    ],
-   "audio": "a05"
+   "audio": "n18"
   },
   {
    "id": "P-SEC-PKI",
@@ -1473,7 +1473,7 @@
     "P-SEC-IPSEC",
     "P-CASE-AUTH"
    ],
-   "audio": "a05"
+   "audio": "n18"
   },
   {
    "id": "P-SEC-ATTACK",
@@ -1498,7 +1498,7 @@
     "P-SEC-FW",
     "P-NET-TCP"
    ],
-   "audio": ""
+   "audio": "n05"
   },
   {
    "id": "P-SEC-IDS",
@@ -1523,7 +1523,7 @@
     "P-SEC-FW",
     "P-CASE-ATTACK"
    ],
-   "audio": "a06"
+   "audio": "n05"
   },
   {
    "id": "P-SEC-IPSEC",
@@ -1548,7 +1548,7 @@
     "P-SEC-FW",
     "P-CASE-VPN"
    ],
-   "audio": "a06"
+   "audio": "n06"
   },
   {
    "id": "P-SEC-FW",
@@ -1573,7 +1573,7 @@
     "P-SEC-IPSEC",
     "P-CASE-FW"
    ],
-   "audio": "a06"
+   "audio": "n05"
   },
   {
    "id": "P-SEC-DJPB",
@@ -1597,7 +1597,7 @@
     "P-IP-LAW",
     "P-SEC-FW"
    ],
-   "audio": ""
+   "audio": "n18"
   },
   {
    "id": "P-MGMT-LINUX",
@@ -1621,7 +1621,7 @@
     "P-CASE-LINUX",
     "P-MGMT-FAULT"
    ],
-   "audio": "a09"
+   "audio": "n07"
   },
   {
    "id": "P-MGMT-SNMP",
@@ -1645,7 +1645,7 @@
     "P-MGMT-FAULT",
     "P-MGMT-PLAN"
    ],
-   "audio": "a09"
+   "audio": "n07"
   },
   {
    "id": "P-MGMT-RAID",
@@ -1669,7 +1669,7 @@
     "P-MGMT-STORAGE",
     "P-CS-MEM"
    ],
-   "audio": "a09"
+   "audio": "n07"
   },
   {
    "id": "P-MGMT-STORAGE",
@@ -1693,7 +1693,7 @@
     "P-MGMT-RAID",
     "P-NEW-CLOUD"
    ],
-   "audio": "a09"
+   "audio": "n07"
   },
   {
    "id": "P-MGMT-FAULT",
@@ -1718,7 +1718,7 @@
     "P-NET-ICMP",
     "P-CASE-STATIC"
    ],
-   "audio": ""
+   "audio": "n23"
   },
   {
    "id": "P-MGMT-PLAN",
@@ -1742,7 +1742,7 @@
     "P-CASE-DESIGN",
     "P-MGMT-FAULT"
    ],
-   "audio": ""
+   "audio": "n20"
   },
   {
    "id": "P-NEW-5G",
@@ -1767,7 +1767,7 @@
     "P-NEW-NFV",
     "P-NEW-IOT"
    ],
-   "audio": "a09"
+   "audio": "n08"
   },
   {
    "id": "P-NEW-SDN",
@@ -1792,7 +1792,7 @@
     "P-NEW-CLOUD",
     "P-CASE-GRE"
    ],
-   "audio": "a09"
+   "audio": "n08"
   },
   {
    "id": "P-NEW-NFV",
@@ -1816,7 +1816,7 @@
     "P-NEW-SDN",
     "P-NEW-CLOUD"
    ],
-   "audio": ""
+   "audio": "n19"
   },
   {
    "id": "P-NEW-ZT",
@@ -1841,7 +1841,7 @@
     "P-SEC-IDS",
     "P-NEW-SDN"
    ],
-   "audio": "a09"
+   "audio": "n06"
   },
   {
    "id": "P-NEW-WIFI6",
@@ -1865,7 +1865,7 @@
     "P-LAN-WIFI",
     "P-NEW-5G"
    ],
-   "audio": "a09"
+   "audio": "n19"
   },
   {
    "id": "P-NEW-CLOUD",
@@ -1890,7 +1890,7 @@
     "P-CASE-GRE",
     "P-MGMT-STORAGE"
    ],
-   "audio": "a09"
+   "audio": "n19"
   },
   {
    "id": "P-NEW-IOT",
@@ -1914,7 +1914,7 @@
     "P-NEW-5G",
     "P-NEW-CLOUD"
    ],
-   "audio": ""
+   "audio": "n19"
   },
   {
    "id": "P-ENG-VOCAB",
@@ -1938,7 +1938,7 @@
     "P-NET-APP",
     "P-SEC-FW"
    ],
-   "audio": ""
+   "audio": "n23"
   },
   {
    "id": "P-CASE-DESIGN",
@@ -1963,7 +1963,7 @@
     "P-CASE-VLAN",
     "P-MGMT-PLAN"
    ],
-   "audio": ""
+   "audio": "n20"
   },
   {
    "id": "P-CASE-IP",
@@ -1988,7 +1988,7 @@
     "P-CASE-DESIGN",
     "P-CASE-NAT"
    ],
-   "audio": "a01"
+   "audio": "n02"
   },
   {
    "id": "P-CASE-MEDIA",
@@ -2012,7 +2012,7 @@
     "P-LAN-CABLING",
     "P-CASE-DESIGN"
    ],
-   "audio": ""
+   "audio": "n20"
   },
   {
    "id": "P-CASE-MULTI",
@@ -2037,7 +2037,7 @@
     "P-NET-QOS",
     "P-MGMT-FAULT"
    ],
-   "audio": ""
+   "audio": "n20"
   },
   {
    "id": "P-CASE-VLAN",
@@ -2062,7 +2062,7 @@
     "P-CASE-DHCP",
     "P-CASE-STP"
    ],
-   "audio": "a03"
+   "audio": "n02"
   },
   {
    "id": "P-CASE-STP",
@@ -2086,7 +2086,7 @@
     "P-LAN-STP",
     "P-CASE-VLAN"
    ],
-   "audio": "a03"
+   "audio": "n03"
   },
   {
    "id": "P-CASE-STATIC",
@@ -2111,7 +2111,7 @@
     "P-CASE-OSPF",
     "P-CASE-MULTI"
    ],
-   "audio": "a10"
+   "audio": "n08"
   },
   {
    "id": "P-CASE-OSPF",
@@ -2136,7 +2136,7 @@
     "P-CASE-BFD",
     "P-CASE-BGP"
    ],
-   "audio": "a02"
+   "audio": "n03"
   },
   {
    "id": "P-CASE-BGP",
@@ -2160,7 +2160,7 @@
     "P-NET-BGP",
     "P-CASE-OSPF"
    ],
-   "audio": ""
+   "audio": "n21"
   },
   {
    "id": "P-CASE-ACL",
@@ -2185,7 +2185,7 @@
     "P-CASE-NAT",
     "P-CASE-FW"
    ],
-   "audio": "a04"
+   "audio": "n04"
   },
   {
    "id": "P-CASE-NAT",
@@ -2210,7 +2210,7 @@
     "P-CASE-ACL",
     "P-CASE-FW"
    ],
-   "audio": "a04"
+   "audio": "n04"
   },
   {
    "id": "P-CASE-BFD",
@@ -2234,7 +2234,7 @@
     "P-NET-OSPF",
     "P-CASE-STATIC"
    ],
-   "audio": "a02"
+   "audio": "n22"
   },
   {
    "id": "P-CASE-DHCP",
@@ -2259,7 +2259,7 @@
     "P-NET-APP",
     "P-CASE-SERVICE"
    ],
-   "audio": "a10"
+   "audio": "n08"
   },
   {
    "id": "P-CASE-IPV6",
@@ -2283,7 +2283,7 @@
     "P-NET-IPV6",
     "P-NET-ICMPV6"
    ],
-   "audio": ""
+   "audio": "n21"
   },
   {
    "id": "P-CASE-WLAN",
@@ -2308,7 +2308,7 @@
     "P-NEW-WIFI6",
     "P-CASE-VLAN"
    ],
-   "audio": ""
+   "audio": "n21"
   },
   {
    "id": "P-CASE-GRE",
@@ -2333,7 +2333,7 @@
     "P-SEC-IPSEC",
     "P-NEW-CLOUD"
    ],
-   "audio": "a10"
+   "audio": "n21"
   },
   {
    "id": "P-CASE-LINUX",
@@ -2358,7 +2358,7 @@
     "P-CASE-SERVICE",
     "P-CASE-NGINX"
    ],
-   "audio": "a10"
+   "audio": "n22"
   },
   {
    "id": "P-CASE-NGINX",
@@ -2382,7 +2382,7 @@
     "P-CASE-LINUX",
     "P-CASE-SERVICE"
    ],
-   "audio": ""
+   "audio": "n22"
   },
   {
    "id": "P-CASE-SERVICE",
@@ -2407,7 +2407,7 @@
     "P-CASE-LINUX",
     "P-CASE-DHCP"
    ],
-   "audio": "a10"
+   "audio": "n22"
   },
   {
    "id": "P-CASE-AUTH",
@@ -2432,7 +2432,7 @@
     "P-CASE-FW",
     "P-SEC-IDS"
    ],
-   "audio": ""
+   "audio": "n23"
   },
   {
    "id": "P-CASE-VPN",
@@ -2457,7 +2457,7 @@
     "P-CASE-GRE",
     "P-CASE-FW"
    ],
-   "audio": "a06"
+   "audio": "n06"
   },
   {
    "id": "P-CASE-FW",
@@ -2482,7 +2482,7 @@
     "P-CASE-NAT",
     "P-CASE-ATTACK"
    ],
-   "audio": "a06"
+   "audio": "n05"
   },
   {
    "id": "P-CASE-ATTACK",
@@ -2507,7 +2507,7 @@
     "P-SEC-IDS",
     "P-CASE-FW"
    ],
-   "audio": ""
+   "audio": "n23"
   }
  ]
 }

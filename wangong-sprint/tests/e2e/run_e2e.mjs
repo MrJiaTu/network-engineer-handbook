@@ -466,20 +466,37 @@ async function main() {
     await page.click('.side-nav a[data-nav="audio"]');
     await page.waitForSelector('.audio-item');
     const count = await page.locator('.audio-item').count();
-    if (count !== 12) throw new Error('音频条目应为 12（11 旧版 + 1 新样集）: ' + count);
-    const b01Txt = await page.locator('[data-audio-row="b01"]').innerText();
+    if (count !== 34) throw new Error('音频条目应为 34（23 正课 + 1 样集 + 10 旧版备查）: ' + count);
+    const nCount = await page.locator('.audio-item[data-audio-row^="n"]').count();
+    if (nCount !== 23) throw new Error('新正课应有 23 集: ' + nCount);
+    const a11Count = await page.locator('[data-audio-row="a11"]').count();
+    if (a11Count !== 0) throw new Error('含过期考期口播的 a11 不应出现在列表: ' + a11Count);
+    const n01Loc = page.locator('[data-audio-row="n01"]');
+    if (!(await n01Loc.isVisible())) throw new Error('n01 正课默认应直接可见');
+    const n01Txt = await n01Loc.innerText();
+    if (!n01Txt.includes('Uncle_Fu 正课') || !/ASR \d+\.\d+%/.test(n01Txt)) throw new Error('n01 新正课徽标未正确渲染: ' + n01Txt);
+    const nChips = await n01Loc.locator('.chip').evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return { w: r.width, y: r.top }; }));
+    if (nChips.length !== 2 || nChips.some(c => c.w > 170) || Math.abs(nChips[0].y - nChips[1].y) > 4) throw new Error('n01 徽标排版异常: ' + JSON.stringify(nChips));
+    const b01Loc = page.locator('[data-audio-row="b01"]');
+    if (!(await b01Loc.isVisible())) throw new Error('b01 样集应默认可见（不需展开旧版折叠）');
+    const b01Txt = await b01Loc.innerText();
     if (!b01Txt.includes('新口径样集') || !b01Txt.includes('ASR 1.97%')) throw new Error('b01 样集徽标未正确渲染: ' + b01Txt);
-    const chipBoxes = await page.locator('[data-audio-row="b01"] .chip').evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return { w: r.width, y: r.top }; }));
+    const chipBoxes = await b01Loc.locator('.chip').evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return { w: r.width, y: r.top }; }));
     if (chipBoxes.some(c => c.w > 170)) throw new Error('音频徽标宽度异常被拉成全宽: ' + JSON.stringify(chipBoxes));
     if (Math.abs(chipBoxes[0].y - chipBoxes[1].y) > 4) throw new Error('音频徽标未并排显示: ' + JSON.stringify(chipBoxes));
-    const a01Txt = await page.locator('[data-audio-row="a01"]').innerText();
-    if (!a01Txt.includes('偏差 6.37%')) throw new Error('a01 未达标 ASR 徽标未如实标出: ' + a01Txt);
     // 点开 b01 文稿弹窗看 ASR 验收详情
     await page.click('[data-audio-detail="b01"]');
     await page.waitForSelector('.sheet');
     const sheetTxt = await page.locator('.sheet').innerText();
     if (!sheetTxt.includes('1.97%') && !sheetTxt.includes('1.97')) throw new Error('文稿弹窗缺少 ASR 详情');
     await page.keyboard.press('Escape');
+    // 展开旧版备查折叠组，确认旧版超标偏差仍如实标出，再收起截图
+    await page.click('[data-legacy-summary]');
+    const a01Loc = page.locator('[data-audio-row="a01"]');
+    if (!(await a01Loc.isVisible())) throw new Error('展开后 a01 旧版备查应可见');
+    const a01Txt = await a01Loc.innerText();
+    if (!a01Txt.includes('偏差 6.37%')) throw new Error('a01 未达标 ASR 徽标未如实标出: ' + a01Txt);
+    await page.click('[data-legacy-summary]');
     await page.screenshot({ path: `${SHOTS}/05-audio.png`, fullPage: true });
   });
 

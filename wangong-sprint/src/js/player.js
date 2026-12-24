@@ -96,7 +96,7 @@ export function playAudio(id) {
     els.cur.textContent = '0:00';
     els.progress.querySelector('i').style.width = '0%';
     if ('mediaSession' in navigator) {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: item.title, artist: '网工冲刺台', album: '2026 网络工程师冲刺', artwork: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }] });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: item.title, artist: '网工冲刺台', album: '网络工程师考点听写', artwork: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }] });
       try {
         navigator.mediaSession.setActionHandler('play', () => a.play());
         navigator.mediaSession.setActionHandler('pause', () => a.pause());

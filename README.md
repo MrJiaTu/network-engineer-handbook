@@ -39,7 +39,7 @@
 │   ├── functions/                        云同步 Edge Function（index.ts / adapter.mjs / handler.mjs：code/rev 乐观锁、体积上限）
 │   ├── server/                           自托管同步后端 sync-server.mjs（零 npm 依赖、原子文件存储、按 IP 限流）
 │   ├── deploy/                           自有服务器部署器 deploy_remote.py、systemd unit、Caddy 模板与部署手册
-│   ├── tests/                            pytest（28 项）+ node:test（45 项）+ 真浏览器 E2E（14 项 + 自托管同步/Caddy 集成 + 线上验收）
+│   ├── tests/                            pytest（53 项）+ node:test（45 项）+ 真浏览器 E2E（14 项 + 自托管同步/Caddy 集成 + 线上验收）
 │   ├── docs/                             设计与整改记录
 │   └── README.md                         完整口径说明、ASR 实测表、同步安全边界与运维命令
 ├── web-app/                              早期单文件答题系统（同时作为主力系统的上游题库，bank/ 数据保持只读引用）
@@ -196,7 +196,7 @@ python -m http.server 8000
 - **模拟考真计时、严评分**：限时 120 分钟显示剩余时间（而非正计时），刷新断点续考，到时或过期回来均自动交卷（记录 `auto: true`）；命令按 ASCII 词边界 + 接口名归一 + 掩码等价（`/26` ≡ `255.255.255.192`）匹配，参数/IP 不做子串 `includes` 误命中，过线严格按 `60%`（75 分制为 45 分）判定。
 - **三路可靠导出备份**：优先 `showSaveFilePicker` 直写所选文件；退化到挂载在 DOM 上的 `<a download>` 延迟回收；设置页另有常驻只读 JSON 文本框 + 一键复制（内嵌预览 iframe 受限环境也能手动复制）。连接新同步码前本机会自动留存 `wg-backup-pre-connect-*` 快照。
 - **PWA 缓存自动版本化**：`sw.js` 按预缓存资源内容 SHA-256 生成 `wg-sprint-<hash12>` 缓存名，页面/JS/JSON network-first（非 2xx 不写缓存），`/functions/` 与 `/audio/` 不拦截；首次安装不触发刷新循环，版本更新单次刷新。
-- **音频按 ASR 实测如实标注**：12 段音频（旧版串讲 11 段 + 新口径样集 `b01`）全部经本地 `faster-whisper` 回读实测，页面徽标展示真实字数偏差（如 `a01` 6.37% 标黄未达标、`b01` 7.13 分钟 / ASR 偏差 1.97% 标绿达标），不用旧音频冒充新口径成片。完整实测表见 [`wangong-sprint/README.md`](./wangong-sprint/README.md)。
+- **音频按 ASR 实测如实标注**：34 段音频（本地离线 Qwen3-TTS `Uncle_Fu` 男声新正课 `n01`–`n23` 共 23 集覆盖全部 92 考点 + 新口径样集 `b01` + 旧版串讲备查 `a01`–`a10`）全部经本地 `faster-whisper` 回读实测，页面徽标展示真实口播字数偏差与拼音吻合度（23 集正课偏差 0–2.12% 全达标、`b01` 1.97% 标绿、`a01` 6.37% 标黄如实标注未达标）；旧版 `a01`–`a10` 折叠进「旧版串讲备查」，`a11` 因口播写死已过期考期撤入 `archivedItems` 存档（文件保留、不再展示）。不用旧音频冒充新口径成片。完整 23 集实测表见 [`wangong-sprint/README.md`](./wangong-sprint/README.md)。
 
 ## 已验证测试证据
 
@@ -204,7 +204,7 @@ python -m http.server 8000
 
 | 测试层级 | 命令 / 脚本 | 实测结果 |
 |---|---|---|
-| Python 单元测试 | `.venv/Scripts/python.exe -m pytest tests/py/ -q` | **28 passed**（题库构建、站点构建、音频指标、上游路径、部署器纯函数与远端方法完整性、2027 默认考期与全量 JSON 无 CRLF 跨平台写出） |
+| Python 单元测试 | `.venv/Scripts/python.exe -m pytest tests/py/ -q` | **53 passed**（题库构建、站点构建、音频指标与口播数字归一化、23 集波次与发布门禁、上游路径、部署器纯函数与远端方法完整性、2027 默认考期与全量 JSON 无 CRLF 跨平台写出） |
 | Node 单元测试 | `node --test tests/js/*.test.mjs` | **45 pass / 0 fail**（合并代数性质、SM-2 重放、闭卷保护、评分、同步 store、handler、SW vm、自托管服务符号链接启动、`study-plan` 阶段边界矩阵与暂定考期判定） |
 | 主力前端真 Chrome E2E | `node tests/e2e/run_e2e.mjs` | **14/14 passed**，0 `pageerror`（默认 2027 倒计时与阶段卡、浅/深主题切换与刷新持久化、考期改期与恢复默认、真 SW 首次安装 `loads === 1`、三路备份落盘一致性、XSS 转义、390px 移动端浅色与深色无横向溢出、1366×680 矮屏笔记本侧栏完整不挤压） |
 | 自托管双设备同步 E2E | `node tests/e2e/run_selfhost_sync_e2e.mjs` | **PASS**（两个独立浏览器上下文经自托管后端双向合并同步；设备 B 改为非默认考期 `2027-06-18T09:30` 再回传 A，防止默认值造成的假阳性） |

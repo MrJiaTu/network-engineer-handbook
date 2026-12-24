@@ -1,20 +1,26 @@
 # -*- coding: utf-8 -*-
-"""确定性合并音频清单：旧版基线 + 新口径样集(audio_extra.json) + ASR 审计结果(audio_asr.json)。"""
+"""确定性合并音频清单：正式新正课(nXX) + 新口径样集(b01) + 旧版备查(a01–a10) + ASR 审计结果(audio_asr.json)。
+a11 因口播写死已过期考期撤入 archivedItems 存档，不进默认播放列表。"""
 import json
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 
 ASR_PUBLIC_KEYS = (
     'charDiffPct', 'scriptChars', 'asrChars', 'duration', 'syllableRateEst',
     'verified', 'model', 'fillersFound', 'optionMention', 'durationMin',
-    'blockDiffPct', 'rateTag',
+    'blockDiffPct', 'rateTag', 'pinyinSimPct', 'speaker',
 )
+
+ARCHIVED_LEGACY_IDS = ('a11',)
+ARCHIVE_REASONS = {
+    'a11': '口播稿写死 2026 年 10 月考期时间，已过期；为免误导撤下主列表存档（文件与验收记录保留）。',
+}
 
 
 def _compact_asr(rec):
     return {k: rec[k] for k in ASR_PUBLIC_KEYS if k in rec}
-
 
 
 def _read_json(p, default=None):
@@ -29,10 +35,11 @@ def build_audio_manifest(root=ROOT, write=True):
     data_dir = root / 'data'
     pub_audio = root / 'public' / 'audio'
     cur = _read_json(data_dir / 'audio.json', {}) or {}
-    cur_items = {x['id']: x for x in cur.get('items', []) if isinstance(x, dict) and x.get('id')}
+    cur_items = {x['id']: x for x in cur.get('archivedItems', []) if isinstance(x, dict) and x.get('id')}
+    cur_items.update({x['id']: x for x in cur.get('items', []) if isinstance(x, dict) and x.get('id')})
 
-    # 若 data/audio.json 被外部清空，回退到 audio_scripts 里的文稿（时长以文件探测或 0 标注）
-    if not any(i.startswith('a') for i in cur_items):
+    # 若 data/audio.json 被外部清空，回退到 audio_scripts 里的旧版文稿
+    if not any(re.fullmatch(r'a\d{2,}', k) for k in cur_items):
         import sys
         sys.path.insert(0, str(root / 'scripts'))
         from audio_scripts import AUDIO
@@ -45,46 +52,67 @@ def build_audio_manifest(root=ROOT, write=True):
 
     asr_map = _read_json(data_dir / 'audio_asr.json', {}) or {}
     extra_raw = _read_json(data_dir / 'audio_extra.json', {'items': []}) or {'items': []}
-    extra_items = extra_raw['items'] if isinstance(extra_raw, dict) else extra_raw
+    extra_list = extra_raw['items'] if isinstance(extra_raw, dict) else extra_raw
 
-    merged = []
-    legacy_ids = sorted(k for k in cur_items if not k.startswith('b'))
-    for lid in legacy_ids:
-        it = dict(cur_items[lid])
-        # 只用磁盘上确实存在的音频文件
-        mp3_name = Path(it.get('file', f'audio/{lid}.mp3')).name
-        if pub_audio.is_dir() and not (pub_audio / mp3_name).is_file():
-            continue
-        it['formatTag'] = 'legacy'
-        if lid in asr_map:
-            it['asr'] = _compact_asr(asr_map[lid])
-        elif 'asr' not in it:
-            it.pop('asr', None)
-        merged.append(it)
-
-    extra_ids = set()
-    for it in sorted(extra_items, key=lambda x: x.get('id', '')):
+    def _with_asr(it):
         it = dict(it)
-        eid = it.get('id')
-        if not eid or eid in extra_ids:
-            continue
-        extra_ids.add(eid)
-        mp3_name = Path(it.get('file', f'audio/{eid}.mp3')).name
-        if pub_audio.is_dir() and not (pub_audio / mp3_name).is_file():
-            continue
-        it['formatTag'] = 'new'
+        eid = it['id']
         if eid in asr_map:
             it['asr'] = _compact_asr(asr_map[eid])
+        else:
+            it.pop('asr', None)
+        return it
+
+    def _file_exists(it, default_name):
+        mp3_name = Path(it.get('file', f'audio/{default_name}.mp3')).name
+        return pub_audio.is_dir() and (pub_audio / mp3_name).is_file()
+
+    # extra 去重并保持幂等：nXX 正式正课 → bXX 样集 → 其它 extra
+    extra_by_id = {}
+    for it in sorted(extra_list, key=lambda x: x.get('id', '')):
+        eid = it.get('id')
+        if eid and eid not in extra_by_id and _file_exists(it, eid):
+            extra_by_id[eid] = it
+
+    def _extra_sort_key(eid):
+        if eid.startswith('n'):
+            return (0, eid)
+        if eid.startswith('b'):
+            return (1, eid)
+        return (2, eid)
+
+    merged = []
+    for eid in sorted(extra_by_id, key=_extra_sort_key):
+        it = _with_asr(extra_by_id[eid])
+        it['formatTag'] = 'new'
         merged.append(it)
 
-    # 合并回写：同一批文件再跑幂等（extra 项不依赖当前 audio.json）
+    legacy_ids = sorted(k for k in cur_items if re.fullmatch(r'a\d{2,}', k) and k not in ARCHIVED_LEGACY_IDS)
+    for lid in legacy_ids:
+        it = cur_items[lid]
+        if not _file_exists(it, lid):
+            continue
+        it = _with_asr(it)
+        it['formatTag'] = 'legacy'
+        merged.append(it)
+
+    archived_items = []
+    for aid in ARCHIVED_LEGACY_IDS:
+        it = cur_items.get(aid)
+        if not it:
+            continue
+        rec = _with_asr(it)
+        rec['archivedReason'] = ARCHIVE_REASONS.get(aid, '历史旧版存档。')
+        archived_items.append(rec)
+
     out = {
         'meta': {
-            'voice': '云希（男声）',
-            'rate': '旧版 +6%（原稿）/ 新口径样集单独标定语速',
-            'note': '原创备考讲解；新口径要求 7 分钟 4 考点块、触发词→答案、零选项零废话、语速 200–230 音节/分且 ASR 回读字数偏差 ≤3%。未达标的旧版如实标注。',
+            'voice': '新正课 n 系列：Uncle_Fu（Qwen3-TTS 本地离线合成）；样集 b01 与旧版备查：云希（云端 TTS）',
+            'rate': '新正课语速标定 200–230 音节/分；旧版保持原速并如实标注',
+            'note': '原创备考讲解；新正课每集 4 个考点块、触发词→答案、零选项零废话，口播字数偏差按中文数字展开后 ≤3% 且逐段核对英文缩写与数字；旧版与 b01 保留原口径供对照。',
         },
         'items': merged,
+        'archivedItems': archived_items,
     }
     if write:
         (data_dir / 'audio.json').write_text(
@@ -99,4 +127,4 @@ if __name__ == '__main__':
     tags = {}
     for x in res['items']:
         tags[x['formatTag']] = tags.get(x['formatTag'], 0) + 1
-    print('audio manifest:', len(res['items']), tags)
+    print('audio manifest:', len(res['items']), tags, 'archived:', len(res['archivedItems']))

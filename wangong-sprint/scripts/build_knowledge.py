@@ -65,6 +65,14 @@ AUDIO = {
  "P-CASE-STATIC":"a10","P-CASE-DHCP":"a10","P-CASE-GRE":"a10","P-CASE-SERVICE":"a10","P-CASE-LINUX":"a10",
 }
 
+# 新正课 23 集覆盖全部 92 考点：p.audio 默认指向对应 nXX（排集表版本化在 scripts/audio_plan_23.json）
+_plan_audio_p = os.path.join(os.path.dirname(__file__), 'audio_plan_23.json')
+if os.path.isfile(_plan_audio_p):
+    with open(_plan_audio_p, encoding='utf-8') as _fp:
+        for _g in json.load(_fp).get('groups', []):
+            for _pid in _g.get('points', []):
+                AUDIO[_pid] = _g['id']
+
 BOOK_CHAPTER = {
  "M-ARCH":"第1章","M-COMM":"第2章","M-WAN":"第3章","M-LAN":"第3章","M-NET":"第4~6章","M-SEC":"第7章",
 }

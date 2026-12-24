@@ -66,6 +66,12 @@ try {
   await page.waitForSelector('[data-audio-row="b01"]', { timeout: 20000 });
   const b01 = await page.locator('[data-audio-row="b01"]').innerText();
   assert.match(b01, /ASR 1\.97%/);
+  await page.waitForSelector('[data-audio-row="n01"]', { timeout: 20000 });
+  const n01 = await page.locator('[data-audio-row="n01"]').innerText();
+  assert.match(n01, /Uncle_Fu 正课/);
+  assert.match(n01, /ASR \d+\.\d+%/);
+  assert.equal(await page.locator('.audio-item[data-audio-row^="n"]').count(), 23);
+  assert.equal(await page.locator('[data-audio-row="a11"]').count(), 0);
   await page.waitForTimeout(250);
   assert.equal(await page.locator('.side-nav a.active').getAttribute('data-nav'), 'audio');
 

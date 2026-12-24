@@ -87,23 +87,23 @@ config=[
 
 prescriptions={
  "SEC": dict(id="rx-sec", title="网络安全：先把送分题锁死", why="5 月历史 0%，且本科目约 5~8 题；密码学/防火墙/攻击是高频且题型稳定。",
-   actions=["背 2双3散4对齐；AH 51 认证、ESP 50 加密；IKE 500/4500","防火墙区域 Trust 85 / Untrust 5 / DMZ 50，策略五要素","刷安全 20 题；错题口头复述原因","听音频 a05 / a06（约 10 分钟）"], minutes=40, audio=["a05","a06"]),
+   actions=["背 2双3散4对齐；AH 51 认证、ESP 50 加密；IKE 500/4500","防火墙区域 Trust 85 / Untrust 5 / DMZ 50，策略五要素","刷安全 20 题；错题口头复述原因","听正课 n05 / n06 对应考点块（每块约 1.7 分钟）"], minutes=40, audio=["n05","n06"]),
  "LAN": dict(id="rx-lan", title="VLAN/STP：用一张图串起来", why="5 月 VLAN/STP 33%，且是科一和科二共同高频。",
-   actions=["画 Access/Trunk 收发光标签规则图","背根桥选举：优先级+MAC 最小；P/A 秒收敛、边缘端口","默写 VLAN + Trunk 配置各 1 遍","刷 VLAN/STP 20 题；听 a03"], minutes=40, audio=["a03"]),
+   actions=["画 Access/Trunk 收发光标签规则图","背根桥选举：优先级+MAC 最小；P/A 秒收敛、边缘端口","默写 VLAN + Trunk 配置各 1 遍","刷 VLAN/STP 20 题；听正课 n02 与 n03"], minutes=40, audio=["n02","n03"]),
  "NET": dict(id="rx-net", title="网络互联：子网+OSPF+ACL/NAT 三件套", why="占比最高（约 20~25 题），你的 OSPF 诊断 0%、ACL/NAT 0%。",
-   actions=["子网速算 10 题：块大小=256-掩码末字节","OSPF：7 状态、DR 选举、Type3/5/7、Hello 10/Dead 40","ACL：2千基本/3千高级、末尾隐含 deny；NAT：NAPT vs Server","刷 30 题；听 a01/a02/a04"], minutes=60, audio=["a01","a02","a04"]),
+   actions=["子网速算 10 题：块大小=256-掩码末字节","OSPF：7 状态、DR 选举、Type3/5/7、Hello 10/Dead 40","ACL：2千基本/3千高级、末尾隐含 deny；NAT：NAPT vs Server","刷 30 题；听正课 n02/n03/n04 对应考点块"], minutes=60, audio=["n02","n03","n04"]),
  "NEW": dict(id="rx-new", title="新技术：只背三句话+三组关键词", why="5 月 0%，但题目多是概念判断，投入产出比高。",
-   actions=["SDN：控转分离、北向 REST、南向 OpenFlow","5G：大低多（eMBB/uRLLC/mMTC）+ 切片","零信任：永不信任、始终验证、最小权限；Wi-Fi6：OFDMA/MU-MIMO/着色/TWT","刷 15 题；听 a09"], minutes=25, audio=["a09"]),
+   actions=["SDN：控转分离、北向 REST、南向 OpenFlow","5G：大低多（eMBB/uRLLC/mMTC）+ 切片","零信任：永不信任、始终验证、最小权限；Wi-Fi6：OFDMA/MU-MIMO/着色/TWT","刷 15 题；听正课 n08 与 n06 零信任块"], minutes=25, audio=["n08","n06"]),
  "COMM": dict(id="rx-comm", title="数据通信：两个公式+一个海明", why="5 月 50%，公式题会了就是满分。",
-   actions=["奈氏 C=2Wlog2M；香农 C=Wlog2(1+S/N)；30dB=1000","海明 2^r ≥ k+r+1；CRC 模 2 除法","刷 12 题；听 a08"], minutes=25, audio=["a08"]),
+   actions=["奈氏 C=2Wlog2M；香农 C=Wlog2(1+S/N)；30dB=1000","海明 2^r ≥ k+r+1；CRC 模 2 除法","刷 12 题；听正课 n13"], minutes=25, audio=["n13"]),
  "MGMT": dict(id="rx-mgmt", title="管理/存储：背表比理解快", why="RAID、SNMP、Linux 命令都是稳定送分题。",
-   actions=["RAID 0/1/5/6/10 一张表：最少盘数、容量、容错","SNMP 161/162、v3 安全；Linux grep/find/df/du","刷 15 题；听 a09"], minutes=25, audio=["a09"]),
+   actions=["RAID 0/1/5/6/10 一张表：最少盘数、容量、容错","SNMP 161/162、v3 安全；Linux 权限与目录","刷 15 题；听正课 n07"], minutes=25, audio=["n07"]),
  "CS": dict(id="rx-cs", title="计算机基础：公式+概念两头抓", why="约 9~12 题，流水线/可靠性/Cache 是计算高频。",
-   actions=["流水线=(k+n-1)×max段；可靠性串乘并补","Cache 按块、32 位地址 4GB；进程三态/死锁四条件","刷 15 题"], minutes=25, audio=[]),
+   actions=["流水线=(k+n-1)×max段；可靠性串乘并补","Cache 按块、32 位地址 4GB；进程三态/死锁四条件","刷 15 题；听正课 n09 / n10"], minutes=25, audio=["n09","n10"]),
  "CASE": dict(id="rx-case", title="科二：6 大套路必须能默写", why="案例题不会写命令，科一再高也可能单科不过；两科必须同次 45+。",
-   actions=["VLAN / Trunk / 静态路由 / OSPF / ACL / NAPT 各默写 1 遍","每题先写“目的+关键命令”，再补全参数","用案例模考限时 30 分钟；听 a10"], minutes=45, audio=["a10"]),
+   actions=["VLAN / Trunk / 静态路由 / OSPF / ACL / NAPT 各默写 1 遍","每题先写“目的+关键命令”，再补全参数","用案例模考限时 30 分钟；听正课 n03 / n04 / n08 配置块"], minutes=45, audio=["n03","n04","n08"]),
  "DEFAULT": dict(id="rx-default", title="保持手感：高频+错题+案例", why="当前没有明显塌陷模块，重点是把已会变成考场得分。",
-   actions=["每天 20 题高频 + 错题重刷","6 大配置套路每天 2 套","听 a11 考前最后一课"], minutes=30, audio=["a11"]),
+   actions=["每天 20 题高频 + 错题重刷","6 大配置套路每天 2 套","听正课 n01 高频主干（IP/路由/TCP/应用）"], minutes=30, audio=["n01"]),
 }
 
 def build_diagnostic(root=ROOT, data_dir=None, write=True):
