@@ -462,26 +462,26 @@
   ]
  },
  "n13": {
-  "charDiffPct": 0.07,
-  "rawCharDiffPct": 0.47,
-  "scriptChars": 1492,
-  "asrChars": 1493,
-  "duration": 418.3,
+  "charDiffPct": 1.6,
+  "rawCharDiffPct": 1.07,
+  "scriptChars": 1496,
+  "asrChars": 1472,
+  "duration": 419.4,
   "syllableRateEst": 214.0,
   "verified": true,
   "model": "faster-whisper-small (int8 cpu)",
-  "rateTag": "Uncle_Fu · 目标230字/分 · atempo 1.077",
-  "syllableCount": 1492,
-  "durationMin": 6.97,
+  "rateTag": "Uncle_Fu · 目标230字/分 · atempo 1.075",
+  "syllableCount": 1496,
+  "durationMin": 6.99,
   "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
   "speaker": "Uncle_Fu",
-  "tempoFactor": 1.077,
-  "pinyinSimPct": 96.13,
+  "tempoFactor": 1.0748,
+  "pinyinSimPct": 95.81,
   "blockDiffPct": [
    0.0,
-   0.8,
+   0.79,
    0.0,
-   0.0
+   0.27
   ]
  },
  "n14": {
